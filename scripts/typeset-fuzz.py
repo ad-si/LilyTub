@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generates random music for the beam and tuplet layout tests
-(crates/lilypot/tests/typeset).
+(crates/lilytub/tests/typeset).
 
     uv run --no-project python scripts/typeset-fuzz.py SEED COUNT > FILE.ly
 

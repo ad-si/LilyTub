@@ -22,12 +22,12 @@ fn matches_guile() {
             failures.push(format!("{}: missing expected output", program.display()));
             continue;
         };
-        let output = Command::new(env!("CARGO_BIN_EXE_lilypot-scheme"))
+        let output = Command::new(env!("CARGO_BIN_EXE_lilytub-scheme"))
             .arg("-L")
             .arg(&dir)
             .arg(program)
             .output()
-            .expect("failed to run lilypot-scheme");
+            .expect("failed to run lilytub-scheme");
         let actual = String::from_utf8_lossy(&output.stdout);
         if actual != expected {
             let first_difference = expected

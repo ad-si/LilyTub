@@ -1,18 +1,18 @@
-# LilyPot
+# LilyTub
 
 A Rust implementation of the [LilyPond](https://lilypond.org) music engraver,
 tracking GNU LilyPond 2.26.0.
 
-**Status: beta.** LilyPot compiles scores to MIDI, PDF, PostScript and SVG.
+**Status: beta.** LilyTub compiles scores to MIDI, PDF, PostScript and SVG.
 Of the 2097 regression tests in LilyPond's source tree, all 2075 that
-LilyPond renders to SVG give byte-identical SVG files in LilyPot, and their
+LilyPond renders to SVG give byte-identical SVG files in LilyTub, and their
 MIDI files are byte-identical too (`make regression-diff`). Not
 ported: the Cairo backend (`-dbackend=cairo`, `ly:png->eps-dump`).
 
 Output can only be identical to that of the same LilyPond build on the same
-platform: LilyPot follows the reference build (Homebrew LilyPond 2.26.0 on
+platform: LilyTub follows the reference build (Homebrew LilyPond 2.26.0 on
 arm64 macOS), whose compiler fuses floating-point multiply-adds, and whose
-`std::sort` is libc++'s; LilyPot reproduces both (see `misc::contract` and
+`std::sort` is libc++'s; LilyTub reproduces both (see `misc::contract` and
 `cxx_sort.rs`), and uses the system's fonts through the same Fontconfig
 rules.
 
@@ -24,9 +24,9 @@ make release && sudo make install PREFIX=/usr/local   # system-wide
                                 # DESTDIR is honoured for staging
 ```
 
-This installs `lilypot` and `lilypot-scheme` into `PREFIX/bin` and the
-Scheme, `.ly`, font and PostScript files into `PREFIX/share/lilypot`, where
-the binary finds them (relative to its resolved location; `LILYPOT_DATADIR`
+This installs `lilytub` and `lilytub-scheme` into `PREFIX/bin` and the
+Scheme, `.ly`, font and PostScript files into `PREFIX/share/lilytub`, where
+the binary finds them (relative to its resolved location; `LILYTUB_DATADIR`
 overrides it). `make uninstall` removes them.
 
 ## Architecture
@@ -34,17 +34,17 @@ overrides it). `make uninstall` removes them.
 GNU LilyPond consists of about 130k lines of C++, 59k lines of Guile Scheme,
 and 16k lines of `.ly` initialisation files. The Scheme layer is not glue:
 grob properties, music functions, markup, and most defaults live there, and
-user scores embed Scheme. LilyPot therefore mirrors that split:
+user scores embed Scheme. LilyTub therefore mirrors that split:
 
 | Crate | Role |
 | --- | --- |
-| `crates/scheme` (`lilypot-scheme`) | A Guile-compatible Scheme interpreter: the subset of Guile 3 that LilyPond relies on. |
-| `crates/lalr` (`lilypot-lalr`) | A bison-compatible LALR(1) table generator, so the upstream grammar is used unchanged. |
-| `crates/lilypot` | The engine upstream implements in C++, exposed to Scheme as `ly:` procedures, and the `lilypot` binary. |
+| `crates/scheme` (`lilytub-scheme`) | A Guile-compatible Scheme interpreter: the subset of Guile 3 that LilyPond relies on. |
+| `crates/lalr` (`lilytub-lalr`) | A bison-compatible LALR(1) table generator, so the upstream grammar is used unchanged. |
+| `crates/lilytub` | The engine upstream implements in C++, exposed to Scheme as `ly:` procedures, and the `lilytub` binary. |
 
-`share/lilypot/scm` and `share/lilypot/ly` are LilyPond's own Scheme and
-initialisation files, loaded unmodified. `share/lilypot/fonts` and
-`share/lilypot/ps` are the fonts and PostScript resources of a LilyPond
+`share/lilytub/scm` and `share/lilytub/ly` are LilyPond's own Scheme and
+initialisation files, loaded unmodified. `share/lilytub/fonts` and
+`share/lilytub/ps` are the fonts and PostScript resources of a LilyPond
 2.26.0 installation (the Emmentaler music fonts are generated from
 MetaFont sources when LilyPond is built), as is
 `scm/lily/font-encodings.scm`.
@@ -70,7 +70,7 @@ MetaFont sources when LilyPond is built), as is
 ### Parser
 
 The grammar is extracted from upstream's `parser.yy`
-(`scripts/extract-grammar.py`) into `crates/lilypot/grammar/`, together with
+(`scripts/extract-grammar.py`) into `crates/lilytub/grammar/`, together with
 the text of every C++ semantic action as a porting reference. The build
 script generates the parser tables and fails if the grammar has any conflict
 that precedence does not resolve (upstream has none). The lexer and the
@@ -83,7 +83,7 @@ The C++ code is ported class by class and file by file, keeping upstream's
 names (in snake case), algorithms, order of floating-point operations and
 message texts, so that results can be compared exactly. Objects the C++
 code exposes to Scheme ("smobs") are Rust types implementing
-`lilypot_scheme::Object`; like all Scheme objects they live for the whole
+`lilytub_scheme::Object`; like all Scheme objects they live for the whole
 run and refer to each other with `&'static` references, with mutable state
 in `Cell`s. Class hierarchies become one Scheme-visible type owning a trait
 object for the subclass (`Translator`/`TranslatorImpl`,
@@ -100,21 +100,21 @@ Everything is tested differentially against the reference implementations,
 whose output is recorded and checked in:
 
 - `crates/scheme/tests/guile/*.scm`: Scheme programs compared with GNU Guile 3.
-- `crates/lilypot/tests/ly/*.scm`: engine procedures compared with GNU
+- `crates/lilytub/tests/ly/*.scm`: engine procedures compared with GNU
   LilyPond 2.26.
-- `crates/lilypot/tests/parse/*.ly`: what the parser produces
+- `crates/lilytub/tests/parse/*.ly`: what the parser produces
   (`display-scheme-music` and friends) and its diagnostics.
-- `crates/lilypot/tests/trace/*.ly`: the stream events and contexts the
+- `crates/lilytub/tests/trace/*.ly`: the stream events and contexts the
   music iterators produce.
-- `crates/lilypot/tests/midi/`: MIDI files compared byte for byte.
-- `crates/lilypot/tests/engravers/*.ly`: the grobs engravers make, before
+- `crates/lilytub/tests/midi/`: MIDI files compared byte for byte.
+- `crates/lilytub/tests/engravers/*.ly`: the grobs engravers make, before
   typesetting.
-- `crates/lilypot/tests/pages/*.ly`: page breaking and page layout.
-- `crates/lilypot/tests/layout/*.ly`: position and size of every grob after
+- `crates/lilytub/tests/pages/*.ly`: page breaking and page layout.
+- `crates/lilytub/tests/layout/*.ly`: position and size of every grob after
   page layout.
-- `crates/lilypot/tests/typeset/*.ly`: beams, stems, rests and tuplets after
+- `crates/lilytub/tests/typeset/*.ly`: beams, stems, rests and tuplets after
   typesetting, including randomly generated scores.
-- `crates/lilypot/tests/cxx/`: scenarios replayed through upstream's own
+- `crates/lilytub/tests/cxx/`: scenarios replayed through upstream's own
   C++ code (skylines, springs, simple spacer, line breaking) and compared
   bit for bit.
 
@@ -127,10 +127,10 @@ make guile-expected  # re-record expected output (needs guile)
 make ly-expected     # re-record expected output (needs lilypond)
 make file-expected   # re-record expected output (needs lilypond)
 make regression-ref  # render LilyPond's regression tests with lilypond
-make regression-diff # ... with lilypot, and compare the SVG files
+make regression-diff # ... with lilytub, and compare the SVG files
 ```
 
-`lilypot --lilypot-coverage` reports how many of upstream's `ly:`
+`lilytub --lilytub-coverage` reports how many of upstream's `ly:`
 procedures (including grob callbacks) are implemented; with
 `--loglevel=DEBUG` it lists the missing ones.
 
@@ -140,7 +140,7 @@ Measured against Homebrew LilyPond 2.26.0 on an Apple M4 Max (release
 build, median of 3 runs; `scripts/bench.py` reproduces the table and checks
 that the outputs are identical):
 
-| Score | LilyPond | LilyPot | Speedup | Peak RSS (LilyPond / LilyPot) |
+| Score | LilyPond | LilyTub | Speedup | Peak RSS (LilyPond / LilyTub) |
 | --- | ---: | ---: | ---: | ---: |
 | `{ c'4 }`, PDF | 0.22 s | 0.09 s | 2.6× | 79 / 41 MB |
 | `morgenlied.ly`, PDF | 0.46 s | 0.18 s | 2.5× | 96 / 61 MB |
@@ -149,25 +149,25 @@ that the outputs are identical):
 | 200 bars × 8 staves, SVG | 73.1 s | 4.42 s | 16.6× | 533 / 470 MB |
 | 800 bars × 8 staves, PDF | 23.0 s | 11.3 s | 2.0× | 1874 / 1618 MB |
 
-LilyPot is faster than LilyPond on every one of LilyPond's 2097
+LilyTub is faster than LilyPond on every one of LilyPond's 2097
 regression tests, rendered one after the other:
 
-| Output | LilyPond | LilyPot | Median speedup | Slowest test | Mean peak RSS |
+| Output | LilyPond | LilyTub | Median speedup | Slowest test | Mean peak RSS |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | PDF (wall time) | 534 s | 203 s | 2.6× | 1.35× | 80 / 43 MB |
 | SVG (CPU time) | 845 s | 154 s | 4.3× | 1.36× | 85 / 45 MB |
 
 - PDF output is typically 2–2.5× faster. SVG speedups
   are larger mainly because LilyPond's SVG backend is slow (11× slower than
-  its PDF output on the same score), not because LilyPot's engraving is.
-- LilyPot uses less memory than LilyPond on all but one test, even though
+  its PDF output on the same score), not because LilyTub's engraving is.
+- LilyTub uses less memory than LilyPond on all but one test, even though
   its Scheme heap is never collected (see [Scheme
   interpreter](#scheme-interpreter)). The exception is
   `qr-code-version.ly` (144 MB against 101 MB), which builds a QR code in
   Scheme and so produces mostly garbage.
-- On macOS and Windows, LilyPot caches what the system's font files
-  contain, as Fontconfig does (in `$XDG_CACHE_HOME/lilypot`, by default
-  `~/.cache/lilypot`), so the first run that needs system fonts is slower
+- On macOS and Windows, LilyTub caches what the system's font files
+  contain, as Fontconfig does (in `$XDG_CACHE_HOME/lilytub`, by default
+  `~/.cache/lilytub`), so the first run that needs system fonts is slower
   than later ones.
 
 ## Roadmap
@@ -181,7 +181,7 @@ regression tests, rendered one after the other:
    output byte for byte.
 4. **Engraving** (done): grobs, fonts, engravers, the layout engine,
    spacing, line and page breaking. Verified by comparing the position and
-   size of every grob (`crates/lilypot/tests/layout`, `typeset`).
+   size of every grob (`crates/lilytub/tests/layout`, `typeset`).
 5. **Output** (done except Cairo): PostScript, PDF (through Ghostscript) and
    SVG through LilyPond's Scheme backends, byte-identical to LilyPond's. The
    Cairo backend is not ported.

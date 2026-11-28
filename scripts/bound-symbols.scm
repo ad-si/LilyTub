@@ -1,10 +1,10 @@
 ;;; Prints every symbol from a token file (one token per line) that is
 ;;; bound in the current environment.  Run under both Guile and
-;;; lilypot-scheme to find Guile bindings LilyPot is missing:
+;;; lilytub-scheme to find Guile bindings LilyTub is missing:
 ;;;
 ;;;   guile --no-auto-compile -s scripts/bound-symbols.scm TOKENS > guile.txt
-;;;   lilypot-scheme scripts/bound-symbols.scm TOKENS > lilypot.txt
-;;;   comm -23 guile.txt lilypot.txt
+;;;   lilytub-scheme scripts/bound-symbols.scm TOKENS > lilytub.txt
+;;;   comm -23 guile.txt lilytub.txt
 
 (use-modules (ice-9 rdelim)
              (ice-9 format)

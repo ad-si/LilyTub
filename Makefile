@@ -3,11 +3,11 @@
 GUILE ?= guile
 
 # Installation layout: the binaries look for their data in
-# ../share/lilypot relative to their own directory.
+# ../share/lilytub relative to their own directory.
 PREFIX ?= $(HOME)/.local
 BINDIR = $(abspath $(DESTDIR)$(PREFIX)/bin)
-DATADIR = $(abspath $(DESTDIR)$(PREFIX)/share/lilypot)
-BINARIES := lilypot lilypot-scheme
+DATADIR = $(abspath $(DESTDIR)$(PREFIX)/share/lilytub)
+BINARIES := lilytub lilytub-scheme
 
 .PHONY: help
 help: ## Show this help
@@ -37,8 +37,8 @@ install: $(RELEASE_STAMP) ## Install the binaries and data files under PREFIX (d
 	install -d '$(BINDIR)'
 	install -m 755 $(RELEASE_BINARIES) '$(BINDIR)'
 	rm -rf '$(DATADIR)'
-	cd share/lilypot && find . -type d -exec install -d '$(DATADIR)/{}' \;
-	cd share/lilypot && find . -type f ! -name GNUmakefile -exec install -m 644 {} '$(DATADIR)/{}' \;
+	cd share/lilytub && find . -type d -exec install -d '$(DATADIR)/{}' \;
+	cd share/lilytub && find . -type f ! -name GNUmakefile -exec install -m 644 {} '$(DATADIR)/{}' \;
 
 .PHONY: uninstall
 uninstall: ## Remove what install put under PREFIX
@@ -63,7 +63,7 @@ guile-expected: ## Regenerate expected Scheme test output with the reference Gui
 	GUILE=$(GUILE) scripts/guile-tests.sh record
 
 .PHONY: guile-diff
-guile-diff: build ## Compare LilyPot's Scheme with the expected Guile output
+guile-diff: build ## Compare LilyTub's Scheme with the expected Guile output
 	scripts/guile-tests.sh diff
 
 .PHONY: ly-expected
@@ -71,7 +71,7 @@ ly-expected: ## Regenerate expected engine test output with the reference LilyPo
 	scripts/ly-tests.sh record
 
 .PHONY: ly-diff
-ly-diff: build ## Compare LilyPot's ly: procedures with the expected LilyPond output
+ly-diff: build ## Compare LilyTub's ly: procedures with the expected LilyPond output
 	scripts/ly-tests.sh diff
 
 .PHONY: file-expected
@@ -79,7 +79,7 @@ file-expected: ## Regenerate expected parser and trace test output with the refe
 	scripts/parse-tests.sh record
 
 .PHONY: file-diff
-file-diff: build ## Compare LilyPot's parser output and event traces with the expected LilyPond output
+file-diff: build ## Compare LilyTub's parser output and event traces with the expected LilyPond output
 	scripts/parse-tests.sh diff
 
 .PHONY: regression-ref
@@ -87,13 +87,13 @@ regression-ref: ## Render LilyPond's regression tests with the reference LilyPon
 	scripts/regression.sh ref
 
 .PHONY: regression-diff
-regression-diff: build ## Render LilyPond's regression tests with LilyPot and compare the SVGs
+regression-diff: build ## Render LilyPond's regression tests with LilyTub and compare the SVGs
 	scripts/regression.sh ours
 	scripts/regression.sh compare numeric numeric-big different ours-failed
 
 .PHONY: generate
 generate: ## Regenerate the tables extracted from the upstream sources (needs upstream/lilypond)
-	uv run --no-project python scripts/extract-grammar.py upstream/lilypond/lily/parser.yy crates/lilypot/grammar
-	uv run --no-project python scripts/extract-defines.py upstream/lilypond crates/lilypot/src/ly/defines.rs
-	uv run --no-project python scripts/extract-interfaces.py upstream/lilypond crates/lilypot/src/grob_interface_data.rs
-	uv run --no-project python scripts/extract-translators.py upstream/lilypond crates/lilypot/src/translator_data.rs
+	uv run --no-project python scripts/extract-grammar.py upstream/lilypond/lily/parser.yy crates/lilytub/grammar
+	uv run --no-project python scripts/extract-defines.py upstream/lilypond crates/lilytub/src/ly/defines.rs
+	uv run --no-project python scripts/extract-interfaces.py upstream/lilypond crates/lilytub/src/grob_interface_data.rs
+	uv run --no-project python scripts/extract-translators.py upstream/lilypond crates/lilytub/src/translator_data.rs

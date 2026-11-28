@@ -4,7 +4,7 @@ C++ classes that consist of static member functions operating on grobs
 (Stem, Beam, Side_position_interface, …) and of Scheme callbacks.
 
 For each selected header `lily/include/NAME.hh` a module
-`crates/lilypot/src/layout/NAME.rs` is written with one function per
+`crates/lilytub/src/layout/NAME.rs` is written with one function per
 static member function and per Scheme callback.  Every body raises a
 "not ported yet" error; porting a class means replacing the bodies with
 ports of the code in the corresponding `.cc` file.  The skeletons give all
@@ -267,7 +267,7 @@ def main() -> None:
             "",
             "#![allow(unused_imports)]",
             "",
-            "use lilypot_scheme::{R, Value, prim, sym};",
+            "use lilytub_scheme::{R, Value, prim, sym};",
             "",
             "use crate::layout::prelude::*;",
             "",

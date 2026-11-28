@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Benchmark lilypot against the reference lilypond.
+"""Benchmark lilytub against the reference lilypond.
 
 Each case is compiled by both programs in a fresh scratch directory; wall
 time, CPU time and peak RSS come from wait4(2). Reports the median over
@@ -7,7 +7,7 @@ time, CPU time and peak RSS come from wait4(2). Reports the median over
 produced the same output files byte for byte.
 
     uv run --no-project python scripts/bench.py [--runs N] [--warmup N]
-        [--lilypond PATH] [--lilypot PATH] [CASE...]
+        [--lilypond PATH] [--lilytub PATH] [CASE...]
 """
 
 import argparse
@@ -124,14 +124,14 @@ def main():
     ap.add_argument("--runs", type=int, default=5)
     ap.add_argument("--warmup", type=int, default=1)
     ap.add_argument("--lilypond", default=shutil.which("lilypond"))
-    ap.add_argument("--lilypot", default=str(ROOT / "target/release/lilypot"))
+    ap.add_argument("--lilytub", default=str(ROOT / "target/release/lilytub"))
     ap.add_argument("case", nargs="*")
     a = ap.parse_args()
     all_cases = cases()
     selected = a.case or list(all_cases)
-    progs = {"lilypond": a.lilypond, "lilypot": a.lilypot}
+    progs = {"lilypond": a.lilypond, "lilytub": a.lilytub}
 
-    hdr = f"{'case':28} {'lilypond':>9} {'lilypot':>9} {'speedup':>8} {'RSS lp':>8} {'RSS pot':>8} {'CPU lp':>7} {'CPU pot':>7}  same"
+    hdr = f"{'case':28} {'lilypond':>9} {'lilytub':>9} {'speedup':>8} {'RSS lp':>8} {'RSS tub':>8} {'CPU lp':>7} {'CPU tub':>7}  same"
     print(hdr)
     print("-" * len(hdr))
     with tempfile.TemporaryDirectory() as work:
@@ -151,8 +151,8 @@ def main():
                         shutil.rmtree(last[side])
                     last[side] = d
                 res[side] = (statistics.median(walls), statistics.median(cpus), max(rsss))
-            same = "yes" if same_outputs(last["lilypond"], last["lilypot"]) else "NO"
-            (wd, cd, rd), (wt, ct, rt) = res["lilypond"], res["lilypot"]
+            same = "yes" if same_outputs(last["lilypond"], last["lilytub"]) else "NO"
+            (wd, cd, rd), (wt, ct, rt) = res["lilypond"], res["lilytub"]
             print(
                 f"{name:28} {wd:8.3f}s {wt:8.3f}s {wd / wt:7.1f}x {rd / 2**20:6.0f}MB {rt / 2**20:6.0f}MB"
                 f" {cd:6.2f}s {ct:6.2f}s  {same}",

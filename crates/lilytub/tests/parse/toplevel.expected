@@ -1,0 +1,176 @@
+42
+-3.5
+"a \"quoted\" string"
+foo
+(1 2 3)
+#<Duration 4. >
+#<Pitch cis' >
+(#<procedure line-markup (layout props args)> ((#<procedure bold-markup (layout props arg)> "one") (#<procedure bold-markup (layout props arg)> (#<procedure italic-markup (layout props arg)> "two"))))
+("a" "b" (#<procedure column-markup (layout props args)> ("c" "d")))
+((baz (qux . "nested")) (bar . 5))
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music
+        'NoteEvent
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 0))
+       (make-music
+        'NoteEvent
+        'pitch
+        (ly:make-pitch 0 1)
+        'duration
+        (ly:make-duration 2))))
+
+#t
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music
+        'NoteEvent
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 0))
+       (make-music
+        'NoteEvent
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 0))))
+
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music
+        'SequentialMusic
+        'elements
+        (list (make-music
+               'NoteEvent
+               'duration
+               (ly:make-duration 3)
+               'pitch
+               (ly:make-pitch 0 1))
+              (make-music
+               'NoteEvent
+               'duration
+               (ly:make-duration 3)
+               'pitch
+               (ly:make-pitch 0 1))
+              (make-music
+               'NoteEvent
+               'duration
+               (ly:make-duration 3)
+               'pitch
+               (ly:make-pitch 0 1))))
+       (make-music
+        'SequentialMusic
+        'elements
+        (list (make-music
+               'NoteEvent
+               'duration
+               (ly:make-duration 3)
+               'pitch
+               (ly:make-pitch 0 2))))))
+
+(1 "x")
+(make-music
+ 'NoteEvent
+ 'articulations
+ (list (make-music 'TextScriptEvent 'text "txt"))
+ 'duration
+ (ly:make-duration 2)
+ 'pitch
+ (ly:make-pitch 0 0))
+
+(2 "y")
+(make-music
+ 'UnfoldedRepeatedMusic
+ 'elements
+ '()
+ 'repeat-count
+ 3
+ 'element
+ (make-music
+  'SequentialMusic
+  'elements
+  (list (make-music
+         'NoteEvent
+         'duration
+         (ly:make-duration 2)
+         'pitch
+         (ly:make-pitch 0 0)))))
+
+(#f #t #t)
+#<Duration 4*2/3 >
+(#<procedure bold-markup (layout props arg)> "x")
+#t
+3
+#<unspecified>
+#t
+"T"
+11.0
+#t
+"a5"
+#t
+#t
+Voice
+(Voice NullVoice CueVoice)
+Staff
+()
+()
+#t
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music
+        'NoteEvent
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 0 1/2))
+       (make-music
+        'NoteEvent
+        'pitch
+        (ly:make-pitch 0 2 -1/2)
+        'duration
+        (ly:make-duration 2))))
+
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music
+        'NoteEvent
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 0 1/2))
+       (make-music
+        'NoteEvent
+        'pitch
+        (ly:make-pitch 0 2 -1/2)
+        'duration
+        (ly:make-duration 2))))
+
+(2 26 0)
+"toplevel"
+
+{ c'4 \tweak color #'(1.0 0.0 0.0) d'4 \tweak Stem.color #'(0.0 0.0 1.0) e'4 }
+--- diagnostics ---
+<root>/crates/lilytub/tests/parse/toplevel.ly:43:2: error: not a note name: Staff
+ 
+ Staff.NoteHead.color 
+<root>/crates/lilytub/tests/parse/toplevel.ly:43:7: error: syntax error, unexpected '.'
+ Staff
+      .NoteHead.color 
+<root>/crates/lilytub/tests/parse/toplevel.ly:43:2: error: error in #{ ... #}
+#
+ (show #{ Staff.NoteHead.color #})
+<root>/crates/lilytub/tests/parse/toplevel.ly:56:2: error: Guile signaled an error for the expression beginning here
+#
+ (show (ly:assoc-get 'description (ly:context-def-lookup (ly:output-def-lookup $defaultlayout 'Staff) 'description) 'none))
+In procedure ly:assoc-get: Wrong type argument in position 2 (expecting list): "Handles clefs, bar lines, keys, accidentals.  It can contain\n@code{Voice} contexts."
+fatal error: failed files: "<root>/crates/lilytub/tests/parse/toplevel.ly"
+exit status: 1

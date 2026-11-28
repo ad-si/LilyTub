@@ -2,7 +2,7 @@
 # Differential tests of the Scheme interpreter against GNU Guile.
 #
 #   guile-tests.sh record [FILE...]   record Guile's output as FILE.expected
-#   guile-tests.sh diff [FILE...]     compare lilypot-scheme with FILE.expected
+#   guile-tests.sh diff [FILE...]     compare lilytub-scheme with FILE.expected
 #
 # Without FILE arguments all programs in crates/scheme/tests/guile are used.
 set -u
@@ -29,11 +29,11 @@ for file in "${files[@]}"; do
       fi
       ;;
     diff)
-      if "$root/target/debug/lilypot-scheme" -L "$dir" "$file" 2>&1 | diff -u "$expected" - > /tmp/lilypot-guile-diff.txt; then
+      if "$root/target/debug/lilytub-scheme" -L "$dir" "$file" 2>&1 | diff -u "$expected" - > /tmp/lilytub-guile-diff.txt; then
         echo "ok   $(basename "$file")"
       else
         echo "FAIL $(basename "$file")"
-        head -30 /tmp/lilypot-guile-diff.txt
+        head -30 /tmp/lilytub-guile-diff.txt
         status=1
       fi
       ;;

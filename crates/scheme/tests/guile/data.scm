@@ -119,7 +119,7 @@
 
 ;; closing file ports
 (use-modules (ice-9 rdelim))
-(let ((name (string-append "/tmp/lilypot-port-test-" (number->string (getpid)))))
+(let ((name (string-append "/tmp/lilytub-port-test-" (number->string (getpid)))))
   (with-output-to-file name (lambda () (display "abc")))
   (call-with-output-file name (lambda (p) (display "def" p)))
   (let ((p (open-output-file name)))
@@ -135,7 +135,7 @@
   (newline))
 
 ;; open with flags: exclusive creation, permissions, errors
-(let ((name (string-append "/tmp/lilypot-open-test-" (number->string (getpid)))))
+(let ((name (string-append "/tmp/lilytub-open-test-" (number->string (getpid)))))
   (let ((p (open name (logior O_WRONLY O_CREAT O_EXCL) #o640)))
     (write (list (output-port? p) (input-port? p)))
     (display "first line" p)

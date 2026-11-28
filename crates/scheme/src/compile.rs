@@ -1084,7 +1084,7 @@ fn feature_present(req: Value) -> bool {
     if let Some(name) = syntax::symbol_of(req).and_then(|s| s.symbol_name()) {
         return matches!(
             name,
-            "guile" | "guile-2" | "guile-2.2" | "guile-3" | "guile-3.0" | "r5rs" | "r7rs" | "full-unicode" | "else" | "lilypot"
+            "guile" | "guile-2" | "guile-2.2" | "guile-3" | "guile-3.0" | "r5rs" | "r7rs" | "full-unicode" | "else" | "lilytub"
         ) || name.starts_with("srfi-");
     }
     let Some(p) = req.as_pair() else { return false };

@@ -1,12 +1,12 @@
 [workspace]
 resolver = "3"
-members = ["crates/scheme", "crates/lalr", "crates/lilypot"]
+members = ["crates/scheme", "crates/lalr", "crates/lilytub"]
 
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
 license = "GPL-3.0-or-later"
-repository = "https://github.com/ad-si/LilyPot"
+repository = "https://github.com/ad-si/LilyTub"
 
 [workspace.dependencies]
 fontdb = "0.23"

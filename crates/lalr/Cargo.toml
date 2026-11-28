@@ -1,5 +1,5 @@
 [package]
-name = "lilypot-lalr"
+name = "lilytub-lalr"
 description = "A bison-compatible LALR(1) parser table generator"
 version.workspace = true
 edition.workspace = true

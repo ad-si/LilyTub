@@ -218,7 +218,7 @@ pub(crate) fn init() {
     prim!("program-arguments", 0, 0, false, |_| {
         Ok(module::module_ref(module::core_module(), sym!("%command-line")).unwrap_or(Value::NIL))
     });
-    defvar("%command-line", Value::list(&[Value::str("lilypot")]));
+    defvar("%command-line", Value::list(&[Value::str("lilytub")]));
 
     prim!("getenv", 1, 0, false, |a| { Ok(std::env::var(string_arg("getenv", 1, a[0])?).map_or(Value::FALSE, |v| Value::str(&v))) });
     prim!("setenv", 2, 0, false, |a| {
@@ -383,7 +383,7 @@ pub(crate) fn init() {
     prim!("file-name-separator?", 1, 0, false, |a| Ok(Value::bool(a[0].as_char() == Some('/'))));
     prim!("tmpnam", 0, 0, false, |_| {
         let n = RANDOM_STATE.with(next_u64);
-        Ok(Value::string(std::env::temp_dir().join(format!("lilypot-{n:016x}")).to_string_lossy().into_owned()))
+        Ok(Value::string(std::env::temp_dir().join(format!("lilytub-{n:016x}")).to_string_lossy().into_owned()))
     });
     prim!("mkstemp!", 1, 1, false, |a| {
         let Some(template) = a[0].get::<crate::value::SString>() else { return error::wrong_type("mkstemp!", 1, a[0]) };

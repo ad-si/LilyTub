@@ -6,7 +6,7 @@ Categories per test:
   numeric-big   same structure, some number differs by more
   order         same multiset of lines, different order
   different     anything else (missing elements, text differences)
-  ours-failed   lilypond wrote SVG, lilypot did not (or crashed)
+  ours-failed   lilypond wrote SVG, lilytub did not (or crashed)
   ref-failed    lilypond wrote no SVG
 """
 

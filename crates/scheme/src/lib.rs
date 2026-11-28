@@ -1,6 +1,6 @@
 //! A Guile-compatible Scheme interpreter.
 //!
-//! LilyPot uses Scheme the way GNU LilyPond uses Guile: as the language of
+//! LilyTub uses Scheme the way GNU LilyPond uses Guile: as the language of
 //! its initialisation files and of user extensions inside scores.  This
 //! crate implements the subset of Guile 3 that LilyPond relies on.
 //!

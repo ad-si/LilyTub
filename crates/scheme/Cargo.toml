@@ -1,6 +1,6 @@
 [package]
-name = "lilypot-scheme"
-description = "Guile-compatible Scheme interpreter used as LilyPot's extension language"
+name = "lilytub-scheme"
+description = "Guile-compatible Scheme interpreter used as LilyTub's extension language"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -18,5 +18,5 @@ unicode-normalization.workspace = true
 unicode_names2.workspace = true
 
 [[bin]]
-name = "lilypot-scheme"
-path = "src/bin/lilypot-scheme.rs"
+name = "lilytub-scheme"
+path = "src/bin/lilytub-scheme.rs"

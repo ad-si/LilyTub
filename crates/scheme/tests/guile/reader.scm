@@ -284,7 +284,7 @@
 (t "#:#{a b}#")
 
 ;; ---- #nil, unknown objects
-;; (#nil itself is not tested: LilyPot reads it as #f.)
+;; (#nil itself is not tested: LilyTub reads it as #f.)
 (t "#nilx")
 (t "#n")
 (t "#NIL")
@@ -311,7 +311,7 @@
 (t "#u8()")
 (t "#u8(256)")
 (t "#s8(-1 1) #u16(1) #s16(-1) #u32(1) #s32(-1) #u64(1) #s64(-1)")
-;; (#c32 and #c64 are not tested: LilyPot lacks complex uniform vectors.)
+;; (#c32 and #c64 are not tested: LilyTub lacks complex uniform vectors.)
 (t "#f32(1 2.5) #f64(-1)")
 (t "#s8")
 (t "#u3(1)")

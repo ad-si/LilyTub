@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generates random music for the tests of the beam and tuplet engravers
-(crates/lilypot/tests/engravers/beams-fuzz*.ly).
+(crates/lilytub/tests/engravers/beams-fuzz*.ly).
 
     uv run --no-project python scripts/beam-engravers-fuzz.py SEED COUNT [layout] > FILE.ly
 

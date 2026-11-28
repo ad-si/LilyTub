@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates random music for the trace tests (crates/lilypot/tests/trace).
+"""Generates random music for the trace tests (crates/lilytub/tests/trace).
 
     uv run --no-project python scripts/trace-fuzz.py SEED COUNT > FILE.ly
 

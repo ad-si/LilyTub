@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Renders LilyPond's own regression tests (upstream/lilypond/input/regression)
-# to SVG with lilypot and with the reference lilypond, and compares the files.
+# to SVG with lilytub and with the reference lilypond, and compares the files.
 #
 #   regression.sh ref [FILE...]       render with lilypond (once)
-#   regression.sh ours [FILE...]      render with lilypot
+#   regression.sh ours [FILE...]      render with lilytub
 #   regression.sh compare [CATEGORY...]
 #                                     count identical/differing tests; list the
 #                                     tests of the given categories (identical,
