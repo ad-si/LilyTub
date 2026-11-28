@@ -45,6 +45,28 @@ uninstall: ## Remove what install put under PREFIX
 	rm -f $(foreach b,$(BINARIES),'$(BINDIR)/$(b)')
 	rm -rf '$(DATADIR)'
 
+PLAYGROUND_WASM := target/wasm32-wasip1/wasm/lilytub.wasm
+
+.PHONY: playground-wasm
+playground-wasm: ## Build lilytub for WebAssembly (wasm32-wasip1)
+	cargo build --profile wasm --target wasm32-wasip1 -p lilytub --no-default-features
+
+playground/node_modules: playground/package.json playground/package-lock.json
+	cd playground && npm ci
+	touch $@
+
+.PHONY: playground
+playground: playground-wasm playground/node_modules ## Build the web playground into target/playground
+	node playground/build.mjs $(PLAYGROUND_WASM) target/playground
+
+.PHONY: playground-test
+playground-test: playground ## Typeset the playground's examples with the WebAssembly build
+	node playground/smoke-test.mjs target/playground
+
+.PHONY: playground-serve
+playground-serve: playground ## Serve the web playground on http://localhost:8000/
+	node playground/serve.mjs target/playground 8000
+
 .PHONY: test
 test: ## Run all tests
 	cargo test --workspace

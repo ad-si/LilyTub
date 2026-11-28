@@ -20,6 +20,24 @@ arm64 macOS), whose compiler fuses floating-point multiply-adds, and whose
 `cxx_sort.rs`), and uses the system's fonts through the same Fontconfig
 rules.
 
+## Playground
+
+**[ad-si.github.io/LilyTub](https://ad-si.github.io/LilyTub/)** runs LilyTub
+in the browser: the `lilytub` binary built for `wasm32-wasip1`, executed in a
+Web Worker on an in-memory file system. It shows SVG output, can play and
+download the MIDI files, and puts a score into a share link.
+
+```sh
+make playground-serve   # build it and serve it on http://localhost:8000/
+make playground-test    # typeset the examples with the WebAssembly build
+```
+
+Differences from the native binary: no PDF, PostScript or PNG output, no
+system fonts (the generic families `serif`, `sans-serif` and `monospace`
+are LilyPond's own C059, Nimbus Sans and Nimbus Mono PS), and Scheme code
+that recurses (without tail calls) more than about 1500 calls deep
+exhausts the browser's stack.
+
 ## Installation
 
 ```sh

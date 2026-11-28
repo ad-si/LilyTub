@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LilyTub Playground</title>
+    <meta name="description" content="Engrave LilyPond scores in your browser with LilyTub, a Rust implementation of the LilyPond music engraver compiled to WebAssembly.">
+    <link rel="icon" href="icon.png">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <a class="brand" href="./">
+        <img src="icon.png" alt="" width="32" height="32">
+        <span>LilyTub <span class="muted">Playground</span></span>
+      </a>
+      <span id="version" class="muted"></span>
+      <nav>
+        <a href="https://lilypond.org/doc/v2.26/Documentation/learning/" target="_blank" rel="noopener">LilyPond manual</a>
+        <a href="https://github.com/ad-si/LilyTub" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <main id="split" class="split">
+      <section class="pane editor-pane" aria-label="Source">
+        <div class="toolbar">
+          <label class="select">
+            <span class="sr-only">Example</span>
+            <select id="examples">
+              <option value="" disabled selected>Examples…</option>
+            </select>
+          </label>
+          <button id="engrave" class="primary" disabled title="Engrave (Ctrl+Enter)">Engrave</button>
+          <label class="check" title="Engrave while typing">
+            <input id="auto" type="checkbox" checked> Live
+          </label>
+          <span class="spacer"></span>
+          <button id="share" title="Copy a link to this score">Share</button>
+          <button id="download-ly" title="Download the source">.ly</button>
+        </div>
+        <div class="editor">
+          <pre id="gutter" class="gutter" aria-hidden="true"></pre>
+          <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="LilyPond source"></textarea>
+        </div>
+        <div id="log" class="log" role="log" aria-live="polite"></div>
+      </section>
+
+      <div id="divider" class="divider" role="separator" aria-orientation="vertical" tabindex="0" title="Drag to resize"></div>
+
+      <section class="pane preview-pane" aria-label="Output">
+        <div class="toolbar">
+          <span id="status" class="status">Loading LilyTub…</span>
+          <span class="spacer"></span>
+          <label class="check" title="Show the systems without the page around them">
+            <input id="crop" type="checkbox" checked> Crop
+          </label>
+          <span class="group">
+            <button id="zoom-out" title="Zoom out">−</button>
+            <button id="zoom-fit" title="Fit to width">Fit</button>
+            <button id="zoom-in" title="Zoom in">+</button>
+          </span>
+          <button id="play" disabled title="Play the MIDI output">▶ Play</button>
+          <button id="download-midi" disabled title="Download the MIDI output">MIDI</button>
+          <button id="download-svg" disabled title="Download the SVG pages">SVG</button>
+        </div>
+        <div id="pages" class="pages"></div>
+      </section>
+    </main>
+  </body>
+</html>

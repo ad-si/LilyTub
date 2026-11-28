@@ -1,0 +1,14 @@
+{
+  "name": "lilytub-playground",
+  "private": true,
+  "description": "LilyTub in the browser: the lilytub binary built for wasm32-wasip1",
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node serve.mjs"
+  },
+  "dependencies": {
+    "@bjorn3/browser_wasi_shim": "0.4.2"
+  }
+}
