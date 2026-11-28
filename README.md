@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="icon.png" alt="LilyTub icon: a water lily in a tub engraved with musical notes" width="240">
+</p>
+
 # LilyTub
 
 A Rust implementation of the [LilyPond](https://lilypond.org) music engraver,
