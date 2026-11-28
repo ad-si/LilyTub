@@ -22,9 +22,17 @@ pub fn add_support(me: &'static Grob, e: &'static Grob) -> R<()> {
 /// `get_support_set`: the `side-support-elements`, with the accidentals of
 /// an AccidentalPlacement in place of the placement itself.
 ///
-/// Upstream collects them in a `std::unordered_set<Grob *>`, whose order
-/// of iteration depends on the addresses of the grobs.  Here they come in
-/// the order in which they are first met.
+/// Upstream collects them in a `std::unordered_set<Grob *>`.  libc++
+/// links a new node at the front of the list when it starts a bucket or
+/// joins the bucket at the front, so the set iterates in the reverse of
+/// the order of insertion, unless a node joins a bucket further down,
+/// which depends on the hashes of the addresses.  The order matters:
+/// when pure, `aligned_side` skips a stem without direction, and reading
+/// the X coordinate of a note head or accidental settles the direction of
+/// its stem, so a stem met after its head is counted and one met before
+/// it is not.  The order here is the reverse of the order in which the
+/// grobs are first met: always libc++'s for two grobs, and its most likely
+/// one for more (for which upstream's output varies from run to run).
 fn get_support_set(me: &'static Grob) -> R<Vec<&'static Grob>> {
     let proto_support = extract_grob_set(Some(me), sym!("side-support-elements"))?;
     let mut support = Vec::new();
@@ -47,6 +55,7 @@ fn get_support_set(me: &'static Grob) -> R<Vec<&'static Grob>> {
         }
     }
     uniquify(&mut support);
+    support.reverse();
     Ok(support)
 }
 
