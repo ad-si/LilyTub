@@ -1,0 +1,22 @@
+[package]
+name = "lilypot-scheme"
+description = "Guile-compatible Scheme interpreter used as LilyPot's extension language"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+num-bigint.workspace = true
+num-integer.workspace = true
+num-rational.workspace = true
+num-traits.workspace = true
+regex.workspace = true
+rustc-hash.workspace = true
+smallvec.workspace = true
+unicode-normalization.workspace = true
+unicode_names2.workspace = true
+
+[[bin]]
+name = "lilypot-scheme"
+path = "src/bin/lilypot-scheme.rs"

@@ -1,0 +1,46 @@
+Slash_repeat_engraver 1 
+((properties-written) (properties-read) (events-accepted repeat-slash-event) (description . "\nMake beat repeats.\n                ") (grobs-created DoubleRepeatSlash RepeatSlash)) 
+Slur_engraver 1 
+((properties-written) (properties-read slurMelismaBusy doubleSlurs) (events-accepted slur-event note-event) (description . "\nBuild slur grobs from slur events.\n                ") (grobs-created Slur)) 
+Spacing_engraver 1 
+((properties-written) (properties-read currentMusicalColumn currentCommandColumn proportionalNotationDuration) (events-accepted spacing-section-event) (description . "\nMake a @code{SpacingSpanner} and do bookkeeping of shortest starting and\nplaying notes.\n                ") (grobs-created SpacingSpanner)) 
+Span_arpeggio_engraver 1 
+((properties-written) (properties-read connectArpeggios connectChordBrackets connectChordSlurs) (events-accepted) (description . "\nMake arpeggios, non-arpeggiato brackets, and vertical slurs spanning multiple\nstaves.\n                ") (grobs-created Arpeggio ChordBracket ChordSlur)) 
+Span_bar_engraver 1 
+((properties-written) (properties-read) (events-accepted) (description . "\nMake cross-staff bar lines: It catches all normal bar lines and draws a single\nspan bar across them.\n                ") (grobs-created SpanBar)) 
+Span_bar_stub_engraver 1 
+((properties-written) (properties-read) (events-accepted) (description . "\nMake stubs for span bars in all contexts that the span bars cross.\n                ") (grobs-created SpanBarStub)) 
+Spanner_break_forbid_engraver 1 
+((properties-written) (properties-read) (events-accepted) (description . "\nForbid breaks in certain spanners.\n                ") (grobs-created)) 
+Staff_collecting_engraver 1 
+((properties-written stavesFound) (properties-read stavesFound) (events-accepted) (description . "\nMaintain the @code{stavesFound} variable.\n                ") (grobs-created)) 
+Staff_symbol_engraver 1 
+((properties-written) (properties-read) (events-accepted staff-span-event) (description . "\nCreate the constellation of five (default) staff lines.\n                ") (grobs-created StaffSymbol)) 
+Stanza_number_align_engraver 1 
+((properties-written) (properties-read) (events-accepted) (description . "\nThis engraver ensures that stanza numbers are neatly aligned.\n                ") (grobs-created)) 
+Stanza_number_engraver 1 
+((properties-written) (properties-read stanza) (events-accepted) (description . "\nEngrave stanza numbers.\n                ") (grobs-created StanzaNumber)) 
+Stem_engraver 1 
+((properties-written) (properties-read currentBarLine stemLeftBeamCount stemRightBeamCount) (events-accepted tremolo-event) (description . "\nCreate stems, flags and single-stem tremolos.  It also works together with the\nbeam engraver for overriding beaming.\n                ") (grobs-created Flag Stem StemStub StemTremolo)) 
+System_start_delimiter_engraver 1 
+((properties-written) (properties-read systemStartDelimiter systemStartDelimiterHierarchy currentCommandColumn) (events-accepted) (description . "\nCreate a system start delimiter (i.e., a @code{SystemStartBar},\n@code{SystemStartBrace}, @code{SystemStartBracket} or @code{SystemStartSquare}\nspanner).\n                ") (grobs-created SystemStartSquare SystemStartBrace SystemStartBracket SystemStartBar)) 
+Tab_note_heads_engraver 1 
+((properties-written) (properties-read defaultStrings fretLabels highStringOne maximumFretStretch middleCPosition minimumFret noteToFretFunction stringOneTopmost stringTunings tablatureFormat tabStaffLineLayoutFunction) (events-accepted note-event string-number-event fingering-event) (description . "\nGenerate one or more tablature note heads from event of type @code{NoteEvent}.\n                ") (grobs-created TabNoteHead)) 
+Tab_staff_symbol_engraver 1 
+((properties-written) (properties-read stringTunings) (events-accepted) (description . "\nCreate a tablature staff symbol, but look at @code{stringTunings} for the\nnumber of lines.\n                ") (grobs-created StaffSymbol)) 
+Text_engraver 1 
+((properties-written) (properties-read) (events-accepted text-script-event) (description . "\nCreate text scripts.\n                ") (grobs-created TextScript)) 
+Text_spanner_engraver 1 
+((properties-written) (properties-read currentMusicalColumn) (events-accepted text-span-event) (description . "\nCreate text spanner from an event.\n                ") (grobs-created TextSpanner)) 
+Tie_engraver 1 
+((properties-written tieMelismaBusy) (properties-read skipTypesetting tieWaitForNote) (events-accepted tie-event) (description . "\nGenerate ties between note heads of equal pitch.\n                ") (grobs-created Tie TieColumn)) 
+Time_signature_engraver 1 
+((properties-written) (properties-read initialTimeSignatureVisibility partialBusy timeSignature) (events-accepted polymetric-time-signature-event reference-time-signature-event) (description . "\nCreate a @iref{TimeSignature} whenever @code{timeSignature} changes.\n                ") (grobs-created TimeSignature)) 
+Tweak_engraver 1 
+((properties-written) (properties-read) (events-accepted) (description . "\nRead the @code{tweaks} property from the originating event, and set properties.\n                ") (grobs-created)) 
+Vaticana_ligature_engraver 1 
+((properties-written) (properties-read) (events-accepted pes-or-flexa-event ligature-event) (description . "\nHandle ligatures by glueing special ligature heads together.\n                ") (grobs-created VaticanaLigature DotColumn)) 
+Vertical_align_engraver 1 
+((properties-written) (properties-read alignAboveContext alignBelowContext hasAxisGroup) (events-accepted) (description . "\nCatch groups (staves, lyrics lines, etc.) and stack them vertically.\n                ") (grobs-created StaffGrouper VerticalAlignment)) 
+Volta_engraver 1 
+((properties-written) (properties-read currentCommandColumn printTrivialVoltaRepeats repeatCommands stavesFound) (events-accepted dal-segno-event fine-event volta-span-event) (description . "\nMake volta brackets.\n                ") (grobs-created VoltaBracket VoltaBracketSpanner)) 

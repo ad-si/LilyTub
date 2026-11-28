@@ -1,0 +1,45 @@
+#<Mom 1/4> #<Mom 3/8> #<Mom 1/4G1/8> #<Mom 1/4G-1/8> #<Mom 0> #<Mom 3/2> 
+#t #f 3/8 -1/8 
+3 4 3 16 
+#<Mom 3/8> #<Mom -1/4> #<Mom 3/4> #<Mom 1/6> #<Mom 1/6> #<Mom 2> 
+#t #f #t #t #f 
+#<Mom infinity> #<Mom -infinity> +inf.0 
+wrong-type-arg wrong-type-arg wrong-type-arg 
+#<Pitch c' > #<Pitch fis' > #<Pitch bes > #<Pitch c'' > #<Pitch gisis, > #<Pitch c'' > #<Pitch b > #<Pitch eih' > #<Pitch eeseh' > 
+#t #f -1 6 -1/2 -1 
+6 -2 12 3 -1 
+#<Pitch fis' > #<Pitch bis' > #<Pitch c' > #<Pitch cis'' > 
+#<Pitch fis' > #<Pitch ges > #<Pitch fes > #<Pitch ges > #<Pitch d' > 
+#t #f #t #t #f 
+#<Pitch g??' > #<Pitch beses > 
+wrong-type-arg wrong-type-arg wrong-type-arg 
+#<Duration 4 > #<Duration 8. > #<Duration 8*2/3 > #<Duration 1 > #<Duration log = -1 > #<Duration log = -2. > #<Duration 4.. > #<Duration 4*3/2 > 
+#t #f 3 1 (2 . 3) 2/3 
+1/4 3/16 1/12 #<Mom 3/16> "8*2/3" "4.." 
+#f #t #t #f 
+#<Duration 4*2/3 > #<Duration 8 > #<Duration 4 > 
+#<Duration 4 > #<Duration 4. > #<Duration 16*4/3 > #<Duration 4.. > #<Duration 4*5/4 > #<Duration log = -1 > #<Duration log = -1. > #<Duration 64*1/4 > #<Duration 1*0 > #<Duration 1*5/4 > 
+0 1 1 6 9 
+#t #f #t #f 1 3 () default 
+10 4 ((d . 4) (a . 10) (c . 3)) ((a . 1) (b . 2)) 
+#f #<unspecified> #t 
+#t #f 
+#t #f #t NoteEvent #<Pitch fis' > () fallback #<Mom 1/4> #<Mom 0> #<Mom 1/4> 
+#<Mom 3/16> yes ((tweak . yes) (duration . #<Duration 8. >)) 
+yes no #f #t #f 
+#<Pitch fis' > #t #f #t #f 
+#<Pitch gis' > #<Pitch fis' > 
+#<Duration 8.*2/3 > #<Mom 1/8> 
+((1 . 0) (4 . 1/2) ((2 . 0) . 0)) 
+#t #f #t #<Pitch c' > (note-event rhythmic-event music-event StreamEvent) none 
+5 6 
+#t #f (unpure g) (pure g 1 2) 5 5 (unpure h) (pure h 3 4) 
+(both g ()) (both g ()) (both g (extra)) (both g (x)) 
+7 7 
+"sym \"str\\\"q\" 3.1416 2.50 ~ 12" "1.50000000" "1.00|2|0.33333333" 
+"42" "1.5000" "-7" "-0.0000" "2.0000" 
+#t #t #t #f #f #t #f 
+2 #f dflt v 
+2 1 dflt #f 
+"bbbnbbnbb" "a%20b/%c3%a7.x%7ey" note-head staff-symbol-engraver 
+"λ" 3 (x y) 

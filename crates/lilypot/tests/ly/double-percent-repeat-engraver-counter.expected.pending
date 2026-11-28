@@ -1,0 +1,17 @@
+"counting" 
+step DoublePercentRepeat (event double-percent-event) parents #f #f text () support #f 
+step DoublePercentRepeatCounter (event double-percent-event) parents (grob DoublePercentRepeat) (grob DoublePercentRepeat) text "2" support (grobs DoublePercentRepeat) 
+step DoublePercentRepeat (event double-percent-event) parents #f #f text () support #f 
+step DoublePercentRepeatCounter (event double-percent-event) parents (grob DoublePercentRepeat) (grob DoublePercentRepeat) text "3" support (grobs DoublePercentRepeat) 
+step DoublePercentRepeat (event double-percent-event) parents #f #f text () support #f 
+step DoublePercentRepeatCounter (event double-percent-event) parents (grob DoublePercentRepeat) (grob DoublePercentRepeat) text "4" support (grobs DoublePercentRepeat) 
+"counting every other repeat" 
+step DoublePercentRepeat (event double-percent-event) parents #f #f text () support #f 
+step DoublePercentRepeat (event double-percent-event) parents #f #f text () support #f 
+step DoublePercentRepeatCounter (event double-percent-event) parents (grob DoublePercentRepeat) (grob DoublePercentRepeat) text "3" support (grobs DoublePercentRepeat) 
+step DoublePercentRepeat (event double-percent-event) parents #f #f text () support #f 
+step DoublePercentRepeat (event double-percent-event) parents #f #f text () support #f 
+step DoublePercentRepeatCounter (event double-percent-event) parents (grob DoublePercentRepeat) (grob DoublePercentRepeat) text "5" support (grobs DoublePercentRepeat) 
+"not counting" 
+step DoublePercentRepeat (event double-percent-event) parents #f #f text () support #f 
+step DoublePercentRepeat (event double-percent-event) parents #f #f text () support #f 

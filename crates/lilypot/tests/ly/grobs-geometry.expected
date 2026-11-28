@@ -1,0 +1,74 @@
+#<Grob B > #<Grob C > none () #f 
+2.5 -1.5 -4.0 0.0 0.0 0.0 
+(misc-error ("ly:grob-relative-coordinate" "grob ~a is an invalid refpoint for ~a on ~a axis.\nThe refpoint should be an ancestor (direct or indirect) of the grob." ("A" "B" "X") #f)) (misc-error ("ly:grob-relative-coordinate" "grob ~a is an invalid refpoint for ~a on ~a axis.\nThe refpoint should be an ancestor (direct or indirect) of the grob." ("B" "A" "Y") #f)) (misc-error ("ly:grob-relative-coordinate" "grob ~a is an invalid refpoint for ~a on ~a axis.\nThe refpoint should be an ancestor (direct or indirect) of the grob." ("D" "A" "X") #f)) 
+(wrong-type-arg ("ly:grob-relative-coordinate" "Wrong type argument in position ~A (expecting ~A): ~S" (3 "axis" 2) (2))) (wrong-type-arg ("ly:grob-relative-coordinate" "Wrong type argument in position ~A (expecting ~A): ~S" (2 "Grob" 1) (1))) (wrong-type-arg ("ly:grob-set-parent!" "Wrong type argument in position ~A (expecting ~A): ~S" (3 "Grob" 1) (1))) (wrong-type-arg ("ly:grob-set-parent!" "Wrong type argument in position ~A (expecting ~A): ~S" (2 "axis" x) (x))) (wrong-type-arg ("ly:grob-parent" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:grob-translate-axis!" "Wrong type argument in position ~A (expecting ~A): ~S" (2 "number" x) (x))) (wrong-type-arg ("ly:grob-translate-axis!" "Wrong type argument in position ~A (expecting ~A): ~S" (3 "axis" 5) (5))) 
+#<Grob B > #<Grob B > #<Grob A > #f #f #<Grob C > 
+#<Grob B > #<Grob C > #<Grob B > #<Grob A > #<Grob C > #f 
+#<Grob C > #<Grob C > #<Grob C > () 0 () () 
+2.0 2.0 -3.0 2 (horizontal-skylines vertical-skylines Y-extent X-extent) 
+2.5 2.5 1 () gone 
+3.5 100 
+4.0 1 #t 
+11.0 0.0 #<Grob dead Item > 0.0 0.0 0.0 6.0 
+1.0 1.0 11.0 10.0 
+0.0 0.0 +inf.0 
++inf.0 (0.0 . 1.0) 
+0.0 0.0 0.0 101 #t 
+(wrong-type-arg ("ly:x-parent-positioning" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:y-parent-positioning" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" g) (g))) 
+(-1.0 . 2.0) (0.0 . 3.0) (0.0 . 3.5) (0.0 . 3.5) 
+(5.0 . 8.0) (0 . 100) (5.0 . 8.0) 
+(-5.0 . 2.0) (-5.0 . 2.0) 1 (0 . 2) (0.0 . 3.0) 
+(-5.0 . 1.0) (+inf.0 . -inf.0) (1.0 . 0.0) (3.0 . 3.0) (0.0 . 0.0) (0.0 . 0.0) 
+(0.0 . 2.0) #<Grob dead Item > (0.0 . 2.0) 
+(misc-error ("ly:grob-extent" "grob ~a is an invalid refpoint for ~a on ~a axis.\nThe refpoint should be an ancestor (direct or indirect) of the grob." ("Other" "P" "X") #f)) (misc-error ("ly:grob-robust-relative-extent" "grob ~a is an invalid refpoint for ~a on ~a axis.\nThe refpoint should be an ancestor (direct or indirect) of the grob." ("Other" "P" "Y") #f)) (wrong-type-arg ("ly:grob-extent" "Wrong type argument in position ~A (expecting ~A): ~S" (3 "axis" 2) (2))) (wrong-type-arg ("ly:grob-extent" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:grob-extent" "Wrong type argument in position ~A (expecting ~A): ~S" (2 "Grob" 1) (1))) 
+(-1.0 . 2.0) (-3.0 . 4.0) (-1.0 . 2.0) (-3.0 . 4.0) (-3.0 . 4.0) 
+(+inf.0 . -inf.0) 1 (-3.0 . 4.0) 1001 (-3.0 . 4.0) (+inf.0 . -inf.0) (+inf.0 . -inf.0) 
+(+inf.0 . -inf.0) (+inf.0 . -inf.0) (+inf.0 . -inf.0) 
+(wrong-type-arg ("ly:stencil-width" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:stencil-height" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" "g") ("g"))) (wrong-type-arg ("ly:pure-stencil-height" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) 
+#t (-1.0 . 2.0) 21 (was ()) #t 22 11 
+(wrong-type-arg ("ly_grob_chain_callback" "Wrong type argument in position ~A (expecting ~A): ~S" (2 "procedure or unpure pure container" 1) (1))) (wrong-type-arg ("ly:grob-chain-callback" "Wrong type argument in position ~A (expecting ~A): ~S" (3 "symbol" "thickness") ("thickness"))) (wrong-type-arg ("ly:grob-chain-callback" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) 
+3 () default #f 0 #t 
+pure (#t 3 8) pure (#t 0 18446744073709551615) #t 
+always always 10 always 
+5 1 2 1 1 
+(wrong-type-arg ("ly:grob-pure-property" "Wrong type argument in position ~A (expecting ~A): ~S" (3 "integer" a) (a))) (out-of-range (#f "Value out of range ~S to< ~S: ~S" (0 18446744073709551615 -1) (-1))) (wrong-type-arg (#f "Wrong type (expecting ~A): ~S" ("exact integer" 1.0) (1.0))) (wrong-type-arg ("ly:grob-pure-property" "Wrong type argument in position ~A (expecting ~A): ~S" (2 "symbol" "gap") ("gap"))) (wrong-type-arg ("ly:grob-pure-property" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (out-of-range (#f "Value out of range ~S to< ~S: ~S" (0 18446744073709551615 18446744073709551616) (18446744073709551616))) 
+pure unpure 
+(2.0 . 5.0) (2.0 . 5.0) (3.0 . 6.0) (3.0 . 6.0) 
+(2.0 . 5.0) (3.0 . 7.0) (3.0 . 7.0) 
+(+inf.0 . -inf.0) (-9.0 . 9.0) (0.0 . 1.0) 
+(wrong-type-arg ("ly:grob-pure-height" "Wrong type argument in position ~A (expecting ~A): ~S" (2 "Grob" 1) (1))) (wrong-type-arg ("ly:grob-pure-height" "Wrong type argument in position ~A (expecting ~A): ~S" (3 "integer" a) (a))) (out-of-range (#f "Value out of range ~S to< ~S: ~S" (0 18446744073709551615 -1) (-1))) 
+2.0 0.0 0.0 3.0 0.0 0.5 
+2.0 () #t 1.0 1.0 
+31.0 6.0 
+0.0 () 
+(wrong-type-arg ("ly:grob-pure-relative-coordinate" "Wrong type argument in position ~A (expecting ~A): ~S" (3 "integer in [0, 2^64)" -1) (-1))) (wrong-type-arg ("ly:grob-pure-relative-coordinate" "Wrong type argument in position ~A (expecting ~A): ~S" (4 "integer in [0, 2^64)" x) (x))) (wrong-type-arg ("ly:grob-pure-relative-coordinate" "Wrong type argument in position ~A (expecting ~A): ~S" (4 "integer in [0, 2^64)" 1.0) (1.0))) (wrong-type-arg ("ly:grob-pure-relative-coordinate" "Wrong type argument in position ~A (expecting ~A): ~S" (2 "Grob" 1) (1))) 
+() none #f (0 . 0) () #f #f #t () 
+() #<Grob I2 > () (0 . 18446744073709551615) 
+#<Grob I1 > #<Grob I2 > #<Grob I1 > () (18446744073709551615 . 18446744073709551615) 
+(18446744073709551615 . 18446744073709551615) (18446744073709551615 . 18446744073709551615) (18446744073709551615 . 0) 
+#<Grob S > #<Grob Lone > (0 . 0) () 
+#<Grob_array#<Grob S3 > > #<Grob_array#<Grob S3 > #<Grob S4 > > () #<Grob C1 > 
+(wrong-type-arg ("ly:spanner-set-bound!" "Wrong type argument in position ~A (expecting ~A): ~S" (3 "Item" #<Grob S2 >) (#<Grob S2 >))) (wrong-type-arg ("ly:spanner-set-bound!" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Spanner" #<Grob I1 >) (#<Grob I1 >))) (wrong-type-arg ("ly:spanner-set-bound!" "Wrong type argument in position ~A (expecting ~A): ~S" (2 "direction" 0.5) (0.5))) (wrong-type-arg ("ly:spanner-bound" "Wrong type argument in position ~A (expecting ~A): ~S" (2 "direction" 2) (2))) (wrong-type-arg ("ly:spanner-bound" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Spanner" #<Grob I1 >) (#<Grob I1 >))) (wrong-type-arg ("ly:spanner-broken-into" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Spanner" #<Grob I1 >) (#<Grob I1 >))) (wrong-type-arg ("ly:spanner-broken-neighbor" "Wrong type argument in position ~A (expecting ~A): ~S" (2 "direction" left) (left))) (wrong-type-arg ("ly:item-break-dir" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Item" #<Grob S >) (#<Grob S >))) (wrong-type-arg ("ly:item-get-column" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Item" #<Grob S >) (#<Grob S >))) (wrong-type-arg ("ly:grob-spanned-column-rank-interval" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) 
+#<Grob I1 > #<Grob I2 > (18446744073709551615 . 18446744073709551615) 
+none 
+#<Grob I2 > #<Grob I2 > 
+(0.0 . 28.0) (-2.5 . -2.5) (0.0 . 1.0) (0.0 . 1.0) #<unspecified> #<Grob S > #<unspecified> 
+(wrong-type-arg ("ly:set-spacing-rods" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Spanner" #<Grob I1 >) (#<Grob I1 >))) 
+(5.0 . 5.0) (5.0 . 5.0) 
+(4.5 . 7.5) (4.5 . 7.5) (5.0 . 5.0) 
+(0.0 . 0.0) 
+(wrong-type-arg ("ly_paper_column__break_align_width" "Wrong type argument in position ~A (expecting ~A): ~S" (2 "symbol or list" 1) (1))) (wrong-type-arg ("ly:paper-column::break-align-width" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) 
+(0 0 1 0 1 0 -1) 
+-1 
+-1 
+#t #f #f #t #f #t #f 
+#f 
+#f 
+#f #f #t 
+#t #t 
+(wrong-type-arg ("ly:grob-vertical<?" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:grob-vertical<?" "Wrong type argument in position ~A (expecting ~A): ~S" (2 "Grob" 1) (1))) (wrong-type-arg ("ly:grob-get-vertical-axis-group-index" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) 
+#<Grob_array#<Grob N1 > #<Grob Delimiter > > #<Grob_array#<Grob Foot > #<Grob Foot > > #<Grob_array> #<Grob_array> 
+() 
+#<Grob Alignment > 
+#<Grob Alignment > 
+(wrong-type-arg ("ly:get-vertical-alignment" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:footnotes-after-line-breaking" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "System" #<Grob Holder >) (#<Grob Holder >))) (wrong-type-arg ("ly:vertical-skyline-elements" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "System" #<Grob Holder >) (#<Grob Holder >))) (wrong-type-arg ("ly:calc-pure-relevant-grobs" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" "x") ("x"))) 

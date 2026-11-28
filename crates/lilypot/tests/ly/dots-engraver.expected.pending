@@ -1,0 +1,25 @@
+(Dots_engraver "\nCreate @iref{Dots} objects for @iref{rhythmic-head-interface}s.\n                " (grobs-created Dots) (events-accepted) (properties-read) (properties-written)) 
+"notes" 
+step NoteHead cause (event note-event) dot #f parents #f #f 
+step NoteHead cause (event note-event) dot (grob Dots) parents #f #f 
+step Dots cause (grob NoteHead) dot #f parents #f (grob NoteHead) 
+step NoteHead cause (event note-event) dot (grob Dots) parents #f #f 
+step Dots cause (grob NoteHead) dot #f parents #f (grob NoteHead) 
+step NoteHead cause (event note-event) dot #f parents #f #f 
+step NoteHead cause (event note-event) dot (grob Dots) parents #f #f 
+step Dots cause (grob NoteHead) dot #f parents #f (grob NoteHead) 
+"chord" 
+step NoteHead cause (event note-event) dot (grob Dots) parents #f #f 
+step NoteHead cause (event note-event) dot (grob Dots) parents #f #f 
+step NoteHead cause (event note-event) dot #f parents #f #f 
+step Dots cause (grob NoteHead) dot #f parents #f (grob NoteHead) 
+step Dots cause (grob NoteHead) dot #f parents #f (grob NoteHead) 
+"rests and odd heads" 
+step Rest cause (event rest-event) dot (grob Dots) parents #f #f 
+step NoteHead cause () dot #f parents #f #f 
+step NoteHead cause (grob NoteHead) dot #f parents #f #f 
+step NoteHead cause (event rest-event) dot (grob NoteHead) parents #f #f 
+step Dots cause (grob Rest) dot #f parents #f (grob Rest) 
+step Rest cause (event rest-event) dot #f parents #f #f 
+step Rest cause (event rest-event) dot (grob Dots) parents #f #f 
+step Dots cause (grob Rest) dot #f parents #f (grob Rest) 

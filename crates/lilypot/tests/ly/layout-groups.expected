@@ -1,0 +1,98 @@
+#<Grob G > #<Grob G > #f #<Grob H > 
+#<Grob G > #<Grob H > #f #<Grob H > 
+(#<Grob A >) (#<Grob A > #<Grob B >) #f 
+(#<Grob C >) #f #f #f 
+(wrong-type-arg ("ly:axis-group-interface::add-element" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:axis-group-interface::add-element" "Wrong type argument in position ~A (expecting ~A): ~S" (2 "Grob" a) (a))) 
+(0.0 . 5.0) 0 (-1.0 . 7.0) 1 
+(0.5 . 5.0) (-21.0 . -13.0) (+inf.0 . -inf.0) (+inf.0 . -inf.0) (10.5 . 11.5) 
+#<Grob G > #<Grob G > 
+(wrong-type-arg ("ly_relative_group_extent" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "list or Grob_array" 1) (1))) (wrong-type-arg ("ly:relative-group-extent" "Wrong type argument in position ~A (expecting ~A): ~S" (2 "Grob" 1) (1))) (wrong-type-arg ("ly:relative-group-extent" "Wrong type argument in position ~A (expecting ~A): ~S" (3 "axis" 2) (2))) (wrong-type-arg ("ly:width" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:height" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" g) (g))) 
+(+inf.0 . -inf.0) (+inf.0 . -inf.0) #<Grob Lone > 
+(10.0 . 12.0) (0.0 . 2.0) (-7.0 . 7.0) (-2.0 . -1.0) 
+(10.0 . 12.0) (1.0 . 19.0) 
+(wrong-type-arg ("ly:generic-bound-extent" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:generic-bound-extent" "Wrong type argument in position ~A (expecting ~A): ~S" (2 "Grob" #f) (#f))) 
+(#<Grob B > #<Grob F > #<Grob Stem > #<Grob E > #<Grob C > #<Grob A > #<Grob D >) 
+#<Grob G > 
+(-1.0 . 13.5) (-1.0 . 10.5) (+inf.0 . -inf.0) (-1.0 . 2147483657.5) (-1.0 . 2147483657.5) 
+(+inf.0 . -inf.0) 
+() 
+() 
+#<Grob Staff1 > 
+(wrong-type-arg ("ly:pure-height" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:calc-pure-relevant-grobs" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:calc-pure-y-common" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) 
+left-to-right-polite (((-inf.0 . +inf.0) (0.0 . +inf.0) (0.0 . -5.42) (9.0 . -5.42) (9.0 . -2.0) (20.0 . -2.0) (20.0 . +inf.0) (+inf.0 . +inf.0)) ((-inf.0 . -inf.0) (0.0 . -inf.0) (0.0 . 17.42) (1.0 . 17.42) (1.0 . 10.42) (3.0 . 10.42) (3.0 . 5.46) (5.0 . 5.46) (5.0 . 7.42) (12.0 . 7.42) (12.0 . 4.0) (14.0 . 4.0) (14.0 . 2.0) (15.0 . 2.0) (15.0 . 8.879999999999999) (16.0 . 8.879999999999999) (16.0 . 2.0) (20.0 . 2.0) (20.0 . -inf.0) (+inf.0 . -inf.0))) 
+(0.0 0.0 0.0 0.0 3.96 5.92 3.0 7.88 -3.21 -5.42 8.42 0.0 3.96 8.42) 
+(() () () () #f #f #f #f #f #f #f 500 () #f) 
+left-to-right-greedy (((-inf.0 . +inf.0) (0.0 . +inf.0) (0.0 . -5.42) (9.0 . -5.42) (9.0 . -2.0) (20.0 . -2.0) (20.0 . +inf.0) (+inf.0 . +inf.0)) ((-inf.0 . -inf.0) (0.0 . -inf.0) (0.0 . 17.42) (1.0 . 17.42) (1.0 . 10.42) (3.0 . 10.42) (3.0 . 5.46) (5.0 . 5.46) (5.0 . 7.42) (12.0 . 7.42) (12.0 . 4.0) (14.0 . 4.0) (14.0 . 2.0) (15.0 . 2.0) (15.0 . 8.879999999999999) (16.0 . 8.879999999999999) (16.0 . 2.0) (20.0 . 2.0) (20.0 . -inf.0) (+inf.0 . -inf.0))) 
+(0.0 0.0 0.0 0.0 3.96 5.92 3.0 7.88 -3.21 -5.42 8.42 0.0 3.96 8.42) 
+(() () () () #f #f #f #f #f #f #f 500 () #f) 
+right-to-left-polite (((-inf.0 . +inf.0) (0.0 . +inf.0) (0.0 . -5.42) (9.0 . -5.42) (9.0 . -2.0) (20.0 . -2.0) (20.0 . +inf.0) (+inf.0 . +inf.0)) ((-inf.0 . -inf.0) (0.0 . -inf.0) (0.0 . 17.42) (1.0 . 17.42) (1.0 . 10.42) (3.0 . 10.42) (3.0 . 5.46) (5.0 . 5.46) (5.0 . 8.96) (12.0 . 8.96) (12.0 . 6.46) (14.0 . 6.46) (14.0 . 2.0) (15.0 . 2.0) (15.0 . 4.46) (16.0 . 4.46) (16.0 . 2.0) (20.0 . 2.0) (20.0 . -inf.0) (+inf.0 . -inf.0))) 
+(0.0 0.0 0.0 0.0 3.96 7.46 5.46 3.46 -3.21 -5.42 8.42 0.0 3.96 8.42) 
+(() () () () #f #f #f #f #f #f #f 500 () #f) 
+right-to-left-greedy (((-inf.0 . +inf.0) (0.0 . +inf.0) (0.0 . -5.42) (9.0 . -5.42) (9.0 . -2.0) (20.0 . -2.0) (20.0 . +inf.0) (+inf.0 . +inf.0)) ((-inf.0 . -inf.0) (0.0 . -inf.0) (0.0 . 17.42) (1.0 . 17.42) (1.0 . 10.42) (3.0 . 10.42) (3.0 . 5.46) (5.0 . 5.46) (5.0 . 8.96) (12.0 . 8.96) (12.0 . 6.46) (14.0 . 6.46) (14.0 . 2.0) (15.0 . 2.0) (15.0 . 4.46) (16.0 . 4.46) (16.0 . 2.0) (20.0 . 2.0) (20.0 . -inf.0) (+inf.0 . -inf.0))) 
+(0.0 0.0 0.0 0.0 3.96 7.46 5.46 3.46 -3.21 -5.42 8.42 0.0 3.96 8.42) 
+(() () () () #f #f #f #f #f #f #f 500 () #f) 
+(((-inf.0 . +inf.0) (0.0 . +inf.0) (0.0 . -2.0) (20.0 . -2.0) (20.0 . +inf.0) (+inf.0 . +inf.0)) ((-inf.0 . -inf.0) (0.0 . -inf.0) (0.0 . 4.46) (1.0 . 4.46) (1.0 . 2.0) (20.0 . 2.0) (20.0 . -inf.0) (+inf.0 . -inf.0))) 3.46 (#f 2 3) 
+(((-inf.0 . +inf.0) (-3.0 . +inf.0) (-3.0 . -0.0) (-2.0 . -0.0) (-2.0 . +inf.0) (-1.0 . +inf.0) (-1.0 . -0.0) (0.0 . -0.0) (0.0 . +inf.0) (+inf.0 . +inf.0)) ((-inf.0 . -inf.0) (-3.0 . -inf.0) (-3.0 . 1.0) (-2.0 . 1.0) (-2.0 . -inf.0) (-1.0 . -inf.0) (-1.0 . 5.0) (0.0 . 5.0) (0.0 . -inf.0) (+inf.0 . -inf.0))) 
+(((-inf.0 . +inf.0) (-3.0 . +inf.0) (-3.0 . -0.0) (-2.0 . -0.0) (-2.0 . +inf.0) (+inf.0 . +inf.0)) ((-inf.0 . -inf.0) (-3.0 . -inf.0) (-3.0 . 1.0) (-2.0 . 1.0) (-2.0 . -inf.0) (+inf.0 . -inf.0))) 
+(((-inf.0 . +inf.0) (-3.0 . +inf.0) (-3.0 . -0.0) (-2.0 . -0.0) (-2.0 . +inf.0) (-1.0 . +inf.0) (-1.0 . -0.0) (0.0 . -0.0) (0.0 . +inf.0) (+inf.0 . +inf.0)) ((-inf.0 . -inf.0) (-3.0 . -inf.0) (-3.0 . 1.0) (-2.0 . 1.0) (-2.0 . -inf.0) (-1.0 . -inf.0) (-1.0 . 5.0) (0.0 . 5.0) (0.0 . -inf.0) (+inf.0 . -inf.0))) 
+(() ()) 
+(((-inf.0 . +inf.0) (-100.0 . +inf.0) (-100.0 . -2.0) (-94.0 . -2.0) (-94.0 . -13.0) (-84.0 . -13.0) (-84.0 . +inf.0) (+inf.0 . +inf.0)) ((-inf.0 . -inf.0) (-100.0 . -inf.0) (-100.0 . 2.0) (-90.0 . 2.0) (-90.0 . -9.0) (-84.0 . -9.0) (-84.0 . -inf.0) (+inf.0 . -inf.0))) 
+(((-inf.0 . +inf.0) (-100.0 . +inf.0) (-100.0 . -2.0) (-90.0 . -2.0) (-90.0 . +inf.0) (+inf.0 . +inf.0)) ((-inf.0 . -inf.0) (-100.0 . -inf.0) (-100.0 . 2.0) (-90.0 . 2.0) (-90.0 . -inf.0) (+inf.0 . -inf.0))) 
+(wrong-type-arg ("ly:calc-skylines" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:combine-skylines" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" v) (v))) 
+((basic-distance . 9) (padding . 1)) ((basic-distance . 9) (padding . 1)) 
+(pure 2 5) unpure unpure 
+(wrong-type-arg (#f "Wrong type (expecting ~A): ~S" ("exact integer" a) (a))) (out-of-range (#f "Value out of range ~S to< ~S: ~S" (0 18446744073709551615 -1) (-1))) 
+#t #t 0.0 0.0 
+(wrong-type-arg ("ly:align-to-minimum-distances" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:align-to-ideal-distances" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) 
+(-0.0 -2.0) (-2.0 -1.25) (-8.0 2.5) (0.0 0.0) (0.0 0.0) (0.0 0.0) 
+-7.0 -7.0 -1.0 
+(1.0 5.0) 
+(0.0 0.0) 
+(-1.0 8.0) (1.0 -0.5) (2.0 5.0) (-4.0 1.0) (3.0 10.0) (0.0 0.0) 
+2.5 1.0 1.5 
+(-1.25 -2.0) -2.0 (-0.5 -2.0) 
+(-1.35 -1.0) (-0.7 -3.0) 
+(-1.5 -1.0) 
+(wrong-type-arg ("ly:x-aligned-on-self" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:y-aligned-on-self" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" g) (g))) (wrong-type-arg ("ly:pure-y-aligned-on-self" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:centered-on-x-parent" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:centered-on-y-parent" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:aligned-on-x-parent" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:aligned-on-y-parent" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) 
+((0.0 . 3.0) (+inf.0 . -inf.0)) ((0.0 . 3.0)) unset 
+((+inf.0 . -inf.0) (+inf.0 . -inf.0) (+inf.0 . -inf.0) (+inf.0 . -inf.0) (+inf.0 . -inf.0) (+inf.0 . -inf.0) (+inf.0 . -inf.0) (+inf.0 . -inf.0) (+inf.0 . -inf.0) (0.0 . 4.0) (+inf.0 . -inf.0)) ((0.0 . 2147483647.0) (+inf.0 . -inf.0)) 
+((+inf.0 . -inf.0) (+inf.0 . -inf.0)) #() 
+((+inf.0 . -inf.0)) #(0) ((+inf.0 . -inf.0) (+inf.0 . -inf.0)) 
+((+inf.0 . -inf.0) (+inf.0 . -inf.0) (+inf.0 . -inf.0) (+inf.0 . -inf.0)) 
+((+inf.0 . -inf.0) (+inf.0 . -inf.0) (+inf.0 . -inf.0) (+inf.0 . -inf.0)) 
+((0.0 . 1.0) (0.0 . 1.0) (+inf.0 . -inf.0) (0.0 . 1.0) (0.0 . 1.0) (0.0 . 1.0) (+inf.0 . -inf.0)) 
+#<Grob Keep > #<Grob First > #<Grob dead Spanner > #<Grob Stay > #<Grob Friend > #<Grob Victim > #<Grob dead Spanner > (#<Grob C > #<Grob C > #<Grob dead Spanner > #<Grob C > #<Grob C > #<Grob C > #<Grob dead Spanner >) #<Grob dead Spanner > #<Grob dead Spanner > 
+(+inf.0 . -inf.0) 0.0 
+0.0 #<Grob dead Spanner > #<Grob dead Spanner > 0.0 #<Grob dead Spanner > #<Grob dead Spanner > (() ()) #<Grob dead Spanner > #<Grob dead Spanner > 0.0 #<Grob Keep > #<Grob C > 
+(wrong-type-arg ("ly:y-extent" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:pure-height" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:calc-skylines" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:force-hara-kiri-callback" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:force-hara-kiri-in-y-parent-callback" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) 
+(#<Grob B > #<Grob C > #<Grob A >) (#<Grob A > #<Grob B > #<Grob C >) () none 
+(wrong-type-arg ("ly:calc-pure-relevant-grobs" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) 
+(round-filled-box -0.0 0.2 7.5 3.5 0.0) (0.0 . 0.2) (-7.5 . 3.5) (0.0 . 0.2) 
+(round-filled-box -0.0 0.1 -3.0 5.0 0.0) (0.0 . 0.1) (3.0 . 5.0) (0.0 . 0.1) 
+() #<Grob dead Item > 
+(wrong-type-arg ("ly:print" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:width" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) 
+#<unspecified> ((#<Grob A > () (#<Grob B >)) (#<Grob B > () #f) (#<Grob C > () (#<Grob B > #<Grob A >)) (#<Grob D > () (#<Grob E >)) (#<Grob E > () #f)) 
+#<unspecified> ((#<Grob A > 300 #f) (#<Grob B > 300 #f) (#<Grob C > 300.1 #f) (#<Grob D > 100 #f) (#<Grob E > 100.1 #f) (#<Grob F > 500 #f) (#<Grob G > 1 #f) (#<Grob Side > () #f) (#<Grob NoDir > 300.1 #f)) 1 
+#<unspecified> ((#<Grob A > () (#<Grob Accs > #<Grob Arp > #<Grob B >)) (#<Grob B > () (#<Grob Accs > #<Grob Arp >)) (#<Grob C > () (#<Grob Accs > #<Grob Arp >)) (#<Grob D > () (#<Grob Accs > #<Grob Arp >)) (#<Grob Side > () #f) (#<Grob Accs > () #f) (#<Grob Arp > () (#<Grob Accs > #<Grob Accs > #<Grob Accs >))) 
+#f #t #f 
+(wrong-type-arg (#f "Wrong type (expecting ~A): ~S" ("exact integer" 100.0) (100.0))) (wrong-type-arg (#f "Wrong type (expecting ~A): ~S" ("exact integer" ()) (()))) (wrong-type-arg ("ly:grob-script-priority-less" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:grob-script-priority-less" "Wrong type argument in position ~A (expecting ~A): ~S" (2 "Grob" b) (b))) (wrong-type-arg ("ly:before-line-breaking" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:row-before-line-breaking" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) 
+#t #f 
+(wrong-type-arg ("ly:calc-positioning-done" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:calc-cross-staff" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) 
+((-3.0 . 4.0) #<unspecified> #<Grob Acc >) ((-3.0 . 4.0) #<unspecified> #<Grob Acc >) 
+((-3.0 . 4.0) #<unspecified> #<Grob dead Item >) ((-3.0 . 4.0) #<unspecified> #<Grob Acc >) ((+inf.0 . -inf.0) #<unspecified> #<Grob dead Item >) ((-3.0 . 4.0) #<unspecified> #<Grob Acc >) 
+(((-inf.0 . +inf.0) (+inf.0 . +inf.0)) ((-inf.0 . -inf.0) (+inf.0 . -inf.0))) (((-inf.0 . +inf.0) (+inf.0 . +inf.0)) ((-inf.0 . -inf.0) (+inf.0 . -inf.0))) 
+(wrong-type-arg ("ly:height" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:remove-tied" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:horizontal-skylines" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:print" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) 
+#f #f #t #t #f #t #t #f 
+0.0 2.5 0.0 -3.0 0.0 0.0 0.5 7.0 
+#<unspecified> 0 #t () 
+#<unspecified> 1 () #t 
+#<unspecified> 0 () 
+3.0 -2.0 -2.0 
+(wrong-type-arg ("ly:set-axis!" "Wrong type argument in position ~A (expecting ~A): ~S" (2 "axis" 2) (2))) (wrong-type-arg ("ly:set-axis!" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:x-aligned-side" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:y-aligned-side" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" g) (g))) (wrong-type-arg (#f "Wrong type (expecting ~A): ~S" ("exact integer" a) (a))) (wrong-type-arg ("ly:calc-cross-staff" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:move-to-extremal-staff" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) 
+(#t #<Grob Mid > #<Grob dead Spanner > (#<Grob OnMid >) #<Grob Mid > ((#<Grob OnShort >) (#<Grob OnMid > #<Grob Mark >) (#<Grob OnLow >))) 
+(#t #<Grob Low > #<Grob Gone > (#<Grob OnLow >) #<Grob Low > ((#<Grob OnShort >) (#<Grob OnMid >) (#<Grob OnLow > #<Grob Mark >))) 
+(#t #<Grob Mid > #<Grob dead Spanner > (#<Grob OnMid >) #<Grob Mid > ((#<Grob OnShort >) (#<Grob OnMid > #<Grob Mark >) (#<Grob OnLow >))) 
+(#t #<Grob Short > #<Grob dead Spanner > (#<Grob OnShort >) #<Grob Short > ((#<Grob OnShort > #<Grob Mark >) (#<Grob OnMid >) (#<Grob OnLow >))) 
+(#f #<Grob Grouper > #<Grob dead Spanner > (#<Grob OnMid > #<Grob OnLow > #<Grob OnShort >) #f ((#<Grob OnShort >) (#<Grob OnMid >) (#<Grob OnLow >))) 
+(#t #<Grob Bottom > #<Grob dead Spanner > () #<Grob Bottom > ((#<Grob OnShort >) (#<Grob OnMid >) (#<Grob OnLow >))) 
+#f #<Grob Plain > 

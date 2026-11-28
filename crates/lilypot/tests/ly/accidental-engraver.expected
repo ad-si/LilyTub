@@ -1,0 +1,216 @@
+(Accidental_engraver "\nMake accidentals.  Catch note heads, ties and notices key-change events.  This\nengraver usually lives at Staff level, but reads the settings for Accidental at\n@code{Voice} level, so you can @code{\\override} them at @code{Voice}.\n                " (grobs-created Accidental AccidentalCautionary AccidentalPlacement AccidentalSuggestion) (events-accepted) (properties-read accidentalGrouping autoAccidentals autoCautionaries extraNatural harmonicAccidentals internalBarNumber keyAlterations localAlterations) (properties-written localAlterations)) 
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+Staff "\\new" (moment 0 0) (((0 . 0) 0 1 moment 1/4 0)) 
+step NoteHead #f #f 
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+Voice "" (moment 1/4 0) (((0 . 0) 0 1 moment 1/4 0)) 
+Staff "\\new" (moment 1/4 0) (((0 . 1) 0 1 moment 3/4 0) ((0 . 0) 0 1 moment 1/4 0)) 
+step NoteHead #f #f 
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+Voice "" (moment 3/4 0) (((0 . 1) 0 1 moment 3/4 0) ((0 . 0) 0 1 moment 1/4 0)) 
+Staff "\\new" (moment 3/4 0) (((1 . 0) 0 1 moment 1 0) ((0 . 1) 0 1 moment 3/4 0) ((0 . 0) 0 1 moment 1/4 0)) 
+step NoteHead #f #f 
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+Voice "" (moment 1 0) (((1 . 0) 0 1 moment 1 0) ((0 . 1) 0 1 moment 3/4 0) ((0 . 0) 0 1 moment 1/4 0)) 
+Staff "\\new" (moment 1 0) (((0 . 2) 0 2 moment 2 0) ((0 . 4) 0 2 moment 2 0) ((1 . 0) 0 1 moment 1 0) ((0 . 1) 0 1 moment 3/4 0) ((0 . 0) 0 1 moment 1/4 0)) 
+step NoteHead #f #f 
+step NoteHead #f #f 
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+Voice "" (moment 2 0) (((0 . 2) 0 2 moment 2 0) ((0 . 4) 0 2 moment 2 0) ((1 . 0) 0 1 moment 1 0) ((0 . 1) 0 1 moment 3/4 0) ((0 . 0) 0 1 moment 1/4 0)) 
+Staff "\\new" (moment 2 0) (((0 . 0) 0 3 moment 9/4 0) ((0 . 2) 0 2 moment 2 0) ((0 . 4) 0 2 moment 2 0) ((1 . 0) 0 1 moment 1 0) ((0 . 1) 0 1 moment 3/4 0)) 
+step NoteHead #f #f 
+Voice "" (moment 9/4 0) (((0 . 0) 0 3 moment 9/4 0) ((0 . 2) 0 2 moment 2 0) ((0 . 4) 0 2 moment 2 0) ((1 . 0) 0 1 moment 1 0) ((0 . 1) 0 1 moment 3/4 0)) 
+Staff "\\new" (moment 9/4 0) (((0 . 0) 0 3 moment 9/4 0) ((0 . 2) 0 2 moment 2 0) ((0 . 4) 0 2 moment 2 0) ((1 . 0) 0 1 moment 1 0) ((0 . 1) 0 1 moment 3/4 0)) 
+
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+Voice "" (moment 0 0) (((0 . 0) 0 1 moment 1/4 0)) 
+Staff "\\new" (moment 0 0) (((0 . 0) 0 1 moment 1/4 0)) 
+step NoteHead #f #f 
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+Voice "" (moment 1/4 0) (((0 . 1) 0 1 moment 1/2 0) ((0 . 0) 0 1 moment 1/4 0)) 
+Staff "\\new" (moment 1/4 0) (((0 . 1) 0 1 moment 1/2 0) ((0 . 0) 0 1 moment 1/4 0)) 
+step NoteHead #f #f 
+Voice "" (moment 1/2 0) (((0 . 1) 0 1 moment 1/2 0) ((0 . 0) 0 1 moment 1/4 0)) 
+Staff "\\new" (moment 1/2 0) (((0 . 1) 0 1 moment 1/2 0) ((0 . 0) 0 1 moment 1/4 0)) 
+
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+Staff "\\new" (moment 0 0) () 
+step NoteHead #f #f 
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+Voice "" (moment 1/4 0) (((0 . 0) 0 1 moment 1/4 0)) 
+Staff "\\new" (moment 1/4 0) (((0 . 0) 0 1 moment 1/4 0)) 
+step NoteHead #f #f 
+Voice "" (moment 1/2 0) (((0 . 1) 0 1 moment 1/2 0) ((0 . 0) 0 1 moment 1/4 0)) 
+Staff "\\new" (moment 1/2 0) (((0 . 1) 0 1 moment 1/2 0) ((0 . 0) 0 1 moment 1/4 0)) 
+
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+Staff "\\new" (moment 0 0) () 
+step NoteHead #f #f 
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+Staff "\\new" (moment 1/4 0) (((0 . 0) 0 1 moment 1/2 0)) 
+step NoteHead #f #f 
+Voice "" (moment 1/2 0) (((0 . 0) 0 1 moment 1/2 0)) 
+Staff "\\new" (moment 1/2 0) (((0 . 0) 0 1 moment 1/2 0)) 
+Voice "" (moment 3/4 0) (((0 . 0) 0 1 moment 1/2 0)) 
+Staff "\\new" (moment 3/4 0) (((0 . 0) 0 1 moment 1/2 0)) 
+
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+Voice "" (moment 0 0) ((6 . -1/2) (3 . 1/2)) 
+Staff "" (moment 0 0) (((0 . 6) -1/2 1 moment 1/4 0) (6 . -1/2) (3 . 1/2)) 
+step NoteHead #f #f 
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+Voice "" (moment 1/4 0) (((0 . 6) -1/2 1 moment 1/4 0) (6 . -1/2) (3 . 1/2)) 
+Staff "" (moment 1/4 0) (((0 . 3) 1/2 1 moment 1/2 0) ((0 . 6) -1/2 1 moment 1/4 0) (6 . -1/2) (3 . 1/2)) 
+step NoteHead #f #f 
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+Voice "" (moment 1/2 0) (((0 . 3) 1/2 1 moment 1/2 0) ((0 . 6) -1/2 1 moment 1/4 0) (6 . -1/2) (3 . 1/2)) 
+Staff "" (moment 1/2 0) (((0 . 0) 0 1 moment 3/4 0) ((0 . 3) 1/2 1 moment 1/2 0) ((0 . 6) -1/2 1 moment 1/4 0) (6 . -1/2) (3 . 1/2)) 
+step NoteHead #f #f 
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+Voice "" (moment 3/4 0) ((6 . -1/2)) 
+Staff "" (moment 3/4 0) (((1 . 6) -1/2 1 moment 1 0) (6 . -1/2)) 
+step NoteHead #f #f 
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+Voice "" (moment 1 0) (((1 . 6) -1/2 1 moment 1 0) (6 . -1/2)) 
+Staff "" (moment 1 0) (((0 . 1) 0 2 moment 5/4 0) ((1 . 6) -1/2 1 moment 1 0) (6 . -1/2)) 
+Score "" (moment 1 0) (((0 . 1) 0 2 moment 5/4 0) (keep . this)) 
+step NoteHead #f #f 
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+Voice "" (moment 5/4 0) ((3 . 1/2)) 
+Staff "" (moment 5/4 0) (((0 . 3) 1/2 2 moment 3/2 0) (3 . 1/2)) 
+Score "" (moment 5/4 0) (((0 . 3) 1/2 2 moment 3/2 0) (3 . 1/2)) 
+step NoteHead #f #f 
+Voice "" (moment 3/2 0) (((0 . 3) 1/2 2 moment 3/2 0) (3 . 1/2)) 
+Staff "" (moment 3/2 0) (((0 . 3) 1/2 2 moment 3/2 0) (3 . 1/2)) 
+Score "" (moment 3/2 0) (((0 . 3) 1/2 2 moment 3/2 0) (3 . 1/2)) 
+
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+Staff "a" (moment 0 0) (((0 . 0) 0 1 moment 1/4 0) ((1 . 0) 0 1 moment 1/2 0)) 
+Staff "b" (moment 0 0) (((-1 . 4) 0 1 moment 1/4 0)) 
+step NoteHead #f #f 
+step NoteHead #f #f 
+step NoteHead #f #f 
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+Voice "one" (moment 1/4 0) (((0 . 0) 0 1 moment 1/4 0) ((1 . 0) 0 1 moment 1/2 0)) 
+Voice "two" (moment 1/4 0) (((1 . 0) 0 1 moment 1/2 0)) 
+Staff "a" (moment 1/4 0) (((0 . 1) 0 1 moment 1/2 0) ((0 . 0) 0 1 moment 1/4 0) ((1 . 0) 0 1 moment 1/2 0)) 
+Voice "" (moment 1/4 0) (((-1 . 4) 0 1 moment 1/4 0)) 
+Staff "b" (moment 1/4 0) (((-1 . 5) 0 1 moment 1/2 0) ((-1 . 4) 0 1 moment 1/4 0)) 
+step NoteHead #f #f 
+step NoteHead #f #f 
+Voice "one" (moment 1/2 0) (((0 . 1) 0 1 moment 1/2 0) ((0 . 0) 0 1 moment 1/4 0) ((1 . 0) 0 1 moment 1/2 0)) 
+Voice "two" (moment 1/2 0) (((1 . 0) 0 1 moment 1/2 0)) 
+Staff "a" (moment 1/2 0) (((0 . 1) 0 1 moment 1/2 0) ((0 . 0) 0 1 moment 1/4 0) ((1 . 0) 0 1 moment 1/2 0)) 
+Voice "" (moment 1/2 0) (((-1 . 5) 0 1 moment 1/2 0) ((-1 . 4) 0 1 moment 1/4 0)) 
+Staff "b" (moment 1/2 0) (((-1 . 5) 0 1 moment 1/2 0) ((-1 . 4) 0 1 moment 1/4 0)) 
+
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+Staff "a" (moment 0 0) () 
+Staff "b" (moment 0 0) () 
+step NoteHead #f #f 
+step NoteHead #f #f 
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+Voice "" (moment 1/4 0) (((0 . 0) 0 1 moment 1/4 0)) 
+Staff "a" (moment 1/4 0) (((0 . 0) 0 1 moment 1/4 0)) 
+Voice "" (moment 1/4 0) (((-1 . 4) 0 1 moment 1/4 0)) 
+Staff "b" (moment 1/4 0) (((-1 . 4) 0 1 moment 1/4 0)) 
+step NoteHead #f #f 
+step NoteHead #f #f 
+Voice "" (moment 1/2 0) (((0 . 1) 0 1 moment 1/2 0) ((0 . 0) 0 1 moment 1/4 0)) 
+Staff "a" (moment 1/2 0) (((0 . 1) 0 1 moment 1/2 0) ((0 . 0) 0 1 moment 1/4 0)) 
+Voice "" (moment 1/2 0) (((-1 . 5) 0 1 moment 1/2 0) ((-1 . 4) 0 1 moment 1/4 0)) 
+Staff "b" (moment 1/2 0) (((-1 . 5) 0 1 moment 1/2 0) ((-1 . 4) 0 1 moment 1/4 0)) 
+
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+Staff "\\new" (moment 0 -1/4) (((0 . 0) 0 1 moment 0 -1/8)) 
+step NoteHead #f #f 
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+Voice "" (moment 0 -1/8) (((0 . 0) 0 1 moment 0 -1/8)) 
+Staff "\\new" (moment 0 -1/8) (((0 . 1) 0 1 moment 0 0) ((0 . 0) 0 1 moment 0 -1/8)) 
+step NoteHead #f #f 
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+Voice "" (moment 0 0) (((0 . 1) 0 1 moment 0 0) ((0 . 0) 0 1 moment 0 -1/8)) 
+Staff "\\new" (moment 0 0) (((0 . 2) 0 1 moment 1/4 0) ((0 . 1) 0 1 moment 0 0) ((0 . 0) 0 1 moment 0 -1/8)) 
+step NoteHead #f #f 
+Voice "" (moment 1/4 0) (((0 . 2) 0 1 moment 1/4 0) ((0 . 1) 0 1 moment 0 0) ((0 . 0) 0 1 moment 0 -1/8)) 
+Staff "\\new" (moment 1/4 0) (((0 . 2) 0 1 moment 1/4 0) ((0 . 1) 0 1 moment 0 0) ((0 . 0) 0 1 moment 0 -1/8)) 
+
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+Staff "\\new" (moment 0 0) (((0 . 0) 0 0 moment 1/4 0)) 
+step NoteHead #f #f 
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+Voice "" (moment 1/4 0) (((0 . 0) 0 0 moment 1/4 0)) 
+Staff "\\new" (moment 1/4 0) (((0 . 1) 0 1 moment 1/2 0) ((0 . 0) 0 0 moment 1/4 0)) 
+step NoteHead #f #f 
+Voice "" (moment 1/2 0) (((0 . 1) 0 1 moment 1/2 0) ((0 . 0) 0 0 moment 1/4 0)) 
+Staff "\\new" (moment 1/2 0) (((0 . 1) 0 1 moment 1/2 0) ((0 . 0) 0 0 moment 1/4 0)) 
+
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+Staff "" (moment 0 0) () 
+step NoteHead #f #f 
+Staff "" (moment 1/4 0) () 
+
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+Staff "" (moment 0 0) () 
+step NoteHead #f #f 
+Staff "" (moment 1/4 0) () 
+
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+Staff "" (moment 0 0) (((0 . 0) 0 1 moment 1/4 0)) 
+step NoteHead #f #f 
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+Voice "" (moment 1/4 0) (((0 . 0) 0 1 moment 1/4 0)) 
+Staff "" (moment 1/4 0) (((0 . 0) 0 1 moment 1/4 0)) 
+step NoteHead #f #f 
+Voice "" (moment 1/2 0) (((0 . 0) 0 1 moment 1/4 0)) 
+Staff "" (moment 1/2 0) (((0 . 0) 0 1 moment 1/4 0)) 
+
+rule a Staff (pitch 0 0 0) 1 
+rule b Score (pitch 0 0 0) 1 
+rule c Score (pitch 0 0 0) 1 
+rule d Score (pitch 0 0 0) 1 
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+Staff "" (moment 0 0) (((0 . 0) 0 1 moment 1/4 0)) 
+step NoteHead #f #f 
+rule a Staff (pitch 0 1 0) 1 
+rule b Score (pitch 0 1 0) 1 
+rule c Score (pitch 0 1 0) 1 
+rule d Score (pitch 0 1 0) 1 
+rule a Staff (pitch 0 3 0) 1 
+rule b Score (pitch 0 3 0) 1 
+rule c Score (pitch 0 3 0) 1 
+rule d Score (pitch 0 3 0) 1 
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+Voice "" (moment 1/4 0) (((0 . 0) 0 1 moment 1/4 0)) 
+Staff "" (moment 1/4 0) (((0 . 1) 0 1 moment 1/2 0) ((0 . 3) 0 1 moment 1/2 0) ((0 . 0) 0 1 moment 1/4 0)) 
+step NoteHead #f #f 
+step NoteHead #f #f 
+Voice "" (moment 1/2 0) (((0 . 1) 0 1 moment 1/2 0) ((0 . 3) 0 1 moment 1/2 0) ((0 . 0) 0 1 moment 1/4 0)) 
+Staff "" (moment 1/2 0) (((0 . 1) 0 1 moment 1/2 0) ((0 . 3) 0 1 moment 1/2 0) ((0 . 0) 0 1 moment 1/4 0)) 
+
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+Staff "" (moment 0 0) (((0 . 0) 0 1 moment 1/4 0)) 
+step NoteHead #f #f 
+Voice "" (moment 1/4 0) (((0 . 0) 0 1 moment 1/4 0)) 
+Staff "" (moment 1/4 0) (((0 . 0) 0 1 moment 1/4 0)) 
+
+rule a Voice (pitch 0 0 0) 1 
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+Staff "" (moment 0 0) (((0 . 0) 0 1 moment 1/4 0)) 
+step NoteHead #f #f 
+Voice "" (moment 1/4 0) (((0 . 0) 0 1 moment 1/4 0)) 
+Staff "" (moment 1/4 0) (((0 . 0) 0 1 moment 1/4 0)) 
+
+new NoteHead "#<Translator Note_heads_engraver >" #f 
+Staff "" (moment 0 0) (((0 . 0) 0 1 moment 1/4 0)) 
+step NoteHead #f #f 
+Voice "" (moment 1/4 0) (((0 . 0) 0 1 moment 1/4 0)) 
+Staff "" (moment 1/4 0) (((0 . 0) 0 1 moment 1/4 0)) 
+

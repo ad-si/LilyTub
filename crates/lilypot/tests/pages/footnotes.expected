@@ -1,0 +1,228 @@
+== a footnote
+  1 page(s)
+  page 1: 2 line(s), last #t/#t, head empty, foot (-0.453199 . 4.760241), height 169.00937, bottom-edge 163.318819
+   configuration (4.0 14.532976)
+    line: title #t tight #f height (-0.032976 . 1.62144) footnotes (-0.032976 . 1.058209) break allow turn allow labels ()
+    line: title #t tight #f height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 1, footnote table of 1
+  footnote (gensym footnote): (+inf.0 . -inf.0) empty
+== numbered footnotes
+  1 page(s)
+  page 1: 3 line(s), last #t/#t, head empty, foot (-0.453199 . 17.414913), height 169.00937, bottom-edge 163.318819
+   configuration (4.0 14.532976 16.654417)
+    line: title #t tight #f height (-0.032976 . 1.62144) footnotes (-0.032976 . 1.558209) break allow turn allow labels ()
+    line: title #t tight #f height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #f height (-0.444396 . 1.62144) footnotes (-9.748705 . 2.12144) break allow turn allow labels ()
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 1, footnote table of 4
+  footnote (gensym footnote): (+inf.0 . -inf.0) empty
+  footnote symbol: (0.0 . 0.956013) (-0.026174 . 1.229226)
+  footnote symbol: (0.0 . 0.956013) (0.0 . 1.229226)
+  footnote symbol: (0.0 . 0.956013) (0.0 . 1.229226)
+== footnotes on several pages
+  2 page(s)
+  page 1: 6 line(s), last #f/#t, head empty, foot (0.0 . 22.807165), height 169.00937, bottom-edge 163.318819
+   configuration (21.0 41.532976 62.065953 82.598929 103.131905 123.664881)
+    line: title #t tight #f height (-0.032976 . 20.0) footnotes (0.0 . 3.5) break allow turn allow labels ()
+    line: title #t tight #f height (-0.032976 . 20.0) footnotes (0.0 . 3.5) break allow turn allow labels ()
+    line: title #t tight #f height (-0.032976 . 20.0) footnotes (0.0 . 3.5) break allow turn allow labels ()
+    line: title #t tight #f height (-0.032976 . 20.0) footnotes (0.0 . 3.5) break allow turn allow labels ()
+    line: title #t tight #f height (-0.032976 . 20.0) footnotes (0.0 . 3.5) break allow turn allow labels ()
+    line: title #t tight #f height (0.0 . 20.0) footnotes (0.0 . 3.5) break allow turn allow labels ()
+  page 2: 6 line(s), last #t/#t, head (0.0 . 1.548852), foot (-0.453199 . 26.091693), height 169.00937, bottom-edge 163.318819
+   configuration (22.548852 43.49545 63.99545 84.49545 105.439846 125.939846)
+    line: title #t tight #f height (-0.446597 . 20.0) footnotes (0.0 . 3.5) break allow turn allow labels ()
+    line: title #t tight #f height (0.0 . 20.0) footnotes (0.0 . 3.5) break allow turn allow labels ()
+    line: title #t tight #f height (0.0 . 20.0) footnotes (0.0 . 3.5) break allow turn allow labels ()
+    line: title #t tight #f height (-0.444396 . 20.0) footnotes (0.0 . 3.5) break allow turn allow labels ()
+    line: title #t tight #f height (0.0 . 20.0) footnotes (0.0 . 3.5) break allow turn allow labels ()
+    line: title #t tight #f height (0.0 . 20.0) footnotes (0.0 . 3.5) break allow turn allow labels ()
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 2, footnote table of 12
+  footnote symbol: (0.0 . 0.956013) (-0.026174 . 1.229226)
+  footnote symbol: (0.0 . 0.956013) (-0.026174 . 1.229226)
+  footnote symbol: (0.0 . 0.956013) (0.0 . 1.229226)
+  footnote symbol: (0.0 . 0.956013) (-0.026174 . 1.229226)
+  footnote symbol: (0.0 . 0.956013) (0.0 . 1.229226)
+  footnote symbol: (0.0 . 0.956013) (0.0 . 1.229226)
+  footnote symbol: (0.0 . 0.956013) (-0.026174 . 1.229226)
+  footnote symbol: (0.0 . 0.956013) (-0.026174 . 1.229226)
+  footnote symbol: (0.0 . 0.956013) (0.0 . 1.229226)
+  footnote symbol: (0.0 . 0.956013) (-0.026174 . 1.229226)
+  footnote symbol: (0.0 . 0.956013) (0.0 . 1.229226)
+  footnote symbol: (0.0 . 0.956013) (0.0 . 1.229226)
+== footnotes on several pages, numbers starting anew
+  2 page(s)
+  page 1: 6 line(s), last #f/#t, head empty, foot (0.0 . 22.807165), height 169.00937, bottom-edge 163.318819
+   configuration (21.0 41.532976 62.065953 82.598929 103.131905 123.664881)
+    line: title #t tight #f height (-0.032976 . 20.0) footnotes (0.0 . 3.5) break allow turn allow labels ()
+    line: title #t tight #f height (-0.032976 . 20.0) footnotes (0.0 . 3.5) break allow turn allow labels ()
+    line: title #t tight #f height (-0.032976 . 20.0) footnotes (0.0 . 3.5) break allow turn allow labels ()
+    line: title #t tight #f height (-0.032976 . 20.0) footnotes (0.0 . 3.5) break allow turn allow labels ()
+    line: title #t tight #f height (-0.032976 . 20.0) footnotes (0.0 . 3.5) break allow turn allow labels ()
+    line: title #t tight #f height (0.0 . 20.0) footnotes (0.0 . 3.5) break allow turn allow labels ()
+  page 2: 6 line(s), last #t/#t, head (0.0 . 1.548852), foot (-0.453199 . 26.091693), height 169.00937, bottom-edge 163.318819
+   configuration (22.548852 43.49545 63.99545 84.49545 105.439846 125.939846)
+    line: title #t tight #f height (-0.446597 . 20.0) footnotes (0.0 . 3.5) break allow turn allow labels ()
+    line: title #t tight #f height (0.0 . 20.0) footnotes (0.0 . 3.5) break allow turn allow labels ()
+    line: title #t tight #f height (0.0 . 20.0) footnotes (0.0 . 3.5) break allow turn allow labels ()
+    line: title #t tight #f height (-0.444396 . 20.0) footnotes (0.0 . 3.5) break allow turn allow labels ()
+    line: title #t tight #f height (0.0 . 20.0) footnotes (0.0 . 3.5) break allow turn allow labels ()
+    line: title #t tight #f height (0.0 . 20.0) footnotes (0.0 . 3.5) break allow turn allow labels ()
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 2, footnote table of 12
+  footnote symbol: (0.0 . 0.956013) (-0.026174 . 1.229226)
+  footnote symbol: (0.0 . 0.956013) (-0.026174 . 1.229226)
+  footnote symbol: (0.0 . 0.956013) (0.0 . 1.229226)
+  footnote symbol: (0.0 . 0.956013) (-0.026174 . 1.229226)
+  footnote symbol: (0.0 . 0.956013) (0.0 . 1.229226)
+  footnote symbol: (0.0 . 0.956013) (0.0 . 1.229226)
+  footnote symbol: (0.0 . 0.956013) (-0.026174 . 1.229226)
+  footnote symbol: (0.0 . 0.956013) (-0.026174 . 1.229226)
+  footnote symbol: (0.0 . 0.956013) (0.0 . 1.229226)
+  footnote symbol: (0.0 . 0.956013) (-0.026174 . 1.229226)
+  footnote symbol: (0.0 . 0.956013) (0.0 . 1.229226)
+  footnote symbol: (0.0 . 0.956013) (0.0 . 1.229226)
+== high footnotes
+  3 page(s)
+  page 1: 2 line(s), last #f/#t, head empty, foot (0.0 . 45.669055), height 169.00937, bottom-edge 163.318819
+   configuration (31.0 61.532976)
+    line: title #t tight #f height (-0.032976 . 30.0) footnotes (0.0 . 20.0) break allow turn allow labels ()
+    line: title #t tight #f height (-0.032976 . 30.0) footnotes (0.0 . 25.0) break allow turn allow labels ()
+  page 2: 1 line(s), last #f/#t, head (0.0 . 1.548852), foot (0.0 . 30.884528), height 169.00937, bottom-edge 163.318819
+   configuration (32.548852)
+    line: title #t tight #f height (-0.032976 . 30.0) footnotes (0.0 . 30.5) break allow turn allow labels ()
+  page 3: 2 line(s), last #t/#t, head (-0.032976 . 1.548852), foot (-0.453199 . 43.953583), height 169.00937, bottom-edge 163.318819
+   configuration (32.581829 63.114805)
+    line: title #t tight #f height (-0.032976 . 30.0) footnotes (-5.284528 . 35.0) break allow turn allow labels ()
+    line: title #t tight #f height (0.0 . 30.0) footnotes empty break allow turn allow labels ()
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 3, footnote table of 5
+  footnote (gensym footnote): (+inf.0 . -inf.0) empty
+  footnote (gensym footnote): (+inf.0 . -inf.0) empty
+  footnote symbol: (0.0 . 0.956013) (0.0 . 1.229226)
+  footnote (gensym footnote): (+inf.0 . -inf.0) empty
+  footnote (gensym footnote): (+inf.0 . -inf.0) empty
+== footnote settings
+  3 page(s)
+  page 1: 2 line(s), last #f/#t, head empty, foot (0.0 . 51.207165), height 169.00937, bottom-edge 163.318819
+   configuration (31.0 61.532976)
+    line: title #t tight #f height (-0.032976 . 30.0) footnotes (0.0 . 21.25) break allow turn allow labels ()
+    line: title #t tight #f height (-0.032976 . 30.0) footnotes (0.0 . 26.25) break allow turn allow labels ()
+  page 2: 2 line(s), last #f/#t, head (0.0 . 1.548852), foot (-7.103583 . 69.957165), height 169.00937, bottom-edge 163.318819
+   configuration (32.548852 63.081829)
+    line: title #t tight #f height (-0.032976 . 30.0) footnotes (0.0 . 31.25) break allow turn allow labels ()
+    line: title #t tight #f height (-0.032976 . 30.0) footnotes (-7.103583 . 35.0) break allow turn allow labels ()
+  page 3: 1 line(s), last #t/#t, head (-0.032976 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (32.581829)
+    line: title #t tight #f height (0.0 . 30.0) footnotes empty break allow turn allow labels ()
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 3, footnote table of 5
+  footnote symbol: (0.0 . 2.526605) (-0.030776 . 1.557622)
+  footnote (gensym footnote): (+inf.0 . -inf.0) empty
+  footnote symbol: (0.0 . 2.526605) (-0.030776 . 1.557622)
+  footnote symbol: (0.0 . 2.526605) (-0.030776 . 1.557622)
+  footnote symbol: (0.0 . 2.526605) (-0.030776 . 1.557622)
+== no footnote separator
+  1 page(s)
+  page 1: 2 line(s), last #t/#t, head empty, foot (-0.453199 . 49.569055), height 169.00937, bottom-edge 163.318819
+   configuration (31.0 61.532976)
+    line: title #t tight #f height (-0.032976 . 30.0) footnotes (0.0 . 20.5) break allow turn allow labels ()
+    line: title #t tight #f height (-0.032976 . 30.0) footnotes (0.0 . 25.5) break allow turn allow labels ()
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 1, footnote table of 2
+  footnote symbol: (0.0 . 0.956013) (0.0 . 1.229226)
+  footnote symbol: (0.0 . 0.956013) (0.0 . 1.229226)
+== footnotes with forbidden page breaks, minimal breaking
+  2 page(s)
+  page 1: 3 line(s), last #f/#t, head empty, foot (0.0 . 77.453583), height 169.00937, bottom-edge 163.318819
+   configuration (31.0 57.224895 83.44979)
+    line: title #t tight #f height (-0.032976 . 30.0) footnotes (0.0 . 20.5) break () turn allow labels ()
+    line: title #t tight #f height (-0.032976 . 30.0) footnotes (0.0 . 25.5) break () turn allow labels ()
+    line: title #t tight #f height (-0.032976 . 30.0) footnotes (0.0 . 30.5) break allow turn allow labels ()
+  page 2: 2 line(s), last #t/#t, head (0.0 . 1.548852), foot (-0.453199 . 44.453583), height 169.00937, bottom-edge 163.318819
+   configuration (32.548852 63.081829)
+    line: title #t tight #f height (-0.032976 . 30.0) footnotes (-5.784528 . 35.0) break allow turn allow labels ()
+    line: title #t tight #f height (0.0 . 30.0) footnotes empty break allow turn allow labels ()
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 2, footnote table of 5
+  footnote symbol: (0.0 . 0.956013) (0.0 . 1.229226)
+  footnote (gensym footnote): (+inf.0 . -inf.0) empty
+  footnote symbol: (0.0 . 0.956013) (-0.026174 . 1.229226)
+  footnote symbol: (0.0 . 0.956013) (0.0 . 1.229226)
+  footnote symbol: (0.0 . 0.956013) (0.0 . 1.229226)
+== footnotes, page-count 3
+  3 page(s)
+  page 1: 2 line(s), last #f/#t, head empty, foot (0.0 . 46.669055), height 169.00937, bottom-edge 163.318819
+   configuration (31.0 61.532976)
+    line: title #t tight #f height (-0.032976 . 30.0) footnotes (0.0 . 20.5) break allow turn allow labels ()
+    line: title #t tight #f height (-0.032976 . 30.0) footnotes (0.0 . 25.5) break allow turn allow labels ()
+  page 2: 2 line(s), last #f/#t, head (0.0 . 1.548852), foot (-5.784528 . 66.169055), height 169.00937, bottom-edge 163.318819
+   configuration (32.548852 63.081829)
+    line: title #t tight #f height (-0.032976 . 30.0) footnotes (0.0 . 30.5) break allow turn allow labels ()
+    line: title #t tight #f height (-0.032976 . 30.0) footnotes (-5.784528 . 35.0) break allow turn allow labels ()
+  page 3: 1 line(s), last #t/#t, head (-0.032976 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (32.581829)
+    line: title #t tight #f height (0.0 . 30.0) footnotes empty break allow turn allow labels ()
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 3, footnote table of 5
+  footnote symbol: (0.0 . 0.956013) (0.0 . 1.229226)
+  footnote (gensym footnote): (+inf.0 . -inf.0) empty
+  footnote symbol: (0.0 . 0.956013) (0.0 . 1.229226)
+  footnote symbol: (0.0 . 0.956013) (0.0 . 1.229226)
+  footnote symbol: (0.0 . 0.956013) (0.0 . 1.229226)
+== footnotes in book parts
+  1 page(s)
+  page 1: 1 line(s), last #t/#f, head empty, foot (-0.032976 . 1.942737), height 169.00937, bottom-edge 163.318819
+   configuration (4.0)
+    line: title #t tight #f height (-0.032976 . 1.62144) footnotes (-0.032976 . 1.558209) break allow turn allow labels ()
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 1, footnote table of 1
+  footnote symbol: (0.0 . 0.956013) (0.0 . 1.229226)
+  1 page(s)
+  page 2: 1 line(s), last #t/#t, head (0.0 . 1.548852), foot (-0.453199 . 8.196463), height 169.00937, bottom-edge 163.318819
+   configuration (4.170293)
+    line: title #t tight #f height (-0.446597 . 1.62144) footnotes (-2.405968 . 2.12144) break allow turn allow labels ()
+  paper: height 169.00937 width 119.501575 first-page-number 2
+  labels ()
+  absolute ()
+  strings ()
+  counter 2, footnote table of 3
+  footnote symbol: (0.0 . 0.956013) (0.0 . 1.229226)
+  footnote symbol: (0.0 . 0.956013) (0.0 . 1.229226)
+  footnote symbol: (0.0 . 0.956013) (0.0 . 1.229226)
+--- diagnostics ---
+warning: compressing over-full page by 12.9 staff-spaces
+warning: page 1 has been compressed
+exit status: 0

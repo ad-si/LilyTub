@@ -1,0 +1,187 @@
+# LilyPot
+
+A Rust implementation of the [LilyPond](https://lilypond.org) music engraver,
+tracking GNU LilyPond 2.26.0.
+
+**Status: beta.** LilyPot compiles scores to MIDI, PDF, PostScript and SVG.
+Of the 2097 regression tests in LilyPond's source tree, all 2075 that
+LilyPond renders to SVG give byte-identical SVG files in LilyPot, and their
+MIDI files are byte-identical too (`make regression-diff`). Not
+ported: the Cairo backend (`-dbackend=cairo`, `ly:png->eps-dump`).
+
+Output can only be identical to that of the same LilyPond build on the same
+platform: LilyPot follows the reference build (Homebrew LilyPond 2.26.0 on
+arm64 macOS), whose compiler fuses floating-point multiply-adds, and whose
+`std::sort` is libc++'s; LilyPot reproduces both (see `misc::contract` and
+`cxx_sort.rs`), and uses the system's fonts through the same Fontconfig
+rules.
+
+## Installation
+
+```sh
+make install                    # into ~/.local
+make release && sudo make install PREFIX=/usr/local   # system-wide
+                                # DESTDIR is honoured for staging
+```
+
+This installs `lilypot` and `lilypot-scheme` into `PREFIX/bin` and the
+Scheme, `.ly`, font and PostScript files into `PREFIX/share/lilypot`, where
+the binary finds them (relative to its resolved location; `LILYPOT_DATADIR`
+overrides it). `make uninstall` removes them.
+
+## Architecture
+
+GNU LilyPond consists of about 130k lines of C++, 59k lines of Guile Scheme,
+and 16k lines of `.ly` initialisation files. The Scheme layer is not glue:
+grob properties, music functions, markup, and most defaults live there, and
+user scores embed Scheme. LilyPot therefore mirrors that split:
+
+| Crate | Role |
+| --- | --- |
+| `crates/scheme` (`lilypot-scheme`) | A Guile-compatible Scheme interpreter: the subset of Guile 3 that LilyPond relies on. |
+| `crates/lalr` (`lilypot-lalr`) | A bison-compatible LALR(1) table generator, so the upstream grammar is used unchanged. |
+| `crates/lilypot` | The engine upstream implements in C++, exposed to Scheme as `ly:` procedures, and the `lilypot` binary. |
+
+`share/lilypot/scm` and `share/lilypot/ly` are LilyPond's own Scheme and
+initialisation files, loaded unmodified. `share/lilypot/fonts` and
+`share/lilypot/ps` are the fonts and PostScript resources of a LilyPond
+2.26.0 installation (the Emmentaler music fonts are generated from
+MetaFont sources when LilyPond is built), as is
+`scm/lily/font-encodings.scm`.
+
+### Scheme interpreter
+
+- Values are one tagged machine word (fixnums and immediates unboxed).
+  Heap objects live in an arena that is not collected during a run: a
+  measurement on LilyPond showed Guile's total allocation stays within 2× of
+  its live heap, and never freeing makes every handle a plain `'static`
+  reference.
+- Source is compiled to a tree with flat closures and executed with proper
+  tail calls. Only escaping continuations are supported (LilyPond uses no
+  others).
+- Macros: `syntax-rules`, `syntax-case` (with fenders, `with-syntax`,
+  `quasisyntax`), `define-macro`. Identifiers introduced by a macro carry
+  the macro's module and are unique per expansion, which is what lets
+  LilyPond's `syntax-case`-based replacement of `define` work across modules.
+- Guile modules, `(ice-9 match)`, the GOOPS subset LilyPond uses, records,
+  the numeric tower (bignums, exact rationals), ports with encodings,
+  `format`.
+
+### Parser
+
+The grammar is extracted from upstream's `parser.yy`
+(`scripts/extract-grammar.py`) into `crates/lilypot/grammar/`, together with
+the text of every C++ semantic action as a porting reference. The build
+script generates the parser tables and fails if the grammar has any conflict
+that precedence does not resolve (upstream has none). The lexer and the
+semantic actions are ports of upstream's, including error recovery, so that
+diagnostics come out the same.
+
+### Engine
+
+The C++ code is ported class by class and file by file, keeping upstream's
+names (in snake case), algorithms, order of floating-point operations and
+message texts, so that results can be compared exactly. Objects the C++
+code exposes to Scheme ("smobs") are Rust types implementing
+`lilypot_scheme::Object`; like all Scheme objects they live for the whole
+run and refer to each other with `&'static` references, with mutable state
+in `Cell`s. Class hierarchies become one Scheme-visible type owning a trait
+object for the subclass (`Translator`/`TranslatorImpl`,
+`MusicIterator`/`IteratorImpl`, …) or carrying the subclass data in an
+enum or option (`Context` and the global context).
+
+Tables that upstream declares with macros in its C++ sources (the `ly:`
+procedures, grob interfaces, translator documentation) are extracted by
+scripts in `scripts/` (`make generate`).
+
+## Testing
+
+Everything is tested differentially against the reference implementations,
+whose output is recorded and checked in:
+
+- `crates/scheme/tests/guile/*.scm`: Scheme programs compared with GNU Guile 3.
+- `crates/lilypot/tests/ly/*.scm`: engine procedures compared with GNU
+  LilyPond 2.26.
+- `crates/lilypot/tests/parse/*.ly`: what the parser produces
+  (`display-scheme-music` and friends) and its diagnostics.
+- `crates/lilypot/tests/trace/*.ly`: the stream events and contexts the
+  music iterators produce.
+- `crates/lilypot/tests/midi/`: MIDI files compared byte for byte.
+- `crates/lilypot/tests/engravers/*.ly`: the grobs engravers make, before
+  typesetting.
+- `crates/lilypot/tests/pages/*.ly`: page breaking and page layout.
+- `crates/lilypot/tests/layout/*.ly`: position and size of every grob after
+  page layout.
+- `crates/lilypot/tests/typeset/*.ly`: beams, stems, rests and tuplets after
+  typesetting, including randomly generated scores.
+- `crates/lilypot/tests/cxx/`: scenarios replayed through upstream's own
+  C++ code (skylines, springs, simple spacer, line breaking) and compared
+  bit for bit.
+
+```sh
+make test            # run everything
+make guile-diff      # show differences from Guile
+make ly-diff         # show differences from LilyPond (ly: procedures)
+make file-diff       # show differences from LilyPond (.ly programs)
+make guile-expected  # re-record expected output (needs guile)
+make ly-expected     # re-record expected output (needs lilypond)
+make file-expected   # re-record expected output (needs lilypond)
+make regression-ref  # render LilyPond's regression tests with lilypond
+make regression-diff # ... with lilypot, and compare the SVG files
+```
+
+`lilypot --lilypot-coverage` reports how many of upstream's `ly:`
+procedures (including grob callbacks) are implemented; with
+`--loglevel=DEBUG` it lists the missing ones.
+
+## Performance
+
+Measured against Homebrew LilyPond 2.26.0 on an Apple M4 Max (release
+build, median of 3 runs; `scripts/bench.py` reproduces the table and checks
+that the outputs are identical):
+
+| Score | LilyPond | LilyPot | Speedup | Peak RSS (LilyPond / LilyPot) |
+| --- | ---: | ---: | ---: | ---: |
+| `{ c'4 }`, PDF | 0.22 s | 0.09 s | 2.6× | 80 / 64 MB |
+| `morgenlied.ly`, PDF | 0.45 s | 0.18 s | 2.5× | 96 / 84 MB |
+| `morgenlied.ly`, SVG | 2.86 s | 0.23 s | 12.2× | 120 / 241 MB |
+| 200 bars × 8 staves, PDF | 5.37 s | 2.23 s | 2.4× | 477 / 426 MB |
+| 200 bars × 8 staves, SVG | 72.2 s | 4.70 s | 15.4× | 534 / 4577 MB |
+| 800 bars × 8 staves, PDF | 23.0 s | 11.2 s | 2.0× | 1886 / 1677 MB |
+
+Rendering LilyPond's 2097 regression tests to SVG one after the other
+takes 159 s of CPU time with LilyPot and 844 s with LilyPond. LilyPot is
+faster on every one of them: by 4.1× for the median test, and by 1.35× for
+the slowest, `qr-code-version.ly`, which spends its time in Scheme code.
+
+- PDF output is typically 2–2.5× faster. SVG speedups
+  are larger mainly because LilyPond's SVG backend is slow (11× slower than
+  its PDF output on the same score), not because LilyPot's engraving is.
+- SVG output of large scores uses much more memory than LilyPond, since
+  the Scheme heap is never collected (see [Scheme
+  interpreter](#scheme-interpreter)). PDF output uses slightly less.
+- On macOS and Windows, LilyPot caches what the system's font files
+  contain, as Fontconfig does (in `$XDG_CACHE_HOME/lilypot`, by default
+  `~/.cache/lilypot`), so the first run that needs system fonts is slower
+  than later ones.
+
+## Roadmap
+
+1. **Scheme runtime boot** (done): `lily.scm` and all files it pulls in
+   load, in about 50 ms.
+2. **Parser** (done): lexer, LALR driver, and the 479 semantic actions;
+   verified by comparing `\displayMusic` output and diagnostics with LilyPond.
+3. **Interpretation** (done for MIDI): contexts, music iterators,
+   translators, performers; verified by comparing event traces and MIDI
+   output byte for byte.
+4. **Engraving** (done): grobs, fonts, engravers, the layout engine,
+   spacing, line and page breaking. Verified by comparing the position and
+   size of every grob (`crates/lilypot/tests/layout`, `typeset`).
+5. **Output** (done except Cairo): PostScript, PDF (through Ghostscript) and
+   SVG through LilyPond's Scheme backends, byte-identical to LilyPond's. The
+   Cairo backend is not ported.
+
+## Licence
+
+GPL-3.0-or-later, like GNU LilyPond, from which the Scheme and `.ly` files in
+`share/` are taken and whose C++ sources this project ports.

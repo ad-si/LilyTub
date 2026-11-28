@@ -1,0 +1,1008 @@
+42
+symbol
+"a string with \"quotes\" and a\nnewline"
+#\a
+()
+(1 2 3)
+(a . b)
+(a b . c)
+#(1 2 3)
+#()
+(a "b" #\c 1.5 #t #f)
+'a
+`(a ,b ,@c)
+(quote a b)
+(quote)
+(a quote b)
+#('a `b)
+(1 2)
+#<unspecified> 
+(1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+ 10
+ 11
+ 12
+ 13
+ 14
+ 15
+ 16
+ 17
+ 18
+ 19
+ 20
+ 21
+ 22
+ 23
+ 24
+ 25
+ 26
+ 27
+ 28
+ 29
+ 30
+ 31
+ 32
+ 33
+ 34
+ 35)
+((1
+  2
+  3
+  4
+  5
+  6
+  7
+  8
+  9
+  10
+  11
+  12
+  13
+  14
+  15
+  16
+  17
+  18
+  19
+  20
+  21
+  22
+  23
+  24
+  25
+  26
+  27
+  28
+  29
+  30
+  31
+  32
+  33
+  34
+  35)
+ (1
+  2
+  3
+  4
+  5
+  6
+  7
+  8
+  9
+  10
+  11
+  12
+  13
+  14
+  15
+  16
+  17
+  18
+  19
+  20
+  21
+  22
+  23
+  24
+  25
+  26
+  27
+  28
+  29
+  30
+  31
+  32
+  33
+  34
+  35))
+#(1
+  2
+  3
+  4
+  5
+  6
+  7
+  8
+  9
+  10
+  11
+  12
+  13
+  14
+  15
+  16
+  17
+  18
+  19
+  20
+  21
+  22
+  23
+  24
+  25
+  26
+  27
+  28
+  29
+  30
+  31
+  32
+  33
+  34
+  35)
+(head 1
+      2
+      3
+      4
+      5
+      6
+      7
+      8
+      9
+      10
+      11
+      12
+      13
+      14
+      15
+      16
+      17
+      18
+      19
+      20
+      21
+      22
+      23
+      24
+      25
+      26
+      27
+      28
+      29
+      30
+      31
+      32
+      33
+      34
+      35)
+(a-long-head-symbol
+ 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+ 10
+ 11
+ 12
+ 13
+ 14
+ 15
+ 16
+ 17
+ 18
+ 19
+ 20
+ 21
+ 22
+ 23
+ 24
+ 25
+ 26
+ 27
+ 28
+ 29
+ 30
+ 31
+ 32
+ 33
+ 34
+ 35)
+("string head"
+ 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+ 10
+ 11
+ 12
+ 13
+ 14
+ 15
+ 16
+ 17
+ 18
+ 19
+ 20
+ 21
+ 22
+ 23
+ 24
+ 25
+ 26
+ 27
+ 28
+ 29
+ 30
+ 31
+ 32
+ 33
+ 34
+ 35)
+(1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+ 10
+ 11
+ 12
+ 13
+ 14
+ 15
+ 16
+ 17
+ 18
+ 19
+ 20
+ 21
+ 22
+ 23
+ 24
+ 25
+ 26
+ 27
+ 28
+ 29
+ 30
+ 31
+ 32
+ 33
+ 34
+ 35
+ .
+ tail)
+((alpha . 1)
+ (beta . 2)
+ (gamma . 3)
+ (delta . 4)
+ (epsilon . 5)
+ (zeta . 6)
+ (eta . 7)
+ (theta . 8)
+ (iota . 9)
+ (kappa . 10))
+(("one" . #t)
+ ("two" . #f)
+ ("three" 3 3 3)
+ ("four" 4 . 4)
+ ("five" . #(5 5 5 5 5))
+ ("six" . "666666")
+ ("seven" . seven))
+(aaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbb ccccccccccccccccccc ddddddddddddddddd)
+(aaaaaaaaaaaaaaaaaaa
+ bbbbbbbbbbbbbbbbbbb
+ ccccccccccccccccccc
+ dddddddddddddddddd)
+(aaaaaaaaaaaaaaaaaaa
+ bbbbbbbbbbbbbbbbbbb
+ ccccccccccccccccccc
+ ddddddddddddddddddd)
+(f (aaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbb ccccccccccccccccccc ddddddddddddddd)
+   x)
+(f (aaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbb ccccccccccccccccccc dddddddddddddddd)
+   x)
+(f (aaaaaaaaaaaaaaaaa
+    bbbbbbbbbbbbbbbbbbb
+    ccccccccccccccccccc
+    ddddddddddddddddd)
+   x)
+(define (factorial n) (if (= n 0) 1 (* n (factorial (- n 1)))))
+(define (factorial n)
+  (if (= n 0)
+      1
+      (* n (factorial (- n 1)))))
+(define (factorial n)
+  (if (= n 0)
+      1
+      (* n
+         (factorial (- n 1)))))
+(define (factorial
+         n)
+  (if (= n 0)
+      1
+      (* n
+         (factorial
+          (- n 1)))))
+(define (factorial
+         n)
+  (if (= n
+         0)
+      1
+      (* n
+         (factorial
+          (- n
+             1)))))
+(define (factorial
+         n)
+  (if (= n
+         0)
+      1
+      (* n
+         (factorial
+          (- n
+             1)))))
+(define (process-music music)
+  (let ((elements (ly:music-property music 'elements))
+        (name (ly:music-property music 'name)))
+    (cond
+      ((eq? name 'SequentialMusic) (map process-music elements))
+      ((eq? name 'NoteEvent)
+       (list (ly:music-property music 'pitch)
+             (ly:music-property music 'duration)))
+      (else (begin (display "unknown music type") (newline) '())))))
+(define (process-music music)
+  (let ((elements (ly:music-property music 'elements))
+        (name (ly:music-property music 'name)))
+    (cond
+      ((eq? name 'SequentialMusic)
+       (map process-music elements))
+      ((eq? name 'NoteEvent)
+       (list (ly:music-property music 'pitch)
+             (ly:music-property music 'duration)))
+      (else (begin
+              (display "unknown music type")
+              (newline)
+              '())))))
+(define (process-music music)
+  (let ((elements
+         (ly:music-property
+          music
+          'elements))
+        (name (ly:music-property
+               music
+               'name)))
+    (cond
+      ((eq? name 'SequentialMusic)
+       (map process-music elements))
+      ((eq? name 'NoteEvent)
+       (list (ly:music-property
+              music
+              'pitch)
+             (ly:music-property
+              music
+              'duration)))
+      (else (begin
+              (display
+               "unknown music type")
+              (newline)
+              '())))))
+(lambda (x y z)
+  (display "a rather long string constant to force a line break")
+  (newline)
+  (+ x y z))
+(lambda args
+  (display "a rather long string constant to force a line break")
+  (newline)
+  (apply + args))
+(lambda* (x #:optional (y 1) #:key (z 2) #:rest r)
+  (display "a rather long string constant to force a break")
+  (list x y z r))
+(lambda (first-argument
+         second-argument
+         third-argument
+         fourth-argument
+         fifth-argument
+         sixth-argument)
+  (list first-argument))
+(let ((first-variable (compute-something 1 2 3))
+      (second-variable (compute-something-else 4 5 6)))
+  (combine first-variable second-variable))
+(let* ((first-variable (compute-something 1 2 3))
+       (second-variable (compute-something-else 4 5 6)))
+  (combine first-variable second-variable))
+(letrec ((even? (lambda (n) (if (= n 0) #t (odd? (- n 1)))))
+         (odd? (lambda (n) (if (= n 0) #f (even? (- n 1))))))
+  (even? 100))
+(let loop ((index 0) (accumulator '()))
+  (if (= index 10)
+      (reverse accumulator)
+      (loop (+ index 1) (cons (* index index) accumulator))))
+(let loop ((index 0) (accumulator '()))
+  (if (= index 10)
+      (reverse accumulator)
+      (loop (+ index 1) (cons index accumulator))))
+(let ()
+  (define-values (a b) (values 1 2))
+  (display "some long text here to make it break across lines")
+  (+ a b))
+(let x y)
+(let loop)
+(define x)
+(define variable-with-a-long-name
+  (make-some-object "with a long string argument" 'and-a-symbol 12345 67890))
+(define-public (exported-procedure argument)
+  (display "a long string to make sure that this form is broken")
+  argument)
+(define* (optional-procedure a #:optional b #:key c)
+  (display "a long string to make sure that this form is broken")
+  a)
+(define-syntax swap!
+  (syntax-rules ()
+    ((_ a b) (let ((tmp a)) (set! a b) (set! b tmp)))
+    ((_ a) (error "swap! needs two arguments"))))
+(define-syntax-rule
+ (my-unless condition body ...)
+ (if condition #f (begin body ... (display "a long string to make it break"))))
+(if (some-predicate? with several arguments here)
+    (then-do-this-thing with these arguments)
+    (else-do-that-thing with those arguments))
+(if (some-predicate? with several arguments here)
+    (then-do-this-thing with these arguments and quite a few more of them))
+(if a
+    b
+    c
+    d
+    (some-predicate? with several arguments here)
+    (then-do-this-thing with these arguments and more of them))
+(if)
+(cond
+  ((first-condition? x) (first-result x))
+  ((second-condition? x) (second-result x))
+  (else (default-result x 1 2 3)))
+(cond
+  ((first-condition? x)
+   =>
+   (lambda (value)
+     (do-something-rather-long-with
+      value
+      and
+      other
+      things)))
+  (else #f))
+(case (compute-the-key some-object)
+  ((a b c) (handle-abc some-object))
+  ((d e f) (handle-def some-object))
+  (else (handle-other 1)))
+(begin
+  (first-statement with arguments)
+  (second-statement with arguments)
+  (third-statement with arguments)
+  (fourth 1))
+(do ((i 0 (+ i 1)) (acc '() (cons i acc))) ((= i 10) (reverse acc))
+  (display "iteration ")
+  (display i)
+  (newline)
+  (force-output))
+(when (some-predicate? with several arguments here)
+      (then-do-this-thing with these arguments)
+      (and-also-this-thing with those))
+(unless
+ (some-predicate? with several arguments here)
+ (then-do-this-thing with these arguments)
+ (and-also-this-thing with those))
+(and (first-condition? with arguments)
+     (second-condition? with arguments)
+     (third-condition? with arguments)
+     (fourth? 1 2 3))
+(syntax-rules (literal-one literal-two)
+  ((_ a literal-one b) (list a b))
+  ((_ a literal-two b) (vector a b))
+  ((_ a b) (cons a b)))
+(syntax-case x ()
+  ((_ a b) (syntax (list a b a b a b a b a b a b)))
+  ((_ a) (syntax (list a a a a a a a a a a a a a a)))
+  (_ #f))
+(list (first-element with arguments)
+      (second-element with arguments)
+      (third-element with arguments)
+      (fourth-element 1 2))
+(apply (first-element with arguments)
+       (second-element with arguments)
+       (third-element with arguments)
+       (fourth-element 1 2))
+(append
+ (first-element with arguments)
+ (second-element with arguments)
+ (third-element with arguments)
+ (fourth-element 1 2))
+(procedure-with-long-name
+ (first-element with arguments)
+ (second-element with arguments)
+ (third-element with arguments))
+((compose f g)
+ (first-element with arguments)
+ (second-element with arguments)
+ (third-element with arguments)
+ (fourth-element))
+("string"
+ (first-element with arguments)
+ (second-element with arguments)
+ (third-element with arguments)
+ (fourth-element 1))
+(f first-element-is-a-long-symbol
+   second-element-is-a-long-symbol
+   third-element-is-a-long-symbol
+   .
+   improper-tail)
+(function-name
+ first-element-is-a-long-symbol
+ second-element-is-a-long-symbol
+ third-element-is-a-long-symbol
+ .
+ improper-tail)
+(f (g (h (i (j (k (l (m (n (o (p (q (r (s (t (u (v (w (x (y (z 1
+                                                               2
+                                                               3
+                                                               4
+                                                               5
+                                                               6
+                                                               7
+                                                               8
+                                                               9
+                                                               10
+                                                               11
+                                                               12
+                                                               13
+                                                               14
+                                                               15
+                                                               16
+                                                               17
+                                                               18
+                                                               19
+                                                               20)))))))))))))))))))))
+'(first-element-is-a-long-symbol
+  second-element-is-a-long-symbol
+  third-element-is-a-long-symbol
+  fourth-element)
+'(lambda (x)
+   (display
+    "a rather long string constant to force a line break in the quoted lambda")
+   (newline)
+   x)
+(f `(first-element-is-a-long-symbol
+     ,(unquoted expression here)
+     ,@(spliced expression here)
+     fourth-element
+     fifth))
+#((first-element with arguments)
+  (second-element with arguments)
+  (third-element with arguments)
+  (fourth-element 1 2 3))
+(vector-holder
+ #(first-element-is-a-long-symbol
+   second-element-is-a-long-symbol
+   third-element-is-a-long-symbol
+   4))
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music
+        'NoteEvent
+        'duration
+        (ly:make-duration 2 0 1)
+        'pitch
+        (ly:make-pitch 0 0 0))
+       (make-music
+        'NoteEvent
+        'articulations
+        (list (make-music 'ArticulationEvent 'articulation-type "staccato"))
+        'duration
+        (ly:make-duration 2 0 1)
+        'pitch
+        (ly:make-pitch 0 1 0))
+       (make-music
+        'EventChord
+        'elements
+        (list (make-music
+               'NoteEvent
+               'duration
+               (ly:make-duration 1 1 1)
+               'pitch
+               (ly:make-pitch -1 6 -1/2))
+              (make-music
+               'NoteEvent
+               'duration
+               (ly:make-duration 1 1 1)
+               'pitch
+               (ly:make-pitch 0 1 0))))
+       (make-music 'RestEvent 'duration (ly:make-duration 0 0 3/2))))
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music 'NoteEvent 'duration (ly:make-duration 2 0 1) 'pitch (ly:make-pitch 0 0 0))
+       (make-music
+        'NoteEvent
+        'articulations
+        (list (make-music 'ArticulationEvent 'articulation-type "staccato"))
+        'duration
+        (ly:make-duration 2 0 1)
+        'pitch
+        (ly:make-pitch 0 1 0))
+       (make-music
+        'EventChord
+        'elements
+        (list (make-music
+               'NoteEvent
+               'duration
+               (ly:make-duration 1 1 1)
+               'pitch
+               (ly:make-pitch -1 6 -1/2))
+              (make-music
+               'NoteEvent
+               'duration
+               (ly:make-duration 1 1 1)
+               'pitch
+               (ly:make-pitch 0 1 0))))
+       (make-music 'RestEvent 'duration (ly:make-duration 0 0 3/2))))
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music
+        'NoteEvent
+        'duration
+        (ly:make-duration 2 0 1)
+        'pitch
+        (ly:make-pitch 0 0 0))
+       (make-music
+        'NoteEvent
+        'articulations
+        (list (make-music
+               'ArticulationEvent
+               'articulation-type
+               "staccato"))
+        'duration
+        (ly:make-duration 2 0 1)
+        'pitch
+        (ly:make-pitch 0 1 0))
+       (make-music
+        'EventChord
+        'elements
+        (list (make-music
+               'NoteEvent
+               'duration
+               (ly:make-duration 1 1 1)
+               'pitch
+               (ly:make-pitch -1 6 -1/2))
+              (make-music
+               'NoteEvent
+               'duration
+               (ly:make-duration 1 1 1)
+               'pitch
+               (ly:make-pitch 0 1 0))))
+       (make-music
+        'RestEvent
+        'duration
+        (ly:make-duration 0 0 3/2))))
+(define my-music
+  (make-music
+   'SequentialMusic
+   'elements
+   (list (make-music
+          'NoteEvent
+          'duration
+          (ly:make-duration 2 0 1)
+          'pitch
+          (ly:make-pitch 0 0 0))
+         (make-music
+          'NoteEvent
+          'articulations
+          (list (make-music 'ArticulationEvent 'articulation-type "staccato"))
+          'duration
+          (ly:make-duration 2 0 1)
+          'pitch
+          (ly:make-pitch 0 1 0))
+         (make-music
+          'EventChord
+          'elements
+          (list (make-music
+                 'NoteEvent
+                 'duration
+                 (ly:make-duration 1 1 1)
+                 'pitch
+                 (ly:make-pitch -1 6 -1/2))
+                (make-music
+                 'NoteEvent
+                 'duration
+                 (ly:make-duration 1 1 1)
+                 'pitch
+                 (ly:make-pitch 0 1 0))))
+         (make-music 'RestEvent 'duration (ly:make-duration 0 0 3/2)))))
+((make-music
+  'SequentialMusic
+  'elements
+  (list (make-music
+         'NoteEvent
+         'duration
+         (ly:make-duration 2 0 1)
+         'pitch
+         (ly:make-pitch 0 0 0))
+        (make-music
+         'NoteEvent
+         'articulations
+         (list (make-music 'ArticulationEvent 'articulation-type "staccato"))
+         'duration
+         (ly:make-duration 2 0 1)
+         'pitch
+         (ly:make-pitch 0 1 0))
+        (make-music
+         'EventChord
+         'elements
+         (list (make-music
+                'NoteEvent
+                'duration
+                (ly:make-duration 1 1 1)
+                'pitch
+                (ly:make-pitch -1 6 -1/2))
+               (make-music
+                'NoteEvent
+                'duration
+                (ly:make-duration 1 1 1)
+                'pitch
+                (ly:make-pitch 0 1 0))))
+        (make-music 'RestEvent 'duration (ly:make-duration 0 0 3/2))))
+ (make-music
+  'SequentialMusic
+  'elements
+  (list (make-music
+         'NoteEvent
+         'duration
+         (ly:make-duration 2 0 1)
+         'pitch
+         (ly:make-pitch 0 0 0))
+        (make-music
+         'NoteEvent
+         'articulations
+         (list (make-music 'ArticulationEvent 'articulation-type "staccato"))
+         'duration
+         (ly:make-duration 2 0 1)
+         'pitch
+         (ly:make-pitch 0 1 0))
+        (make-music
+         'EventChord
+         'elements
+         (list (make-music
+                'NoteEvent
+                'duration
+                (ly:make-duration 1 1 1)
+                'pitch
+                (ly:make-pitch -1 6 -1/2))
+               (make-music
+                'NoteEvent
+                'duration
+                (ly:make-duration 1 1 1)
+                'pitch
+                (ly:make-pitch 0 1 0))))
+        (make-music 'RestEvent 'duration (ly:make-duration 0 0 3/2)))))
+(1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+ 10
+ 11
+ 12
+ 13
+ 14
+ 15
+ 16
+ 17
+ 18
+ 19
+ 20
+ 21
+ 22
+ 23
+ 24
+ 25
+ 26
+ 27
+ 28
+ 29
+ 30
+ 31
+ 32
+ 33
+ 34
+ 35)
+(1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35)
+(1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+ 10
+ 11
+ 12
+ 13
+ 14
+ 15
+ 16
+ 17
+ 18
+ 19
+ 20
+ 21
+ 22
+ 23
+ 24
+ 25
+ 26
+ 27
+ 28
+ 29
+ 30
+ 31
+ 32
+ 33
+ 34
+ 35)
+;; (define (factorial n) (if (= n 0) 1 (* n (factorial (- n 1)))))
+;; (define (factorial n)
+;;   (if (= n 0)
+;;       1
+;;       (* n (factorial (- n 1)))))
+        (define (factorial n)
+          (if (= n 0)
+              1
+              (* n (factorial (- n 1)))))
+> (1
+>  2
+>  3
+>  4
+>  5
+>  6
+>  7
+>  8
+>  9
+>  10
+>  11
+>  12
+>  13
+>  14
+>  15
+>  16
+>  17
+>  18
+>  19
+>  20
+>  21
+>  22
+>  23
+>  24
+>  25
+>  26
+>  27
+>  28
+>  29
+>  30
+>  31
+>  32
+>  33
+>  34
+>  35)
+(a b c d)
+(display
+ a rather long string constant to force a line break
+ x
+ and another long string constant
+ 1
+ 2
+ 3)
+plain
+string
+(1 2 3)
+(define (factorial n)
+  (if (= n 0)
+      1
+      (* n
+         (factorial (- n 1)))))
+(define (factorial n)
+  (if (= n 0)
+      1
+      (* n
+         (factorial (- n 1)))))
+"(define (factorial n) (if (= n 0) 1 (* n (factorial (- n 1)))))\n" 
+"| (define (factorial n)\n|   (if (= n 0)\n|       1\n|       (* n\n|          (factorial\n|           (- n 1)))))\n" 
+"(1\n 2\n 3\n 4\n 5\n 6\n 7\n 8\n 9\n 10\n 11\n 12\n 13\n 14\n 15\n 16\n 17\n 18\n 19\n 20\n 21\n 22\n 23\n 24\n 25\n 26\n 27\n 28\n 29\n 30\n 31\n 32\n 33\n 34\n 35)\n" 
+prefix: (1 2 3)
+prefix: (define (factorial n)
+          (if (= n 0) 1 (* n (factorial (- n 1)))))
+a long prefix that already uses up most of the line ..............(1
+                                                                   2
+                                                                   3
+                                                                   4
+                                                                   5
+                                                                   6
+                                                                   7
+                                                                   8
+                                                                   9
+                                                                   10)
+keyword-argument-error 
+keyword-argument-error 
+wrong-number-of-args 
+(1 2 3)
+(1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 …)
+(1 2 3 4 5 6 7 8 …)
+(1 2 3 …)
+(1 …)
+(…)
+(…)
+#
+#
+#(1 2 3 4 5 6 7 8 …)
+#(…)
+#
+#
+()
+#
+"a rathe…"
+"…"
+#
+#
+#
+#
+(a . b)
+(a b . #)
+(a b c . #)
+(alpha beta gamma . delta)
+#
+(. #)
+((a b c d e f g) …)
+((a …) (h …) (o …))
+((a b …) (h i j …) (o p q …))
+(#(1 2 3 4 5 6 7 8 9) "so…" …)
+("first string" "se…" …)
+(define (factorial n) (if (= n 0) 1 …))
+(make-music (quote SequentialMusic) (quote elements) (# …))
+(1 2 3 4 5 6 …)
+"(1 2 3 4 …)" 
+"(1 2 3 4 …)" 
+misc-error 

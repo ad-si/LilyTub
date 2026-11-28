@@ -1,0 +1,154 @@
+Accidental_engraver
+"\nMake accidentals.  Catch note heads, ties and notices key-change events.  This\nengraver usually lives at Staff level, but reads the settings for Accidental at\n@code{Voice} level, so you can @code{\\override} them at @code{Voice}.\n                "
+(grobs-created Accidental AccidentalCautionary AccidentalPlacement AccidentalSuggestion)
+(events-accepted)
+(properties-read accidentalGrouping autoAccidentals autoCautionaries extraNatural harmonicAccidentals internalBarNumber keyAlterations localAlterations)
+(properties-written localAlterations)
+
+Ambitus_engraver
+"\nCreate an ambitus.\n                "
+(grobs-created AccidentalPlacement Ambitus AmbitusAccidental AmbitusLine AmbitusNoteHead)
+(events-accepted)
+(properties-read keyAlterations middleCClefPosition middleCCuePosition middleCOffset middleCPosition staffLineLayoutFunction)
+(properties-written)
+
+Arpeggio_engraver
+"\nCreate arpeggiato and non-arpeggiato symbols.\n                "
+(grobs-created Arpeggio ChordBracket ChordSlur)
+(events-accepted arpeggio-event chord-slur-event non-arpeggiato-event)
+(properties-read)
+(properties-written)
+
+Axis_group_engraver
+"\nGroup all objects created in this context in a @code{VerticalAxisGroup}\nspanner.\n                "
+(grobs-created VerticalAxisGroup)
+(events-accepted)
+(properties-read currentCommandColumn hasAxisGroup keepAliveInterfaces)
+(properties-written hasAxisGroup)
+
+Balloon_engraver
+"\nCreate balloon texts.\n                "
+(grobs-created BalloonText)
+(events-accepted annotate-output-event)
+(properties-read)
+(properties-written)
+
+Bar_engraver
+"\nCreate bar lines for various commands, including @code{\\\\bar}.\n\nIf @code{forbidBreakBetweenBarLines} is true, allow line breaks at bar lines\nonly.\n                "
+(grobs-created BarLine)
+(events-accepted ad-hoc-jump-event caesura-event coda-mark-event dal-segno-event fine-event section-event segno-mark-event)
+(properties-read caesuraType caesuraTypeTransform doubleRepeatBarType doubleRepeatSegnoBarType endRepeatBarType endRepeatSegnoBarType fineBarType fineSegnoBarType fineStartRepeatSegnoBarType forbidBreakBetweenBarLines measureBarType printInitialRepeatBar printTrivialVoltaRepeats repeatCommands sectionBarType segnoBarType segnoStyle startRepeatBarType startRepeatSegnoBarType submeasureBarType submeasureBarsEnabled submeasureStructure underlyingRepeatBarType whichBar)
+(properties-written currentBarLine forbidBreak)
+
+Bar_number_engraver
+"\nA bar number may be created at any bar line, subject to the\n@code{barNumberVisibility} callback.  By default, it is put on top of all\nstaves and appears only at the left side of the staff.  The staves are taken\nfrom @code{stavesFound}, which is maintained by\n@iref{Staff_collecting_engraver}.  This engraver usually creates\n@code{BarNumber} grobs, but when @code{centerBarNumbers} is true, it makes\n@code{CenteredBarNumber} grobs instead.\n                "
+(grobs-created BarNumber CenteredBarNumber)
+(events-accepted)
+(properties-read alternativeNumber alternativeNumberingStyle barNumberFormatter barNumberVisibility centerBarNumbers currentBarNumber currentCommandColumn forbidBreak forceBreak measurePosition stavesFound)
+(properties-written)
+
+Beam_collision_engraver
+"\nHelp beams avoid colliding with notes and clefs in other voices.\n                "
+(grobs-created)
+(events-accepted)
+(properties-read)
+(properties-written)
+
+Break_align_engraver
+"\nAlign grobs with corresponding @code{break-align-symbols} into groups, and\norder the groups according to @code{breakAlignOrder}.  The left edge of the\nalignment gets a separate group, with a symbol @code{left-edge}.\n                "
+(grobs-created BreakAlignGroup BreakAlignment LeftEdge)
+(events-accepted)
+(properties-read)
+(properties-written)
+
+Caesura_engraver
+"\nNotate a short break in sound that does not shorten the previous note.\n\nDepending on the result of passing the value of @code{caesuraType} through\n@code{caesuraTypeTransform}, this engraver may create a @code{BreathingSign}\nwith @code{CaesuraScript} grobs aligned to it, or it may create\n@code{CaesuraScript} grobs and align them to a @code{BarLine}.\n\nIf this engraver observes a @code{BarLine}, it calls\n@code{caesuraTypeTransform} again with the new information, and if necessary,\nrecreates its grobs.\n                "
+(grobs-created BreathingSign CaesuraScript)
+(events-accepted caesura-event)
+(properties-read breathMarkDefinitions caesuraType caesuraTypeTransform scriptDefinitions)
+(properties-written)
+
+Clef_engraver
+"\nDetermine and set reference point for pitches.\n                "
+(grobs-created Clef ClefModifier)
+(events-accepted)
+(properties-read clefGlyph clefPosition clefTransposition clefTranspositionStyle explicitClefVisibility forbidBreak forceBreak forceClef)
+(properties-written)
+
+Cluster_spanner_engraver
+"\nEngrave a cluster using @code{Spanner} notation.\n                "
+(grobs-created ClusterSpanner ClusterSpannerBeacon)
+(events-accepted cluster-note-event)
+(properties-read)
+(properties-written)
+
+Collision_engraver
+"\nCollect @code{NoteColumns}, and as soon as there are two or more, put them in a\n@code{NoteCollision} object.\n                "
+(grobs-created NoteCollision)
+(events-accepted)
+(properties-read)
+(properties-written)
+
+Completion_heads_engraver
+"\nThis engraver replaces @code{Note_heads_engraver}.  It plays some trickery to\nbreak long notes and automatically tie them into the next measure.\n                "
+(grobs-created NoteHead Tie TieColumn)
+(events-accepted note-event)
+(properties-read completionFactor completionUnit measureLength measurePosition middleCPosition timing)
+(properties-written completionBusy)
+
+Completion_rest_engraver
+"\nThis engraver replaces @code{Rest_engraver}.  It plays some trickery to break\nlong rests into the next measure.\n                "
+(grobs-created Rest)
+(events-accepted rest-event)
+(properties-read completionFactor completionUnit measureLength measurePosition middleCPosition)
+(properties-written restCompletionBusy)
+
+Concurrent_hairpin_engraver
+"\nCollect concurrent hairpins.\n                "
+(grobs-created)
+(events-accepted)
+(properties-read)
+(properties-written)
+
+Cue_clef_engraver
+"\nDetermine and set reference point for pitches in cued voices.\n                "
+(grobs-created ClefModifier CueClef CueEndClef)
+(events-accepted)
+(properties-read clefTransposition cueClefGlyph cueClefPosition cueClefTransposition cueClefTranspositionStyle explicitCueClefVisibility forbidBreak forceBreak middleCCuePosition)
+(properties-written)
+
+Dots_engraver
+"\nCreate @iref{Dots} objects for @iref{rhythmic-head-interface}s.\n                "
+(grobs-created Dots)
+(events-accepted)
+(properties-read)
+(properties-written)
+
+Double_percent_repeat_engraver
+"\nMake double measure repeats.\n                "
+(grobs-created DoublePercentRepeat DoublePercentRepeatCounter)
+(events-accepted double-percent-event)
+(properties-read countPercentRepeats measureLength repeatCountVisibility)
+(properties-written forbidBreak)
+
+Drum_notes_engraver
+"\nGenerate drum note heads.\n                "
+(grobs-created NoteHead Script)
+(events-accepted note-event)
+(properties-read drumStyleTable)
+(properties-written)
+
+Dynamic_align_engraver
+"\nAlign hairpins and dynamic texts on a horizontal line.\n                "
+(grobs-created DynamicLineSpanner)
+(events-accepted)
+(properties-read currentMusicalColumn)
+(properties-written)
+
+Dynamic_engraver
+"\nCreate hairpins, dynamic texts and dynamic text spanners.\n                "
+(grobs-created DynamicText DynamicTextSpanner Hairpin)
+(events-accepted absolute-dynamic-event break-dynamic-span-event span-dynamic-event)
+(properties-read crescendoSpanner crescendoText currentMusicalColumn decrescendoSpanner decrescendoText)
+(properties-written)
+

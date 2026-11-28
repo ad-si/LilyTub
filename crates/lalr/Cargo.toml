@@ -1,0 +1,9 @@
+[package]
+name = "lilypot-lalr"
+description = "A bison-compatible LALR(1) parser table generator"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]

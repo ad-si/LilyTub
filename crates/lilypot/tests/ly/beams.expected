@@ -1,0 +1,23 @@
+(#f #f #f #f #f #f) 
+(-0.5 . 4.5) 
+(0.0 . 4.5) (0.0 . 3.0) (0.0 . 0.0) 
+(0.0 . 0.0) (0.0 . 0.0) 
+(wrong-type-arg ("ly:assoc-get" "Wrong type argument in position ~A (expecting ~A): ~S" (2 "list" 5) (5))) 
+0 () (1 . 2.5) 0 #<unspecified> () 
+#<unspecified> #<Grob dead Spanner > () () 
+() () 
+1.5 0 0 2 0 
+0.5 0 0 
+0.25 0.75 
+0.25 0.75 
+-1 3/4 
+(wrong-type-arg ("ly:calc-direction" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:calc-normal-stems" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" x) (x))) (wrong-type-arg ("ly:calc-beaming" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" "beam") ("beam"))) (wrong-type-arg ("ly:calc-stem-shorten" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" ()) (()))) 
+(wrong-type-arg ("ly:calc-beam-segments" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Spanner" #<Grob X >) (#<Grob X >))) (wrong-type-arg ("ly:tremolo-springs-and-rods" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Spanner" #<Grob X >) (#<Grob X >))) (wrong-type-arg ("ly:quanting" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:set-stem-lengths" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" #f) (#f))) 
+(wrong-type-arg ("ly:rest-collision-callback" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:pure-rest-collision-callback" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" x) (x))) 
+(wrong-type-arg ("ly:calc-direction" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:calc-x-positions" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Spanner" #<Grob X >) (#<Grob X >))) (wrong-type-arg ("ly:calc-positions" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Spanner" #<Grob X >) (#<Grob X >))) (wrong-type-arg ("ly:print" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Spanner" x) (x))) (wrong-type-arg ("ly:calc-cross-staff" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Spanner" #<Grob X >) (#<Grob X >))) 
+1 
+(0.0 . 0.0) 
+0 
+0 
+() #<Grob dead Spanner > 
+() #<Grob dead Spanner > 

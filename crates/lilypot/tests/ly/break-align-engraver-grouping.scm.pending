@@ -1,0 +1,66 @@
+;;; Break_align_engraver: grouping break-aligned grobs (BreakAlignGroup,
+;;; LeftEdge).
+;;;
+;;; PENDING: this needs Break_alignment_interface::add_element (and
+;;; Align_interface::add_element, Axis_group_interface::add_element), which
+;;; are layout code.  It was recorded from LilyPond and compared once with
+;;; temporary stand-ins for those functions; rename the two files to
+;;; break-align-engraver-grouping.scm / .expected when they are ported.
+
+(load (string-append (dirname (current-filename)) "/engraver-lib.inc"))
+
+(define (report tag grob source)
+  (if (not (memq (grob::name grob) '(PaperColumn NonMusicalPaperColumn)))
+      (t tag (grob::name grob) (and source (translator-string source))
+         (show (ly:grob-parent grob X #f)) (show (ly:grob-parent grob Y #f)) (show (ly:grob-property grob 'cause))
+         (show (ly:grob-property-data grob 'break-align-symbol)) (show (ly:grob-object grob 'elements #f)))))
+
+;; Makes, in each time step, the grobs named by the context property
+;; `keyAlterations` (misused as a mailbox): a list of
+;; (grob-name . treatment).
+(define (grob-maker context)
+  (make-engraver
+   ((process-music engraver)
+    (t 'process-music (show (ly:context-current-moment context)))
+    (for-each
+     (lambda (entry)
+       (let ((grob (ly:engraver-make-grob engraver (car entry) '())))
+         (case (cdr entry)
+           ((musical) (ly:grob-set-property! grob 'non-musical #f))
+           ((non-musical) (ly:grob-set-property! grob 'non-musical #t))
+           ((with-parent) (ly:grob-set-parent! grob X (ly:context-property context 'currentCommandColumn)))
+           ((musical-parent) (ly:grob-set-parent! grob X (ly:context-property context 'currentMusicalColumn)))
+           ((no-symbol) (ly:grob-set-property! grob 'non-musical #t) (ly:grob-set-property! grob 'break-align-symbol '())))))
+     (let ((todo (ly:context-property context 'keyAlterations)))
+       (if (pair? todo) todo '()))))))
+
+(define layout
+  (bare-layout `((Score Timing_translator ,column-engraver Break_align_engraver ,(recording-engraver report))
+                 (Staff ,grob-maker))))
+
+(define (note . dur) (make-music 'NoteEvent 'duration (apply ly:make-duration dur) 'pitch (ly:make-pitch 0 0)))
+(define (seq . ms) (make-music 'SequentialMusic 'elements ms))
+(define (make . grobs) (context-spec-music (make-property-set 'keyAlterations grobs) 'Staff))
+
+(define (scenario title music)
+  (t '---- title)
+  (run-engravers layout music))
+
+(ly:set-option 'warning-as-error #t)
+
+;; BarLine, Clef, KeySignature and BreathingSign are break-aligned.  The
+;; Staff context has createSpacing set.
+(scenario "grouped"
+          (seq (make '(BarLine . plain) '(Clef . plain) '(BarLine . plain)) (note 2)
+               (make '(KeySignature . plain) '(BarNumber . plain) '(BarLine . with-parent) '(Clef . no-symbol) '(Clef . plain)) (note 2)
+               (make) (note 2)
+               (make '(BreathingSign . non-musical) '(BreathingSign . plain)) (note 2)
+               (make) (note 2)))
+
+(scenario "no left edge for grobs from contexts without createSpacing"
+          (seq (context-spec-music (make-property-set 'createSpacing #f) 'Staff)
+               (make '(BarLine . plain) '(Clef . plain)) (note 2)
+               (context-spec-music (make-property-set 'createSpacing #t) 'Staff) (note 2)))
+
+(ly:check-expected-warnings)
+(ly:set-option 'warning-as-error #f)

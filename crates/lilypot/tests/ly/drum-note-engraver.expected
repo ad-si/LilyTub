@@ -1,0 +1,22 @@
+(Drum_notes_engraver "\nGenerate drum note heads.\n                " (grobs-created NoteHead Script) (events-accepted note-event) (properties-read drumStyleTable) (properties-written)) 
+((() #f -3) (() #f 1) (cross #f 3) (() #f -1) (cross #f 5)) 
+"the table of the layout" 
+step NoteHead snare staff-position 1 style () parents #f #f 
+step NoteHead hihat staff-position 3 style cross parents #f #f 
+"the standard table" 
+step NoteHead bassdrum staff-position -3 style () parents #f #f 
+step NoteHead snare staff-position 1 style () parents #f #f 
+step NoteHead hihat staff-position 3 style cross parents #f #f 
+step NoteHead lowtom staff-position -1 style () parents #f #f 
+step NoteHead ridecymbal staff-position 5 style cross parents #f #f 
+step NoteHead nosuchdrum staff-position () style () parents #f #f 
+step NoteHead bassdrum staff-position -3 style () parents #f #f 
+step NoteHead hihat staff-position 3 style cross parents #f #f 
+"odd entries" 
+step NoteHead a staff-position 2 style () parents #f #f 
+step NoteHead b staff-position () style cross parents #f #f 
+step NoteHead c staff-position 1 style () parents #f #f 
+step NoteHead d staff-position -4 style harmonic parents #f #f 
+step NoteHead e staff-position () style () parents #f #f 
+"an empty table" 
+step NoteHead snare staff-position () style () parents #f #f 

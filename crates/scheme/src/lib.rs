@@ -1,0 +1,111 @@
+//! A Guile-compatible Scheme interpreter.
+//!
+//! LilyPot uses Scheme the way GNU LilyPond uses Guile: as the language of
+//! its initialisation files and of user extensions inside scores.  This
+//! crate implements the subset of Guile 3 that LilyPond relies on.
+//!
+//! The interpreter is single-threaded and keeps its state in thread-local
+//! storage; call [`init`] (or use [`run`]) on the thread that will use it.
+
+pub mod bytevector;
+pub mod compile;
+pub mod derived;
+pub mod error;
+pub mod eval;
+pub mod format;
+pub mod goops;
+pub mod hashtable;
+pub mod heap;
+pub mod matcher;
+pub mod module;
+pub mod number;
+pub mod port;
+pub mod prims;
+pub mod printer;
+pub mod reader;
+pub mod syntax;
+pub mod value;
+
+use std::cell::Cell;
+
+pub use error::{R, Thrown};
+pub use eval::{apply, call0, call1, call2, call3, eval_str, eval_toplevel, load_file};
+pub use module::{defprim, defvar};
+pub use printer::{display_string, write_string};
+pub use value::{Object, PrimFn, V, Value, equal, eqv, gensym, intern, keyword, keyword_str};
+
+/// Defines a primitive in the core module:
+/// `prim!(name, required, optional, rest?, |args| ...)`.
+#[macro_export]
+macro_rules! prim {
+    ($name:expr, $req:expr, $opt:expr, $rest:expr, $f:expr) => {{
+        let f: $crate::PrimFn = $f;
+        $crate::module::defprim($name, $req, $opt, $rest, f)
+    }};
+}
+
+thread_local! {
+    static INITIALIZED: Cell<bool> = const { Cell::new(false) };
+}
+
+/// Sets up the interpreter on the current thread; idempotent.
+pub fn init() {
+    if INITIALIZED.with(|i| i.replace(true)) {
+        return;
+    }
+    module::core_module();
+    eval::init();
+    compile::init();
+    syntax::init();
+    prims::init();
+    module::init();
+    hashtable::init();
+    port::init();
+    reader::init();
+    format::init();
+    bytevector::init();
+    derived::init();
+    matcher::init();
+    goops::init();
+    prims::init_scheme_prelude();
+}
+
+/// Stack size of the interpreter thread.  Scheme code recurses deeply and
+/// each Scheme call consumes several native frames.
+const STACK_SIZE: usize = 2 << 30;
+
+/// Runs `f` on a dedicated thread with an initialised interpreter.
+pub fn run<T: Send + 'static>(f: impl FnOnce() -> T + Send + 'static) -> T {
+    let handle = std::thread::Builder::new()
+        .name("scheme".to_owned())
+        .stack_size(STACK_SIZE)
+        .spawn(move || {
+            init();
+            f()
+        })
+        .expect("failed to start interpreter thread");
+    match handle.join() {
+        Ok(v) => v,
+        Err(panic) => std::panic::resume_unwind(panic),
+    }
+}
+
+/// Formats an uncaught throw together with a short backtrace.
+pub fn report_error() -> String {
+    let thrown = error::pending();
+    let mut text = format!("ERROR: {}\n", error::describe(thrown));
+    let loading = eval::load_stack();
+    if !loading.is_empty() {
+        text.push_str(&format!("While loading: {}\n", loading.join(" <- ")));
+    }
+    let frames = eval::backtrace(12);
+    if !frames.is_empty() {
+        text.push_str("Backtrace (innermost first):\n");
+        for frame in frames {
+            text.push_str(&format!("  {frame}\n"));
+        }
+    }
+    eval::unwind_calls(0);
+    eval::unwind_loads(0);
+    text
+}

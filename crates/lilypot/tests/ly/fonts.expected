@@ -1,0 +1,75 @@
+#<Open_type_font ("emmentaler-20" . 1.0)> #<Open_type_font ("emmentaler-brace" . 1.0)> #t 
+(#t #t #f #f) (#t #t #f) (#f #f) 
+"Emmentaler-20" "Emmentaler-Brace" "emmentaler-20" "emmentaler-brace" 
+1.0 7.029196070291961 7.029196070291961 
+(3.94337899543379 4.428393524283935 4.969641621696416 5.577667081776671 6.263013698630138 7.890272588902726 8.85678704856787) 
+663 576 664 577 
+(".notdef" "space" "parenleft" "parenright" "plus" "comma" "endash" "period" "slash" "zero" "one" "two" "three" "four" "five" "six" "seven" "eight" "nine" "f" "m" "n" "p" "r" "s" "z" "rests.0" "rests.1" "rests.0o" "rests.1o" "rests.M3" "rests.M2" "rests.M1" "rests.M1o" "rests.2" "rests.2classical" "rests.2z" "rests.3" "rests.4" "rests.5") 
+("noteheads.ssolesmes.stropha" "noteheads.ssolesmes.stropha.aucta" "noteheads.ssolesmes.oriscus" "noteheads.smedicaea.inclinatum" "noteheads.smedicaea.punctum" "noteheads.smedicaea.rvirga" "noteheads.smedicaea.virga" "noteheads.shufnagel.punctum" "noteheads.shufnagel.virga" "noteheads.shufnagel.lpes" "noteheads.sM2kievan" "noteheads.sM1kievan" "noteheads.s0kievan" "noteheads.d2kievan" "noteheads.u2kievan" "noteheads.s1kievan" "noteheads.sr1kievan" "noteheads.d3kievan" "noteheads.u3kievan" "backslash" "hyphen" "figuredash" "u2009" "u200A") 
+(".notdef" "brace0" "brace1" "brace2" "brace3") 
+(286 284 168 167 34 45 1 19 9 246 88 -1 -1 -1) 
+(1 101 576 -1) 
+(57598 57596 57481 57480 57352 57363 32 102 48 57558 57401 #f #f #f) 
+(32 40 41 57413 57812 8202) 
+(57344 57345 57919) 
+"noteheads.s2" ((bbox -0.0 -2.725 6.521 2.725) (attachment 6.521 . 0.931) (attachment-down 0.0 . -0.931)) 
+"noteheads.s0" ((bbox -0.0 -2.725 9.81 2.725) (attachment 9.81 . 0.0) (attachment-down 0.0 . 0.0)) 
+"clefs.G" ((bbox -0.0 -12.75 12.825 24.0)) 
+"rests.0" ((bbox -0.0 -3.125 7.5 0.0)) 
+"noteheads.s0harmonic" ((bbox -0.0 -3.575 6.5 3.575) (attachment 6.5 . -0.11) (attachment-down 0.0 . 0.11)) 
+"flags.u3" ((bbox -0.0 -15.251 4.141 0.325)) 
+"nonexistent" () 
+((bbox -3.183 -18.897 0.0 18.897)) 
+"noteheads.s2" ((named-glyph #<Open_type_font ("emmentaler-20" . 1.0)> "noteheads.s2") (-0.0 . 2.291869378718694) (-0.9577279645772797 . 0.9577279645772797)) 
+"noteheads.s0" ((named-glyph #<Open_type_font ("emmentaler-20" . 1.0)> "noteheads.s0") (-0.0 . 3.447820672478207) (-0.9577279645772797 . 0.9577279645772797)) 
+"clefs.G" ((named-glyph #<Open_type_font ("emmentaler-20" . 1.0)> "clefs.G") (-0.0 . 4.50747198007472) (-4.481112494811125 . 8.435035284350352)) 
+"clefs.F_change" ((named-glyph #<Open_type_font ("emmentaler-20" . 1.0)> "clefs.F_change") (-0.0 . 3.772218071122181) (-3.5145980351459807 . 1.4058392140583922)) 
+"rests.2" ((named-glyph #<Open_type_font ("emmentaler-20" . 1.0)> "rests.2") (-0.0 . 1.6694340666943408) (-2.196623771966238 . 2.74560398505604)) 
+"accidentals.sharp" ((named-glyph #<Open_type_font ("emmentaler-20" . 1.0)> "accidentals.sharp") (-0.0 . 1.9330289193302892) (-2.6359485263594853 . 2.6359485263594853)) 
+"space" ((named-glyph #<Open_type_font ("emmentaler-20" . 1.0)> "space") (-0.0 . 1.3531202435312024) (-0.0 . 2.0500650339006503)) 
+"f" ((named-glyph #<Open_type_font ("emmentaler-20" . 1.0)> "f") (-0.0 . 2.2553175591531756) (-1.0252082468520824 . 3.526196208661962)) 
+"zero" ((named-glyph #<Open_type_font ("emmentaler-20" . 1.0)> "zero") (-0.0 . 2.5772547391725475) (-0.0 . 3.5145980351459807)) 
+"flags.u3" ((named-glyph #<Open_type_font ("emmentaler-20" . 1.0)> "flags.u3") (-0.0 . 1.4553950463539505) (-5.3601134634011345 . 0.11422443614224437)) 
+"scripts.ufermata" ((named-glyph #<Open_type_font ("emmentaler-20" . 1.0)> "scripts.ufermata") (-2.3284211982842122 . 2.3284211982842122) (-0.13179742631797425 . 2.548083575480836)) 
+".notdef" (() (+inf.0 . -inf.0) (+inf.0 . -inf.0)) 
+"nonexistent" (() (+inf.0 . -inf.0) (+inf.0 . -inf.0)) 
+"" (() (+inf.0 . -inf.0) (+inf.0 . -inf.0)) 
+(() (+inf.0 . -inf.0) (+inf.0 . -inf.0)) ((named-glyph #<Open_type_font ("emmentaler-20" . 1.0)> "rests.M1") (-0.0 . 1.054379410543794) (-0.0 . 1.7572990175729903)) ((named-glyph #<Open_type_font ("emmentaler-20" . 1.0)> "rests.M1") (-0.0 . 1.054379410543794) (-0.0 . 1.7572990175729903)) 
+((named-glyph #<Open_type_font ("emmentaler-brace" . 1.0)> "brace0") (-0.8185498823854989 . 0.0) (-1.8451639684516397 . 1.8451639684516397)) ((named-glyph #<Open_type_font ("emmentaler-brace" . 1.0)> "brace250") (-1.7878760204787603 . 0.0) (-17.329428531894287 . 17.329428531894287)) 
+6175 "(staffsize . 20)\n(stafflinethickness . 0.50005)\n(staff_space . 5)\n(linethickness . 0.50005)\n(black_notehead_width . 6.52106)\n(ledgerlinethickness . 1.00009)\n(design_size . 20.0)\n(blot_diameter . 0.4)\n" "(design_size . 20)" 
+(80207 80207 54 36 6 96 1428 2316 32 438 4368) 
+(0 1 0 0 8 79 246 246 0 90 5 20 253 252 254 74 5 20 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 152) 
+misc-error wrong-type-arg wrong-type-arg wrong-type-arg 
+wrong-type-arg wrong-type-arg wrong-type-arg wrong-type-arg 
+("C059-Roman.otf" "NimbusSans-Regular.otf" "NimbusMonoPS-Regular.otf" "texgyreschola-regular.otf" "texgyreheros-regular.otf" "texgyrecursor-regular.otf" "emmentaler-20.otf" "emmentaler-brace.otf" "C059-Roman.otf" "NimbusSans-Regular.otf" "NimbusMonoPS-Regular.otf" "C059-Roman.otf" "texgyreschola-regular.otf") 
+(CFF CFF CFF CFF CFF CFF CFF CFF CFF CFF CFF CFF CFF) (#t #t #t #t #t #t #t #t #t #t #t #t #t) (204 204 188 5632 5620 5616 4224 2460 204 204 188 204 5632) 
+("C059-Roman" "NimbusSans-Regular" "NimbusMonoPS-Regular" "TeXGyreSchola-Regular" "TeXGyreHeros-Regular" "TeXGyreCursor-Regular" "Emmentaler-20" "Emmentaler-Brace" "C059-Roman" "NimbusSans-Regular" "NimbusMonoPS-Regular" "C059-Roman" "TeXGyreSchola-Regular") 
+CFF #t 204 "C059-Roman" 
+wrong-type-arg wrong-type-arg wrong-type-arg wrong-type-arg wrong-type-arg 
+1.7572990175729903 wrong-type-arg wrong-type-arg 
+(#<Modified_font_metric ("emmentaler-20" . 0.5690551181102361)> "Emmentaler-20" "emmentaler-20" 0.5690551181102361 7.029196070291961 #t #f) #t #t 
+-6 (#<Modified_font_metric ("emmentaler-11" . 0.5071792496526168)> "Emmentaler-11" "emmentaler-11" 0.5071792496526168 3.94337899543379 #t #f) 
+-4 (#<Modified_font_metric ("emmentaler-13" . 0.5690194617916665)> "Emmentaler-13" "emmentaler-13" 0.5690194617916665 4.428393524283935 #t #f) 
+-3 (#<Modified_font_metric ("emmentaler-14" . 0.5691410649005088)> "Emmentaler-14" "emmentaler-14" 0.5691410649005088 4.969641621696416 #t #f) 
+-2 (#<Modified_font_metric ("emmentaler-16" . 0.5691989244587756)> "Emmentaler-16" "emmentaler-16" 0.5691989244587756 5.577667081776671 #t #f) 
+-1 (#<Modified_font_metric ("emmentaler-18" . 0.5689904324080907)> "Emmentaler-18" "emmentaler-18" 0.5689904324080907 6.263013698630138 #t #f) 
+1 (#<Modified_font_metric ("emmentaler-23" . 0.5690358783741184)> "Emmentaler-23" "emmentaler-23" 0.5690358783741184 7.890272588902726 #t #f) 
+2 (#<Modified_font_metric ("emmentaler-26" . 0.5690194617916665)> "Emmentaler-26" "emmentaler-26" 0.5690194617916665 8.85678704856787 #t #f) 
+3 (#<Modified_font_metric ("emmentaler-26" . 0.638702750610571)> "Emmentaler-26" "emmentaler-26" 0.638702750610571 8.85678704856787 #t #f) 
+4 (#<Modified_font_metric ("emmentaler-26" . 0.7169195977111721)> "Emmentaler-26" "emmentaler-26" 0.7169195977111721 8.85678704856787 #t #f) 
+5 (#<Modified_font_metric ("emmentaler-26" . 0.804715040120014)> "Emmentaler-26" "emmentaler-26" 0.804715040120014 8.85678704856787 #t #f) 
+6 (#<Modified_font_metric ("emmentaler-26" . 0.9032620922384702)> "Emmentaler-26" "emmentaler-26" 0.9032620922384702 8.85678704856787 #t #f) 
+10 (#<Modified_font_metric ("emmentaler-26" . 1.4338391954223444)> "Emmentaler-26" "emmentaler-26" 1.4338391954223444 8.85678704856787 #t #f) 
+0.5 (#<Modified_font_metric ("emmentaler-20" . 0.6028928962940651)> "Emmentaler-20" "emmentaler-20" 0.6028928962940651 7.029196070291961 #t #f) 
+(#<Modified_font_metric ("emmentaler-brace" . 0.5690551181102361)> "Emmentaler-Brace" "emmentaler-brace" 0.5690551181102361 7.029196070291961 #t #f) (#<Modified_font_metric ("emmentaler-brace" . 0.638702750610571)> "Emmentaler-Brace" "emmentaler-brace" 0.638702750610571 7.029196070291961 #t #f) 
+(#<Modified_font_metric ("emmentaler-20" . 0.5690551181102361)> "Emmentaler-20" "emmentaler-20" 0.5690551181102361 7.029196070291961 #t #f) (#<Modified_font_metric ("emmentaler-20" . 0.5690551181102361)> "Emmentaler-20" "emmentaler-20" 0.5690551181102361 7.029196070291961 #t #f) 
+"noteheads.s2" ((named-glyph #<Modified_font_metric ("emmentaler-20" . 0.5690551181102361)> "noteheads.s2") (-0.0 . 1.3041999999999998) (-0.5449999999999999 . 0.5449999999999999)) 
+"clefs.G" ((named-glyph #<Modified_font_metric ("emmentaler-20" . 0.5690551181102361)> "clefs.G") (-0.0 . 2.5649999999999995) (-2.5499999999999994 . 4.799999999999999)) 
+"space" ((named-glyph #<Modified_font_metric ("emmentaler-20" . 0.5690551181102361)> "space") (-0.0 . 0.7699999999999999) (-0.0 . 1.1665999999999999)) 
+"nonexistent" (() (+inf.0 . -inf.0) (+inf.0 . -inf.0)) 
+"noteheads.s2" ((named-glyph #<Modified_font_metric ("emmentaler-26" . 0.638702750610571)> "noteheads.s2") (-0.0 . 1.8467833297846752) (-0.7621039752788346 . 0.7621039752788346)) 286 
+"clefs.G" ((named-glyph #<Modified_font_metric ("emmentaler-26" . 0.638702750610571)> "clefs.G") (-0.0 . 3.6275700266586055) (-3.6062445840513924 . 6.788225099390855)) 168 
+"f" ((named-glyph #<Modified_font_metric ("emmentaler-26" . 0.638702750610571)> "f") (-0.0 . 1.814907405045472) (-0.8249579113843054 . 2.8378552151620107)) 19 
+663 44 ((bbox -0.0 -3.395 8.227 3.395) (attachment 8.227 . 1.239) (attachment-down 0.0 . -1.239)) 204 
+((named-glyph #<Modified_font_metric ("emmentaler-brace" . 0.5690551181102361)> "brace100") (-0.6365999999999999 . 0.0) (-3.7793999999999994 . 3.7793999999999994)) 
+16 (0.5071792496526168 0.5689904324080907 0.5690194617916665 0.5690194617916665 0.5690358783741184 0.5690551181102361 0.5690551181102361 0.5691410649005088 0.5691989244587756 0.6028928962940651 0.638702750610571 0.638702750610571 0.7169195977111721 0.804715040120014 0.9032620922384702 1.4338391954223444) 

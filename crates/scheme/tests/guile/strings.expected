@@ -1,0 +1,142 @@
+"" "aλ" "xxx" "" "λλ" (#\nul #\nul) 
+0 3 7 #t #f 
+#\a #\c #\ï #\λ 
+out-of-range out-of-range out-of-range wrong-type-arg wrong-type-arg 
+"Jellλ" "naive l" 5 7 
+"Jelly" out-of-range out-of-range wrong-type-arg out-of-range 
+() (#\a #\b #\c) (#\e #\space #\λ) (#\c #\d) out-of-range out-of-range 
+"" "ab" "λï" wrong-type-arg 
+"" "cba" "aλ" wrong-type-arg 
+"abc" "cdef" "cd" "ïve " out-of-range 
+#f #t 
+"cdef" "cd" "" "" "ïve " "λ" 
+out-of-range out-of-range out-of-range out-of-range wrong-type-arg wrong-type-arg 
+"cdef" "cd" "bc" "bc" 
+"" "a" "abcnaïve λ" wrong-type-arg "ab" 
+"ab" "" "abcdef" "naï" out-of-range out-of-range 
+"cdef" "abcdef" "" "ve λ" out-of-range 
+"ef" "" "e λ" out-of-range 
+"abcd" "" "naïv" out-of-range 
+"  abc" "bc" "" "--abc" "---bc" "cd" "λλnaïve λ" "e λ" 
+"abc  " "ab" "abc--" "bc---" "bc" "naïve λλλ" "naï" 
+out-of-range wrong-type-arg out-of-range 
+"cdefab" "cdefab" "efabc" "abcdefabcdefa" "" " λna" misc-error 
+"abXYef" "abXYef" "aXYZ" "aXYZbc" "abcYZ" "naive λ" out-of-range 
+"ABCDE" "" misc-error out-of-range 
+"abc" "base:ab!end" "base" 
+"cba" "!endbabase:" misc-error 
+"012345" 
+#<unspecified> "-abc-" 
+"cdbc-" "nλλve λ" out-of-range out-of-range out-of-range 
+"ababcf" 
+"abcbcf" 
+#<unspecified> "axxdef" 
+"axxdzz" "λλïve λ" 
+"ïïïïïï" out-of-range wrong-type-arg 
+"" "cba" "adcbef" "abcfed" "λ evïan" out-of-range 
+#<unspecified> "adcbef" 
+"febcda" "naλ evï" 
+"" "a" "a b c" "abc" "a, b, c" "naïve λλnaïve λ" 
+"a:b" "a:b" ":a:b" "a:b:" 
+"" "" "" ":a" "a:" ":" 
+misc-error wrong-type-arg wrong-type-arg wrong-type-arg wrong-type-arg wrong-type-arg 
+("a" "b" "" "c") ("") ("abc") ("" "a" "") ("" "" "") ("naïve" "λ") ("a" "b" "c") 
+("a" "b" "c" "d") ("a" "b" "" "c") ("a" "b" "" "c") ("abc") ("" "" "") 
+wrong-type-arg wrong-type-arg wrong-type-arg 
+("a" "b" "c") ("hello," "world!") () () ("naïve" "λ") 
+("a" "b" "c") ("12" "345") ("b" "c") ("b" "c") 
+wrong-type-arg wrong-type-arg out-of-range 
+"" "abcd" "naïve λ!" wrong-type-arg wrong-type-arg wrong-type-arg 
+"ab" "ba" 
+"" "cba" "cbafinal" "cbafin" "anaï" 
+out-of-range wrong-type-arg 
+2 4 #f #f #f 6 3 2 
+2 2 3 #f 4 
+4 2 #f 2 5 3 
+5 3 #f 1 
+2 #f 3 #f #f 5 
+2 4 #f 2 #f 
+wrong-type-arg out-of-range out-of-range out-of-range wrong-type-arg wrong-type-arg wrong-type-arg 
+4 0 3 2 #f 0 #f 
+6 3 4 #f 2 1 
+2 #f 6 #f 1 
+wrong-type-arg out-of-range 
+#t #t #t #f #t #f #t #t #t 
+#t #t #f #t #f #t #t #t 
+#t #t #f #t #t #f #t 
+2 3 0 0 1 3 
+2 3 0 2 0 3 
+2 2 0 
+3 3 6 0 1 2 wrong-type-arg 
+"abc  " "  abc" "abc" "abc" "" "" "abc" 
+"abcxx" "xxabc" "abc" "abcx" "xabc" "bc" "" 
+"abc456" "123abc" "abc" "c" "a" "naïve λ" 
+wrong-type-arg wrong-type-arg out-of-range 
+"bnn" "b" "b" "nn" "naïve " "" 
+"aaa" "ab" "ana" "naïveλ" "" 
+wrong-type-arg wrong-type-arg out-of-range 
+"ABC" "EL" "NAÏVE Λ" "λλ" "" 
+misc-error wrong-type-arg wrong-type-arg 
+#<unspecified> "aBCDef" 
+"λBCDef" "NAÏVE Λ" 
+#<unspecified> (#\c #\b #\a) 
+(#\λ #\space #\d #\c #\c #\b #\a) 
+#<unspecified> (2 1 0) 
+(5 4 2 1 0) 
+(#\c #\b #\a) (#\d #\c) 7 init 
+(#\a #\b #\c) (#\c #\d) (#\e #\space #\λ) init 
+#t #f #f #t #t #f 
+42 42 #t 
+#t #f #t #t #f #t #t 
+wrong-type-arg wrong-type-arg out-of-range 
+"ABC" "zbc" 
+2 "zyc" 
+#t #f #t #f #t #t 
+#t #f #t #t #f #t #t #t 
+#t #f #t #t #f #t #f 
+#t #f #f #t #t 
+#t #f #t #t #t #t #f 
+#t #f #t #f 
+wrong-type-arg wrong-type-arg wrong-type-arg 
+#t #f #t #f #t #t 
+#t #f #t 
+#t #f #t #f #f #t #f 
+#t #f #f #t #t #f #t #f 
+#t #f #f #t #t #t #t #t #f 
+wrong-number-of-args out-of-range wrong-type-arg 
+(lt 2) (eq 3) (gt 2) (lt 2) (gt 2) (eq 0) 
+(lt 4) (eq 5) (eq 4) (gt 3) 
+(lt 2) (eq 3) (gt 2) 
+1781154307454365970 1705579787460505544 1500627027394928394 465811392574893912 1467139818728323996 1331305138356704943 1648387055283189611 
+70 0 193 193 1434504365174115751 524574941548192496 1404901130201855780 
+1781154307454365970 970 1326844300199243671 1326844300199243671 1802370314786613569 1802370314786613569 out-of-range out-of-range wrong-type-arg 
+"HELLO" "hELlo" "helLO" "NAÏVE Λ" "STRAßE Ǆ ᾈ Ÿ" "" 
+"hello" "HelLO" "naïve λ" "ασ i ǆ" 
+"Hello World Foo-Bar 1Abc X1Y" "helLo WorlD foo-bar 1abc x1y" "ǅemal Naïve Λx" "" 
+"Hello World Foo-Bar 1Abc X1Y" "Naïve Λ" "O'Reilly'S" wrong-type-arg 
+"hELLo world" "hELLo world" 
+#t "HELLO WORLD" 
+"hello WORLD" "hello WORLD" 
+"Hello World" "Hello World" 
+"Hello World" "Hello World" 
+"Naïve Λ" "Naïve Λ" "Naïve Λ" "Naïve Λ" 
+out-of-range wrong-type-arg out-of-range 
+1 1 4 1 
+"abc" "abc" "" "x y z" 
+97 955 #\a #\λ out-of-range out-of-range out-of-range 
+#t #f #t #t #f #t #t #t #t #t 
+#t #f #t #t #t 
+#t #t #f #f #f #t #f #t #f #t #f 
+wrong-type-arg wrong-type-arg wrong-type-arg wrong-type-arg 
+(#\A #\Z #\1 #\ß #\Ǆ #\Ǆ #\ᾈ #\Ÿ #\I #\S #\Μ #\Λ) (#\a #\z #\i #\ǆ #\σ #\ß #\k #\λ) (#\A #\Z #\ß #\ǅ #\ǅ #\ǈ #\ǋ #\ǲ #\ᾈ #\ა #\Λ) 
+(#t #t #f #f #t #t #t #f) (#t #f #f #t #f) (#t #t #t #t #t #t #f #t #f #t) 
+(#t #f #f #t #f #f #t) (#f #t #f #f #t #f #t #f) (#t #t #f #f #t #f) 
+8471948966 8477050327 8471810610 
+126817 660 24 1377 1567 
+ab #{}# #t #t wrong-type-arg 
+foo-bar (ly:music ly:pitch) #t wrong-type-arg 
+#<charset {#\e #\h #\l #\o}> #t 
+#\20013 #\153777 #\160000 #\delete #\240 #\255 #\nul #\😀 #\x #\space #\◌́ #\é #\ः 
+92
+((233 64257) (101 769 64257) (233 102 105) (101 769 102 105))
+("LATIN SMALL LETTER A" "MUSIC FLAT SIGN" #f #\α #f #f)

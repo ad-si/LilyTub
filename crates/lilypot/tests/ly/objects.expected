@@ -1,0 +1,15 @@
+#t #f 42 () dflt () none 
+42 43 "paper" #f 
+#t 42.0 
+(foo name) 
+() () 
+#t #f ((consists "Foo_engraver") (assign bar 1) (remove "Bar_engraver")) #<Context_mod ((consists Foo_engraver) (assign bar 1) (remove Bar_engraver))> () 
+#t #f #t 5 3 4 #t 
+(7 dflt "s") (1 dflt "s") (1 a "s") (1 a "x") 
+wrong-number-of-args wrong-number-of-args 
+#t #f #t #f () () 
+1 #t 
+#t #f 1 #f #t () 
+2 #t 
+2 0 #< Output_def> #t #t 42 
+#t #t #f 

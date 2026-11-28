@@ -1,0 +1,4186 @@
+Semantic actions of the LilyPond grammar, extracted from lily/parser.yy
+of GNU LilyPond by scripts/extract-grammar.py, as reference for porting.
+
+### 1 start_symbol: lilypond
+/* default action: $$ = $1 */
+
+### 2 $@1: %empty
+### (mid-rule action of `start_symbol' after 1 symbol(s): EMBEDDED_LILY)
+{
+		parser->lexer_->push_note_state ();
+	}
+
+### 3 start_symbol: EMBEDDED_LILY $@1 embedded_lilypond
+{
+		parser->lexer_->pop_state ();
+                *retval = $3;
+ 	}
+
+### 4 lilypond: %empty
+{ $$ = SCM_UNSPECIFIED; }
+
+### 5 lilypond: lilypond toplevel_expression
+{
+	}
+
+### 6 lilypond: lilypond assignment
+{
+	}
+
+### 7 lilypond: lilypond error
+{
+		parser->error_level_ = 1;
+	}
+
+### 8 lilypond: lilypond INVALID
+{
+		parser->error_level_ = 1;
+	}
+
+### 9 toplevel_expression: header_block
+{
+		parser->lexer_->set_identifier (ly_symbol2scm ("$defaultheader"), $1);
+	}
+
+### 10 toplevel_expression: book_block
+{
+		SCM proc = parser->lexer_->lookup_identifier ("toplevel-book-handler");
+		ly_call (proc, $1);
+	}
+
+### 11 toplevel_expression: bookpart_block
+{
+		SCM proc = parser->lexer_->lookup_identifier ("toplevel-bookpart-handler");
+		ly_call (proc, $1);
+	}
+
+### 12 toplevel_expression: BOOK_IDENTIFIER
+{
+		SCM sym = unsmob<Book>($1)->paper_
+			? ly_symbol2scm ("toplevel-book-handler")
+			: ly_symbol2scm ("toplevel-bookpart-handler");
+
+		SCM proc = parser->lexer_->lookup_identifier_symbol (sym);
+		ly_call (proc, $1);
+	}
+
+### 13 toplevel_expression: score_block
+{
+		SCM proc = parser->lexer_->lookup_identifier ("toplevel-score-handler");
+		ly_call (proc, $1);
+	}
+
+### 14 toplevel_expression: composite_music
+{
+		SCM proc = parser->lexer_->lookup_identifier ("toplevel-music-handler");
+		ly_call (proc, $1);
+	}
+
+### 15 toplevel_expression: full_markup
+{
+		SCM proc = parser->lexer_->lookup_identifier ("toplevel-text-handler");
+		ly_call (proc, ly_list ($1));
+	}
+
+### 16 toplevel_expression: full_markup_list
+{
+		SCM proc = parser->lexer_->lookup_identifier ("toplevel-text-handler");
+		ly_call (proc, $1);
+	}
+
+### 17 toplevel_expression: SCM_TOKEN
+{
+		// Evaluate and ignore #xxx, as opposed to \xxx
+		parser->lexer_->eval_scm_token ($1, @1);
+	}
+
+### 18 toplevel_expression: embedded_scm_active
+{
+		SCM out = SCM_UNDEFINED;
+		if (Text_interface::is_markup ($1))
+			out = ly_list ($1);
+		else if (Text_interface::is_markup_list ($1))
+			out = $1;
+		if (scm_is_pair (out))
+		{
+			SCM proc = parser->lexer_->lookup_identifier ("toplevel-text-handler");
+			ly_call (proc, out);
+		} else if (unsmob<Score> ($1))
+		{
+			SCM proc = parser->lexer_->lookup_identifier ("toplevel-score-handler");
+			ly_call (proc, $1);
+		} else if (Output_def * od = unsmob<Output_def> ($1)) {
+			SCM id = SCM_EOL;
+			SCM kind = od->c_variable ("output-def-kind");
+			if (scm_is_eq (kind, ly_symbol2scm ("paper")))
+				id = ly_symbol2scm ("$defaultpaper");
+			else if (scm_is_eq (kind, ly_symbol2scm ("midi")))
+				id = ly_symbol2scm ("$defaultmidi");
+			else if (scm_is_eq (kind, ly_symbol2scm ("layout")))
+				id = ly_symbol2scm ("$defaultlayout");
+
+			parser->lexer_->set_identifier (id, $1);
+		} else if (ly_is_module ($1))
+		{
+			SCM module = get_header (parser);
+			ly_module_copy (module, $1);
+			parser->lexer_->set_identifier
+				(ly_symbol2scm ("$defaultheader"), module);
+		} else if (!scm_is_eq ($1, SCM_UNSPECIFIED))
+			parser->parser_error (@1, _("bad expression type"));
+	}
+
+### 19 toplevel_expression: output_def
+{
+		SCM id = SCM_EOL;
+		Output_def * od = unsmob<Output_def> ($1);
+		SCM kind = od->c_variable ("output-def-kind");
+		if (scm_is_eq (kind, ly_symbol2scm ("paper")))
+			id = ly_symbol2scm ("$defaultpaper");
+		else if (scm_is_eq (kind, ly_symbol2scm ("midi")))
+			id = ly_symbol2scm ("$defaultmidi");
+		else if (scm_is_eq (kind, ly_symbol2scm ("layout")))
+			id = ly_symbol2scm ("$defaultlayout");
+
+		parser->lexer_->set_identifier (id, $1);
+	}
+
+### 20 lookup: LOOKUP_IDENTIFIER
+/* default action: $$ = $1 */
+
+### 21 lookup: LOOKUP_IDENTIFIER '.' symbol_list_rev
+{
+		$$ = loc_on_copy (parser, @$,
+				  nested_property ($1, scm_reverse_x ($3, SCM_EOL)));
+	}
+
+### 22 lookup: MODULE_IDENTIFIER
+/* default action: $$ = $1 */
+
+### 23 lookup: MODULE_IDENTIFIER '.' symbol_list_rev
+{
+		SCM val = $1;
+		SCM path = scm_reverse_x ($3, SCM_EOL);
+		// Look up modules until we find a non-module or reach the end
+		// of the path.
+		while (true)
+		{
+			SCM var = scm_module_variable (val, scm_car (path));
+			if (scm_is_false (var))
+			{
+				parser->parser_error (@$, _("not found"));
+				val = SCM_UNDEFINED;
+				break;
+			}
+			val = scm_variable_ref (var);
+			path = scm_cdr (path);
+			if (scm_is_null (path))
+			{
+				// Return the found value, whatever it is.
+				break;
+			}
+			else if (scm_is_false (Guile_user::module_p (val)))
+			{
+				// We have reached the end of the modules but
+				// not the end of the path.  Drop into the alist
+				// implementation.
+				val = nested_property (val, path);
+				break;
+			}
+		}
+		$$ = loc_on_copy (parser, @$, val);
+	}
+
+### 24 embedded_scm_bare: SCM_TOKEN
+{
+		$$ = parser->lexer_->eval_scm_token ($1, @1);
+	}
+
+### 25 embedded_scm_bare: SCM_IDENTIFIER
+/* default action: $$ = $1 */
+
+### 26 embedded_scm_active: SCM_IDENTIFIER
+/* default action: $$ = $1 */
+
+### 27 embedded_scm_active: scm_function_call
+/* default action: $$ = $1 */
+
+### 28 embedded_scm_active: lookup
+/* default action: $$ = $1 */
+
+### 29 embedded_scm_bare_arg: SCM_ARG
+/* default action: $$ = $1 */
+
+### 30 embedded_scm_bare_arg: SCM_TOKEN
+{
+		$$ = parser->lexer_->eval_scm_token ($1, @1);
+	}
+
+### 31 embedded_scm_bare_arg: FRACTION
+/* default action: $$ = $1 */
+
+### 32 embedded_scm_bare_arg: partial_markup
+/* default action: $$ = $1 */
+
+### 33 embedded_scm_bare_arg: full_markup_list
+/* default action: $$ = $1 */
+
+### 34 embedded_scm_bare_arg: context_modification
+/* default action: $$ = $1 */
+
+### 35 embedded_scm_bare_arg: header_modification
+/* default action: $$ = $1 */
+
+### 36 embedded_scm_bare_arg: score_block
+/* default action: $$ = $1 */
+
+### 37 embedded_scm_bare_arg: context_def_spec_block
+/* default action: $$ = $1 */
+
+### 38 embedded_scm_bare_arg: book_block
+/* default action: $$ = $1 */
+
+### 39 embedded_scm_bare_arg: bookpart_block
+/* default action: $$ = $1 */
+
+### 40 embedded_scm_bare_arg: output_def
+/* default action: $$ = $1 */
+
+### 41 embedded_scm_bare_arg: lookup
+/* default action: $$ = $1 */
+
+### 42 embedded_scm: embedded_scm_bare
+/* default action: $$ = $1 */
+
+### 43 embedded_scm: scm_function_call
+/* default action: $$ = $1 */
+
+### 44 embedded_scm: lookup
+/* default action: $$ = $1 */
+
+### 45 embedded_scm_arg: embedded_scm_bare_arg
+/* default action: $$ = $1 */
+
+### 46 embedded_scm_arg: scm_function_call
+/* default action: $$ = $1 */
+
+### 47 embedded_scm_arg: music_assign
+/* default action: $$ = $1 */
+
+### 48 scm_function_call: SCM_FUNCTION function_arglist
+{
+		$$ = MAKE_SYNTAX (music_function, @$,
+				  $1, $2);
+	}
+
+### 49 embedded_lilypond_number: '-' embedded_lilypond_number
+{
+		$$ = scm_difference ($2, SCM_UNDEFINED);
+	}
+
+### 50 embedded_lilypond_number: bare_number_common
+/* default action: $$ = $1 */
+
+### 51 embedded_lilypond_number: UNSIGNED NUMBER_IDENTIFIER
+{
+		$$ = scm_product ($1, $2);
+	}
+
+### 52 embedded_lilypond: %empty
+{
+		// FIXME: @$ does not contain a useful source location
+		// for empty rules, and the only token in the whole
+		// production, EMBEDDED_LILY, is synthetic and also
+		// contains no source location.
+		$$ = MAKE_SYNTAX (unspecified_music, @$);
+	}
+
+### 53 embedded_lilypond: identifier_init_nonumber
+/* default action: $$ = $1 */
+
+### 54 embedded_lilypond: embedded_lilypond_number
+/* default action: $$ = $1 */
+
+### 55 embedded_lilypond: post_event
+{
+		if (!unsmob<Music> ($1))
+			$$ = MY_MAKE_MUSIC ("PostEvents", @$)->unprotect ();
+	}
+
+### 56 embedded_lilypond: duration post_events
+{
+		if (scm_is_pair ($2)) {
+			Music *n = MY_MAKE_MUSIC ("NoteEvent", @$);
+
+			parser->default_duration_ = *unsmob<Duration> ($1);
+			set_property (n, "duration", $1);
+			set_property (n, "articulations",
+					 scm_reverse_x ($2, SCM_EOL));
+			$$ = n->unprotect ();
+		}
+	}
+
+### 57 embedded_lilypond: music_embedded music_embedded music_list
+{
+		SCM tail = SCM_EOL;
+		if (unsmob<Music> ($1))
+			tail = scm_cons ($1, tail);
+		if (unsmob<Music> ($2))
+			tail = scm_cons ($2, tail);
+		$$ = reverse_music_list (parser, @$,
+					 scm_append_x (ly_list ($3, tail)),
+					 true, true);
+		if (scm_is_pair ($$)) // unpackaged list
+			if (scm_is_null (scm_cdr ($$)))
+				$$ = scm_car ($$); // single expression
+			else
+				$$ = MAKE_SYNTAX (sequential_music, @$, $$);
+		else if (scm_is_null ($$))
+			$$ = MAKE_SYNTAX (unspecified_music, @$);
+		// else already packaged post-event
+	}
+
+### 58 embedded_lilypond: error
+{
+		parser->error_level_ = 1;
+                $$ = SCM_UNSPECIFIED;
+	}
+
+### 59 embedded_lilypond: INVALID embedded_lilypond
+{
+		parser->error_level_ = 1;
+                $$ = $2;
+	}
+
+### 60 lilypond_header_body: %empty
+{ $$ = SCM_UNSPECIFIED; }
+
+### 61 lilypond_header_body: lilypond_header_body assignment
+{
+
+	}
+
+### 62 lilypond_header_body: lilypond_header_body SCM_TOKEN
+{
+		// Evaluate and ignore #xxx, as opposed to \xxx
+		parser->lexer_->eval_scm_token ($2, @2);
+	}
+
+### 63 lilypond_header_body: lilypond_header_body embedded_scm_active
+{
+		if (ly_is_module ($2))
+			ly_module_copy (scm_current_module (), $2);
+		else if (!scm_is_eq ($2, SCM_UNSPECIFIED))
+			parser->parser_error (@2, _("bad expression type"));
+	}
+
+### 64 lilypond_header: HEADER '{' lilypond_header_body '}'
+{
+		$$ = parser->lexer_->remove_scope ();
+	}
+
+### 65 $@2: %empty
+### (mid-rule action of `header_block' after 0 symbol(s): (none))
+{
+		parser->lexer_->add_scope (get_header (parser));
+	}
+
+### 66 header_block: $@2 lilypond_header
+{
+		$$ = $2;
+	}
+
+### 67 $@3: %empty
+### (mid-rule action of `header_modification' after 0 symbol(s): (none))
+{
+		parser->lexer_->add_scope (ly_make_module ());
+	}
+
+### 68 header_modification: $@3 lilypond_header
+{
+		$$ = $2;
+	}
+
+### 69 assignment_id: STRING
+{
+		$$ = scm_string_to_symbol ($1);
+	}
+
+### 70 assignment_id: SYMBOL
+{
+		$$ = scm_string_to_symbol ($1);
+	}
+
+### 71 assignment: assignment_id '=' identifier_init
+{
+	        parser->lexer_->set_identifier ($1, $3);
+                $$ = SCM_UNSPECIFIED;
+	}
+
+### 72 assignment: assignment_id '.' property_path '=' identifier_init
+{
+		SCM path = scm_cons ($1, $3);
+		parser->lexer_->set_identifier (path, $5);
+                $$ = SCM_UNSPECIFIED;
+	}
+
+### 73 assignment: markup_mode_word '=' identifier_init
+{
+		if (scm_is_false (Lily::markup_function_p ($3)))
+		{
+			parser->parser_error (@3, _ ("Not a markup function"));
+		} else {
+			Lily::define_markup_command_internal
+ 				(scm_string_to_symbol ($1), $3, SCM_BOOL_F);
+		}
+		$$ = SCM_UNSPECIFIED;
+	}
+
+### 74 identifier_init: identifier_init_nonumber
+/* default action: $$ = $1 */
+
+### 75 identifier_init: number_expression
+/* default action: $$ = $1 */
+
+### 76 identifier_init: symbol_list_part_bare '.' property_path
+{
+		$$ = scm_reverse_x ($1, $3);
+	}
+
+### 77 identifier_init: symbol_list_part_bare ',' property_path
+{
+		$$ = scm_reverse_x ($1, $3);
+	}
+
+### 78 identifier_init: post_event_nofinger post_events
+{
+		$$ = post_event_cons ($1, scm_reverse_x ($2, SCM_EOL));
+		if (scm_is_pair ($$)
+		    && scm_is_null (scm_cdr ($$)))
+			$$ = scm_car ($$);
+		else
+		{
+			Music * m = MY_MAKE_MUSIC ("PostEvents", @$);
+			set_property (m, "elements", $$);
+			$$ = m->unprotect ();
+		}
+	}
+
+### 79 identifier_init_nonumber: header_modification
+/* default action: $$ = $1 */
+
+### 80 identifier_init_nonumber: score_block
+/* default action: $$ = $1 */
+
+### 81 identifier_init_nonumber: book_block
+/* default action: $$ = $1 */
+
+### 82 identifier_init_nonumber: bookpart_block
+/* default action: $$ = $1 */
+
+### 83 identifier_init_nonumber: output_def
+/* default action: $$ = $1 */
+
+### 84 identifier_init_nonumber: context_def_spec_block
+/* default action: $$ = $1 */
+
+### 85 identifier_init_nonumber: music_assign
+/* default action: $$ = $1 */
+
+### 86 identifier_init_nonumber: pitch_or_music
+/* default action: $$ = $1 */
+
+### 87 identifier_init_nonumber: FRACTION
+/* default action: $$ = $1 */
+
+### 88 identifier_init_nonumber: string
+/* default action: $$ = $1 */
+
+### 89 identifier_init_nonumber: embedded_scm
+/* default action: $$ = $1 */
+
+### 90 identifier_init_nonumber: partial_markup
+/* default action: $$ = $1 */
+
+### 91 identifier_init_nonumber: full_markup_list
+/* default action: $$ = $1 */
+
+### 92 identifier_init_nonumber: context_modification
+/* default action: $$ = $1 */
+
+### 93 identifier_init_nonumber: partial_function ETC
+{
+		$$ = MAKE_SYNTAX (partial_music_function, @$,
+				  scm_reverse_x ($1, SCM_EOL));
+	}
+
+### 94 partial_function_scriptable: MUSIC_FUNCTION function_arglist_partial
+{
+		$$ = scm_acons ($1, $2, SCM_EOL);
+	}
+
+### 95 partial_function_scriptable: EVENT_FUNCTION function_arglist_partial
+{
+		$$ = scm_acons ($1, $2, SCM_EOL);
+	}
+
+### 96 partial_function_scriptable: SCM_FUNCTION function_arglist_partial
+{
+		$$ = scm_acons ($1, $2, SCM_EOL);
+	}
+
+### 97 partial_function_scriptable: MUSIC_FUNCTION EXPECT_SCM function_arglist_optional partial_function
+{
+		$$ = scm_acons ($1, $3, $4);
+	}
+
+### 98 partial_function_scriptable: EVENT_FUNCTION EXPECT_SCM function_arglist_optional partial_function
+{
+		$$ = scm_acons ($1, $3, $4);
+	}
+
+### 99 partial_function_scriptable: SCM_FUNCTION EXPECT_SCM function_arglist_optional partial_function
+{
+		$$ = scm_acons ($1, $3, $4);
+	}
+
+### 100 partial_function_scriptable: MUSIC_FUNCTION EXPECT_OPTIONAL EXPECT_SCM function_arglist_nonbackup partial_function
+{
+		$$ = scm_acons ($1, $4, $5);
+	}
+
+### 101 partial_function_scriptable: EVENT_FUNCTION EXPECT_OPTIONAL EXPECT_SCM function_arglist_nonbackup partial_function
+{
+		$$ = scm_acons ($1, $4, $5);
+	}
+
+### 102 partial_function_scriptable: SCM_FUNCTION EXPECT_OPTIONAL EXPECT_SCM function_arglist_nonbackup partial_function
+{
+		$$ = scm_acons ($1, $4, $5);
+	}
+
+### 103 partial_function: partial_function_scriptable
+/* default action: $$ = $1 */
+
+### 104 partial_function: OVERRIDE grob_prop_path '='
+{
+		if (SCM_UNBNDP ($2))
+			$$ = ly_list (SCM_BOOL_F);
+		else
+			$$ = scm_cons
+				(ly_list (Syntax::property_override,
+			                  scm_cdr ($2), scm_car ($2)),
+				 SCM_EOL);
+	}
+
+### 105 partial_function: SET context_prop_spec '='
+{
+		if (SCM_UNBNDP ($2))
+			$$ = ly_list (SCM_BOOL_F);
+		else
+			$$ = scm_cons
+				(ly_list (Syntax::property_set,
+				          scm_cadr ($2), scm_car ($2)),
+				 SCM_EOL);
+	}
+
+### 106 partial_function: OVERRIDE grob_prop_path '=' partial_function
+{
+		if (SCM_UNBNDP ($2))
+			$$ = ly_list (SCM_BOOL_F);
+		else
+			$$ = scm_cons
+				(ly_list (Syntax::property_override,
+			       	          scm_cdr ($2), scm_car ($2)),
+				 $4);
+	}
+
+### 107 partial_function: SET context_prop_spec '=' partial_function
+{
+		if (SCM_UNBNDP ($2))
+			$$ = ly_list (SCM_BOOL_F);
+		else
+			$$ = scm_cons
+				(ly_list (Syntax::property_set,
+					  scm_cadr ($2), scm_car ($2)),
+				 $4);
+	}
+
+### 108 partial_function: REPEAT simple_string unsigned_integer
+{
+		$$ = scm_cons (ly_list (Syntax::repeat, $3, $2), SCM_EOL);
+	}
+
+### 109 partial_function: REPEAT simple_string unsigned_integer partial_function
+{
+		$$ = scm_cons (ly_list (Syntax::repeat, $3, $2), $4);
+	}
+
+### 110 partial_function: REPEAT simple_string
+{
+		$$ = scm_cons (ly_list (Syntax::repeat, $2), SCM_EOL);
+	}
+
+### 111 partial_function: REPEAT simple_string partial_function
+{
+		$$ = scm_cons (ly_list (Syntax::repeat, $2), $3);
+	}
+
+### 112 partial_function: script_dir markup_mode markup_partial_function
+{
+		if (SCM_UNBNDP ($1))
+			$1 = SCM_INUM0;
+		$3 = MAKE_SYNTAX (partial_markup, @3, $3);
+		parser->lexer_->pop_state ();
+// This relies on partial_function always being followed by ETC
+		$$ = ly_list (ly_list (MAKE_SYNTAX (partial_text_script, @$, $3),
+				       $3, $1));
+	}
+
+### 113 partial_function: script_dir partial_function_scriptable
+{
+		if (SCM_UNBNDP ($1))
+			$1 = SCM_INUM0;
+		$$ = scm_acons (Syntax::create_script_function, ly_list ($1), $2);
+	}
+
+### 114 partial_function: script_dir
+{
+		if (SCM_UNBNDP ($1))
+			$1 = SCM_INUM0;
+		$$ = scm_acons (Syntax::create_script_function, ly_list ($1), SCM_EOL);
+	}
+
+### 115 context_def_spec_block: CONTEXT '{' context_def_spec_body '}'
+{
+		$$ = $3;
+		Context_def *td = unsmob<Context_def> ($$);
+		if (!td) {
+			$$ = Context_def::make_scm ();
+			td = unsmob<Context_def> ($$);
+		}
+		td->origin ()->set_spot (@$);
+	}
+
+### 116 context_mod_arg: embedded_scm
+/* default action: $$ = $1 */
+
+### 117 $@4: %empty
+### (mid-rule action of `context_mod_arg' after 0 symbol(s): (none))
+{
+		parser->lexer_->push_note_state ();
+	}
+
+### 118 context_mod_arg: $@4 composite_music
+{
+		parser->lexer_->pop_state ();
+		$$ = $2;
+	}
+
+### 119 context_def_spec_body: %empty
+{
+		$$ = SCM_UNSPECIFIED;
+	}
+
+### 120 context_def_spec_body: context_def_spec_body context_mod
+{
+		if (!SCM_UNBNDP ($2)) {
+			Context_def *td = unsmob<Context_def> ($$);
+			if (!td) {
+				$$ = Context_def::make_scm ();
+				td = unsmob<Context_def> ($$);
+			}
+			unsmob<Context_def> ($$)->add_context_mod ($2);
+		}
+	}
+
+### 121 context_def_spec_body: context_def_spec_body context_modification
+{
+                Context_def *td = unsmob<Context_def> ($$);
+		if (!td) {
+			$$ = Context_def::make_scm ();
+			td = unsmob<Context_def> ($$);
+		}
+                SCM new_mods = unsmob<Context_mod> ($2)->get_mods ();
+                for (SCM m = new_mods; scm_is_pair (m); m = scm_cdr (m)) {
+                    td->add_context_mod (scm_car (m));
+                }
+	}
+
+### 122 context_def_spec_body: context_def_spec_body context_mod_arg
+{
+		Context_def *td = unsmob<Context_def> ($1);
+		if (scm_is_eq ($2, SCM_UNSPECIFIED))
+			;
+		else if (!td && unsmob<Context_def> ($2))
+			$$ = $2;
+		else {
+			if (!td) {
+				$$ = Context_def::make_scm ();
+				td = unsmob<Context_def> ($$);
+			}
+			if (unsmob<Music> ($2)) {
+				SCM proc = parser->lexer_->lookup_identifier ("context-mod-music-handler");
+				$2 = ly_call (proc, $2);
+			}
+			if (Context_mod *cm = unsmob<Context_mod> ($2)) {
+				for (SCM m = cm->get_mods (); scm_is_pair (m); m = scm_cdr (m)) {
+					td->add_context_mod (scm_car (m));
+				}
+			} else
+				parser->parser_error (@2, _ ("not a context mod"));
+		}
+	}
+
+### 123 book_block: BOOK '{' book_body '}'
+{
+		$$ = $3;
+		unsmob<Book> ($$)->origin ()->set_spot (@$);
+		pop_paper (parser);
+		parser->lexer_->set_identifier (ly_symbol2scm ("$current-book"), SCM_BOOL_F);
+	}
+
+### 124 book_body: %empty
+{
+		Book *book = new Book;
+		init_papers (parser);
+		book->paper_ = unsmob<Output_def> (parser->lexer_->lookup_identifier ("$defaultpaper"))->clone ();
+		book->paper_->unprotect ();
+		push_paper (parser, book->paper_);
+		book->header_ = get_header (parser);
+                $$ = book->unprotect ();
+		parser->lexer_->set_identifier (ly_symbol2scm ("$current-book"), $$);
+	}
+
+### 125 book_body: BOOK_IDENTIFIER
+{
+		parser->lexer_->set_identifier (ly_symbol2scm ("$current-book"), $1);
+	}
+
+### 126 book_body: book_body paper_block
+{
+		unsmob<Book> ($1)->paper_ = unsmob<Output_def> ($2);
+		set_paper (parser, unsmob<Output_def> ($2));
+	}
+
+### 127 book_body: book_body bookpart_block
+{
+		SCM proc = parser->lexer_->lookup_identifier ("book-bookpart-handler");
+		ly_call (proc, $1, $2);
+	}
+
+### 128 book_body: book_body score_block
+{
+		SCM proc = parser->lexer_->lookup_identifier ("book-score-handler");
+		ly_call (proc, $1, $2);
+	}
+
+### 129 book_body: book_body composite_music
+{
+		SCM proc = parser->lexer_->lookup_identifier ("book-music-handler");
+		ly_call (proc, $1, $2);
+	}
+
+### 130 book_body: book_body full_markup
+{
+		SCM proc = parser->lexer_->lookup_identifier ("book-text-handler");
+		ly_call (proc, $1, ly_list ($2));
+	}
+
+### 131 book_body: book_body full_markup_list
+{
+		SCM proc = parser->lexer_->lookup_identifier ("book-text-handler");
+		ly_call (proc, $1, $2);
+	}
+
+### 132 book_body: book_body SCM_TOKEN
+{
+		// Evaluate and ignore #xxx, as opposed to \xxx
+		parser->lexer_->eval_scm_token ($2, @2);
+	}
+
+### 133 book_body: book_body embedded_scm_active
+{
+		SCM out = SCM_UNDEFINED;
+		if (Text_interface::is_markup ($2))
+			out = ly_list ($2);
+		else if (Text_interface::is_markup_list ($2))
+			out = $2;
+		if (scm_is_pair (out))
+		{
+			SCM proc = parser->lexer_->lookup_identifier ("book-text-handler");
+			ly_call (proc, $1, out);
+		} else if (unsmob<Score> ($2))
+		{
+			SCM proc = parser->lexer_->lookup_identifier ("book-score-handler");
+			ly_call (proc, $1, $2);
+		} else if (Output_def *od = unsmob<Output_def> ($2)) {
+			if (scm_is_eq (od->lookup_variable (ly_symbol2scm ("output-def-kind")),
+				       ly_symbol2scm ("paper"))) {
+				unsmob<Book> ($1)->paper_ = od;
+				set_paper (parser, od);
+			} else {
+				parser->parser_error (@2, _ ("need \\paper for paper block"));
+			}
+		} else if (ly_is_module ($2))
+		{
+			ly_module_copy (unsmob<Book> ($1)->header_, $2);
+		} else if (!scm_is_eq ($2, SCM_UNSPECIFIED))
+			parser->parser_error (@2, _("bad expression type"));
+	}
+
+### 134 $@5: %empty
+### (mid-rule action of `book_body' after 1 symbol(s): book_body)
+{
+		parser->lexer_->add_scope (unsmob<Book> ($1)->header_);
+	}
+
+### 135 book_body: book_body $@5 lilypond_header
+/* default action: $$ = $1 */
+
+### 136 book_body: book_body error
+{
+                Book *book = unsmob<Book> ($1);
+		book->paper_ = 0;
+		book->scores_ = SCM_EOL;
+		book->bookparts_ = SCM_EOL;
+	}
+
+### 137 bookpart_block: BOOKPART '{' bookpart_body '}'
+{
+		$$ = $3;
+		unsmob<Book> ($$)->origin ()->set_spot (@$);
+		parser->lexer_->set_identifier (ly_symbol2scm ("$current-bookpart"), SCM_BOOL_F);
+	}
+
+### 138 bookpart_body: %empty
+{
+		Book *book = new Book;
+                $$ = book->unprotect ();
+		parser->lexer_->set_identifier (ly_symbol2scm ("$current-bookpart"), $$);
+	}
+
+### 139 bookpart_body: BOOK_IDENTIFIER
+{
+		parser->lexer_->set_identifier (ly_symbol2scm ("$current-bookpart"), $1);
+	}
+
+### 140 bookpart_body: bookpart_body paper_block
+{
+		unsmob<Book> ($$)->paper_ = unsmob<Output_def> ($2);
+	}
+
+### 141 bookpart_body: bookpart_body score_block
+{
+		SCM proc = parser->lexer_->lookup_identifier ("bookpart-score-handler");
+		ly_call (proc, $1, $2);
+	}
+
+### 142 bookpart_body: bookpart_body composite_music
+{
+		SCM proc = parser->lexer_->lookup_identifier ("bookpart-music-handler");
+		ly_call (proc, $1, $2);
+	}
+
+### 143 bookpart_body: bookpart_body full_markup
+{
+		SCM proc = parser->lexer_->lookup_identifier ("bookpart-text-handler");
+		ly_call (proc, $1, ly_list ($2));
+	}
+
+### 144 bookpart_body: bookpart_body full_markup_list
+{
+		SCM proc = parser->lexer_->lookup_identifier ("bookpart-text-handler");
+		ly_call (proc, $1, $2);
+	}
+
+### 145 bookpart_body: bookpart_body SCM_TOKEN
+{
+		// Evaluate and ignore #xxx, as opposed to \xxx
+		parser->lexer_->eval_scm_token ($2, @2);
+	}
+
+### 146 bookpart_body: bookpart_body embedded_scm_active
+{
+		SCM out = SCM_UNDEFINED;
+		if (Text_interface::is_markup ($2))
+			out = ly_list ($2);
+		else if (Text_interface::is_markup_list ($2))
+			out = $2;
+		if (scm_is_pair (out))
+		{
+			SCM proc = parser->lexer_->lookup_identifier ("bookpart-text-handler");
+			ly_call (proc, $1, out);
+		} else if (unsmob<Score> ($2))
+		{
+			SCM proc = parser->lexer_->lookup_identifier ("bookpart-score-handler");
+			ly_call (proc, $1, $2);
+		} else if (Output_def *od = unsmob<Output_def> ($2)) {
+			if (scm_is_eq (od->lookup_variable (ly_symbol2scm ("output-def-kind")),
+				       ly_symbol2scm ("paper"))) {
+				unsmob<Book> ($1)->paper_ = od;
+			} else {
+				parser->parser_error (@2, _ ("need \\paper for paper block"));
+			}
+		} else if (ly_is_module ($2)) {
+			Book *book = unsmob<Book> ($1);
+			if (!ly_is_module (book->header_))
+				book->header_ = ly_make_module ();
+			ly_module_copy (book->header_, $2);
+		} else if (!scm_is_eq ($2, SCM_UNSPECIFIED))
+			parser->parser_error (@2, _("bad expression type"));
+	}
+
+### 147 $@6: %empty
+### (mid-rule action of `bookpart_body' after 1 symbol(s): bookpart_body)
+{
+                Book *book = unsmob<Book> ($1);
+		if (!ly_is_module (book->header_))
+			book->header_ = ly_make_module ();
+		parser->lexer_->add_scope (book->header_);
+	}
+
+### 148 bookpart_body: bookpart_body $@6 lilypond_header
+/* default action: $$ = $1 */
+
+### 149 bookpart_body: bookpart_body error
+{
+                Book *book = unsmob<Book> ($1);
+		book->paper_ = 0;
+		book->scores_ = SCM_EOL;
+	}
+
+### 150 score_block: SCORE '{' score_body '}'
+{
+		unsmob<Score> ($3)->origin ()->set_spot (@$);
+		$$ = $3;
+	}
+
+### 151 score_body: score_items
+{
+		if (!unsmob<Score> ($1)) {
+			parser->parser_error (@1, _("Missing music in \\score"));
+			$$ = (new Score)->unprotect ();
+			if (scm_is_pair ($1) && ly_is_module (scm_car ($1)))
+			{
+				unsmob<Score> ($$)->set_header (scm_car ($1));
+				$1 = scm_cdr ($1);
+			}
+			for (SCM p = scm_reverse_x ($1, SCM_EOL);
+			     scm_is_pair (p); p = scm_cdr (p))
+			{
+				unsmob<Score> ($$)->
+					add_output_def (unsmob<Output_def> (scm_car (p)));
+			}
+		}
+	}
+
+### 152 score_body: score_body error
+{
+		unsmob<Score> ($$)->error_found_ = true;
+	}
+
+### 153 score_item: embedded_scm
+/* default action: $$ = $1 */
+
+### 154 score_item: music
+/* default action: $$ = $1 */
+
+### 155 score_item: output_def
+/* default action: $$ = $1 */
+
+### 156 score_items: %empty
+{
+		$$ = SCM_EOL;
+	}
+
+### 157 score_items: score_items score_item
+{
+		Output_def *od = unsmob<Output_def> ($2);
+		if (od) {
+			if (scm_is_eq (od->lookup_variable (ly_symbol2scm ("output-def-kind")),
+				       ly_symbol2scm ("paper")))
+			{
+				parser->parser_error (@2, _("\\paper cannot be used in \\score, use \\layout instead"));
+				od = 0;
+				$2 = SCM_UNSPECIFIED;
+			}
+		} else if (!unsmob<Score> ($$)) {
+			if (unsmob<Music> ($2)) {
+				$2 = Lily::scorify_music ($2);
+			}
+			if (unsmob<Score> ($2))
+			{
+				$$ = $2;
+				$2 = SCM_UNSPECIFIED;
+			}
+		}
+		Score *score = unsmob<Score> ($$);
+		if (score && scm_is_pair ($1)) {
+			if (ly_is_module (scm_car ($1)))
+			{
+				score->set_header (scm_car ($1));
+				$1 = scm_cdr ($1);
+			}
+			for (SCM p = scm_reverse_x ($1, SCM_EOL);
+			     scm_is_pair (p); p = scm_cdr (p))
+			{
+				score->add_output_def (unsmob<Output_def> (scm_car (p)));
+			}
+		}
+		if (od) {
+			if (score)
+				score->add_output_def (od);
+			else if (scm_is_pair ($$) && ly_is_module (scm_car ($$)))
+				scm_set_cdr_x ($$, scm_cons ($2, scm_cdr ($$)));
+			else
+				$$ = scm_cons ($2, $$);
+		} else if (ly_is_module ($2)) {
+			SCM module = SCM_UNSPECIFIED;
+			if (score) {
+				module = score->get_header ();
+				if (!ly_is_module (module))
+				{
+					module = ly_make_module ();
+					score->set_header (module);
+				}
+			} else if (scm_is_pair ($$) && ly_is_module (scm_car ($$)))
+				module = scm_car ($$);
+			else {
+				module = ly_make_module ();
+				$$ = scm_cons (module, $$);
+			}
+			ly_module_copy (module, $2);
+		} else if (!scm_is_eq ($2, SCM_UNSPECIFIED))
+			parser->parser_error (@2, _("Spurious expression in \\score"));
+	}
+
+### 158 $@7: %empty
+### (mid-rule action of `score_items' after 1 symbol(s): score_items)
+{
+		if (Score *score = unsmob<Score> ($1)) {
+			if (!ly_is_module (score->get_header ()))
+				score->set_header (ly_make_module ());
+			parser->lexer_->add_scope (score->get_header ());
+		} else {
+			if (!scm_is_pair ($1) || !ly_is_module (scm_car ($1)))
+				$1 = scm_cons (ly_make_module (), $1);
+			parser->lexer_->add_scope (scm_car ($1));
+		}
+	}
+
+### 159 score_items: score_items $@7 lilypond_header
+{
+		$$ = $1;
+	}
+
+### 160 paper_block: output_def
+{
+                Output_def *od = unsmob<Output_def> ($1);
+
+		if (!scm_is_eq (od->lookup_variable (ly_symbol2scm ("output-def-kind")),
+				ly_symbol2scm ("paper")))
+		{
+			parser->parser_error (@1, _ ("need \\paper for paper block"));
+			$$ = get_paper (parser)->unprotect ();
+		}
+	}
+
+### 161 output_def: output_def_body '}'
+{
+		if (scm_is_pair ($1))
+			$$ = scm_car ($1);
+
+		parser->lexer_->remove_scope ();
+		parser->lexer_->pop_state ();
+	}
+
+### 162 output_def_head: PAPER
+{
+                Output_def *p = get_paper (parser);
+		p->input_origin_ = @$;
+		parser->lexer_->add_scope (p->scope_);
+                $$ = p->unprotect ();
+	}
+
+### 163 output_def_head: MIDI
+{
+		Output_def *p = get_midi (parser);
+		$$ = p->unprotect ();
+		parser->lexer_->add_scope (p->scope_);
+	}
+
+### 164 output_def_head: LAYOUT
+{
+		Output_def *p = get_layout (parser);
+
+		parser->lexer_->add_scope (p->scope_);
+		$$ = p->unprotect ();
+	}
+
+### 165 output_def_head_with_mode_switch: output_def_head
+{
+		parser->lexer_->push_initial_state ();
+		$$ = $1;
+	}
+
+### 166 music_or_context_def: music_assign
+/* default action: $$ = $1 */
+
+### 167 music_or_context_def: context_def_spec_block
+/* default action: $$ = $1 */
+
+### 168 output_def_body: output_def_head_with_mode_switch '{'
+{
+		unsmob<Output_def> ($1)->input_origin_.set_spot (@$);
+		// This is a stupid trick to mark the beginning of the
+		// body for deciding whether to allow
+		// embedded_scm_active to have an output definition
+		$$ = ly_list ($1);
+	}
+
+### 169 output_def_body: output_def_body assignment
+{
+		if (scm_is_pair ($1))
+			$$ = scm_car ($1);
+	}
+
+### 170 output_def_body: output_def_body embedded_scm_active
+{
+		// We don't switch into note mode for Scheme functions
+		// here.  Does not seem warranted/required in output
+		// definitions.
+		if (scm_is_pair ($1))
+		{
+			Output_def *o = unsmob<Output_def> ($2);
+			if (o) {
+				o->input_origin_.set_spot (@$);
+				$1 = o->self_scm ();
+				parser->lexer_->remove_scope ();
+				parser->lexer_->add_scope (o->scope_);
+				$2 = SCM_UNSPECIFIED;
+			} else
+				$1 = scm_car ($1);
+		}
+		if (unsmob<Context_def> ($2))
+			assign_context_def (unsmob<Output_def> ($1), $2);
+		// Seems unlikely, but let's be complete:
+		else if (unsmob<Music> ($2))
+		{
+			SCM proc = parser->lexer_->lookup_identifier ("output-def-music-handler");
+			ly_call (proc, $1, $2);
+		} else if (!scm_is_eq ($2, SCM_UNSPECIFIED))
+			parser->parser_error (@2, _("bad expression type"));
+		$$ = $1;
+	}
+
+### 171 output_def_body: output_def_body SCM_TOKEN
+{
+		if (scm_is_pair ($1))
+			$$ = scm_car ($1);
+		// Evaluate and ignore #xxx, as opposed to \xxx
+		parser->lexer_->eval_scm_token ($2, @2);
+	}
+
+### 172 $@8: %empty
+### (mid-rule action of `output_def_body' after 1 symbol(s): output_def_body)
+{
+		if (scm_is_pair ($1))
+			$1 = scm_car ($1);
+		parser->lexer_->push_note_state ();
+	}
+
+### 173 output_def_body: output_def_body $@8 music_or_context_def
+{
+		parser->lexer_->pop_state ();
+		if (unsmob<Context_def> ($3))
+			assign_context_def (unsmob<Output_def> ($1), $3);
+		else {
+
+			SCM proc = parser->lexer_->lookup_identifier ("output-def-music-handler");
+			ly_call (proc, $1, $3);
+		}
+		$$ = $1;
+	}
+
+### 174 output_def_body: output_def_body error
+{
+
+	}
+
+### 175 tempo_event: TEMPO steno_duration '=' tempo_range
+{
+		$$ = MAKE_SYNTAX (tempo, @$, SCM_EOL, $2, $4);
+	}
+
+### 176 tempo_event: TEMPO text steno_duration '=' tempo_range
+{
+		$$ = MAKE_SYNTAX (tempo, @$, $2, $3, $5);
+	}
+
+### 177 tempo_event: TEMPO text
+{
+		$$ = MAKE_SYNTAX (tempo, @$, $2);
+	}
+
+### 178 music_list: %empty
+{
+		$$ = SCM_EOL;
+	}
+
+### 179 music_list: music_list music_embedded
+{
+		if (unsmob<Music> ($2))
+			$$ = scm_cons ($2, $1);
+	}
+
+### 180 music_list: music_list error
+{
+		Music *m = MY_MAKE_MUSIC("Music", @$);
+		// ugh. code dup
+		set_property (m, "error-found", SCM_BOOL_T);
+		$$ = scm_cons (m->self_scm (), $1);
+		m->unprotect (); /* UGH */
+	}
+
+### 181 braced_music_list: '{' music_list '}'
+{
+		$$ = reverse_music_list (parser, @$, $2, true, false);
+	}
+
+### 182 music: music_assign
+/* default action: $$ = $1 */
+
+### 183 music: lyric_element_music
+/* default action: $$ = $1 */
+
+### 184 music: pitch_as_music
+/* default action: $$ = $1 */
+
+### 185 pitch_as_music: pitch_or_music
+{
+	        $$ = make_music_from_simple (parser, @1, $1);
+                if (!unsmob<Music> ($$))
+		{
+                        parser->parser_error (@1, _ ("music expected"));
+			$$ = MAKE_SYNTAX (unspecified_music, @$);
+		}
+	}
+
+### 186 music_embedded: music
+/* default action: $$ = $1 */
+
+### 187 music_embedded: post_event
+/* default action: $$ = $1 */
+
+### 188 music_embedded: music_embedded_backup
+{
+		$$ = $1;
+	}
+
+### 189 music_embedded: music_embedded_backup BACKUP lyric_element_music
+{
+		$$ = $3;
+	}
+
+### 190 music_embedded: duration post_events
+{
+		Music *n = MY_MAKE_MUSIC ("NoteEvent", @$);
+
+		parser->default_duration_ = *unsmob<Duration> ($1);
+		set_property (n, "duration", $1);
+
+		if (scm_is_pair ($2))
+			set_property (n, "articulations",
+					 scm_reverse_x ($2, SCM_EOL));
+		$$ = n->unprotect ();
+	}
+
+### 191 music_embedded_backup: embedded_scm
+{
+		if (scm_is_eq ($1, SCM_UNSPECIFIED)
+		    || unsmob<Music> ($1))
+			$$ = $1;
+		else if (parser->lexer_->is_lyric_state ()
+			   && Text_interface::is_markup ($1))
+			MYBACKUP (LYRIC_ELEMENT, $1, @1);
+		else {
+			@$.warning (_ ("Ignoring non-music expression"));
+			$$ = SCM_UNSPECIFIED;
+		}
+	}
+
+### 192 music_assign: simple_music
+/* default action: $$ = $1 */
+
+### 193 music_assign: composite_music
+/* default action: $$ = $1 */
+
+### 194 repeated_music: REPEAT simple_string unsigned_integer music
+{
+		$$ = MAKE_SYNTAX (repeat, @$, $2, $3, $4);
+	}
+
+### 195 repeated_music: REPEAT simple_string unsigned_integer music alternative_music
+{
+		$$ = MAKE_SYNTAX (repeat_alt, @$, $2, $3, $4, $5);
+	}
+
+### 196 alternative_music: ALTERNATIVE basic_music
+{
+		$$ = MAKE_SYNTAX (alternative, @$, $2);
+	}
+
+### 197 sequential_music: SEQUENTIAL braced_music_list
+{
+		$$ = MAKE_SYNTAX (sequential_music, @$, $2);
+	}
+
+### 198 sequential_music: braced_music_list
+{
+		$$ = MAKE_SYNTAX (sequential_music, @$, $1);
+	}
+
+### 199 simultaneous_music: SIMULTANEOUS braced_music_list
+{
+		$$ = MAKE_SYNTAX (simultaneous_music, @$, $2);
+	}
+
+### 200 simultaneous_music: DOUBLE_ANGLE_OPEN music_list DOUBLE_ANGLE_CLOSE
+{
+		$$ = MAKE_SYNTAX (simultaneous_music, @$,
+				  reverse_music_list (parser, @$, $2,
+						      true, false));
+	}
+
+### 201 simple_music: event_chord
+/* default action: $$ = $1 */
+
+### 202 simple_music: music_property_def
+/* default action: $$ = $1 */
+
+### 203 simple_music: context_change
+/* default action: $$ = $1 */
+
+### 204 $@9: %empty
+### (mid-rule action of `context_modification' after 1 symbol(s): WITH)
+{
+		parser->lexer_->push_note_state ();
+	}
+
+### 205 context_modification: WITH $@9 '{' context_mod_list '}'
+{
+                parser->lexer_->pop_state ();
+                $$ = $4;
+        }
+
+### 206 context_modification: WITH context_modification_arg
+{
+		if (unsmob<Music> ($2)) {
+			SCM proc = parser->lexer_->lookup_identifier ("context-mod-music-handler");
+			$2 = ly_call (proc, $2);
+		}
+		if (unsmob<Context_mod> ($2))
+			$$ = $2;
+		else {
+			// let's permit \with #*unspecified* to go for
+			// an empty context mod
+			if (!scm_is_eq ($2, SCM_UNSPECIFIED))
+				parser->parser_error (@2, _ ("not a context mod"));
+			$$ = Context_mod ().smobbed_copy ();
+		}
+	}
+
+### 207 context_modification_arg: embedded_scm
+/* default action: $$ = $1 */
+
+### 208 context_modification_arg: MUSIC_IDENTIFIER
+/* default action: $$ = $1 */
+
+### 209 optional_context_mods: context_modification_mods_list
+{
+		if (scm_is_pair ($1))
+			$$ = scm_append_x (scm_reverse_x ($1, SCM_EOL));
+        }
+
+### 210 context_modification_mods_list: %empty
+{
+		$$ = SCM_EOL;
+	}
+
+### 211 context_modification_mods_list: context_modification_mods_list context_modification
+{
+		if (Context_mod *m = unsmob<Context_mod> ($2))
+			$$ = scm_cons (m->get_mods (), $1);
+	}
+
+### 212 context_mod_list: %empty
+{
+            $$ = Context_mod ().smobbed_copy ();
+        }
+
+### 213 context_mod_list: context_mod_list context_mod
+{
+		if (!SCM_UNBNDP ($2))
+			unsmob<Context_mod> ($1)->add_context_mod ($2);
+        }
+
+### 214 context_mod_list: context_mod_list context_mod_arg
+{
+		if (unsmob<Music> ($2)) {
+			SCM proc = parser->lexer_->lookup_identifier ("context-mod-music-handler");
+			$2 = ly_call (proc, $2);
+		}
+		if (unsmob<Context_mod> ($2))
+			unsmob<Context_mod> ($$)->add_context_mods
+				(unsmob<Context_mod> ($2)->get_mods ());
+		else if (!scm_is_eq ($2, SCM_UNSPECIFIED))
+			parser->parser_error (@2, _ ("not a context mod"));
+        }
+
+### 215 context_prefix: CONTEXT symbol optional_id optional_context_mods
+{
+		$$ = START_MAKE_SYNTAX (context_find_or_create, $2, $3, $4);
+	}
+
+### 216 context_prefix: NEWCONTEXT symbol optional_id optional_context_mods
+{
+		$$ = START_MAKE_SYNTAX (context_create, $2, $3, $4);
+	}
+
+### 217 new_lyrics: ADDLYRICS optional_context_mods lyric_mode_music
+{
+		$$ = scm_acons ($3, $2, SCM_EOL);
+	}
+
+### 218 new_lyrics: new_lyrics ADDLYRICS optional_context_mods lyric_mode_music
+{
+		$$ = scm_acons ($4, $3, $1);
+	}
+
+### 219 basic_music: music_function_call
+/* default action: $$ = $1 */
+
+### 220 basic_music: repeated_music
+/* default action: $$ = $1 */
+
+### 221 basic_music: alternative_music
+/* default action: $$ = $1 */
+
+### 222 basic_music: music_bare
+/* default action: $$ = $1 */
+
+### 223 basic_music: LYRICSTO simple_string lyric_mode_music
+{
+		$$ = MAKE_SYNTAX (lyric_combine, @$, $2, SCM_EOL, $3);
+	}
+
+### 224 basic_music: LYRICSTO symbol '=' simple_string lyric_mode_music
+{
+		$$ = MAKE_SYNTAX (lyric_combine, @$, $4, $2, $5);
+	}
+
+### 225 contextable_music: basic_music
+/* default action: $$ = $1 */
+
+### 226 contextable_music: pitch_as_music
+/* default action: $$ = $1 */
+
+### 227 contextable_music: event_chord
+/* default action: $$ = $1 */
+
+### 228 contexted_basic_music: context_prefix contextable_music new_lyrics
+{
+		Input i;
+		i.set_location (@1, @2);
+		$$ = FINISH_MAKE_SYNTAX ($1, i, $2);
+		$$ = MAKE_SYNTAX (add_lyrics, @$, $$, scm_reverse_x ($3, SCM_EOL));
+	}
+
+### 229 contexted_basic_music: context_prefix contextable_music
+{
+		$$ = FINISH_MAKE_SYNTAX ($1, @$, $2);
+	}
+
+### 230 contexted_basic_music: context_prefix contexted_basic_music
+{
+		$$ = FINISH_MAKE_SYNTAX ($1, @$, $2);
+	}
+
+### 231 composite_music: basic_music
+/* default action: $$ = $1 */
+
+### 232 composite_music: contexted_basic_music
+/* default action: $$ = $1 */
+
+### 233 composite_music: basic_music new_lyrics
+{
+		$$ = MAKE_SYNTAX (add_lyrics, @$, $1, scm_reverse_x ($2, SCM_EOL));
+	}
+
+### 234 music_bare: mode_changed_music
+/* default action: $$ = $1 */
+
+### 235 music_bare: MUSIC_IDENTIFIER
+/* default action: $$ = $1 */
+
+### 236 music_bare: grouped_music_list
+/* default action: $$ = $1 */
+
+### 237 grouped_music_list: simultaneous_music
+{ $$ = $1; }
+
+### 238 grouped_music_list: sequential_music
+{ $$ = $1; }
+
+### 239 symbol_list_arg: SYMBOL_LIST
+/* default action: $$ = $1 */
+
+### 240 symbol_list_arg: SYMBOL_LIST '.' symbol_list_rev
+{
+		$$ = ly_append ($1, scm_reverse_x ($3, SCM_EOL));
+	}
+
+### 241 symbol_list_arg: SYMBOL_LIST ',' symbol_list_rev
+{
+		$$ = ly_append ($1, scm_reverse_x ($3, SCM_EOL));
+	}
+
+### 242 symbol_list_rev: symbol_list_part
+/* default action: $$ = $1 */
+
+### 243 symbol_list_rev: symbol_list_rev '.' symbol_list_part
+{
+		$$ = scm_append_x (ly_list ($3, $1));
+	}
+
+### 244 symbol_list_rev: symbol_list_rev ',' symbol_list_part
+{
+		$$ = scm_append_x (ly_list ($3, $1));
+	}
+
+### 245 symbol_list_part: symbol_list_part_bare
+/* default action: $$ = $1 */
+
+### 246 symbol_list_part: embedded_scm_bare
+{
+		$$ = make_reverse_key_list ($1);
+		if (SCM_UNBNDP ($$)) {
+			parser->parser_error (@1, _("not a key"));
+			$$ = SCM_EOL;
+		}
+	}
+
+### 247 symbol_list_element: STRING
+{
+		$$ = scm_string_to_symbol ($1);
+	}
+
+### 248 symbol_list_element: UNSIGNED
+/* default action: $$ = $1 */
+
+### 249 symbol_list_part_bare: SYMBOL
+{
+		$$ = try_word_variants (Lily::key_list_p, $1);
+		if (SCM_UNBNDP ($$)) {
+			parser->parser_error (@1, _("not a key"));
+			$$ = SCM_EOL;
+		} else
+			$$ = scm_reverse ($$);
+	}
+
+### 250 symbol_list_part_bare: symbol_list_element
+{
+		$$ = ly_list ($1);
+	}
+
+### 251 function_arglist_nonbackup: function_arglist_common
+/* default action: $$ = $1 */
+
+### 252 function_arglist_nonbackup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_nonbackup post_event_nofinger
+{
+		$$ = check_scheme_arg (parser, @4, $4, $3, $2);
+	}
+
+### 253 function_arglist_nonbackup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_nonbackup '-' UNSIGNED
+{
+		SCM n = scm_difference ($5, SCM_UNDEFINED);
+		if (scm_is_true (ly_call ($2, n)))
+			$$ = scm_cons (n, $3);
+		else {
+			Music *t = MY_MAKE_MUSIC ("FingeringEvent", @5);
+			set_property (t, "digit", $5);
+			$$ = check_scheme_arg (parser, @4, t->unprotect (),
+					       $3, $2, n);
+		}
+	}
+
+### 254 function_arglist_nonbackup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_nonbackup '-' REAL
+{
+		$$ = check_scheme_arg (parser, @4,
+				       scm_difference ($5, SCM_UNDEFINED),
+				       $3, $2);
+	}
+
+### 255 function_arglist_nonbackup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_nonbackup '-' NUMBER_IDENTIFIER
+{
+		$$ = check_scheme_arg (parser, @4,
+				       scm_difference ($5, SCM_UNDEFINED),
+				       $3, $2);
+	}
+
+### 256 function_arglist_nonbackup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_nonbackup embedded_scm_arg
+{
+		if (scm_is_true (ly_call ($2, $4)))
+			$$ = scm_cons ($4, $3);
+		else
+			$$ = check_scheme_arg (parser, @4, $4, $3, $2);
+	}
+
+### 257 function_arglist_nonbackup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_nonbackup bare_number_common
+{
+		$$ = check_scheme_arg (parser, @4, $4, $3, $2);
+	}
+
+### 258 function_arglist_nonbackup: function_arglist_nonbackup_reparse REPARSE pitch_or_music
+{
+		if (scm_is_true (ly_call ($2, $3)))
+			$$ = scm_cons ($3, $1);
+		else
+			$$ = check_scheme_arg (parser, @3,
+					       make_music_from_simple
+					       (parser, @3, $3),
+					       $1, $2, $3);
+	}
+
+### 259 function_arglist_nonbackup: function_arglist_nonbackup_reparse REPARSE duration
+{
+		$$ = check_scheme_arg (parser, @3, $3, $1, $2);
+	}
+
+### 260 function_arglist_nonbackup: function_arglist_nonbackup_reparse REPARSE reparsed_rhythm
+{
+		$$ = check_scheme_arg (parser, @3, $3, $1, $2);
+	}
+
+### 261 function_arglist_nonbackup: function_arglist_nonbackup_reparse REPARSE bare_number_common
+{
+		$$ = check_scheme_arg (parser, @3, $3, $1, $2);
+	}
+
+### 262 function_arglist_nonbackup: function_arglist_nonbackup_reparse REPARSE SCM_ARG
+{
+		$$ = check_scheme_arg (parser, @3, $3, $1, $2);
+	}
+
+### 263 function_arglist_nonbackup: function_arglist_nonbackup_reparse REPARSE lyric_element_music
+{
+		$$ = check_scheme_arg (parser, @3, $3, $1, $2);
+	}
+
+### 264 function_arglist_nonbackup: function_arglist_nonbackup_reparse REPARSE symbol_list_arg
+{
+		$$ = check_scheme_arg (parser, @3, $3, $1, $2);
+	}
+
+### 265 reparsed_rhythm: DURATION_ARG dots multipliers post_events
+{
+		SCM d = make_duration ($1, from_scm<int> ($2), $3);
+		parser->default_duration_ = *unsmob<Duration> (d);
+		$$ = make_music_from_simple (parser, @$, d);
+		Music *m = unsmob<Music> ($$);
+		assert (m);
+		if (scm_is_pair ($4))
+			set_property (m, "articulations",
+					 scm_reverse_x ($4, SCM_EOL));
+	}
+
+### 266 function_arglist_nonbackup_reparse: EXPECT_OPTIONAL EXPECT_SCM function_arglist_nonbackup SCM_IDENTIFIER
+{
+		$$ = $3;
+		SCM res = try_string_variants ($2, $4);
+		if (!SCM_UNBNDP (res))
+			if (scm_is_pair (res))
+				MYREPARSE (@4, $2, SYMBOL_LIST, res);
+			else
+				MYREPARSE (@4, $2, SCM_ARG, res);
+		else if (scm_is_true
+			 (ly_call
+			  ($2, make_music_from_simple
+			   (parser, @4, $4))))
+			MYREPARSE (@4, $2, STRING, $4);
+		else
+			MYREPARSE (@4, $2, SCM_ARG, $4);
+	}
+
+### 267 function_arglist_nonbackup_reparse: EXPECT_OPTIONAL EXPECT_SCM function_arglist_nonbackup pitch
+{
+		$$ = $3;
+		if (scm_is_true
+		    (ly_call
+		     ($2, make_music_from_simple
+		      (parser, @4, $4))))
+			MYREPARSE (@4, $2, PITCH_IDENTIFIER, $4);
+		else
+			MYREPARSE (@4, $2, SCM_ARG, $4);
+	}
+
+### 268 function_arglist_nonbackup_reparse: EXPECT_OPTIONAL EXPECT_SCM function_arglist_nonbackup steno_tonic_pitch
+{
+		$$ = $3;
+		if (scm_is_true
+		    (ly_call
+		     ($2, make_music_from_simple
+		      (parser, @4, $4))))
+			MYREPARSE (@4, $2, TONICNAME_PITCH, $4);
+		else
+			MYREPARSE (@4, $2, SCM_ARG, $4);
+	}
+
+### 269 function_arglist_nonbackup_reparse: EXPECT_OPTIONAL EXPECT_SCM function_arglist_nonbackup STRING
+{
+		$$ = $3;
+		SCM res = try_string_variants ($2, $4);
+		if (!SCM_UNBNDP (res))
+			if (scm_is_pair (res))
+				MYREPARSE (@4, $2, SYMBOL_LIST, res);
+			else
+				MYREPARSE (@4, $2, SCM_ARG, res);
+		else if (scm_is_true
+			 (ly_call
+			  ($2, make_music_from_simple
+			   (parser, @4, $4))))
+			MYREPARSE (@4, $2, STRING, $4);
+		else
+			MYREPARSE (@4, $2, SCM_ARG, $4);
+	}
+
+### 270 function_arglist_nonbackup_reparse: EXPECT_OPTIONAL EXPECT_SCM function_arglist_nonbackup SYMBOL
+{
+		$$ = $3;
+		SCM res = try_word_variants ($2, $4);
+		if (!SCM_UNBNDP (res))
+			if (scm_is_pair (res))
+				MYREPARSE (@4, $2, SYMBOL_LIST, res);
+			else
+				MYREPARSE (@4, $2, SCM_ARG, res);
+		else if (scm_is_true
+			 (ly_call
+			  ($2, make_music_from_simple
+			   (parser, @4, $4))))
+			MYREPARSE (@4, $2, STRING, $4);
+		else
+			MYREPARSE (@4, $2, SCM_ARG, $4);
+	}
+
+### 271 function_arglist_nonbackup_reparse: EXPECT_OPTIONAL EXPECT_SCM function_arglist_nonbackup full_markup
+{
+		$$ = $3;
+		if (scm_is_true (ly_call ($2, $4)))
+			MYREPARSE (@4, $2, SCM_ARG, $4);
+		else if (scm_is_true
+			 (ly_call
+			  ($2, make_music_from_simple
+			   (parser, @4, $4))))
+			MYREPARSE (@4, $2, STRING, $4);
+		else
+			MYREPARSE (@4, $2, SCM_ARG, $4);
+	}
+
+### 272 function_arglist_nonbackup_reparse: EXPECT_OPTIONAL EXPECT_SCM function_arglist_nonbackup UNSIGNED
+{
+		$$ = $3;
+		if (scm_is_true (ly_call ($2, $4)))
+			// May be 3 \cm or similar
+			MYREPARSE (@4, $2, REAL, $4);
+		else if (scm_is_true (ly_call ($2, ly_list ($4))))
+			MYREPARSE (@4, $2, SYMBOL_LIST, ly_list ($4));
+		else {
+			SCM d = make_duration ($4);
+			if (!SCM_UNBNDP (d)) {
+				if (scm_is_true (ly_call ($2, d)))
+					MYREPARSE (@4, $2, DURATION_IDENTIFIER, d);
+				else if (scm_is_true
+					 (ly_call
+					  ($2, make_music_from_simple (parser, @4, d))))
+					MYREPARSE (@4, $2, DURATION_ARG, d);
+				else
+					MYREPARSE (@4, $2, SCM_ARG, $4); // trigger error
+			} else
+				MYREPARSE (@4, $2, SCM_ARG, $4); // trigger error
+		}
+	}
+
+### 273 function_arglist_nonbackup_reparse: EXPECT_OPTIONAL EXPECT_SCM function_arglist_nonbackup DURATION_IDENTIFIER
+{
+		$$ = $3;
+		if (scm_is_true (ly_call ($2, $4)))
+			MYREPARSE (@4, $2, DURATION_IDENTIFIER, $4);
+		else if (scm_is_true
+			 (ly_call
+			  ($2, make_music_from_simple (parser, @4, $4))))
+			MYREPARSE (@4, $2, DURATION_ARG, $4);
+		else
+			MYREPARSE (@4, $2, SCM_ARG, $4); // trigger error
+	}
+
+### 274 function_arglist_backup: function_arglist_common
+/* default action: $$ = $1 */
+
+### 275 function_arglist_backup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_backup embedded_scm_arg
+{
+		if (scm_is_true (ly_call ($2, $4)))
+			$$ = scm_cons ($4, $3);
+		else {
+			$$ = scm_cons (loc_on_copy (parser, @3, $1), $3);
+			MYBACKUP (SCM_ARG, $4, @4);
+		}
+	}
+
+### 276 function_arglist_backup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_backup post_event_nofinger
+{
+		if (scm_is_true (ly_call ($2, $4)))
+		{
+			$$ = scm_cons ($4, $3);
+		} else {
+			$$ = scm_cons (loc_on_copy (parser, @3, $1), $3);
+			MYBACKUP (EVENT_IDENTIFIER, $4, @4);
+		}
+	}
+
+### 277 function_arglist_backup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_backup pitch
+{
+		if (scm_is_true
+		    (ly_call
+		     ($2, make_music_from_simple
+		      (parser, @4, $4))))
+		{
+			$$ = $3;
+			MYREPARSE (@4, $2, PITCH_IDENTIFIER, $4);
+		} else if (scm_is_true (ly_call ($2, $4)))
+			$$ = scm_cons ($4, $3);
+		else {
+			$$ = scm_cons (loc_on_copy (parser, @3, $1), $3);
+			MYBACKUP (PITCH_IDENTIFIER, $4, @4);
+		}
+	}
+
+### 278 function_arglist_backup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_backup steno_tonic_pitch
+{
+		if (scm_is_true
+		    (ly_call
+		     ($2, make_music_from_simple
+		      (parser, @4, $4))))
+		{
+			$$ = $3;
+			MYREPARSE (@4, $2, TONICNAME_PITCH, $4);
+		} else if (scm_is_true (ly_call ($2, $4)))
+			$$ = scm_cons ($4, $3);
+		else {
+			$$ = scm_cons (loc_on_copy (parser, @3, $1), $3);
+			MYBACKUP (TONICNAME_PITCH, $4, @4);
+		}
+	}
+
+### 279 function_arglist_backup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_backup full_markup
+{
+		if (scm_is_true (ly_call ($2, $4)))
+			$$ = scm_cons ($4, $3);
+		else {
+			$$ = scm_cons (loc_on_copy (parser, @3, $1), $3);
+			MYBACKUP (SCM_IDENTIFIER, $4, @4);
+		}
+	}
+
+### 280 function_arglist_backup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_backup UNSIGNED
+{
+		$$ = $3;
+		if (scm_is_true (ly_call ($2, $4)))
+			// May be 3 \cm or similar
+			MYREPARSE (@4, $2, REAL, $4);
+		else if (scm_is_true (ly_call ($2, ly_list ($4))))
+			MYREPARSE (@4, $2, SYMBOL_LIST, ly_list ($4));
+		else {
+			SCM d = make_duration ($4);
+			if (!SCM_UNBNDP (d)) {
+				if (scm_is_true (ly_call ($2, d)))
+					MYREPARSE (@4, $2, DURATION_IDENTIFIER, d);
+				else if (scm_is_true
+					 (ly_call
+					  ($2, make_music_from_simple (parser, @4, d))))
+					MYREPARSE (@4, $2, DURATION_ARG, d);
+				else {
+					$$ = scm_cons (loc_on_copy (parser, @3, $1), $3);
+					MYBACKUP (UNSIGNED, $4, @4);
+				}
+			} else {
+				$$ = scm_cons (loc_on_copy (parser, @3, $1), $3);
+				MYBACKUP (UNSIGNED, $4, @4);
+			}
+		}
+	}
+
+### 281 function_arglist_backup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_backup REAL
+{
+		if (scm_is_true (ly_call ($2, $4)))
+		{
+			$$ = $3;
+			MYREPARSE (@4, $2, REAL, $4);
+		} else {
+			$$ = scm_cons (loc_on_copy (parser, @3, $1), $3);
+			MYBACKUP (REAL, $4, @4);
+		}
+	}
+
+### 282 function_arglist_backup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_backup NUMBER_IDENTIFIER
+{
+		if (scm_is_true (ly_call ($2, $4)))
+		{
+			$$ = scm_cons ($4, $3);
+		} else {
+			$$ = scm_cons (loc_on_copy (parser, @3, $1), $3);
+			MYBACKUP (NUMBER_IDENTIFIER, $4, @4);
+		}
+	}
+
+### 283 function_arglist_backup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_backup '-' UNSIGNED
+{
+		SCM n = scm_difference ($5, SCM_UNDEFINED);
+		if (scm_is_true (ly_call ($2, n))) {
+			$$ = $3;
+			MYREPARSE (@5, $2, REAL, n);
+		} else {
+			Music *t = MY_MAKE_MUSIC ("FingeringEvent", @5);
+			set_property (t, "digit", $5);
+			$$ = t->unprotect ();
+			if (scm_is_true (ly_call ($2, $$)))
+				$$ = scm_cons ($$, $3);
+			else {
+				$$ = scm_cons (loc_on_copy (parser, @3, $1), $3);
+				MYBACKUP (UNSIGNED, $5, @5);
+				parser->lexer_->push_extra_token (@4, '-');
+			}
+		}
+	}
+
+### 284 function_arglist_backup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_backup '-' REAL
+{
+		SCM n = scm_difference ($5, SCM_UNDEFINED);
+		if (scm_is_true (ly_call ($2, n))) {
+			MYREPARSE (@5, $2, REAL, n);
+			$$ = $3;
+		} else {
+			$$ = scm_cons (loc_on_copy (parser, @3, $1), $3);
+			MYBACKUP (REAL, n, @5);
+		}
+	}
+
+### 285 function_arglist_backup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_backup '-' NUMBER_IDENTIFIER
+{
+		SCM n = scm_difference ($5, SCM_UNDEFINED);
+		if (scm_is_true (ly_call ($2, n))) {
+			$$ = scm_cons (n, $3);
+		} else {
+			$$ = scm_cons (loc_on_copy (parser, @3, $1), $3);
+			MYBACKUP (NUMBER_IDENTIFIER, n, @5);
+		}
+	}
+
+### 286 function_arglist_backup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_backup DURATION_IDENTIFIER
+{
+		$$ = $3;
+		if (scm_is_true (ly_call ($2, $4)))
+			MYREPARSE (@4, $2, DURATION_IDENTIFIER, $4);
+		else if (scm_is_true
+			 (ly_call
+			  ($2, make_music_from_simple (parser, @4, $4))))
+			MYREPARSE (@4, $2, DURATION_ARG, $4);
+		else {
+			$$ = scm_cons (loc_on_copy (parser, @3, $1), $3);
+			MYBACKUP (DURATION_IDENTIFIER, $4, @4);
+		}
+	}
+
+### 287 function_arglist_backup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_backup SCM_IDENTIFIER
+{
+		SCM res = try_string_variants ($2, $4);
+		if (!SCM_UNBNDP (res))
+			if (scm_is_pair (res)) {
+				$$ = $3;
+				MYREPARSE (@4, $2, SYMBOL_LIST, res);
+			}
+			else
+				$$ = scm_cons (res, $3);
+		else {
+			$$ = scm_cons (loc_on_copy (parser, @3, $1), $3);
+			MYBACKUP (SCM_IDENTIFIER, $4, @4);
+		}
+	}
+
+### 288 function_arglist_backup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_backup STRING
+{
+		SCM res = try_string_variants ($2, $4);
+		if (!SCM_UNBNDP (res))
+			if (scm_is_pair (res)) {
+				$$ = $3;
+				MYREPARSE (@4, $2, SYMBOL_LIST, res);
+			}
+			else
+				$$ = scm_cons (res, $3);
+		else {
+			$$ = scm_cons (loc_on_copy (parser, @3, $1), $3);
+			MYBACKUP (STRING, $4, @4);
+		}
+	}
+
+### 289 function_arglist_backup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_backup SYMBOL
+{
+		SCM res = try_word_variants ($2, $4);
+		if (!SCM_UNBNDP (res))
+			if (scm_is_pair (res)) {
+				$$ = $3;
+				MYREPARSE (@4, $2, SYMBOL_LIST, res);
+			}
+			else
+				$$ = scm_cons (res, $3);
+		else {
+			$$ = scm_cons (loc_on_copy (parser, @3, $1), $3);
+			MYBACKUP (STRING, $4, @4);
+		}
+	}
+
+### 290 function_arglist_backup: function_arglist_backup REPARSE pitch_or_music
+{
+		if (scm_is_true (ly_call ($2, $3)))
+			$$ = scm_cons ($3, $1);
+		else
+			$$ = check_scheme_arg (parser, @3,
+					       make_music_from_simple
+					       (parser, @3, $3),
+					       $1, $2);
+	}
+
+### 291 function_arglist_backup: function_arglist_backup REPARSE bare_number_common
+{
+		$$ = check_scheme_arg (parser, @3,
+				       $3, $1, $2);
+	}
+
+### 292 function_arglist_backup: function_arglist_backup REPARSE duration
+{
+		$$ = check_scheme_arg (parser, @3,
+				       $3, $1, $2);
+	}
+
+### 293 function_arglist_backup: function_arglist_backup REPARSE reparsed_rhythm
+{
+		$$ = check_scheme_arg (parser, @3,
+				       $3, $1, $2);
+	}
+
+### 294 function_arglist_backup: function_arglist_backup REPARSE symbol_list_arg
+{
+		$$ = check_scheme_arg (parser, @3, $3, $1, $2);
+	}
+
+### 295 function_arglist: function_arglist_nonbackup
+/* default action: $$ = $1 */
+
+### 296 function_arglist: EXPECT_OPTIONAL EXPECT_SCM function_arglist_skip_nonbackup DEFAULT
+{
+		$$ = scm_cons (loc_on_copy (parser, @4, $1), $3);
+	}
+
+### 297 function_arglist_skip_nonbackup: function_arglist_nonbackup
+/* default action: $$ = $1 */
+
+### 298 function_arglist_skip_nonbackup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_skip_nonbackup
+{
+		$$ = scm_cons (loc_on_copy (parser, @3, $1), $3);
+	}
+
+### 299 function_arglist_partial: EXPECT_SCM function_arglist_optional
+{
+		$$ = $2;
+	}
+
+### 300 function_arglist_partial: EXPECT_SCM function_arglist_partial_optional
+{
+		$$ = $2;
+	}
+
+### 301 function_arglist_partial: EXPECT_OPTIONAL EXPECT_SCM function_arglist_nonbackup
+{
+		$$ = $3;
+	}
+
+### 302 function_arglist_partial: EXPECT_OPTIONAL EXPECT_SCM function_arglist_partial
+{
+		$$ = $3;
+	}
+
+### 303 function_arglist_partial_optional: EXPECT_SCM function_arglist_optional
+{
+		$$ = $2;
+	}
+
+### 304 function_arglist_partial_optional: EXPECT_SCM function_arglist_partial_optional
+{
+		$$ = $2;
+	}
+
+### 305 function_arglist_partial_optional: EXPECT_OPTIONAL EXPECT_SCM function_arglist_backup
+{
+		$$ = $3;
+	}
+
+### 306 function_arglist_partial_optional: EXPECT_OPTIONAL EXPECT_SCM function_arglist_partial_optional
+{
+		$$ = $3;
+	}
+
+### 307 function_arglist_common: EXPECT_NO_MORE_ARGS
+{
+		$$ = SCM_EOL;
+	}
+
+### 308 function_arglist_common: EXPECT_SCM function_arglist_optional embedded_scm_arg
+{
+		if (scm_is_true (ly_call ($1, $3)))
+			$$ = scm_cons ($3, $2);
+		else
+			$$ = check_scheme_arg (parser, @3, $3, $2, $1);
+	}
+
+### 309 function_arglist_common: EXPECT_SCM function_arglist_optional bare_number_common
+{
+		$$ = check_scheme_arg (parser, @3,
+				       $3, $2, $1);
+	}
+
+### 310 function_arglist_common: EXPECT_SCM function_arglist_optional post_event_nofinger
+{
+		$$ = check_scheme_arg (parser, @3,
+				       $3, $2, $1);
+	}
+
+### 311 function_arglist_common: EXPECT_SCM function_arglist_optional '-' NUMBER_IDENTIFIER
+{
+		SCM n = scm_difference ($4, SCM_UNDEFINED);
+		$$ = check_scheme_arg (parser, @4, n, $2, $1);
+	}
+
+### 312 function_arglist_common: function_arglist_common_reparse REPARSE SCM_ARG
+{
+		$$ = check_scheme_arg (parser, @3,
+				       $3, $1, $2);
+	}
+
+### 313 function_arglist_common: function_arglist_common_reparse REPARSE lyric_element_music
+{
+		$$ = check_scheme_arg (parser, @3,
+				       $3, $1, $2);
+	}
+
+### 314 function_arglist_common: function_arglist_common_reparse REPARSE pitch_or_music
+{
+		if (scm_is_true (ly_call ($2, $3)))
+			$$ = scm_cons ($3, $1);
+		else
+			$$ = check_scheme_arg (parser, @3,
+					       make_music_from_simple
+					       (parser, @3, $3),
+					       $1, $2, $3);
+	}
+
+### 315 function_arglist_common: function_arglist_common_reparse REPARSE bare_number_common
+{
+		$$ = check_scheme_arg (parser, @3,
+				       $3, $1, $2);
+	}
+
+### 316 function_arglist_common: function_arglist_common_reparse REPARSE duration
+{
+		$$ = check_scheme_arg (parser, @3,
+				       $3, $1, $2);
+	}
+
+### 317 function_arglist_common: function_arglist_common_reparse REPARSE reparsed_rhythm
+{
+		$$ = check_scheme_arg (parser, @3,
+				       $3, $1, $2);
+	}
+
+### 318 function_arglist_common: function_arglist_common_reparse REPARSE symbol_list_arg
+{
+		$$ = check_scheme_arg (parser, @3, $3, $1, $2);
+	}
+
+### 319 function_arglist_common_reparse: EXPECT_SCM function_arglist_optional SCM_IDENTIFIER
+{
+		$$ = $2;
+		SCM res = try_string_variants ($1, $3);
+		if (!SCM_UNBNDP (res))
+			if (scm_is_pair (res))
+				MYREPARSE (@3, $1, SYMBOL_LIST, res);
+			else
+				MYREPARSE (@3, $1, SCM_ARG, res);
+		else if (scm_is_true
+			 (ly_call
+			  ($1, make_music_from_simple (parser, @3, $3))))
+			MYREPARSE (@3, $1, LYRIC_ELEMENT, $3);
+		else
+			// This is going to flag a syntax error, we
+			// know the predicate to be false.
+			MYREPARSE (@3, $1, SCM_ARG, $3);
+	}
+
+### 320 function_arglist_common_reparse: EXPECT_SCM function_arglist_optional pitch
+{
+		$$ = $2;
+		if (scm_is_true
+		    (ly_call
+		     ($1, make_music_from_simple
+		      (parser, @3, $3))))
+			MYREPARSE (@3, $1, PITCH_IDENTIFIER, $3);
+		else
+			MYREPARSE (@3, $1, SCM_ARG, $3);
+	}
+
+### 321 function_arglist_common_reparse: EXPECT_SCM function_arglist_optional steno_tonic_pitch
+{
+		$$ = $2;
+		if (scm_is_true
+		    (ly_call
+		     ($1, make_music_from_simple
+		      (parser, @3, $3))))
+			MYREPARSE (@3, $1, TONICNAME_PITCH, $3);
+		else
+			MYREPARSE (@3, $1, SCM_ARG, $3);
+	}
+
+### 322 function_arglist_common_reparse: EXPECT_SCM function_arglist_optional STRING
+{
+		$$ = $2;
+		SCM res = try_string_variants ($1, $3);
+		if (!SCM_UNBNDP (res))
+			if (scm_is_pair (res))
+				MYREPARSE (@3, $1, SYMBOL_LIST, res);
+			else
+				MYREPARSE (@3, $1, SCM_ARG, res);
+		else if (scm_is_true
+			 (ly_call
+			  ($1, make_music_from_simple (parser, @3, $3))))
+			MYREPARSE (@3, $1, LYRIC_ELEMENT, $3);
+		else
+			// This is going to flag a syntax error, we
+			// know the predicate to be false.
+			MYREPARSE (@3, $1, SCM_ARG, $3);
+	}
+
+### 323 function_arglist_common_reparse: EXPECT_SCM function_arglist_optional SYMBOL
+{
+		$$ = $2;
+		SCM res = try_word_variants ($1, $3);
+		if (!SCM_UNBNDP (res))
+			if (scm_is_pair (res))
+				MYREPARSE (@3, $1, SYMBOL_LIST, res);
+			else
+				MYREPARSE (@3, $1, SCM_ARG, res);
+		else if (scm_is_true
+			 (ly_call
+			  ($1, make_music_from_simple (parser, @3, $3))))
+			MYREPARSE (@3, $1, LYRIC_ELEMENT, $3);
+		else
+			// This is going to flag a syntax error, we
+			// know the predicate to be false.
+			MYREPARSE (@3, $1, SCM_ARG, $3);
+	}
+
+### 324 function_arglist_common_reparse: EXPECT_SCM function_arglist_optional full_markup
+{
+		$$ = $2;
+		if (scm_is_true (ly_call ($1, $3)))
+			MYREPARSE (@3, $1, SCM_ARG, $3);
+		else if (scm_is_true
+			 (ly_call
+			  ($1, make_music_from_simple (parser, @3, $3))))
+			MYREPARSE (@3, $1, LYRIC_ELEMENT, $3);
+		else
+			// This is going to flag a syntax error, we
+			// know the predicate to be false.
+			MYREPARSE (@3, $1, SCM_ARG, $3);
+	}
+
+### 325 function_arglist_common_reparse: EXPECT_SCM function_arglist_optional UNSIGNED
+{
+		$$ = $2;
+		if (scm_is_true (ly_call ($1, $3)))
+			// May be 3 \cm or similar
+			MYREPARSE (@3, $1, REAL, $3);
+		else if (scm_is_true (ly_call ($1, ly_list ($3))))
+			MYREPARSE (@3, $1, SYMBOL_LIST, ly_list ($3));
+		else {
+			SCM d = make_duration ($3);
+			if (!SCM_UNBNDP (d)) {
+				if (scm_is_true (ly_call ($1, d)))
+					MYREPARSE (@3, $1, DURATION_IDENTIFIER, d);
+				else if (scm_is_true
+					 (ly_call
+					  ($1, make_music_from_simple (parser, @3, d))))
+					MYREPARSE (@3, $1, DURATION_ARG, d);
+				else
+					MYREPARSE (@3, $1, SCM_ARG, $3); // trigger error
+			} else
+				MYREPARSE (@3, $1, SCM_ARG, $3); // trigger error
+		}
+	}
+
+### 326 function_arglist_common_reparse: EXPECT_SCM function_arglist_optional DURATION_IDENTIFIER
+{
+		$$ = $2;
+		if (scm_is_true (ly_call ($1, $3)))
+			MYREPARSE (@3, $1, DURATION_IDENTIFIER, $3);
+		else if (scm_is_true
+			 (ly_call
+			  ($1, make_music_from_simple (parser, @3, $3))))
+			MYREPARSE (@3, $1, DURATION_ARG, $3);
+		else
+			MYREPARSE (@3, $1, SCM_ARG, $3); // trigger error
+	}
+
+### 327 function_arglist_common_reparse: EXPECT_SCM function_arglist_optional '-' UNSIGNED
+{
+		$$ = $2;
+		SCM n = scm_difference ($4, SCM_UNDEFINED);
+		if (scm_is_true (ly_call ($1, n)))
+			MYREPARSE (@4, $1, REAL, n);
+		else {
+			Music *t = MY_MAKE_MUSIC ("FingeringEvent", @4);
+			set_property (t, "digit", $4);
+			SCM m = t->unprotect ();
+			if (scm_is_true (ly_call ($1, m)))
+				MYREPARSE (@4, $1, SCM_ARG, m);
+			else
+				MYREPARSE (@4, $1, SCM_ARG, $4);
+		}
+	}
+
+### 328 function_arglist_common_reparse: EXPECT_SCM function_arglist_optional '-' REAL
+{
+		$$ = $2;
+		SCM n = scm_difference ($4, SCM_UNDEFINED);
+		MYREPARSE (@4, $1, REAL, n);
+	}
+
+### 329 function_arglist_optional: function_arglist_backup
+/* default action: $$ = $1 */
+
+### 330 function_arglist_optional: EXPECT_OPTIONAL EXPECT_SCM function_arglist_skip_backup DEFAULT
+{
+		$$ = scm_cons (loc_on_copy (parser, @4, $1), $3);
+	}
+
+### 331 function_arglist_optional: function_arglist_skip_backup BACKUP
+/* default action: $$ = $1 */
+
+### 332 function_arglist_skip_backup: function_arglist_backup
+/* default action: $$ = $1 */
+
+### 333 function_arglist_skip_backup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_skip_backup
+{
+		$$ = scm_cons (loc_on_copy (parser, @3, $1), $3);
+	}
+
+### 334 music_function_call: MUSIC_FUNCTION function_arglist
+{
+		$$ = MAKE_SYNTAX (music_function, @$,
+				  $1, $2);
+	}
+
+### 335 optional_id: %empty
+{ $$ = SCM_EOL; }
+
+### 336 optional_id: '=' simple_string
+{
+		$$ = $2;
+	}
+
+### 337 $@10: %empty
+### (mid-rule action of `lyric_mode_music' after 0 symbol(s): (none))
+{
+		parser->lexer_->push_lyric_state ();
+	}
+
+### 338 lyric_mode_music: $@10 grouped_music_list
+{
+		parser->lexer_->pop_state ();
+		$$ = $2;
+	}
+
+### 339 lyric_mode_music: MUSIC_IDENTIFIER
+/* default action: $$ = $1 */
+
+### 340 mode_changed_music: mode_changing_head grouped_music_list
+{
+		if (scm_is_eq ($1, ly_symbol2scm ("chords")))
+		{
+		  $$ = MAKE_SYNTAX (unrelativable_music, @$, $2);
+		}
+		else
+		{
+		  $$ = $2;
+		}
+		parser->lexer_->pop_state ();
+	}
+
+### 341 mode_changed_music: mode_changing_head_with_context optional_context_mods grouped_music_list
+{
+		$$ = MAKE_SYNTAX (context_create, @$, $1, SCM_EOL, $2, $3);
+		if (scm_is_eq ($1, ly_symbol2scm ("ChordNames")))
+		{
+		  $$ = MAKE_SYNTAX (unrelativable_music, @$, $$);
+		}
+		parser->lexer_->pop_state ();
+	}
+
+### 342 mode_changing_head: NOTEMODE
+{
+		parser->lexer_->push_note_state ();
+
+		$$ = ly_symbol2scm ("notes");
+	}
+
+### 343 mode_changing_head: DRUMMODE
+{
+		parser->lexer_->push_drum_state ();
+		$$ = ly_symbol2scm ("drums");
+	}
+
+### 344 mode_changing_head: FIGUREMODE
+{
+		parser->lexer_->push_figuredbass_state ();
+
+		$$ = ly_symbol2scm ("figures");
+	}
+
+### 345 mode_changing_head: CHORDMODE
+{
+		SCM mods = parser->lexer_->lookup_identifier_symbol (ly_symbol2scm ("chordmodifiers"));
+		parser->lexer_->chordmodifier_tab_ = Hash_table::alist_to_hashq_table (mods);
+		parser->lexer_->push_chord_state ();
+		$$ = ly_symbol2scm ("chords");
+
+	}
+
+### 346 mode_changing_head: LYRICMODE
+{ parser->lexer_->push_lyric_state ();
+		$$ = ly_symbol2scm ("lyrics");
+	}
+
+### 347 mode_changing_head_with_context: DRUMS
+{
+		parser->lexer_->push_drum_state();
+		$$ = ly_symbol2scm ("DrumStaff");
+	}
+
+### 348 mode_changing_head_with_context: FIGURES
+{
+		parser->lexer_->push_figuredbass_state ();
+
+		$$ = ly_symbol2scm ("FiguredBass");
+	}
+
+### 349 mode_changing_head_with_context: CHORDS
+{
+		SCM mods = parser->lexer_->lookup_identifier_symbol (ly_symbol2scm ("chordmodifiers"));
+		parser->lexer_->chordmodifier_tab_ = Hash_table::alist_to_hashq_table (mods);
+		parser->lexer_->push_chord_state ();
+		$$ = ly_symbol2scm ("ChordNames");
+	}
+
+### 350 mode_changing_head_with_context: LYRICS
+{ parser->lexer_->push_lyric_state ();
+		$$ = ly_symbol2scm ("Lyrics");
+	}
+
+### 351 context_change: CHANGE symbol '=' simple_string
+{
+		$$ = MAKE_SYNTAX (context_change, @$, $2, $4);
+	}
+
+### 352 property_path: symbol_list_rev
+{
+		$$ = scm_reverse_x ($1, SCM_EOL);
+	}
+
+### 353 property_operation: symbol '=' scalar
+{
+		$$ = ly_list (ly_symbol2scm ("assign"), $1, $3);
+	}
+
+### 354 property_operation: UNSET symbol
+{
+		$$ = ly_list (ly_symbol2scm ("unset"), $2);
+	}
+
+### 355 property_operation: OVERRIDE revert_arg '=' scalar
+{
+		if (scm_ilength ($2) < 2) {
+			parser->parser_error (@2, _("bad grob property path"));
+			$$ = SCM_UNDEFINED;
+		} else {
+			$$ = scm_cons (ly_symbol2scm ("push"),
+				       scm_cons2 (scm_car ($2),
+						  $4,
+						  scm_cdr ($2)));
+		}
+	}
+
+### 356 property_operation: REVERT revert_arg
+{
+		$$ = scm_cons (ly_symbol2scm ("pop"), $2);
+	}
+
+### 357 revert_arg: revert_arg_backup BACKUP symbol_list_arg
+{
+		$$ = $3;
+	}
+
+### 358 revert_arg_backup: revert_arg_part
+{
+		if (scm_is_null ($1)
+		    || scm_is_null (scm_cdr ($1)))
+			MYBACKUP (SCM_ARG, $1, @1);
+		else
+			MYBACKUP (SYMBOL_LIST, scm_reverse_x ($1, SCM_EOL), @1);
+	}
+
+### 359 revert_arg_part: symbol_list_part
+/* default action: $$ = $1 */
+
+### 360 revert_arg_part: revert_arg_backup BACKUP SCM_ARG '.' symbol_list_part
+{
+		$$ = scm_append_x (ly_list ($5, $3));
+	}
+
+### 361 revert_arg_part: revert_arg_backup BACKUP SCM_ARG ',' symbol_list_part
+{
+		$$ = scm_append_x (ly_list ($5, $3));
+	}
+
+### 362 revert_arg_part: revert_arg_backup BACKUP SCM_ARG symbol_list_part
+{
+		$$ = scm_append_x (ly_list ($4, $3));
+		property_path_dot_warning (@4, scm_reverse ($$));
+	}
+
+### 363 context_def_mod: CONSISTS
+{ $$ = ly_symbol2scm ("consists"); }
+
+### 364 context_def_mod: REMOVE
+{ $$ = ly_symbol2scm ("remove"); }
+
+### 365 context_def_mod: ACCEPTS
+{ $$ = ly_symbol2scm ("accepts"); }
+
+### 366 context_def_mod: DEFAULTCHILD
+{ $$ = ly_symbol2scm ("default-child"); }
+
+### 367 context_def_mod: DENIES
+{ $$ = ly_symbol2scm ("denies"); }
+
+### 368 context_def_mod: ALIAS
+{ $$ = ly_symbol2scm ("alias"); }
+
+### 369 context_def_mod: TYPE
+{ $$ = ly_symbol2scm ("translator-type"); }
+
+### 370 context_def_mod: DESCRIPTION
+{ $$ = ly_symbol2scm ("description"); }
+
+### 371 context_def_mod: NAME
+{ $$ = ly_symbol2scm ("context-name"); }
+
+### 372 context_mod: property_operation
+{ $$ = $1; }
+
+### 373 context_mod: context_def_mod STRING
+{
+		$$ = ly_list ($1, $2);
+	}
+
+### 374 context_mod: context_def_mod SYMBOL
+{
+		$$ = ly_list ($1, $2);
+	}
+
+### 375 context_mod: context_def_mod embedded_scm
+{
+		if (!scm_is_string ($2)
+		    && !scm_is_eq ($1, ly_symbol2scm ("consists"))
+		    && !scm_is_eq ($1, ly_symbol2scm ("remove")))
+		{
+			$$ = SCM_EOL;
+			parser->parser_error (@1, _ ("only \\consists and \\remove take non-string argument."));
+		}
+		else
+		{
+			$$ = ly_list ($1, $2);
+		}
+	}
+
+### 376 grob_prop_spec: symbol_list_rev
+{
+		$$ = scm_reverse_x ($1, SCM_EOL);
+	}
+
+### 377 grob_prop_path: grob_prop_spec
+{
+		if (scm_is_pair ($1)
+		    && from_scm<bool>
+		    (scm_object_property (scm_car ($1),
+					  ly_symbol2scm ("is-grob?"))))
+			$$ = scm_cons (ly_symbol2scm ("Bottom"), $1);
+		if (!scm_is_pair ($$)
+		    || !scm_is_pair (scm_cdr ($$))
+		    || !scm_is_pair (scm_cddr ($$)))
+		{
+			parser->parser_error (@1, _ ("bad grob property path"));
+			$$ = SCM_UNDEFINED;
+		}
+	}
+
+### 378 grob_prop_path: grob_prop_spec property_path
+{
+		if (scm_is_pair ($1)
+		    && from_scm<bool>
+		    (scm_object_property (scm_car ($1),
+					  ly_symbol2scm ("is-grob?"))))
+			$$ = scm_cons (ly_symbol2scm ("Bottom"), $1);
+		if (!scm_is_pair ($$)
+		    || !scm_is_pair (scm_cdr ($$))
+		    || scm_is_pair (scm_cddr ($$))
+		    || !scm_is_pair ($2))
+		{
+			parser->parser_error (@1, _ ("bad grob property path"));
+			$$ = SCM_UNDEFINED;
+		} else {
+			property_path_dot_warning (@2, ly_append ($1, $2));
+			$$ = scm_append_x (ly_list ($$, $2));
+		}
+	}
+
+### 379 context_prop_spec: symbol_list_rev
+{
+		SCM l = scm_reverse_x ($1, SCM_EOL);
+		switch (scm_ilength (l)) {
+		case 1:
+			l = scm_cons (ly_symbol2scm ("Bottom"), l);
+		case 2:
+			break;
+		default:
+			parser->parser_error (@1, _ ("bad context property path"));
+			l = SCM_UNDEFINED;
+		}
+		$$ = l;
+	}
+
+### 380 simple_revert_context: symbol_list_part
+{
+		$1 = scm_reverse_x ($1, SCM_EOL);
+		if (scm_is_null ($1)
+		    || from_scm<bool>
+		    (scm_object_property (scm_car ($1),
+					  ly_symbol2scm ("is-grob?")))) {
+			$$ = ly_symbol2scm ("Bottom");
+			parser->lexer_->push_extra_token (@1, SCM_IDENTIFIER, $1);
+		} else {
+			$$ = scm_car ($1);
+			parser->lexer_->push_extra_token (@1, SCM_IDENTIFIER,
+							  scm_cdr ($1));
+		}
+	}
+
+### 381 music_property_def: OVERRIDE grob_prop_path '=' scalar
+{
+		if (SCM_UNBNDP ($2))
+			$$ = MAKE_SYNTAX (unspecified_music, @$);
+		else
+			$$ = MAKE_SYNTAX (property_override, @$,
+					  scm_car ($2),
+					  scm_cdr ($2),
+					  $4);
+	}
+
+### 382 music_property_def: REVERT simple_revert_context revert_arg
+{
+		$$ = MAKE_SYNTAX (property_revert, @$, $2, $3);
+	}
+
+### 383 music_property_def: SET context_prop_spec '=' scalar
+{
+		if (SCM_UNBNDP ($2))
+			$$ = MAKE_SYNTAX (unspecified_music, @$);
+		else
+			$$ = MAKE_SYNTAX (property_set, @$,
+					  scm_car ($2),
+					  scm_cadr ($2),
+					  $4);
+	}
+
+### 384 music_property_def: UNSET context_prop_spec
+{
+		if (SCM_UNBNDP ($2))
+			$$ = MAKE_SYNTAX (unspecified_music, @$);
+		else
+			$$ = MAKE_SYNTAX (property_unset, @$,
+					  scm_car ($2),
+					  scm_cadr ($2));
+	}
+
+### 385 string: STRING
+/* default action: $$ = $1 */
+
+### 386 string: SYMBOL
+/* default action: $$ = $1 */
+
+### 387 string: full_markup
+/* default action: $$ = $1 */
+
+### 388 text: STRING
+/* default action: $$ = $1 */
+
+### 389 text: SYMBOL
+/* default action: $$ = $1 */
+
+### 390 text: full_markup
+/* default action: $$ = $1 */
+
+### 391 text: embedded_scm_bare
+{
+		if (Text_interface::is_markup ($1)) {
+			$$ = $1;
+		} else {
+			parser->parser_error (@1, (_ ("markup expected")));
+			$$ = scm_string (SCM_EOL);
+		}
+	}
+
+### 392 simple_string: STRING
+/* default action: $$ = $1 */
+
+### 393 simple_string: SYMBOL
+/* default action: $$ = $1 */
+
+### 394 simple_string: embedded_scm_bare
+{
+		if (scm_is_string ($1)) {
+			$$ = $1;
+		} else {
+			parser->parser_error (@1, (_ ("simple string expected")));
+			$$ = scm_string (SCM_EOL);
+		}
+	}
+
+### 395 symbol: STRING
+{
+		$$ = scm_string_to_symbol ($1);
+	}
+
+### 396 symbol: SYMBOL
+{
+		if (!is_regular_identifier ($1, false))
+			parser->parser_error (@1, (_ ("symbol expected")));
+		$$ = scm_string_to_symbol ($1);
+	}
+
+### 397 symbol: embedded_scm_bare
+{
+		// This is a bit of overkill but makes the same
+		// routine responsible for all symbol interpretations.
+		$$ = try_string_variants (Guile_user::symbol_p, $1);
+		if (SCM_UNBNDP ($$))
+		{
+			parser->parser_error (@1, (_ ("symbol expected")));
+			// Generate a unique symbol in case it is used
+			// for an assignment or similar
+			$$ = scm_make_symbol (to_scm ("undefined"));
+		}
+	}
+
+### 398 scalar: embedded_scm_arg
+/* default action: $$ = $1 */
+
+### 399 scalar: pitch_or_music
+/* default action: $$ = $1 */
+
+### 400 scalar: SCM_IDENTIFIER
+/* default action: $$ = $1 */
+
+### 401 scalar: bare_number
+/* default action: $$ = $1 */
+
+### 402 scalar: '-' bare_number
+{
+		$$ = scm_difference ($2, SCM_UNDEFINED);
+	}
+
+### 403 scalar: string
+/* default action: $$ = $1 */
+
+### 404 scalar: symbol_list_part_bare '.' property_path
+{
+		$$ = scm_reverse_x ($1, $3);
+	}
+
+### 405 scalar: symbol_list_part_bare ',' property_path
+{
+		$$ = scm_reverse_x ($1, $3);
+	}
+
+### 406 event_chord: simple_element post_events
+{
+		// Let the rhythmic music iterator sort this mess out.
+		if (scm_is_pair ($2)) {
+			set_property (unsmob<Music> ($$), "articulations",
+							 scm_reverse_x ($2, SCM_EOL));
+		}
+	}
+
+### 407 event_chord: CHORD_REPETITION optional_notemode_duration post_events
+{
+		$$ = MAKE_SYNTAX (repetition_chord, @$,
+				  $2, scm_reverse_x ($3, SCM_EOL));
+	}
+
+### 408 event_chord: MULTI_MEASURE_REST optional_notemode_duration post_events
+{
+		$$ = MAKE_SYNTAX (multi_measure_rest, @$, $2,
+				  scm_reverse_x ($3, SCM_EOL));
+	}
+
+### 409 event_chord: tempo_event
+/* default action: $$ = $1 */
+
+### 410 event_chord: note_chord_element
+/* default action: $$ = $1 */
+
+### 411 note_chord_element: chord_body optional_notemode_duration post_events
+{
+		Music *m = unsmob<Music> ($1);
+		SCM dur = unsmob<Duration> ($2)->smobbed_copy ();
+		SCM es = get_property (m, "elements");
+		SCM postevs = scm_reverse_x ($3, SCM_EOL);
+
+		for (SCM s = es; scm_is_pair (s); s = scm_cdr (s))
+			set_property (unsmob<Music> (scm_car (s)), "duration", dur);
+		es = ly_append (es, postevs);
+
+		set_property (m, "elements", es);
+		m->set_spot (parser->lexer_->override_input (@$));
+		$$ = m->self_scm ();
+	}
+
+### 412 chord_body: ANGLE_OPEN chord_body_elements ANGLE_CLOSE
+{
+		$$ = MAKE_SYNTAX (event_chord, @$,
+				  reverse_music_list (parser, @$,
+						      $2, false, false));
+	}
+
+### 413 chord_body: FIGURE_OPEN figure_list FIGURE_CLOSE
+{
+		$$ = MAKE_SYNTAX (event_chord, @$, scm_reverse_x ($2, SCM_EOL));
+	}
+
+### 414 chord_body_elements: %empty
+{ $$ = SCM_EOL; }
+
+### 415 chord_body_elements: chord_body_elements chord_body_element
+{
+		if (unsmob<Music> ($2))
+			$$ = scm_cons ($2, $1);
+	}
+
+### 416 chord_body_element: pitch_or_tonic_pitch exclamations questions octave_check post_events
+{
+		bool q = from_scm<bool> ($3);
+		bool ex = from_scm<bool> ($2);
+		SCM check = $4;
+		SCM post = $5;
+
+		Music *n = MY_MAKE_MUSIC ("NoteEvent", @$);
+		set_property (n, "pitch", $1);
+		if (q)
+			set_property (n, "cautionary", SCM_BOOL_T);
+                if (ex || q)
+			set_property (n, "force-accidental", SCM_BOOL_T);
+
+		if (scm_is_pair (post)) {
+			SCM arts = scm_reverse_x (post, SCM_EOL);
+			set_property (n, "articulations", arts);
+		}
+		if (scm_is_number (check))
+		{
+			int q = from_scm<int> (check);
+			set_property (n, "absolute-octave", to_scm (q-1));
+		}
+
+		$$ = n->unprotect ();
+	}
+
+### 417 chord_body_element: DRUM_PITCH post_events
+{
+		Music *n = MY_MAKE_MUSIC ("NoteEvent", @$);
+		set_property (n, "drum-type", $1);
+
+		if (scm_is_pair ($2)) {
+			SCM arts = scm_reverse_x ($2, SCM_EOL);
+			set_property (n, "articulations", arts);
+		}
+		$$ = n->unprotect ();
+	}
+
+### 418 chord_body_element: music_function_chord_body
+{
+		Music *m = unsmob<Music> ($1);
+
+		if (m && !m->is_mus_type ("post-event")) {
+			while (m && m->is_mus_type ("music-wrapper-music")) {
+				$$ = get_property (m, "element");
+				m = unsmob<Music> ($$);
+			}
+
+			if (!(m && m->is_mus_type ("rhythmic-event"))) {
+				parser->parser_error (@$, _ ("not a rhythmic event"));
+				$$ = SCM_UNSPECIFIED;
+			}
+		}
+	}
+
+### 419 chord_body_element: post_event
+/* default action: $$ = $1 */
+
+### 420 music_function_chord_body: music_function_call
+/* default action: $$ = $1 */
+
+### 421 music_function_chord_body: MUSIC_IDENTIFIER
+/* default action: $$ = $1 */
+
+### 422 music_function_chord_body: embedded_scm
+/* default action: $$ = $1 */
+
+### 423 event_function_event: EVENT_FUNCTION function_arglist
+{
+		$$ = MAKE_SYNTAX (music_function, @$,
+				  $1, $2);
+	}
+
+### 424 post_events: %empty
+{
+		$$ = SCM_EOL;
+	}
+
+### 425 post_events: post_events post_event
+{
+		$$ = post_event_cons ($2, $1);
+	}
+
+### 426 post_event_nofinger: direction_less_event
+{
+		$$ = $1;
+	}
+
+### 427 post_event_nofinger: script_dir music_function_call
+{
+		Music *m = unsmob<Music> ($2);
+		if (!m->is_mus_type ("post-event")) {
+			parser->parser_error (@2, _ ("post-event expected"));
+			$$ = SCM_UNSPECIFIED;
+		} else {
+			m->set_spot (parser->lexer_->override_input (@$));
+			if (!SCM_UNBNDP ($1))
+				set_property (m, "direction", $1);
+			$$ = $2;
+		}
+	}
+
+### 428 post_event_nofinger: HYPHEN
+{
+		if (!parser->lexer_->is_lyric_state ())
+			parser->parser_error (@1, _ ("have to be in Lyric mode for lyrics"));
+		$$ = MY_MAKE_MUSIC ("HyphenEvent", @$)->unprotect ();
+	}
+
+### 429 post_event_nofinger: EXTENDER
+{
+		if (!parser->lexer_->is_lyric_state ())
+			parser->parser_error (@1, _ ("have to be in Lyric mode for lyrics"));
+		$$ = MY_MAKE_MUSIC ("ExtenderEvent", @$)->unprotect ();
+	}
+
+### 430 post_event_nofinger: script_dir direction_reqd_event
+{
+		if (Music *m = unsmob<Music> ($2)) {
+			m->set_spot (parser->lexer_->override_input (@$));
+			if (!SCM_UNBNDP ($1))
+			{
+				set_property (m, "direction", $1);
+			}
+		}
+		$$ = $2;
+	}
+
+### 431 post_event_nofinger: script_dir direction_less_event
+{
+		if (auto *m = unsmob<Music> ($2)) {
+			m->set_spot (parser->lexer_->override_input (@$));
+			if (!SCM_UNBNDP ($1)) {
+				set_property (m, "direction", $1);
+			}
+		}
+		$$ = $2;
+	}
+
+### 432 post_event_nofinger: '^' fingering
+{
+		Music *m = unsmob<Music> ($2);
+		m->set_spot (parser->lexer_->override_input (@$));
+		set_property (m, "direction", to_scm (UP));
+		$$ = $2;
+	}
+
+### 433 post_event_nofinger: '_' fingering
+{
+		Music *m = unsmob<Music> ($2);
+		m->set_spot (parser->lexer_->override_input (@$));
+		set_property (m, "direction", to_scm (DOWN));
+		$$ = $2;
+	}
+
+### 434 post_event: post_event_nofinger
+/* default action: $$ = $1 */
+
+### 435 post_event: '-' fingering
+{
+		unsmob<Music> ($2)->set_spot (parser->lexer_->override_input (@$));
+		$$ = $2;
+	}
+
+### 436 string_number_event: E_UNSIGNED
+{
+		Music *s = MY_MAKE_MUSIC ("StringNumberEvent", @$);
+		set_property (s, "string-number", $1);
+		$$ = s->unprotect ();
+	}
+
+### 437 direction_less_event: string_number_event
+/* default action: $$ = $1 */
+
+### 438 direction_less_event: EVENT_IDENTIFIER
+{
+		$$ = $1;
+	}
+
+### 439 direction_less_event: tremolo_type
+{
+               Music *a = MY_MAKE_MUSIC ("TremoloEvent", @$);
+               set_property (a, "tremolo-type", $1);
+               $$ = a->unprotect ();
+        }
+
+### 440 direction_less_event: event_function_event
+/* default action: $$ = $1 */
+
+### 441 direction_reqd_event: gen_text_def
+{
+		$$ = $1;
+	}
+
+### 442 direction_reqd_event: script_abbreviation
+{
+		SCM sym = ly_symbol2scm ("dash" + from_scm<std::string> ($1));
+		SCM s = parser->lexer_->lookup_identifier_symbol (sym);
+		Music *original = unsmob<Music> (s);
+		if (original && original->is_mus_type ("post-event")) {
+			Music *a = original->clone ();
+			// origin will be set by post_event_nofinger
+			$$ = a->unprotect ();
+		} else {
+			parser->parser_error (@1, _ ("expecting post-event as script definition"));
+			$$ = SCM_UNSPECIFIED;
+		}
+	}
+
+### 443 octave_check: %empty
+{ $$ = SCM_EOL; }
+
+### 444 octave_check: '=' quotes
+{ $$ = $2; }
+
+### 445 quotes: %empty
+{
+                $$ = SCM_INUM0;
+	}
+
+### 446 quotes: sub_quotes
+/* default action: $$ = $1 */
+
+### 447 quotes: sup_quotes
+/* default action: $$ = $1 */
+
+### 448 erroneous_quotes: quotes
+{
+		if (scm_is_eq (SCM_INUM0, $1))
+			$$ = SCM_UNDEFINED;
+	}
+
+### 449 sup_quotes: '\''
+{
+		$$ = to_scm (1);
+	}
+
+### 450 sup_quotes: sup_quotes '\''
+{
+		$$ = scm_oneplus ($1);
+	}
+
+### 451 sub_quotes: ','
+{
+		$$ = to_scm (-1);
+	}
+
+### 452 sub_quotes: sub_quotes ','
+{
+		$$ = scm_oneminus ($1);
+	}
+
+### 453 steno_pitch: NOTENAME_PITCH quotes
+{
+                if (!scm_is_eq (SCM_INUM0, $2))
+                {
+                        Pitch p = *unsmob<Pitch> ($1);
+                        p = p.transposed (Pitch (from_scm<int> ($2), 0));
+                        $$ = p.smobbed_copy ();
+                }
+	}
+
+### 454 steno_tonic_pitch: TONICNAME_PITCH quotes
+{
+                if (!scm_is_eq (SCM_INUM0, $2))
+                {
+                        Pitch p = *unsmob<Pitch> ($1);
+                        p = p.transposed (Pitch (from_scm<int> ($2), 0));
+                        $$ = p.smobbed_copy ();
+                }
+	}
+
+### 455 pitch: steno_pitch
+/* default action: $$ = $1 */
+
+### 456 pitch: PITCH_IDENTIFIER quotes
+{
+                if (!scm_is_eq (SCM_INUM0, $2))
+                {
+                        Pitch p = *unsmob<Pitch> ($1);
+                        p = p.transposed (Pitch (from_scm<int> ($2), 0));
+                        $$ = p.smobbed_copy ();
+                }
+	}
+
+### 457 pitch_or_tonic_pitch: pitch
+/* default action: $$ = $1 */
+
+### 458 pitch_or_tonic_pitch: steno_tonic_pitch
+/* default action: $$ = $1 */
+
+### 459 gen_text_def: full_markup
+{
+		Music *t = MY_MAKE_MUSIC ("TextScriptEvent", @$);
+		set_property (t, "text", $1);
+		$$ = t->unprotect ();
+	}
+
+### 460 gen_text_def: STRING
+{
+		Music *t = MY_MAKE_MUSIC ("TextScriptEvent", @$);
+		set_property (t, "text",
+			make_simple_markup ($1));
+		$$ = t->unprotect ();
+	}
+
+### 461 gen_text_def: SYMBOL
+{
+		// Flag a warning? could be unintentional
+		Music *t = MY_MAKE_MUSIC ("TextScriptEvent", @$);
+		set_property (t, "text",
+			make_simple_markup ($1));
+		$$ = t->unprotect ();
+	}
+
+### 462 gen_text_def: embedded_scm
+{
+		// Could be using this for every gen_text_def but for speed
+		$$ = MAKE_SYNTAX (create_script, @1, $1);
+	}
+
+### 463 fingering: UNSIGNED
+{
+		Music *t = MY_MAKE_MUSIC ("FingeringEvent", @$);
+		set_property (t, "digit", $1);
+		$$ = t->unprotect ();
+	}
+
+### 464 script_abbreviation: '^'
+{
+		$$ = scm_from_latin1_string ("Hat");
+	}
+
+### 465 script_abbreviation: '+'
+{
+		$$ = scm_from_latin1_string ("Plus");
+	}
+
+### 466 script_abbreviation: '-'
+{
+		$$ = scm_from_latin1_string ("Dash");
+	}
+
+### 467 script_abbreviation: '!'
+{
+		$$ = scm_from_latin1_string ("Bang");
+	}
+
+### 468 script_abbreviation: ANGLE_CLOSE
+{
+		$$ = scm_from_latin1_string ("Larger");
+	}
+
+### 469 script_abbreviation: '.'
+{
+		$$ = scm_from_latin1_string ("Dot");
+	}
+
+### 470 script_abbreviation: '_'
+{
+		$$ = scm_from_latin1_string ("Underscore");
+	}
+
+### 471 script_dir: '_'
+{ $$ = to_scm (DOWN); }
+
+### 472 script_dir: '^'
+{ $$ = to_scm (UP); }
+
+### 473 script_dir: '-'
+{ $$ = SCM_UNDEFINED; }
+
+### 474 maybe_notemode_duration: %empty
+{
+		$$ = SCM_UNDEFINED;
+	}
+
+### 475 maybe_notemode_duration: duration
+{
+		$$ = $1;
+		parser->default_duration_ = *unsmob<Duration> ($$);
+	}
+
+### 476 optional_notemode_duration: maybe_notemode_duration
+{
+		if (SCM_UNBNDP ($$))
+			$$ = parser->default_duration_.smobbed_copy ();
+	}
+
+### 477 steno_duration: UNSIGNED dots
+{
+		$$ = make_duration ($1, from_scm<int> ($2));
+		if (SCM_UNBNDP ($$))
+		{
+			parser->parser_error (@1, _ ("not a duration"));
+			$$ = Duration ().smobbed_copy ();
+		}
+	}
+
+### 478 steno_duration: DURATION_IDENTIFIER dots
+{
+		$$ = make_duration ($1, from_scm<int> ($2));
+	}
+
+### 479 duration: steno_duration multipliers
+{
+		$$ = make_duration ($1, 0, $2);
+	}
+
+### 480 dots: %empty
+{
+		$$ = SCM_INUM0;
+	}
+
+### 481 dots: dots '.'
+{
+		$$ = scm_oneplus ($1);
+	}
+
+### 482 multiplier_scm: NUMBER_IDENTIFIER
+/* default action: $$ = $1 */
+
+### 483 multiplier_scm: embedded_scm_bare
+/* default action: $$ = $1 */
+
+### 484 multipliers: %empty
+{
+		$$ = SCM_UNDEFINED;
+	}
+
+### 485 multipliers: multipliers '*' UNSIGNED
+{
+		if (!SCM_UNBNDP ($1))
+			$$ = scm_product ($1, $3);
+		else
+			$$ = $3;
+	}
+
+### 486 multipliers: multipliers '*' FRACTION
+{
+		if (!SCM_UNBNDP ($1))
+			$$ = scm_product ($1, scm_divide (scm_car ($3),
+							  scm_cdr ($3)));
+		else
+			$$ = scm_divide (scm_car ($3), scm_cdr ($3));
+	}
+
+### 487 multipliers: multipliers '*' multiplier_scm
+{
+		if (scm_is_false (Lily::scale_p ($3)))
+		{
+			parser->parser_error (@3, _ ("not a multiplier"));
+		} else if (SCM_UNBNDP ($1))
+			$$ = Lily::scale_to_factor ($3);
+		else
+			$$ = scm_product ($1, Lily::scale_to_factor ($3));
+	}
+
+### 488 tremolo_type: ':'
+{
+		$$ = to_scm (parser->default_tremolo_type_);
+	}
+
+### 489 tremolo_type: ':' UNSIGNED
+{
+		if (SCM_UNBNDP (make_duration ($2))) {
+			parser->parser_error (@2, _ ("not a duration"));
+			$$ = to_scm (parser->default_tremolo_type_);
+		} else {
+			$$ = $2;
+			parser->default_tremolo_type_ = from_scm<int> ($2);
+		}
+	}
+
+### 490 bass_number: UNSIGNED
+/* default action: $$ = $1 */
+
+### 491 bass_number: STRING
+/* default action: $$ = $1 */
+
+### 492 bass_number: SYMBOL
+/* default action: $$ = $1 */
+
+### 493 bass_number: full_markup
+/* default action: $$ = $1 */
+
+### 494 bass_number: embedded_scm_bare
+{
+		// as an integer, it needs to be non-negative, and otherwise
+		// it needs to be suitable as a markup.
+		if (scm_is_integer ($1)
+		    ? scm_is_true (scm_negative_p ($1))
+		    : !Text_interface::is_markup ($1))
+		{
+			parser->parser_error (@1, _ ("bass number expected"));
+			$$ = SCM_INUM0;
+		}
+	}
+
+### 495 bass_figure: FIGURE_SPACE
+{
+		Music *bfr = MY_MAKE_MUSIC ("BassFigureEvent", @$);
+		$$ = bfr->unprotect ();
+	}
+
+### 496 bass_figure: bass_number
+{
+		Music *bfr = MY_MAKE_MUSIC ("BassFigureEvent", @$);
+		$$ = bfr->self_scm ();
+
+		if (scm_is_number ($1))
+			set_property (bfr, "figure", $1);
+		else if (Text_interface::is_markup ($1))
+			set_property (bfr, "text", $1);
+
+		bfr->unprotect ();
+	}
+
+### 497 bass_figure: bass_figure ']'
+{
+		$$ = $1;
+		set_property (unsmob<Music> ($1), "bracket-stop", SCM_BOOL_T);
+	}
+
+### 498 bass_figure: bass_figure FIGURE_ALTERATION_EXPR
+{
+		Music *m = unsmob<Music> ($1);
+
+		if (scm_is_number (get_property (m, "alteration")))
+			m->warning (_f ("Dropping surplus alteration symbols for bass figure."));
+		else {
+			auto alter_expr = from_scm<std::string> ($2);
+			Rational alter (0);
+			bool bracket = false;
+
+			for (string::iterator it=alter_expr.begin(); it != alter_expr.end (); it++)
+			{
+				int c = *it & 0xff;
+
+				/* The friendly lexer guarantees that '[' has its matching ']',
+				   so we don't have to check here. */
+				if (c == '[')		bracket = true;
+
+				/* "!" resets the counter: we mimic this traditional (pre-2.23.4) behavior. */
+				else if (c == '!')	alter = 0;
+				else if (c == '+')	alter += SHARP_ALTERATION;
+				else if (c == '-')	alter += FLAT_ALTERATION;
+			}
+
+			set_property (m, "alteration", to_scm (alter));
+			if (bracket)
+				set_property (m, "alteration-bracket", SCM_BOOL_T);
+		}
+	}
+
+### 499 bass_figure: bass_figure figured_bass_modification
+{
+		Music *m = unsmob<Music> ($1);
+		set_property (m, $2, SCM_BOOL_T);
+	}
+
+### 500 figured_bass_modification: E_PLUS
+{
+		$$ = ly_symbol2scm ("augmented");
+	}
+
+### 501 figured_bass_modification: E_EXCLAMATION
+{
+		$$ = ly_symbol2scm ("no-continuation");
+	}
+
+### 502 figured_bass_modification: '/'
+{
+		$$ = ly_symbol2scm ("diminished");
+	}
+
+### 503 figured_bass_modification: E_BACKSLASH
+{
+		$$ = ly_symbol2scm ("augmented-slash");
+	}
+
+### 504 br_bass_figure: bass_figure
+{
+		$$ = $1;
+	}
+
+### 505 br_bass_figure: '[' bass_figure
+{
+		$$ = $2;
+		set_property (unsmob<Music> ($$), "bracket-start", SCM_BOOL_T);
+	}
+
+### 506 figure_list: %empty
+{
+		$$ = SCM_EOL;
+	}
+
+### 507 figure_list: figure_list br_bass_figure
+{
+		$$ = scm_cons ($2, $1);
+	}
+
+### 508 optional_rest: %empty
+{ $$ = SCM_BOOL_F; }
+
+### 509 optional_rest: REST
+{ $$ = SCM_BOOL_T; }
+
+### 510 pitch_or_music: pitch exclamations questions octave_check maybe_notemode_duration erroneous_quotes optional_rest post_events
+{
+		if (!parser->lexer_->is_note_state ())
+			parser->parser_error (@1, _ ("have to be in Note mode for notes"));
+		if (!SCM_UNBNDP ($6))
+		{
+			// It's possible to get here without a
+			// duration, like when there is no
+			// octave_check but a question mark.  But we
+			// point out the most frequent error of an
+			// interspersed duration specifically
+			if (!SCM_UNBNDP ($5))
+				parser->parser_error (@6, _ ("octave marks must precede duration"));
+			else
+				parser->parser_error (@6, _ ("badly placed octave marks"));
+			// Try sorting the quotes to where they likely belong
+			if (scm_is_number ($4)) {
+				$4 = scm_sum ($4, $6);
+			} else {
+				$1 = unsmob<Pitch> ($1)->transposed
+					(Pitch (from_scm<int> ($6), 0)).smobbed_copy ();
+			}
+		}
+
+		if (!SCM_UNBNDP ($2)
+                    || !SCM_UNBNDP ($3)
+                    || scm_is_number ($4)
+                    || !SCM_UNBNDP ($5)
+		    || scm_is_true ($7)
+		    || scm_is_pair ($8))
+		{
+			Music *n = 0;
+			if (scm_is_true ($7))
+				n = MY_MAKE_MUSIC ("RestEvent", @$);
+			else
+				n = MY_MAKE_MUSIC ("NoteEvent", @$);
+
+			set_property (n, "pitch", $1);
+			if (SCM_UNBNDP ($5))
+				set_property (n, "duration",
+						 parser->default_duration_.smobbed_copy ());
+			else
+				set_property (n, "duration", $5);
+
+			if (scm_is_number ($4))
+			{
+				int q = from_scm<int> ($4);
+				set_property (n, "absolute-octave", to_scm (q-1));
+			}
+
+			if (from_scm<bool> ($3))
+				set_property (n, "cautionary", SCM_BOOL_T);
+			if (from_scm<bool> ($2) || from_scm<bool> ($3))
+				set_property (n, "force-accidental", SCM_BOOL_T);
+			if (scm_is_pair ($8))
+				set_property (n, "articulations",
+						 scm_reverse_x ($8, SCM_EOL));
+			$$ = n->unprotect ();
+		}
+	}
+
+### 511 pitch_or_music: new_chord post_events
+{
+		if (!parser->lexer_->is_chord_state ())
+                        parser->parser_error (@1, _ ("have to be in Chord mode for chords"));
+		if (scm_is_pair ($2)) {
+			if (unsmob<Pitch> ($1))
+				$1 = make_chord_elements (@1,
+							  $1,
+							  parser->default_duration_.smobbed_copy (),
+							  SCM_EOL);
+
+			SCM elts = ly_append ($1, scm_reverse_x ($2, SCM_EOL));
+
+			$$ = MAKE_SYNTAX (event_chord, @1, elts);
+		} else if (!unsmob<Pitch> ($1))
+			$$ = MAKE_SYNTAX (event_chord, @1, $1);
+		// A mere pitch drops through.
+	}
+
+### 512 simple_element: DRUM_PITCH optional_notemode_duration
+{
+		Music *n = MY_MAKE_MUSIC ("NoteEvent", @$);
+		set_property (n, "duration", $2);
+		set_property (n, "drum-type", $1);
+
+		$$ = n->unprotect ();
+	}
+
+### 513 simple_element: RESTNAME optional_notemode_duration
+{
+		Music *ev = 0;
+ 		if (from_scm<std::string> ($1) == "s") {
+			/* Space */
+			ev = MY_MAKE_MUSIC ("SkipEvent", @$);
+		  }
+		else {
+			ev = MY_MAKE_MUSIC ("RestEvent", @$);
+
+		    }
+		set_property (ev, "duration", $2);
+ 		$$ = ev->unprotect ();
+	}
+
+### 514 lyric_element: full_markup
+{
+		if (!parser->lexer_->is_lyric_state ())
+			parser->parser_error (@1, _ ("markup outside of text script or \\lyricmode"));
+		$$ = $1;
+	}
+
+### 515 lyric_element: SYMBOL
+{
+		if (!parser->lexer_->is_lyric_state ())
+			parser->parser_error (@1, _f ("not a note name: %s", from_scm<std::string> ($1)));
+		$$ = $1;
+	}
+
+### 516 lyric_element: STRING
+{
+		if (!parser->lexer_->is_lyric_state ())
+			parser->parser_error (@1, _ ("string outside of text script or \\lyricmode"));
+		$$ = $1;
+	}
+
+### 517 lyric_element: LYRIC_ELEMENT
+/* default action: $$ = $1 */
+
+### 518 lyric_element_music: lyric_element optional_notemode_duration post_events
+{
+		$$ = MAKE_SYNTAX (lyric_event, @$, $1, $2);
+		if (scm_is_pair ($3))
+			set_property
+				(unsmob<Music> ($$), "articulations", scm_reverse_x ($3, SCM_EOL));
+	}
+
+### 519 new_chord: steno_tonic_pitch maybe_notemode_duration
+{
+		if (SCM_UNBNDP ($2))
+			$$ = $1;
+		else
+			$$ = make_chord_elements (@$, $1, $2, SCM_EOL);
+	}
+
+### 520 new_chord: steno_tonic_pitch optional_notemode_duration chord_separator chord_items
+{
+		SCM its = scm_reverse_x ($4, SCM_EOL);
+		$$ = make_chord_elements (@$, $1, $2, scm_cons ($3, its));
+	}
+
+### 521 chord_items: %empty
+{
+		$$ = SCM_EOL;
+	}
+
+### 522 chord_items: chord_items chord_item
+{
+		$$ = scm_cons ($2, $$);
+	}
+
+### 523 chord_separator: CHORD_COLON
+{
+		$$ = ly_symbol2scm ("chord-colon");
+	}
+
+### 524 chord_separator: CHORD_CARET
+{
+		$$ = ly_symbol2scm ("chord-caret");
+	}
+
+### 525 chord_separator: CHORD_SLASH steno_tonic_pitch
+{
+ 		$$ = ly_list (ly_symbol2scm ("chord-slash"), $2);
+	}
+
+### 526 chord_separator: CHORD_BASS steno_tonic_pitch
+{
+		$$ = ly_list (ly_symbol2scm ("chord-bass"), $2);
+	}
+
+### 527 chord_item: chord_separator
+{
+		$$ = $1;
+	}
+
+### 528 chord_item: step_numbers
+{
+		$$ = scm_reverse_x ($1, SCM_EOL);
+	}
+
+### 529 chord_item: CHORD_MODIFIER
+{
+		$$ = $1;
+	}
+
+### 530 step_numbers: step_number
+{ $$ = scm_cons ($1, SCM_EOL); }
+
+### 531 step_numbers: step_numbers '.' step_number
+{
+		$$ = scm_cons ($3, $$);
+	}
+
+### 532 step_number: UNSIGNED
+{
+		$$ = make_chord_step ($1, 0);
+        }
+
+### 533 step_number: UNSIGNED '+'
+{
+		$$ = make_chord_step ($1, SHARP_ALTERATION);
+	}
+
+### 534 step_number: UNSIGNED CHORD_MINUS
+{
+		$$ = make_chord_step ($1, FLAT_ALTERATION);
+	}
+
+### 535 tempo_range: exact_unsigned_number
+{
+		$$ = $1;
+	}
+
+### 536 tempo_range: exact_unsigned_number '-' exact_unsigned_number
+{
+		$$ = scm_cons ($1, $3);
+	}
+
+### 537 number_expression: number_expression '+' number_term
+{
+		$$ = scm_sum ($1, $3);
+	}
+
+### 538 number_expression: number_expression '-' number_term
+{
+		$$ = scm_difference ($1, $3);
+	}
+
+### 539 number_expression: number_term
+/* default action: $$ = $1 */
+
+### 540 number_term: number_factor
+{
+		$$ = $1;
+	}
+
+### 541 number_term: number_factor '*' number_factor
+{
+		$$ = scm_product ($1, $3);
+	}
+
+### 542 number_term: number_factor '/' number_factor
+{
+		$$ = scm_divide ($1, $3);
+	}
+
+### 543 number_factor: '-' number_factor
+{ /* %prec UNARY_MINUS */
+		$$ = scm_difference ($2, SCM_UNDEFINED);
+	}
+
+### 544 number_factor: bare_number
+/* default action: $$ = $1 */
+
+### 545 bare_number_common: REAL
+/* default action: $$ = $1 */
+
+### 546 bare_number_common: NUMBER_IDENTIFIER
+/* default action: $$ = $1 */
+
+### 547 bare_number_common: REAL NUMBER_IDENTIFIER
+{
+		$$ = scm_product ($1, $2);
+	}
+
+### 548 bare_number: bare_number_common
+/* default action: $$ = $1 */
+
+### 549 bare_number: UNSIGNED
+/* default action: $$ = $1 */
+
+### 550 bare_number: UNSIGNED NUMBER_IDENTIFIER
+{
+		$$ = scm_product ($1, $2);
+	}
+
+### 551 exact_unsigned_number: UNSIGNED
+/* default action: $$ = $1 */
+
+### 552 exact_unsigned_number: NUMBER_IDENTIFIER
+{
+		if (!scm_is_exact ($1)
+		    || scm_is_true (scm_negative_p ($1)))
+		{
+			parser->parser_error (@1, _("not an exact unsigned number"));
+			$$ = SCM_INUM0;
+		}
+	}
+
+### 553 exact_unsigned_number: embedded_scm
+{
+		if (!scm_is_number ($1)
+		    || !scm_is_exact ($1)
+		    || scm_is_true (scm_negative_p ($1)))
+		{
+			parser->parser_error (@1, _("not an exact unsigned number"));
+			$$ = SCM_INUM0;
+		}
+	}
+
+### 554 unsigned_integer: UNSIGNED
+/* default action: $$ = $1 */
+
+### 555 unsigned_integer: NUMBER_IDENTIFIER
+{
+		if (!scm_is_integer ($1)
+		    || scm_is_true (scm_negative_p ($1)))
+		{
+			parser->parser_error (@1, _("not an unsigned integer"));
+			$$ = SCM_INUM0;
+		}
+	}
+
+### 556 unsigned_integer: embedded_scm
+{
+		if (!scm_is_integer ($1)
+		    || scm_is_true (scm_negative_p ($1)))
+		{
+			parser->parser_error (@1, _("not an unsigned integer"));
+			$$ = SCM_INUM0;
+		}
+	}
+
+### 557 exclamations: %empty
+{ $$ = SCM_UNDEFINED; }
+
+### 558 exclamations: exclamations '!'
+{
+                if (SCM_UNBNDP ($1))
+                        $$ = SCM_BOOL_T;
+                else
+                        $$ = scm_not ($1);
+        }
+
+### 559 questions: %empty
+{ $$ = SCM_UNDEFINED; }
+
+### 560 questions: questions '?'
+{
+                if (SCM_UNBNDP ($1))
+                        $$ = SCM_BOOL_T;
+                else
+                        $$ = scm_not ($1);
+        }
+
+### 561 $@11: %empty
+### (mid-rule action of `full_markup_list' after 1 symbol(s): MARKUPLIST)
+{ parser->lexer_->push_markup_state (); }
+
+### 562 full_markup_list: MARKUPLIST $@11 markup_list
+{
+		$$ = $3;
+		parser->lexer_->pop_state ();
+	}
+
+### 563 markup_mode: MARKUP
+{
+		parser->lexer_->push_markup_state ();
+	}
+
+### 564 markup_mode_word: markup_mode markup_word
+{
+		$$ = $2;
+		parser->lexer_->pop_state ();
+	}
+
+### 565 full_markup: markup_mode markup_top
+{
+		$$ = $2;
+		parser->lexer_->pop_state ();
+	}
+
+### 566 full_markup: markup_mode_word
+{
+		$$ = make_simple_markup ($1);
+	}
+
+### 567 partial_markup: markup_mode markup_partial_function ETC
+{
+		$$ = MAKE_SYNTAX (partial_markup, @2, $2);
+		parser->lexer_->pop_state ();
+	}
+
+### 568 markup_top: markup_list
+{
+		$$ = ly_list (Lily::line_markup,  $1);
+	}
+
+### 569 markup_top: markup_head_1_list simple_markup
+{
+		$$ = scm_car (MAKE_SYNTAX (composed_markup_list,
+					   @2, $1, ly_list ($2)));
+	}
+
+### 570 markup_top: simple_markup_noword
+{
+		$$ = $1;
+	}
+
+### 571 $@12: %empty
+### (mid-rule action of `markup_scm' after 1 symbol(s): embedded_scm)
+{
+		if (Text_interface::is_markup ($1))
+			MYBACKUP (MARKUP_IDENTIFIER, $1, @1);
+		else if (Text_interface::is_markup_list ($1))
+			MYBACKUP (MARKUPLIST_IDENTIFIER, $1, @1);
+		else if (scm_is_eq ($1, SCM_UNSPECIFIED))
+			MYBACKUP (MARKUPLIST_IDENTIFIER, SCM_EOL, @1);
+		else {
+			parser->parser_error (@1, _ ("not a markup"));
+			MYBACKUP (MARKUP_IDENTIFIER, scm_string (SCM_EOL), @1);
+		}
+	}
+
+### 572 markup_scm: embedded_scm $@12 BACKUP
+/* default action: $$ = $1 */
+
+### 573 markup_list: markup_composed_list
+{
+		$$ = $1;
+	}
+
+### 574 markup_list: markup_uncomposed_list
+/* default action: $$ = $1 */
+
+### 575 markup_uncomposed_list: markup_braced_list
+{
+		$$ = $1;
+	}
+
+### 576 markup_uncomposed_list: markup_command_list
+{
+		$$ = ly_list ($1);
+	}
+
+### 577 markup_uncomposed_list: markup_scm MARKUPLIST_IDENTIFIER
+{
+		$$ = $2;
+	}
+
+### 578 $@13: %empty
+### (mid-rule action of `markup_uncomposed_list' after 1 symbol(s): SCORELINES)
+{
+		parser->lexer_->push_note_state ();
+	}
+
+### 579 markup_uncomposed_list: SCORELINES $@13 '{' score_body '}'
+{
+		Score *sc = unsmob<Score> ($4);
+		sc->origin ()->set_spot (@$);
+		if (sc->defs_.empty ()) {
+			Output_def *od = get_layout (parser);
+			sc->add_output_def (od);
+			od->unprotect ();
+		}
+		$$ = ly_list (ly_list (Lily::score_lines_markup_list, $4));
+		parser->lexer_->pop_state ();
+	}
+
+### 580 markup_composed_list: markup_head_1_list markup_uncomposed_list
+{
+		$$ = MAKE_SYNTAX (composed_markup_list,
+				  @2, $1, $2);
+	}
+
+### 581 markup_braced_list: '{' markup_braced_list_body '}'
+{
+		$$ = scm_reverse_x ($2, SCM_EOL);
+	}
+
+### 582 markup_braced_list_body: %empty
+{  $$ = SCM_EOL; }
+
+### 583 markup_braced_list_body: markup_braced_list_body markup
+{
+		$$ = scm_cons ($2, $1);
+	}
+
+### 584 markup_braced_list_body: markup_braced_list_body markup_list
+{
+		$$ = Srfi_1::append_reverse ($2, $1);
+	}
+
+### 585 markup_command_list: MARKUP_LIST_FUNCTION markup_command_list_arguments
+{
+	  $$ = scm_cons ($1, scm_reverse_x ($2, SCM_EOL));
+	}
+
+### 586 markup_command_basic_arguments: EXPECT_MARKUP_LIST markup_command_list_arguments markup_list
+{
+		$$ = scm_cons ($3, $2);
+	}
+
+### 587 markup_command_basic_arguments: EXPECT_SCM markup_command_list_arguments embedded_scm
+{
+		$$ = check_scheme_arg (parser, @3, $3, $2, $1);
+	}
+
+### 588 $@14: %empty
+### (mid-rule action of `markup_command_basic_arguments' after 3 symbol(s): EXPECT_SCM markup_command_list_arguments '{')
+{
+		parser->lexer_->push_note_state ();
+	}
+
+### 589 markup_command_basic_arguments: EXPECT_SCM markup_command_list_arguments '{' $@14 embedded_lilypond '}'
+{
+		$$ = SCM_UNDEFINED;
+		if (scm_is_false (ly_call ($1, $5))) {
+			// The conversion to a note event needs the lexer to be still
+			// in note state.
+			SCM maybe_music = make_music_from_simple (parser, @5, $5);
+			if (unsmob<Music> (maybe_music)
+			    && scm_is_true (ly_call ($1, maybe_music))) {
+				$$ = scm_cons (maybe_music, $2);
+				if (Duration *dur = unsmob<Duration> ($5)) {
+					parser->default_duration_ = *dur;
+				}
+			}
+		}
+		if (SCM_UNBNDP ($$)) {
+			$$ = check_scheme_arg (parser, @5, $5, $2, $1);
+		}
+		parser->lexer_->pop_state ();
+	}
+
+### 590 markup_command_basic_arguments: EXPECT_SCM markup_command_list_arguments mode_changed_music
+{
+		$$ = check_scheme_arg (parser, @3, $3, $2, $1);
+	}
+
+### 591 markup_command_basic_arguments: EXPECT_SCM markup_command_list_arguments MUSIC_IDENTIFIER
+{
+		$$ = check_scheme_arg (parser, @3, $3, $2, $1);
+	}
+
+### 592 markup_command_basic_arguments: EXPECT_SCM markup_command_list_arguments STRING
+{
+		$$ = check_scheme_arg (parser, @3, $3, $2, $1);
+	}
+
+### 593 markup_command_basic_arguments: EXPECT_NO_MORE_ARGS
+{
+		$$ = SCM_EOL;
+	}
+
+### 594 markup_command_list_arguments: markup_command_basic_arguments
+{ $$ = $1; }
+
+### 595 markup_command_list_arguments: EXPECT_MARKUP markup_command_list_arguments markup
+{
+	  $$ = scm_cons ($3, $2);
+	}
+
+### 596 markup_partial_function: MARKUP_FUNCTION markup_arglist_partial
+{
+		$$ = ly_list (scm_cons ($1, scm_reverse_x ($2, SCM_EOL)));
+	}
+
+### 597 markup_partial_function: markup_head_1_list MARKUP_FUNCTION markup_arglist_partial
+{
+		$$ = scm_cons (scm_cons ($2, scm_reverse_x ($3, SCM_EOL)),
+			       $1);
+	}
+
+### 598 markup_arglist_partial: EXPECT_MARKUP markup_arglist_partial
+{
+		$$ = $2;
+	}
+
+### 599 markup_arglist_partial: EXPECT_MARKUP_LIST markup_arglist_partial
+{
+		$$= $2;
+	}
+
+### 600 markup_arglist_partial: EXPECT_SCM markup_arglist_partial
+{
+		$$= $2;
+	}
+
+### 601 markup_arglist_partial: EXPECT_MARKUP markup_command_list_arguments
+{
+		$$ = $2;
+	}
+
+### 602 markup_arglist_partial: EXPECT_MARKUP_LIST markup_command_list_arguments
+{
+		$$ = $2;
+	}
+
+### 603 markup_arglist_partial: EXPECT_SCM markup_command_list_arguments
+{
+		$$ = $2;
+	}
+
+### 604 markup_head_1_item: MARKUP_FUNCTION EXPECT_MARKUP markup_command_list_arguments
+{
+	  $$ = scm_cons ($1, scm_reverse_x ($3, SCM_EOL));
+	}
+
+### 605 markup_head_1_list: markup_head_1_item
+{
+		$$ = ly_list ($1);
+	}
+
+### 606 markup_head_1_list: markup_head_1_list markup_head_1_item
+{
+		$$ = scm_cons ($2, $1);
+	}
+
+### 607 markup_word: STRING
+/* default action: $$ = $1 */
+
+### 608 markup_word: SYMBOL
+/* default action: $$ = $1 */
+
+### 609 simple_markup: markup_word
+{
+		$$ = make_simple_markup ($1);
+	}
+
+### 610 simple_markup: simple_markup_noword
+/* default action: $$ = $1 */
+
+### 611 $@15: %empty
+### (mid-rule action of `simple_markup_noword' after 1 symbol(s): SCORE)
+{
+		parser->lexer_->push_note_state ();
+	}
+
+### 612 simple_markup_noword: SCORE $@15 '{' score_body '}'
+{
+		Score *sc = unsmob<Score> ($4);
+		sc->origin ()->set_spot (@$);
+		if (sc->defs_.empty ()) {
+			Output_def *od = get_layout (parser);
+			sc->add_output_def (od);
+			od->unprotect ();
+		}
+		$$ = ly_list (Lily::score_markup, $4);
+		parser->lexer_->pop_state ();
+	}
+
+### 613 simple_markup_noword: MARKUP_FUNCTION markup_command_basic_arguments
+{
+		$$ = scm_cons ($1, scm_reverse_x ($2, SCM_EOL));
+	}
+
+### 614 simple_markup_noword: markup_scm MARKUP_IDENTIFIER
+{
+		$$ = $2;
+	}
+
+### 615 markup: markup_head_1_list simple_markup
+{
+		$$ = scm_car (MAKE_SYNTAX (composed_markup_list,
+					   @2, $1, ly_list ($2)));
+	}
+
+### 616 markup: simple_markup
+{
+		$$ = $1;
+	}

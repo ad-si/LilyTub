@@ -1,0 +1,57 @@
+;;; Dots_engraver: a Dots item for every rhythmic head with a dotted
+;;; duration.
+;;;
+;;; PENDING: needs Rhythmic_head::set_dots (lily/rhythmic-head.cc).  The
+;;; expected output is recorded; rename this file to dots-engraver.scm once
+;;; that function is ported.
+
+(load (string-append (dirname (current-filename)) "/engraver-lib.inc"))
+
+(define (note dur) (make-music 'NoteEvent 'duration dur 'pitch (ly:make-pitch 0 0)))
+(define (rest dur) (make-music 'RestEvent 'duration dur))
+(define (seq . ms) (make-music 'SequentialMusic 'elements ms))
+(define dur ly:make-duration)
+
+(define (report tag grob source)
+  (if (and (eq? tag 'step) (not (memq (grob::name grob) '(PaperColumn NonMusicalPaperColumn))))
+      (t 'step (grob::name grob)
+         'cause (show (ly:grob-property grob 'cause))
+         'dot (show (ly:grob-object grob 'dot #f))
+         'parents (show (ly:grob-parent grob X #f)) (show (ly:grob-parent grob Y #f)))))
+
+;; Rhythmic heads the note head engraver does not make: a rest for each
+;; rest event, a note head without cause, one caused by a grob, and one
+;; that has its dots already.
+(define (odd-heads-engraver context)
+  (let ((rests '()) (first #t))
+    (make-engraver
+     (listeners
+      ((rest-event engraver event) (set! rests (cons event rests))))
+     ((process-music engraver)
+      (for-each (lambda (event) (ly:engraver-make-grob engraver 'Rest event)) rests)
+      (if (and first (pair? rests))
+          (let* ((plain (ly:engraver-make-grob engraver 'NoteHead '()))
+                 (from-grob (ly:engraver-make-grob engraver 'NoteHead plain))
+                 (dotted (ly:engraver-make-grob engraver 'NoteHead (car rests))))
+            (set! first #f)
+            (ly:grob-set-object! dotted 'dot plain))))
+     ((stop-translation-timestep engraver)
+      (set! rests '())))))
+
+(define (run title music)
+  (t title)
+  (run-engravers
+   (bare-layout `((Score Timing_translator ,column-engraver ,(recording-engraver report))
+                  (Voice Note_heads_engraver ,odd-heads-engraver Dots_engraver)))
+   music))
+
+(ly:set-option 'warning-as-error #t)
+
+(t (translator-summary 'Dots_engraver))
+
+(run "notes" (seq (note (dur 2)) (note (dur 2 1)) (note (dur 1 2)) (note (dur 3 0 3/2)) (note (dur 0 1 2/3))))
+(run "chord" (make-event-chord (list (note (dur 2 1)) (note (dur 2 1)) (note (dur 2)))))
+(run "rests and odd heads" (seq (rest (dur 2 1)) (rest (dur 2)) (rest (dur 1 3))))
+
+(ly:check-expected-warnings)
+(ly:set-option 'warning-as-error #f)

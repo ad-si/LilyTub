@@ -1,0 +1,63 @@
+(#t #t #t #t #f #f) 
+(#t #f #t #t #f) 
+(#f #t #f #f #f) 
+#<Grob NoteHead > #<Grob Slur > #<Grob PaperColumn > #<Grob NonMusicalPaperColumn > (#<Grob NoteHead >) 
+(item-interface grob-interface accidental-participating-head-interface bend-interface font-interface gregorian-ligature-interface ledgered-interface ligature-head-interface mensural-ligature-interface note-head-interface rhythmic-grob-interface rhythmic-head-interface staff-symbol-referencer-interface vaticana-ligature-interface) 
+(spanner-interface grob-interface bezier-curve-interface outside-staff-interface slur-interface) 
+(paper-column-interface item-interface grob-interface axis-group-interface font-interface musical-paper-column-interface separation-item-interface spaceable-grob-interface) 
+#t 
+#t #t 
+(horizontal-skylines vertical-skylines X-extent) 3 global 
+#t 
+#<procedure ly:grob::stencil-width (_)> #<unpure-pure-container ly:grob::stencil-height > 
+#<unpure-pure-container ly:grob::simple-vertical-skylines-from-extents ly:grob::pure-simple-vertical-skylines-from-extents > #<unpure-pure-container ly:grob::simple-horizontal-skylines-from-extents ly:grob::pure-simple-horizontal-skylines-from-extents > 
+#<procedure ly:grob::stencil-width (_)> #<unpure-pure-container ly:slur::height ly:slur::pure-height > 
+() none () () 
+#t 0 () 
+#t #f #t 
+#<Grob Custom > #<Grob Second > #<Grob dead Paper_column > (item-interface grob-interface line-interface) (spanner-interface) (paper-column-interface item-interface grob-interface) 
+2 (horizontal-skylines vertical-skylines Y-extent X-extent) () 
+7 made made none 
+#t #t #t #<Grob dead Paper_column > #t 
+() default (accidental-grob dot) 
+"red" 2.5 2.5 
+default () (thickness color horizontal-skylines vertical-skylines X-extent) 
+#t 0 
+(1 #t) (1 #t) 1 (1 #t) 
+calculation-in-progress calculation-in-progress 
+calculation-in-progress calculation-in-progress 
+calculation-in-progress 
+(wrong-type-arg ("car" "Wrong type argument in position 1 (expecting pair): ~S" (calculation-in-progress) (calculation-in-progress))) 
+calculation-in-progress calculation-in-progress calculation-in-progress calculation-in-progress 
+(oops (1)) calculation-in-progress 
+calculation-in-progress 
+1.5 1.5 11 1.5 
+4 #t 
+#t #t 1 
+2.5 () #f "not a number" 
+(wrong-type-arg ("ly:grob-set-property!" "Wrong type argument in position ~A (expecting ~A): ~S" (2 "symbol" "thickness") ("thickness"))) (wrong-type-arg ("ly:grob-set-property!" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" 1) (1))) (wrong-type-arg ("ly:grob-property" "Wrong type argument in position ~A (expecting ~A): ~S" (2 "symbol" "thickness") ("thickness"))) (wrong-type-arg ("ly:grob-property-data" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob" g) (g))) 
+((free-head-distance . 0.3) (region-size . 4)) ((left (padding . 2) (padding . 1))) 7 
+(wrong-type-arg ("ly_grob_set_nested_property_x" "Wrong type argument in position ~A (expecting ~A): ~S" (2 "list of symbols" thickness) (thickness))) (wrong-type-arg ("ly_grob_set_nested_property_x" "Wrong type argument in position ~A (expecting ~A): ~S" (2 "list of symbols" (a 2)) ((a 2)))) (wrong-type-arg ("ly_grob_set_nested_property_x" "Wrong type argument in position ~A (expecting ~A): ~S" (2 "list of symbols" ()) (()))) 
+() none #f 
+#<Grob Stem > anything () () 
+(computed 1) (computed 1) 1 
+calculation-in-progress calculation-in-progress 
+none 
+(wrong-type-arg ("ly:grob-object" "Wrong type argument in position ~A (expecting ~A): ~S" (2 "symbol" "stem") ("stem"))) (wrong-type-arg ("ly:grob-set-object!" "Wrong type argument in position ~A (expecting ~A): ~S" (2 "symbol" 1) (1))) 
+#t #f 3 #<Grob_array#<Grob Stem > #<Grob NoteHead > #<Grob Stem > > 
+#<Grob Stem > #<Grob NoteHead > #t (#<Grob Stem > #<Grob NoteHead > #<Grob Stem >) 
+(out-of-range (#f "Value out of range: ~S" (3) (3))) (out-of-range (#f "Value out of range ~S to< ~S: ~S" (0 4294967295 -1) (-1))) (wrong-type-arg (#f "Wrong type (expecting ~A): ~S" ("exact integer" 1.0) (1.0))) (wrong-type-arg ("ly:grob-array-ref" "Wrong type argument in position ~A (expecting ~A): ~S" (2 "integer" x) (x))) (wrong-type-arg ("ly:grob-array-ref" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob_array" (#<Grob Stem >)) ((#<Grob Stem >)))) (wrong-type-arg ("ly:grob-array-length" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Grob_array" 1) (1))) 
+#<Grob_array#<Grob Stem > #<Grob Stem > > #<Grob_array> 3 
+(wrong-type-arg ("ly:grob-array-filter" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "procedure" 1) (1))) (stop (#<Grob Stem >)) 
+4 #t 
+#<Grob_array#<Grob NoteHead > #<Grob Stem > #<Grob NoteHead > > 3 (#<Grob NoteHead > #<Grob Stem > #<Grob NoteHead >) 0 
+#<Grob_array#<Grob NoteHead > > 
+#<Grob_array> 
+#<Grob_array#<Grob Stem > > 
+(wrong-type-arg ("ly:pointer-group-interface::add-grob" "Wrong type argument in position ~A (expecting ~A): ~S" (3 "Grob" 1) (1))) (wrong-type-arg ("ly:pointer-group-interface::add-grob" "Wrong type argument in position ~A (expecting ~A): ~S" (2 "symbol" "elements") ("elements"))) 
+#<Grob dead Item > #t #t () () (((cause . #<Grob Slur >)) () ()) 
+() #<Grob Slur > () #<Grob NoteColumn > 
+() () () 
+0.0 (+inf.0 . -inf.0) 
+#<Grob dead Spanner > #t () () 
+"not a number" 1.0 (accidental-grob dot) () 

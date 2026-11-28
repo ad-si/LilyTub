@@ -1,0 +1,24 @@
+(wrong-type-arg (ly:score-music Wrong type argument in position ~A (expecting ~A): ~S (1 Score 1) (1)))
+(wrong-type-arg (ly:book-scores Wrong type argument in position ~A (expecting ~A): ~S (1 Book 1) (1)))
+(wrong-type-arg (ly:output-def-scope Wrong type argument in position ~A (expecting ~A): ~S (1 Output_def 1) (1)))
+(wrong-type-arg (ly:context-parent Wrong type argument in position ~A (expecting ~A): ~S (1 Context 1) (1)))
+(wrong-type-arg (ly:music-length Wrong type argument in position ~A (expecting ~A): ~S (1 Music 1) (1)))
+(wrong-type-arg (ly:make-score Wrong type argument in position ~A (expecting ~A): ~S (1 Music 1) (1)))
+(wrong-type-arg (ly:translator-context Wrong type argument in position ~A (expecting ~A): ~S (1 Translator 1) (1)))
+(wrong-type-arg (ly:event-property Wrong type argument in position ~A (expecting ~A): ~S (1 Stream_event 1) (1)))
+(wrong-type-arg (ly:connect-dispatchers Wrong type argument in position ~A (expecting ~A): ~S (1 Dispatcher 1) (1)))
+(wrong-type-arg (ly:moment-main Wrong type argument in position ~A (expecting ~A): ~S (1 Moment 1) (1)))
+(wrong-type-arg (ly:pitch-octave Wrong type argument in position ~A (expecting ~A): ~S (1 Pitch 1) (1)))
+(wrong-type-arg (ly:context-def-lookup Wrong type argument in position ~A (expecting ~A): ~S (1 Context_def 1) (1)))
+(wrong-type-arg (ly:stencil-expr Wrong type argument in position ~A (expecting ~A): ~S (1 Stencil 1) (1)))
+(wrong-type-arg (ly:run-translator Wrong type argument in position ~A (expecting ~A): ~S (1 Music 1) (1)))
+(wrong-type-arg (ly:format-output Wrong type argument in position ~A (expecting ~A): ~S (1 Global_context 1) (1)))
+(wrong-type-arg (ly:music-transpose Wrong type argument in position ~A (expecting ~A): ~S (1 Music 1) (1)))
+(wrong-type-arg (ly:duration-log Wrong type argument in position ~A (expecting ~A): ~S (1 Duration 1) (1)))
+--- diagnostics ---
+/Volumes/VERBATIM_SSD_1TB/Projects/LilyPot/crates/lilypot/tests/parse/type-errors.ly:1: warning: no \version statement found, please add
+
+\version "2.26.0"
+
+for future compatibility
+exit status: 0

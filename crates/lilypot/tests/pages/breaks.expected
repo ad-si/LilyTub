@@ -1,0 +1,632 @@
+== forced page breaks
+  3 page(s)
+  page 1: 3 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (19.603326 29.603326 39.603326)
+    line: title #t tight #f height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break force turn allow labels ()
+  page 2: 4 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (18.426855 28.426855 38.426855 48.426855)
+    line: title #t tight #f height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break force turn allow labels ()
+  page 3: 1 line(s), last #t/#t, head (-0.032976 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (18.426855)
+    line: title #t tight #f height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 3, footnote table of 0
+== a forced break and page-count 2
+  2 page(s)
+  page 1: 3 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (19.603326 29.603326 39.603326)
+    line: title #t tight #f height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break force turn allow labels ()
+  page 2: 4 line(s), last #t/#t, head (0.0 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (18.426855 28.426855 38.426855 48.426855)
+    line: title #t tight #f height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 2, footnote table of 0
+== a forced break and page-count 3
+  3 page(s)
+  page 1: 3 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (19.603326 29.603326 39.603326)
+    line: title #t tight #f height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break force turn allow labels ()
+  page 2: 2 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (20.779796 30.779796)
+    line: title #t tight #f height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+  page 3: 2 line(s), last #t/#t, head (-0.032976 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (11.581829 21.581829)
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 3, footnote table of 0
+== two forced breaks and page-count 2
+  2 page(s)
+  page 1: 1 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (21.956267)
+    line: title #t tight #f height (0.0 . 10.0) footnotes empty break force turn allow labels ()
+  page 2: 2 line(s), last #t/#t, head (0.0 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (20.720973 31.220973)
+    line: title #t tight #f height (0.0 . 10.0) footnotes empty break force turn allow labels ()
+    line: title #t tight #f height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 2, footnote table of 0
+== forbidden page breaks
+  1 page(s)
+  page 1: 7 line(s), last #t/#t, head empty, foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (11.0 21.0 31.5 44.0 58.5 69.0 79.0)
+    line: title #t tight #f height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break () turn allow labels ()
+    line: title #t tight #f height (0.0 . 10.0) footnotes empty break () turn allow labels ()
+    line: title #t tight #f height (0.0 . 12.0) footnotes empty break () turn allow labels ()
+    line: title #t tight #f height (0.0 . 14.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #f height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 1, footnote table of 0
+== forbidden page breaks where the page would break
+  3 page(s)
+  page 1: 10 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (11.368031 21.368031 31.368031 41.368031 51.368031 61.368031 71.368031 81.368031 91.368031 101.368031)
+    line: title #t tight #f height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+  page 2: 9 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (11.548852 21.548852 31.548852 43.048852 55.548852 69.048852 79.548852 89.548852 99.548852)
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break () turn allow labels ()
+    line: title #t tight #f height (0.0 . 11.0) footnotes empty break () turn allow labels ()
+    line: title #t tight #f height (0.0 . 12.0) footnotes empty break () turn allow labels ()
+    line: title #t tight #f height (0.0 . 13.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #f height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+  page 3: 9 line(s), last #t/#t, head (-0.032976 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (11.581829 21.581829 31.581829 41.581829 51.581829 61.581829 71.581829 81.581829 91.581829)
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 3, footnote table of 0
+== all page breaks forbidden
+  1 page(s)
+  page 1: 5 line(s), last #t/#t, head empty, foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (41.0 71.535014 102.070027 132.605041 163.140055)
+    line: title #t tight #f height (0.0 . 40.0) footnotes empty break () turn allow labels ()
+    line: title #t tight #f height (0.0 . 40.0) footnotes empty break () turn allow labels ()
+    line: title #t tight #f height (0.0 . 40.0) footnotes empty break () turn allow labels ()
+    line: title #t tight #f height (0.0 . 40.0) footnotes empty break () turn allow labels ()
+    line: title #t tight #f height (0.0 . 40.0) footnotes empty break allow turn allow labels ()
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 1, footnote table of 0
+== paragraphs
+  5 page(s)
+  page 1: 10 line(s), last #f/#t, head empty, foot empty, height 45.524409, bottom-edge 39.833858
+   configuration (4.252154 7.252154 10.252154 13.252154 16.252154 19.252154 22.252154 25.252154 28.252154 31.252154)
+    line: title #t tight #f height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+  page 2: 10 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 45.524409, bottom-edge 39.833858
+   configuration (3.548852 6.548852 10.048852 13.048852 16.048852 19.048852 22.048852 25.048852 28.048852 31.048852)
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #f height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+  page 3: 10 line(s), last #f/#t, head (-0.032976 . 1.548852), foot empty, height 45.524409, bottom-edge 39.833858
+   configuration (3.581829 6.581829 9.581829 12.581829 15.581829 18.581829 21.581829 25.081829 28.081829 31.081829)
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #f height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+  page 4: 10 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 45.524409, bottom-edge 39.833858
+   configuration (3.548852 6.548852 9.548852 12.548852 15.548852 18.548852 21.548852 24.548852 27.548852 30.548852)
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+  page 5: 2 line(s), last #t/#t, head (-0.032976 . 1.548852), foot (-0.453199 . 3.0), height 45.524409, bottom-edge 39.833858
+   configuration (3.581829 6.581829)
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+  paper: height 45.524409 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 5, footnote table of 0
+== paragraphs without orphan-penalty
+  5 page(s)
+  page 1: 10 line(s), last #f/#t, head empty, foot empty, height 45.524409, bottom-edge 39.833858
+   configuration (4.252154 7.252154 10.252154 13.252154 16.252154 19.252154 22.252154 25.252154 28.252154 31.252154)
+    line: title #t tight #f height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+  page 2: 10 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 45.524409, bottom-edge 39.833858
+   configuration (3.548852 6.548852 10.048852 13.048852 16.048852 19.048852 22.048852 25.048852 28.048852 31.048852)
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #f height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+  page 3: 10 line(s), last #f/#t, head (-0.032976 . 1.548852), foot empty, height 45.524409, bottom-edge 39.833858
+   configuration (3.581829 6.581829 9.581829 12.581829 15.581829 18.581829 21.581829 25.081829 28.081829 31.081829)
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #f height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+  page 4: 10 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 45.524409, bottom-edge 39.833858
+   configuration (3.548852 6.548852 9.548852 12.548852 15.548852 18.548852 21.548852 24.548852 27.548852 30.548852)
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+  page 5: 2 line(s), last #t/#t, head (-0.032976 . 1.548852), foot (-0.453199 . 3.0), height 45.524409, bottom-edge 39.833858
+   configuration (3.581829 6.581829)
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+  paper: height 45.524409 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 5, footnote table of 0
+== paragraphs, page-count 3
+  3 page(s)
+  page 1: 15 line(s), last #f/#t, head empty, foot empty, height 45.524409, bottom-edge 39.833858
+   configuration (3.0 5.109554 7.219108 9.328661 11.438215 13.547769 15.657323 17.766877 19.87643 21.985984 24.095538 26.205092 28.814646 30.924199 33.033753)
+    line: title #t tight #f height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #f height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+  page 2: 15 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 45.524409, bottom-edge 39.833858
+   configuration (3.548852 5.621816 7.69478 9.767743 11.840707 13.913671 15.986634 18.059598 20.132562 22.205525 24.278489 26.351453 28.924416 30.99738 33.070343)
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #f height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+  page 3: 12 line(s), last #t/#t, head (-0.032976 . 1.548852), foot (-0.453199 . 3.0), height 45.524409, bottom-edge 39.833858
+   configuration (3.581829 5.924185 8.266542 10.608899 12.951255 15.293612 17.635968 19.978325 22.320682 24.663038 27.005395 29.347751)
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (-1.0 . 2.0) footnotes empty break allow turn allow labels ()
+  paper: height 45.524409 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 3, footnote table of 0
+== labels
+  3 page(s)
+  page 1: 15 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (11.0 21.0 31.0 41.0 51.0 61.0 71.0 81.0 91.0 101.0 111.5 121.5 131.5 141.5 151.5)
+    line: title #t tight #f height (0.0 . 10.0) footnotes empty break allow turn allow labels (start)
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #f height (0.0 . 10.0) footnotes empty break allow turn allow labels (b a)
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+  page 2: 15 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (11.548852 21.548852 31.548852 41.548852 51.548852 61.548852 71.548852 81.548852 91.548852 101.548852 111.548852 121.548852 131.548852 141.548852 151.548852)
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+    line: title #t tight #t height (0.0 . 10.0) footnotes empty break allow turn allow labels ()
+  page 3: 1 line(s), last #t/#t, head (-0.032976 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (12.581829)
+    line: title #t tight #f height (0.0 . 10.0) footnotes empty break allow turn allow labels (c)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ((c . 3) (start . 1) (a . 1) (b . 1))
+  absolute ((c . 3) (start . 1) (a . 1) (b . 1))
+  strings ((c . 3) (start . 1) (a . 1) (b . 1))
+  counter 3, footnote table of 0
+== book parts
+  1 page(s)
+  page 1: 2 line(s), last #t/#f, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (4.0 17.126034)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 1, footnote table of 0
+  2 page(s)
+  page 2: 15 line(s), last #f/#f, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (4.707946 21.318675 31.318675 41.318675 51.318675 61.318675 71.318675 81.318675 91.318675 101.318675 111.318675 121.318675 131.318675 141.318675 151.318675)
+  page 3: 6 line(s), last #t/#f, head (-0.032976 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (11.581829 21.581829 31.581829 41.581829 51.581829 61.581829)
+  paper: height 169.00937 width 119.501575 first-page-number 2
+  labels ((one . 2))
+  absolute ((one . 2))
+  strings ((one . 2))
+  counter 3, footnote table of 0
+  2 page(s)
+  page 4: 11 line(s), last #f/#f, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (9.413828 26.024557 36.024557 46.024557 56.024557 66.024557 76.024557 86.024557 96.024557 106.024557 116.024557)
+  page 5: 10 line(s), last #t/#f, head (-0.032976 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (11.581829 21.581829 31.581829 41.581829 51.581829 61.581829 71.581829 81.581829 91.581829 101.581829)
+  paper: height 169.00937 width 119.501575 first-page-number 4
+  labels ((two . 4) (one . 2))
+  absolute ((two . 4) (one . 2))
+  strings ((two . 4) (one . 2))
+  counter 5, footnote table of 0
+  1 page(s)
+  page 6: 4 line(s), last #t/#t, head (-0.032976 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (4.0 17.126034 27.126034 37.126034)
+  paper: height 169.00937 width 119.501575 first-page-number 6
+  labels ((three . 6) (two . 4) (one . 2))
+  absolute ((three . 6) (two . 4) (one . 2))
+  strings ((three . 6) (two . 4) (one . 2))
+  counter 6, footnote table of 0
+== book parts with their own page numbers
+  2 page(s)
+  page 1: 15 line(s), last #f/#f, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (11.0 21.0 31.0 41.0 51.0 61.0 71.0 81.0 91.0 101.0 111.0 121.0 131.0 141.0 151.0)
+  page 2: 5 line(s), last #t/#f, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (11.548852 21.548852 31.548852 41.548852 51.548852)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ((one . 1))
+  absolute ((one . 1))
+  strings ((one . 1))
+  counter 2, footnote table of 0
+  2 page(s)
+  page 10: 15 line(s), last #f/#t, head (-0.032976 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (12.581829 22.581829 32.581829 42.581829 52.581829 62.581829 72.581829 82.581829 92.581829 102.581829 112.581829 122.581829 132.581829 142.581829 152.581829)
+  page 11: 5 line(s), last #t/#t, head (0.0 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (11.548852 21.548852 31.548852 41.548852 51.548852)
+  paper: height 169.00937 width 119.501575 first-page-number 10
+  labels ((two . 10) (one . 1))
+  absolute ((two . 3) (one . 1))
+  strings ((two . 10) (one . 1))
+  counter 4, footnote table of 0
+== systems-per-page
+  1 page(s)
+  page 1: 20 line(s), last #t/#t, head empty, foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (11.0 18.608753 26.217507 33.82626 41.435014 49.043767 56.652521 64.261274 71.870027 79.478781 87.087534 94.696288 102.305041 109.913795 117.522548 125.131301 132.740055 140.348808 147.957562 155.566315)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 1, footnote table of 0
+== systems-per-page and forced breaks
+  3 page(s)
+  page 1: 5 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (17.250384 27.250384 37.250384 47.250384 57.250384)
+  page 2: 5 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (17.250384 27.250384 37.250384 47.250384 57.250384)
+  page 3: 5 line(s), last #t/#t, head (-0.032976 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (17.250384 27.250384 37.250384 47.250384 57.250384)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 3, footnote table of 0
+== systems-per-page and page-count
+  2 page(s)
+  page 1: 5 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (17.250384 27.250384 37.250384 47.250384 57.250384)
+  page 2: 5 line(s), last #t/#t, head (0.0 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (17.250384 27.250384 37.250384 47.250384 57.250384)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 2, footnote table of 0
+== systems-per-page with min-systems-per-page
+  1 page(s)
+  page 1: 20 line(s), last #t/#t, head empty, foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (11.0 18.608753 26.217507 33.82626 41.435014 49.043767 56.652521 64.261274 71.870027 79.478781 87.087534 94.696288 102.305041 109.913795 117.522548 125.131301 132.740055 140.348808 147.957562 155.566315)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 1, footnote table of 0
+== min-systems-per-page larger than max-systems-per-page
+  2 page(s)
+  page 1: 15 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (11.0 21.0 31.0 41.0 51.0 61.0 71.0 81.0 91.0 101.0 111.0 121.0 131.0 141.0 151.0)
+  page 2: 5 line(s), last #t/#t, head (0.0 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (11.548852 21.548852 31.548852 41.548852 51.548852)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 2, footnote table of 0
+== min-systems-per-page
+  1 page(s)
+  page 1: 40 line(s), last #t/#t, head empty, foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (11.0 14.804377 18.608753 22.41313 26.217507 30.021884 33.82626 37.630637 41.435014 45.23939 49.043767 52.848144 56.652521 60.456897 64.261274 68.065651 71.870027 75.674404 79.478781 83.283158 87.087534 90.891911 94.696288 98.500664 102.305041 106.109418 109.913795 113.718171 117.522548 121.326925 125.131301 128.935678 132.740055 136.544432 140.348808 144.153185 147.957562 151.761939 155.566315 159.370692)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 1, footnote table of 0
+== min-systems-per-page and page-count 2
+  2 page(s)
+  page 1: 15 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (11.0 21.0 31.0 41.0 51.0 61.0 71.0 81.0 91.0 101.0 111.0 121.0 131.0 141.0 151.0)
+  page 2: 5 line(s), last #t/#t, head (0.0 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (11.548852 21.548852 31.548852 41.548852 51.548852)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 2, footnote table of 0
+== min-systems-per-page and page-count 3
+  3 page(s)
+  page 1: 15 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (11.0 21.0 31.0 41.0 51.0 61.0 71.0 81.0 91.0 101.0 111.0 121.0 131.0 141.0 151.0)
+  page 2: 15 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (11.548852 21.548852 31.548852 41.548852 51.548852 61.548852 71.548852 81.548852 91.548852 101.548852 111.548852 121.548852 131.548852 141.548852 151.548852)
+  page 3: 10 line(s), last #t/#t, head (-0.032976 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (11.581829 21.581829 31.581829 41.581829 51.581829 61.581829 71.581829 81.581829 91.581829 101.581829)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 3, footnote table of 0
+== max-systems-per-page
+  3 page(s)
+  page 1: 15 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (11.0 21.0 31.0 41.0 51.0 61.0 71.0 81.0 91.0 101.0 111.0 121.0 131.0 141.0 151.0)
+  page 2: 15 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (11.548852 21.548852 31.548852 41.548852 51.548852 61.548852 71.548852 81.548852 91.548852 101.548852 111.548852 121.548852 131.548852 141.548852 151.548852)
+  page 3: 10 line(s), last #t/#t, head (-0.032976 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (11.581829 21.581829 31.581829 41.581829 51.581829 61.581829 71.581829 81.581829 91.581829 101.581829)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 3, footnote table of 0
+== a book title that counts as a system
+  3 page(s)
+  page 1: 16 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (3.502234 16.628268 26.628268 36.628268 46.628268 56.628268 66.628268 76.628268 86.628268 96.628268 106.628268 116.628268 126.628268 136.628268 146.628268 156.628268)
+  page 2: 15 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (11.548852 21.548852 31.548852 41.548852 51.548852 61.548852 71.548852 81.548852 91.548852 101.548852 111.548852 121.548852 131.548852 141.548852 151.548852)
+  page 3: 10 line(s), last #t/#t, head (-0.032976 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (11.581829 21.581829 31.581829 41.581829 51.581829 61.581829 71.581829 81.581829 91.581829 101.581829)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 3, footnote table of 0
+== titles that count as systems, with systems-per-page
+  2 page(s)
+  page 1: 2 line(s), last #f/#f, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (20.412024 33.538091)
+  page 2: 19 line(s), last #t/#f, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (11.548852 19.710927 27.873001 36.035076 44.19715 52.359225 60.521299 68.683374 76.845448 85.007523 93.169597 101.331672 109.493746 117.655821 125.817895 133.97997 142.142044 150.304119 158.466193)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 2, footnote table of 0
+  2 page(s)
+  page 3: 2 line(s), last #f/#t, head (-0.032976 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (20.41819 33.491842)
+  page 4: 2 line(s), last #t/#t, head (0.0 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (11.548852 21.548852)
+  paper: height 169.00937 width 119.501575 first-page-number 3
+  labels ()
+  absolute ()
+  strings ()
+  counter 4, footnote table of 0
+== titles that count as systems, with min-systems-per-page
+  1 page(s)
+  page 1: 21 line(s), last #t/#f, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (1.0 11.864267 19.602467 27.340667 35.078867 42.817067 50.555267 58.293467 66.031667 73.769867 81.508067 89.246267 96.984467 104.722667 112.460868 120.199068 127.937268 135.675468 143.413668 151.151868 158.890068)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 1, footnote table of 0
+  2 page(s)
+  page 2: 16 line(s), last #f/#f, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (3.554616 16.628268 26.628268 36.628268 46.628268 56.628268 66.628268 76.628268 86.628268 96.628268 106.628268 116.628268 126.628268 136.628268 146.628268 156.628268)
+  page 3: 5 line(s), last #t/#f, head (-0.032976 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (11.581829 21.581829 31.581829 41.581829 51.581829)
+  paper: height 169.00937 width 119.501575 first-page-number 2
+  labels ()
+  absolute ()
+  strings ()
+  counter 3, footnote table of 0
+  3 page(s)
+  page 4: 10 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (11.000263 24.126297 34.126297 44.126297 54.126297 64.126297 74.126297 84.126297 94.126297 104.126297)
+  page 5: 9 line(s), last #f/#t, head (-0.032976 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (11.581829 21.581829 31.581829 41.581829 51.581829 61.581829 71.581829 81.581829 91.581829)
+  page 6: 2 line(s), last #t/#t, head (-0.032976 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (11.581829 21.581829)
+  paper: height 169.00937 width 119.501575 first-page-number 4
+  labels ()
+  absolute ()
+  strings ()
+  counter 6, footnote table of 0
+== a book of page markers only
+  0 page(s)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter (), footnote table of 0
+== a book of an empty markup list
+  0 page(s)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter (), footnote table of 0
+== a book of an empty markup list, page-count 2
+  0 page(s)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter (), footnote table of 0
+--- diagnostics ---
+warning: too few pages: 2 (should have at least 3)
+warning: tried to space systems on a bad number of pages
+warning: compressing over-full page by 49.8 staff-spaces
+warning: page 1 has been compressed
+warning: too few pages: 3 (should have at least 5)
+warning: compressing over-full page by 13.4 staff-spaces
+warning: page 1 has been compressed
+warning: compressing over-full page by 13.9 staff-spaces
+warning: page 2 has been compressed
+warning: compressing over-full page by 7.9 staff-spaces
+warning: page 3 has been compressed
+warning: compressing over-full page by 47.8 staff-spaces
+warning: page 1 has been compressed
+warning: could not satisfy systems-per-page and page-count at the same time, ignoring systems-per-page
+warning: ignoring min-systems-per-page and max-systems-per-page because systems-per-page was set
+warning: compressing over-full page by 47.8 staff-spaces
+warning: page 1 has been compressed
+warning: min-systems-per-page is larger than max-systems-per-page, ignoring both values
+warning: compressing over-full page by 247.8 staff-spaces
+warning: page 1 has been compressed
+warning: compressing over-full page by 34.9 staff-spaces
+warning: page 2 has been compressed
+warning: compressing over-full page by 47.5 staff-spaces
+warning: page 1 has been compressed
+warning: too many pages: 2 (should have at most 1)
+warning: tried to space systems on a bad number of pages
+exit status: 0

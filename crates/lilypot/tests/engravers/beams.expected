@@ -1,0 +1,720 @@
+beam: bounds ("s0@0" "s6@3/8") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/8 ((0) 0) direction callback
+  s4@1/4 ((0) 0) direction callback
+  s6@3/8 ((0) . #f) direction callback
+beam: bounds ("s8@1/2" "s14@11/16") gap-count ()
+  s8@1/2 (#f 1 0) direction callback
+  s10@9/16 ((1 0) 1 0) direction callback
+  s12@5/8 ((1 0) 1 0) direction callback
+  s14@11/16 ((1 0) . #f) direction callback
+beam: bounds ("s16@3/4" "s20@15/16") gap-count ()
+  s16@3/4 (#f 0) direction callback
+  s18@7/8 ((0) 1 0) direction callback
+  s20@15/16 ((1 0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s10@5/8") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/8 ((0) 0) direction callback
+  s4@1/4 ((0) 0) direction callback
+  s6@3/8 ((0) 0) direction callback
+  s8@1/2 ((0) 0) direction callback
+  s10@5/8 ((0) . #f) direction callback
+beam: bounds ("s12@3/4" "s14@15/16") gap-count ()
+  s12@3/4 (#f 0) direction callback
+  s14@15/16 ((1 0) . #f) direction callback
+beam: bounds ("s16@1" "s18@9/8") gap-count ()
+  s16@1 (#f 0) direction callback
+  s18@9/8 ((0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s4@1/4") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/8 ((0) 0) direction callback
+  s4@1/4 ((0) . #f) direction callback
+beam: bounds ("s6@3/8" "s16@11/16") gap-count ()
+  s6@3/8 (#f 1 0) direction callback
+  s8@7/16 ((1 0) 1 0) direction callback
+  s10@1/2 ((1 0) 1 0) direction callback
+  s12@9/16 ((1 0) 1 0) direction callback
+  s14@5/8 ((1 0) 1 0) direction callback
+  s16@11/16 ((1 0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s6@3/8") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/8 ((0) 0) direction callback
+  s4@1/4 ((0) 0) direction callback
+  s6@3/8 ((0) . #f) direction callback
+beam: bounds ("s8@1/2" "s14@7/8") gap-count ()
+  s8@1/2 (#f 0) direction callback
+  s10@5/8 ((0) 0) direction callback
+  s12@3/4 ((0) 0) direction callback
+  s14@7/8 ((0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s4@1/4") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/8 ((0) 0) direction callback
+  s4@1/4 ((0) . #f) direction callback
+beam: bounds ("s6@3/8" "s8@1/2") gap-count ()
+  s6@3/8 (#f 0) direction callback
+  s8@1/2 ((0) . #f) direction callback
+beam: bounds ("s10@5/8" "s20@15/16") gap-count ()
+  s10@5/8 (#f 1 0) direction callback
+  s12@11/16 ((1 0) 1 0) direction callback
+  s14@3/4 ((1 0) 1 0) direction callback
+  s16@13/16 ((1 0) 1 0) direction callback
+  s18@7/8 ((1 0) 1 0) direction callback
+  s20@15/16 ((1 0) . #f) direction callback
+beam: bounds ("s22@1" "s28@19/16") gap-count ()
+  s22@1 (#f 1 0) direction callback
+  s24@17/16 ((1 0) 1 0) direction callback
+  s26@9/8 ((1 0) 1 0) direction callback
+  s28@19/16 ((1 0) . #f) direction callback
+numbers: ()
+
+numbers: ()
+
+beam: bounds ("s0@0" "s10@5/16") gap-count ()
+  s0@0 (#f 1 0) direction callback
+  s2@1/16 ((1 0) 1 0) direction callback
+  s4@1/8 ((1 0) 1 0) direction callback
+  s6@3/16 ((1 0) 1 0) direction callback
+  s8@1/4 ((1 0) 1 0) direction callback
+  s10@5/16 ((1 0) . #f) direction callback
+beam: bounds ("s12@3/8" "s18@11/16") gap-count ()
+  s12@3/8 (#f 0) direction callback
+  s14@1/2 ((0) 1 0) direction callback
+  s16@9/16 ((0) 0) direction callback
+  s18@11/16 ((1 0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s4@1/4") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/8 ((0) 0) direction callback
+  s4@1/4 ((0) . #f) direction callback
+beam: bounds ("s6@3/8" "s10@5/8") gap-count ()
+  s6@3/8 (#f 0) direction callback
+  s8@1/2 ((0) 0) direction callback
+  s10@5/8 ((0) . #f) direction callback
+beam: bounds ("s12@3/4" "s16@1") gap-count ()
+  s12@3/4 (#f 0) direction callback
+  s14@7/8 ((0) 0) direction callback
+  s16@1 ((0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s4@1/4") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/8 ((0) 0) direction callback
+  s4@1/4 ((0) . #f) direction callback
+beam: bounds ("s6@3/8" "s16@11/16") gap-count ()
+  s6@3/8 (#f 1 0) direction callback
+  s8@7/16 ((1 0) 1 0) direction callback
+  s10@1/2 ((1 0) 1 0) direction callback
+  s12@9/16 ((1 0) 1 0) direction callback
+  s14@5/8 ((1 0) 1 0) direction callback
+  s16@11/16 ((1 0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s14@7/32") gap-count ()
+  s0@0 (#f 2 1 0) direction callback
+  s2@1/32 ((2 1 0) 2 1 0) direction callback
+  s4@1/16 ((2 1 0) 2 1 0) direction callback
+  s6@3/32 ((2 1 0) 2 1 0) direction callback
+  s8@1/8 ((2 1 0) 2 1 0) direction callback
+  s10@5/32 ((2 1 0) 2 1 0) direction callback
+  s12@3/16 ((2 1 0) 2 1 0) direction callback
+  s14@7/32 ((2 1 0) . #f) direction callback
+beam: bounds ("s16@1/4" "s34@7/16") gap-count ()
+  s16@1/4 (#f 3 2 1 0) direction callback
+  s18@17/64 ((3 2 1 0) 3 2 1 0) direction callback
+  s20@9/32 ((3 2 1 0) 3 2 1 0) direction callback
+  s22@19/64 ((3 2 1 0) 3 2 1 0) direction callback
+  s24@5/16 ((3 2 1 0) 3 2 1 0) direction callback
+  s26@21/64 ((3 2 1 0) 3 2 1 0) direction callback
+  s28@11/32 ((3 2 1 0) 3 2 1 0) direction callback
+  s30@23/64 ((3 2 1 0) 1 0) direction callback
+  s32@3/8 ((1 0) 1 0) direction callback
+  s34@7/16 ((1 0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s6@1/2" "s8@5/8") gap-count ()
+  s6@1/2 (#f 0) direction callback
+  s8@5/8 ((0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s2@3/16") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@3/16 ((1 0) . #f) direction callback
+beam: bounds ("s4@1/4" "s6@7/16") gap-count ()
+  s4@1/4 (#f 0) direction callback
+  s6@7/16 ((1 0) . #f) direction callback
+beam: bounds ("s8@1/2" "s10@9/16") gap-count ()
+  s8@1/2 (#f 1 0) direction callback
+  s10@9/16 ((0) . #f) direction callback
+beam: bounds ("s12@3/4" "s16@15/16") gap-count ()
+  s12@3/4 (#f 1 0) direction callback
+  s14@13/16 ((0) 0) direction callback
+  s16@15/16 ((1 0) . #f) direction callback
+numbers: ()
+
+numbers: ()
+
+beam: bounds ("s4@7/8" "s6@15/16") gap-count ()
+  s4@7/8 (#f 1 0) direction callback
+  s6@15/16 ((1 0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s2@1/4" "s4@3/8") gap-count ()
+  s2@1/4 (#f 0) direction callback
+  s4@3/8 ((0) . #f) direction callback
+beam: bounds ("s6@5/8" "s8@11/16") gap-count ()
+  s6@5/8 (#f 1 0) direction callback
+  s8@11/16 ((1 0) . #f) direction callback
+beam: bounds ("s10@13/16" "s14@15/16") gap-count ()
+  s10@13/16 (#f 1 0) direction callback
+  s12@7/8 ((1 0) 1 0) direction callback
+  s14@15/16 ((1 0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s2@1/4" "s4@3/8") gap-count ()
+  s2@1/4 (#f 0) direction callback
+  s4@3/8 ((0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s2@1/16") gap-count ()
+  s0@0 (#f 1 0) direction callback
+  s2@1/16 ((1 0) . #f) direction callback
+beam: bounds ("s4@1/4" "s6@3/8") gap-count ()
+  s4@1/4 (#f 0) direction callback
+  s6@3/8 ((1 0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s2@1/8") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/8 ((0) . #f) direction callback
+beam: bounds ("s6@1/2" "s8@5/8") gap-count ()
+  s6@1/2 (#f 0) direction callback
+  s8@5/8 ((0) . #f) direction callback
+numbers: ()
+
+numbers: ()
+
+beam: bounds ("s0@0" "s6@3/8") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/8 ((0) 0) direction callback
+  s4@1/4 ((0) 0) direction callback
+  s6@3/8 ((0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s2@1/8" "s8@1/2") gap-count ()
+  s2@1/8 (#f 0) direction callback
+  s4@1/4 ((0) 0) direction callback
+  s6@3/8 ((0) 0) direction callback
+  s8@1/2 ((0) . #f) direction callback
+beam: bounds ("s10@5/8" "s16@1") gap-count ()
+  s10@5/8 (#f 0) direction callback
+  s12@3/4 ((0) 0) direction callback
+  s14@7/8 ((0) 0) direction callback
+  s16@1 ((0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s4@1/4") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/8 ((0) 0) direction callback
+  s4@1/4 ((0) . #f) direction callback
+beam: bounds ("s6@3/8" "s12@3/4") gap-count ()
+  s6@3/8 (#f 0) direction callback
+  s8@1/2 ((0) 0) direction callback
+  s10@5/8 ((0) 0) direction callback
+  s12@3/4 ((0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s2@1/16" "s8@1/4") gap-count ()
+  s2@1/16 (#f 1 0) direction callback
+  s4@1/8 ((1 0) 1 0) direction callback
+  s6@3/16 ((1 0) 1 0) direction callback
+  s8@1/4 ((1 0) . #f) direction callback
+beam: bounds ("s10@5/16" "s12@7/16") gap-count ()
+  s10@5/16 (#f 0) direction callback
+  s12@7/16 ((0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s2@1/8") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/8 ((0) . #f) direction callback
+beam: bounds ("s4@1/4" "s6@3/8") gap-count ()
+  s4@1/4 (#f 0) direction callback
+  s6@3/8 ((0) . #f) direction callback
+beam: bounds ("s8@1/2" "s12@3/4") gap-count ()
+  s8@1/2 (#f 0) direction callback
+  s10@5/8 ((0) 0) direction callback
+  s12@3/4 ((0) . #f) direction callback
+beam: bounds ("s14@7/8" "s20@5/4") gap-count ()
+  s14@7/8 (#f 0) direction callback
+  s16@1 ((0) 0) direction callback
+  s18@9/8 ((0) 0) direction callback
+  s20@5/4 ((0) . #f) direction callback
+beam: bounds ("s22@11/8" "s28@7/4") gap-count ()
+  s22@11/8 (#f 0) direction callback
+  s24@3/2 ((0) 0) direction callback
+  s26@13/8 ((0) 0) direction callback
+  s28@7/4 ((0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s10@5/8") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/8 ((0) 0) direction callback
+  s4@1/4 ((0) 0) direction callback
+  s6@3/8 ((0) 0) direction callback
+  s8@1/2 ((0) 0) direction callback
+  s10@5/8 ((0) . #f) direction callback
+beam: bounds ("s12@3/4" "s16@1") gap-count ()
+  s12@3/4 (#f 0) direction callback
+  s14@7/8 ((0) 0) direction callback
+  s16@1 ((0) . #f) direction callback
+beam: bounds ("s18@9/8" "s22@11/8") gap-count ()
+  s18@9/8 (#f 0) direction callback
+  s20@5/4 ((0) 0) direction callback
+  s22@11/8 ((0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s18@9/8" "s24@3/2") gap-count ()
+  s18@9/8 (#f 0) direction callback
+  s20@5/4 ((0) 0) direction callback
+  s22@11/8 ((0) 0) direction callback
+  s24@3/2 ((0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s8@1/2" "s14@7/8") gap-count ()
+  s8@1/2 (#f 0) direction callback
+  s10@5/8 ((0) 0) direction callback
+  s12@3/4 ((0) 0) direction callback
+  s14@7/8 ((0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s2@1/8") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/8 ((0) . #f) direction callback
+beam: bounds ("s8@1/2" "s14@7/8") gap-count ()
+  s8@1/2 (#f 0) direction callback
+  s10@5/8 ((0) 0) direction callback
+  s12@3/4 ((0) 0) direction callback
+  s14@7/8 ((0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s4@1/4" "s6@3/8") gap-count ()
+  s4@1/4 (#f 0) direction callback
+  s6@3/8 ((0) . #f) direction callback
+beam: bounds ("s12@5/8" "s14@11/16") gap-count ()
+  s12@5/8 (#f 1 0) direction callback
+  s14@11/16 ((1 0) . #f) direction callback
+beam: bounds ("s16@3/4" "s18@7/8") gap-count ()
+  s16@3/4 (#f 0) direction callback
+  s18@7/8 ((0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s6@3/8") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/8 ((0) 0) direction callback
+  s4@1/4 ((0) 0) direction callback
+  s6@3/8 ((0) . #f) direction callback
+beam: bounds ("s8@1/2" "s14@7/8") gap-count ()
+  s8@1/2 (#f 0) direction callback
+  s10@5/8 ((0) 0) direction callback
+  s12@3/4 ((0) 0) direction callback
+  s14@7/8 ((0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s2@1/8") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/8 ((0) . #f) direction callback
+beam: bounds ("s4@1/4" "s6@3/8") gap-count ()
+  s4@1/4 (#f 0) direction callback
+  s6@3/8 ((0) . #f) direction callback
+beam: bounds ("s8@1/2" "s10@5/8") gap-count ()
+  s8@1/2 (#f 0) direction callback
+  s10@5/8 ((0) . #f) direction callback
+beam: bounds ("s12@3/4" "s14@7/8") gap-count ()
+  s12@3/4 (#f 0) direction callback
+  s14@7/8 ((0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s6@3/8") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/8 ((0) 0) direction callback
+  s4@1/4 ((0) 0) direction callback
+  s6@3/8 ((0) . #f) direction callback
+beam: bounds ("s8@1/2" "s14@7/8") gap-count ()
+  s8@1/2 (#f 0) direction callback
+  s10@5/8 ((0) 0) direction callback
+  s12@3/4 ((0) 0) direction callback
+  s14@7/8 ((0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s4@1/4") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/8 ((0) 0) direction callback
+  s4@1/4 ((0) . #f) direction callback
+beam: bounds ("s6@3/8" "s10@5/8") gap-count ()
+  s6@3/8 (#f 0) direction callback
+  s8@1/2 ((0) 0) direction callback
+  s10@5/8 ((0) . #f) direction callback
+beam: bounds ("s12@3/4" "s14@7/8") gap-count ()
+  s12@3/4 (#f 0) direction callback
+  s14@7/8 ((0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s6@3/8") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/8 ((0) 0) direction callback
+  s4@1/4 ((0) 0) direction callback
+  s6@3/8 ((0) . #f) direction callback
+beam: bounds ("s8@1/2" "s14@7/8") gap-count ()
+  s8@1/2 (#f 0) direction callback
+  s10@5/8 ((0) 0) direction callback
+  s12@3/4 ((0) 0) direction callback
+  s14@7/8 ((0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s2@1/2" "s4@5/8") gap-count ()
+  s2@1/2 (#f 0) direction callback
+  s4@5/8 ((0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s10@5/8") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/8 ((0) 0) direction callback
+  s4@1/4 ((0) 0) direction callback
+  s6@3/8 ((0) 0) direction callback
+  s8@1/2 ((0) 0) direction callback
+  s10@5/8 ((0) . #f) direction callback
+beam: bounds ("s12@3/4" "s14@7/8") gap-count ()
+  s12@3/4 (#f 0) direction callback
+  s14@7/8 ((0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s6@3/8") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/8 ((0) 0) direction callback
+  s4@1/4 ((0) 0) direction callback
+  s6@3/8 ((0) . #f) direction callback
+beam: bounds ("s10@5/8" "s16@1") gap-count ()
+  s10@5/8 (#f 0) direction callback
+  s12@3/4 ((0) 0) direction callback
+  s14@7/8 ((0) 0) direction callback
+  s16@1 ((0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s6@3/16") gap-count ()
+  s0@0 (#f 1 0) direction callback
+  s2@1/16 ((1 0) 0) direction callback
+  s4@1/8 ((0) 1 0) direction callback
+  s6@3/16 ((1 0) . #f) direction callback
+beam: bounds ("s8@1/4" "s22@15/32") gap-count ()
+  s8@1/4 (#f 2 1 0) direction callback
+  s10@9/32 ((2 1 0) 1 0) direction callback
+  s12@5/16 ((1 0) 2 1 0) direction callback
+  s14@11/32 ((2 1 0) 0) direction callback
+  s16@3/8 ((0) 2 1 0) direction callback
+  s18@13/32 ((2 1 0) 1 0) direction callback
+  s20@7/16 ((1 0) 2 1 0) direction callback
+  s22@15/32 ((2 1 0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s14@7/32") gap-count ()
+  s0@0 (#f 2 1 0) direction callback
+  s2@1/32 ((2 1 0) 1 0) direction callback
+  s4@1/16 ((1 0) 2 1 0) direction callback
+  s6@3/32 ((2 1 0) 0) direction callback
+  s8@1/8 ((0) 2 1 0) direction callback
+  s10@5/32 ((2 1 0) 1 0) direction callback
+  s12@3/16 ((1 0) 2 1 0) direction callback
+  s14@7/32 ((2 1 0) . #f) direction callback
+beam: bounds ("s16@1/4" "s22@7/16") gap-count ()
+  s16@1/4 (#f 1 0) direction callback
+  s18@5/16 ((1 0) 0) direction callback
+  s20@3/8 ((0) 1 0) direction callback
+  s22@7/16 ((1 0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s14@7/32") gap-count ()
+  s0@0 (#f 2 1 0) direction callback
+  s2@1/32 ((2 1 0) 2 1 0) direction callback
+  s4@1/16 ((2 1 0) 2 1 0) direction callback
+  s6@3/32 ((2 1 0) 0) direction callback
+  s8@1/8 ((0) 2 1 0) direction callback
+  s10@5/32 ((2 1 0) 2 1 0) direction callback
+  s12@3/16 ((2 1 0) 2 1 0) direction callback
+  s14@7/32 ((2 1 0) . #f) direction callback
+beam: bounds ("s16@1/4" "s30@15/32") gap-count ()
+  s16@1/4 (#f 2 1 0) direction callback
+  s18@9/32 ((2 1 0) 2 1 0) direction callback
+  s20@5/16 ((2 1 0) 2 1 0) direction callback
+  s22@11/32 ((2 1 0) 0) direction callback
+  s24@3/8 ((0) 2 1 0) direction callback
+  s26@13/32 ((2 1 0) 2 1 0) direction callback
+  s28@7/16 ((2 1 0) 2 1 0) direction callback
+  s30@15/32 ((2 1 0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s14@7/32") gap-count ()
+  s0@0 (#f 2 1 0) direction callback
+  s2@1/32 ((2 1 0) 1 0) direction callback
+  s4@1/16 ((1 0) 2 1 0) direction callback
+  s6@3/32 ((2 1 0) 1 0) direction callback
+  s8@1/8 ((1 0) 2 1 0) direction callback
+  s10@5/32 ((2 1 0) 1 0) direction callback
+  s12@3/16 ((1 0) 2 1 0) direction callback
+  s14@7/32 ((2 1 0) . #f) direction callback
+beam: bounds ("s16@1/4" "s30@15/32") gap-count ()
+  s16@1/4 (#f 2 1 0) direction callback
+  s18@9/32 ((2 1 0) 1 0) direction callback
+  s20@5/16 ((1 0) 2 1 0) direction callback
+  s22@11/32 ((2 1 0) 1 0) direction callback
+  s24@3/8 ((1 0) 2 1 0) direction callback
+  s26@13/32 ((2 1 0) 1 0) direction callback
+  s28@7/16 ((1 0) 2 1 0) direction callback
+  s30@15/32 ((2 1 0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s12@7/32") gap-count ()
+  s0@0 (#f 1 0) direction callback
+  s2@1/16 ((1 0) 2 1 0) direction callback
+  s4@3/32 ((2 1 0) 0) direction callback
+  s6@1/8 ((0) 2 1 0) direction callback
+  s8@5/32 ((2 1 0) 1 0) direction callback
+  s10@3/16 ((2 1 0) 0) direction callback
+  s12@7/32 ((0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s8@3/8") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/8 ((0) 1 0) direction callback
+  s4@3/16 ((0) 0) direction callback
+  s6@5/16 ((1 0) 0) direction callback
+  s8@3/8 ((0) . #f) direction callback
+beam: bounds ("s10@1/2" "s14@11/16") gap-count ()
+  s10@1/2 (#f 1 0) direction callback
+  s12@9/16 ((0) 0) direction callback
+  s14@11/16 ((1 0) . #f) direction callback
+beam: bounds ("s16@3/4" "s18@7/8") gap-count ()
+  s16@3/4 (#f 0) direction callback
+  s18@7/8 ((0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s10@5/16") gap-count ()
+  s0@0 (#f 1 0) direction callback
+  s2@1/16 ((1 0) 0) direction callback
+  s4@1/8 ((0) 1 0) direction callback
+  s6@3/16 ((1 0) 0) direction callback
+  s8@1/4 ((0) 1 0) direction callback
+  s10@5/16 ((1 0) . #f) direction callback
+beam: bounds ("s12@3/8" "s34@23/32") gap-count ()
+  s12@3/8 (#f 2 1 0) direction callback
+  s14@13/32 ((2 1 0) 1 0) direction callback
+  s16@7/16 ((1 0) 2 1 0) direction callback
+  s18@15/32 ((2 1 0) 0) direction callback
+  s20@1/2 ((0) 2 1 0) direction callback
+  s22@17/32 ((2 1 0) 1 0) direction callback
+  s24@9/16 ((1 0) 2 1 0) direction callback
+  s26@19/32 ((2 1 0) 0) direction callback
+  s28@5/8 ((0) 2 1 0) direction callback
+  s30@21/32 ((2 1 0) 1 0) direction callback
+  s32@11/16 ((1 0) 2 1 0) direction callback
+  s34@23/32 ((2 1 0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s6@3/8") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/8 ((0) 0) direction callback
+  s4@1/4 ((0) 0) direction callback
+  s6@3/8 ((0) . #f) direction callback
+beam: bounds ("s8@1/2" "s12@11/16") gap-count ()
+  s8@1/2 (#f 1 0) direction callback
+  s10@9/16 ((0) 0) direction callback
+  s12@11/16 ((1 0) . #f) direction callback
+beam: bounds ("s14@3/4" "s18@15/16") gap-count ()
+  s14@3/4 (#f 0) direction callback
+  s16@7/8 ((0) 1 0) direction callback
+  s18@15/16 ((1 0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s2@1/8") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/8 ((0) . #f) direction callback
+beam: bounds ("s4@1/4" "s8@7/16") gap-count ()
+  s4@1/4 (#f 0) direction callback
+  s6@3/8 ((0) 1 0) direction callback
+  s8@7/16 ((1 0) . #f) direction callback
+beam: bounds ("s10@1/2" "s12@11/16") gap-count ()
+  s10@1/2 (#f 0) direction callback
+  s12@11/16 ((1 0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s2@1/4") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/4 ((0) . #f) direction callback
+beam: bounds ("s4@1/2" "s8@11/16") gap-count ()
+  s4@1/2 (#f 1 0) direction callback
+  s6@19/32 ((2 1 0) 1 0) direction callback
+  s8@11/16 ((1 0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s4@1/4") gap-count ()
+  s0@0 (#f 0) direction 1
+  s2@1/8 ((0) 0) direction 1
+  s4@1/4 ((0) . #f) direction 1
+beam: bounds ("s6@3/8" "s10@5/8") gap-count ()
+  s6@3/8 (#f 0) direction -1
+  s8@1/2 ((0) 0) direction -1
+  s10@5/8 ((0) . #f) direction -1
+beam: bounds ("s12@3/4" "s14@7/8") gap-count ()
+  s12@3/4 (#f 0) direction callback
+  s14@7/8 ((0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s4@3/8") gap-count ()
+  s0@0 (#f . #f) direction callback
+  s2@1/4 (#f 0) direction callback
+  s4@3/8 ((0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s4@3/8") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/8 (#f . #f) direction callback
+  s4@3/8 ((0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s14@7/8") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/8 ((0) 0) direction callback
+  s4@1/4 ((0) 0) direction callback
+  s6@3/8 ((0) 0) direction callback
+  s8@1/2 ((0) 0) direction callback
+  s10@5/8 ((0) 0) direction callback
+  s12@3/4 ((0) 0) direction callback
+  s14@7/8 ((0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s8@15/64") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/8 ((0) 1 0) direction callback
+  s4@3/16 ((1 0) 2 1 0) direction callback
+  s6@7/32 ((2 1 0) 3 2 1 0) direction callback
+  s8@15/64 ((3 2 1 0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s2@1/8" "s4@1/4") gap-count ()
+  s2@1/8 (#f 0) direction callback
+  s4@1/4 ((0) . #f) direction callback
+beam: bounds ("s8@1/2" "s12@3/4") gap-count ()
+  s8@1/2 (#f 0) direction callback
+  s10@5/8 ((0) 0) direction callback
+  s12@3/4 ((0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s2@1/8") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/8 ((0) . #f) direction callback
+beam: bounds ("s4@1/4" "s6@3/8") gap-count ()
+  s4@1/4 (#f 0) direction callback
+  s6@3/8 ((0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s8@5/16") gap-count ()
+  s0@0 (#f 1 0) direction callback
+  s2@1/16 ((0) 0) direction callback
+  s4@3/16 ((0) 1 0) direction callback
+  s6@1/4 ((1 0) 0) direction callback
+  s8@5/16 ((0) . #f) direction callback
+numbers: ()
+
+beam: dead
+numbers: ()
+
+beam: bounds ("s0@0" "s4@1/4") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/8 ((0) 0) direction callback
+  s4@1/4 ((0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s4@1/4" "s6@3/8") gap-count ()
+  s4@1/4 (#f 0) direction callback
+  s6@3/8 ((0) . #f) direction callback
+beam: bounds ("s0@0" "s2@1/8") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/8 ((0) . #f) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s2@1/4") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/4 ((0) . #f) direction callback
+beam: bounds (#f #f) gap-count ()
+numbers: ()
+
+beam: bounds ("s0@0" "s0@0") gap-count ()
+  s0@0 ((0) 0) direction callback
+numbers: ()
+
+beam: bounds ("s0@0" "s12@3/8") gap-count ()
+  s0@0 (#f 0) direction 1
+  s4@1/8 ((0) 0) direction 1
+  s8@1/4 ((0) 0) direction 1
+  s12@3/8 ((0) . #f) direction 1
+beam: bounds ("s2@0" "s14@3/8") gap-count ()
+  s2@0 (#f 0) direction -1
+  s6@1/8 ((0) 0) direction -1
+  s10@1/4 ((0) 0) direction -1
+  s14@3/8 ((0) . #f) direction -1
+numbers: ()
+
+beam: bounds ("s0@0" "s14@7/32") gap-count ()
+  s0@0 (#f 2 1 0) direction callback
+  s2@1/32 ((2 1 0) 1 0) direction callback
+  s4@1/16 ((1 0) 2 1 0) direction callback
+  s6@3/32 ((2 1 0) 0) direction callback
+  s8@1/8 ((0) 2 1 0) direction callback
+  s10@5/32 ((2 1 0) 1 0) direction callback
+  s12@3/16 ((1 0) 2 1 0) direction callback
+  s14@7/32 ((2 1 0) . #f) direction callback
+beam: bounds ("s16@1/4" "s28@15/32") gap-count ()
+  s16@1/4 (#f 1 0) direction callback
+  s18@5/16 ((1 0) 2 1 0) direction callback
+  s20@11/32 ((2 1 0) 0) direction callback
+  s22@3/8 ((0) 2 1 0) direction callback
+  s24@13/32 ((2 1 0) 1 0) direction callback
+  s26@7/16 ((1 0) 2 1 0) direction callback
+  s28@15/32 ((2 1 0) . #f) direction callback
+numbers: ()
+
+beam: bounds (#f #f) gap-count ()
+beam: bounds ("s0@0" "s6@3/8") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/8 ((0) 0) direction callback
+  s4@1/4 ((0) 0) direction callback
+  s6@3/8 ((0) . #f) direction callback
+numbers: ()
+
+--- diagnostics ---
+/Volumes/VERBATIM_SSD_1TB/Projects/LilyPot/crates/lilypot/tests/engravers/beams.ly:63:12: warning: stem does not fit in beam
+\engrave { 
+           c'4[ c'8 c'] c'2 }
+/Volumes/VERBATIM_SSD_1TB/Projects/LilyPot/crates/lilypot/tests/engravers/beams.ly:63:15: warning: beam was started here
+\engrave { c'4
+              [ c'8 c'] c'2 }
+/Volumes/VERBATIM_SSD_1TB/Projects/LilyPot/crates/lilypot/tests/engravers/beams.ly:64:17: warning: stem does not fit in beam
+\engrave { c'8[ 
+                c'4 c'8] c'2 }
+/Volumes/VERBATIM_SSD_1TB/Projects/LilyPot/crates/lilypot/tests/engravers/beams.ly:64:15: warning: beam was started here
+\engrave { c'8
+              [ c'4 c'8] c'2 }
+/Volumes/VERBATIM_SSD_1TB/Projects/LilyPot/crates/lilypot/tests/engravers/beams.ly:70:15: warning: unterminated beam
+\engrave { c'8
+              [ c' }
+/Volumes/VERBATIM_SSD_1TB/Projects/LilyPot/crates/lilypot/tests/engravers/beams.ly:71:19: warning: already have a beam
+\engrave { c'8[ c'
+                  [ c'] c'] }
+exit status: 0

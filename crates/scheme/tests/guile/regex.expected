@@ -1,0 +1,85 @@
+0 1 2 4 1 2 
+#t #f #f #f 
+#("aabbbcc" (2 . 5)) #f #("abc" (0 . 0)) #("" (0 . 0)) #("abc" (0 . 3)) #f 
+#("zaabbbcc" (1 . 6) (1 . 3) (-1 . -1) (3 . 6)) #("b" (0 . 1) (-1 . -1) (0 . 1)) #("b" (0 . 1) (-1 . -1)) #("ab" (0 . 2) (1 . 2) (0 . 1) (1 . 2)) #("b" (0 . 1) (-1 . -1)) #("abc" (0 . 0) (-1 . -1)) #("a" (0 . 0) (0 . 0)) 
+#("abcdefghijk" (0 . 11) (0 . 1) (1 . 2) (2 . 3) (3 . 4) (4 . 5) (5 . 6) (6 . 7) (7 . 8) (8 . 9) (9 . 10) (10 . 11)) 
+#("abc" (1 . 2)) #f #("abc" (3 . 3)) #("abcabc" (4 . 5)) #("abc" (3 . 3)) #("bab" (1 . 2)) 
+out-of-range out-of-range wrong-type-arg wrong-type-arg wrong-type-arg regular-expression-syntax 
+#("abbbc" (1 . 4)) #("abbbc" (2 . 4)) #f #f #f #t 
+out-of-range wrong-type-arg wrong-type-arg wrong-type-arg wrong-type-arg wrong-type-arg 
+#("abc" (1 . 2)) #("ABC" (0 . 3)) #("É" (0 . 1)) #f #("x\nABC" (2 . 5)) #("abc" (0 . 3)) 
+#("a\nb" (2 . 3)) #f #("a\nb" (0 . 3)) #f #f #("a\nb" (0 . 3)) #("a\nb" (0 . 1)) #f #("\n" (0 . 1)) 
+#("a" (0 . 1)) #("A+" (0 . 2)) #("aa+" (1 . 3)) #("aa+" (0 . 2)) 
+#("abc" (1 . 2)) #f #f #("bc" (0 . 1)) 
+#("abc" (2 . 3)) #f #("abc" (2 . 3)) #f 
+#f #("b\na" (2 . 3)) #("ba\na" (3 . 4)) #("a\na" (2 . 3)) 
+#("a\na" (0 . 1)) #f #("ba\n" (1 . 2)) #("ba" (1 . 2)) 
+#("abc" (1 . 2)) #("abc" (1 . 2)) #f #f 
+#("ab" (1 . 2)) #f #("ab" (1 . 2)) #("ab" (1 . 2)) #("ab" (1 . 2)) #f 
+#("aaa" (0 . 2)) #("aaaa" (0 . 4)) #("aaaa" (0 . 2)) #("aaaa" (0 . 2)) #("ab" (1 . 2)) #("ababab" (0 . 4) (2 . 4)) #("a}" (0 . 2)) #("xabcabc" (1 . 4)) 
+#("aaa" (0 . 3)) #("aaa" (0 . 3)) #("aaa" (0 . 3)) #("aaa" (0 . 3)) #("aaa" (0 . 1)) #("aab" (0 . 3)) #("aaaaa" (0 . 4)) #("abbac" (0 . 5) (3 . 4)) #("abc" (0 . 0)) 
+#("a" (0 . 1) (0 . 1)) #("b" (0 . 0)) #("a" (0 . 1)) #("b" (0 . 1)) #("xc" (1 . 2)) #("a" (0 . 1) (0 . 1)) #("a" (0 . 1) (0 . 1)) #("b" (0 . 1)) #("b" (0 . 1)) #f #f 
+#(")" (0 . 1)) #("a)" (0 . 2)) #("]" (0 . 1)) #("a]b" (0 . 3)) #("<a>" (0 . 3)) #("a&b" (0 . 3)) #("a-b~c" (0 . 5)) #("a#b" (1 . 2)) #("a b" (0 . 3)) #("a\nb" (1 . 2)) #("a\tb" (0 . 3)) #("a/b" (0 . 3)) #("a\"b" (1 . 2)) 
+regular-expression-syntax regular-expression-syntax regular-expression-syntax regular-expression-syntax regular-expression-syntax regular-expression-syntax regular-expression-syntax regular-expression-syntax regular-expression-syntax regular-expression-syntax regular-expression-syntax regular-expression-syntax 
+regular-expression-syntax regular-expression-syntax regular-expression-syntax regular-expression-syntax regular-expression-syntax regular-expression-syntax regular-expression-syntax regular-expression-syntax regular-expression-syntax regular-expression-syntax 
+#("xab" (1 . 3)) #("xab" (1 . 3)) #("abc" (0 . 3) (0 . 2)) #("xfoobar" (0 . 7) (1 . 7)) #("abcd" (0 . 3) (0 . 3)) #("integers" (0 . 7)) #("integers" (0 . 8) (0 . 7)) #("onetwothreefour" (0 . 11) (6 . 11)) 
+#("abcd" (0 . 4) (0 . 1) (1 . 4) (4 . 4)) #("abcd" (0 . 4) (0 . 1) (1 . 4)) #("abcd" (0 . 4) (0 . 2) (2 . 4)) #("abc" (0 . 3) (0 . 1) (1 . 3)) #("abab" (0 . 4) (2 . 4)) #("abab" (0 . 4) (2 . 4)) #("abab" (0 . 2) (0 . 2)) #("abab" (0 . 4) (2 . 4)) #("ab" (0 . 2) (0 . 2)) 
+#("abab" (0 . 2) (0 . 2) (0 . 2)) #("abab" (0 . 2) (0 . 2) (0 . 2)) #("aby" (0 . 3) (0 . 2) (0 . 2)) #("ab" (0 . 2) (0 . 2)) #("a-b" (0 . 3) (0 . 3)) #("ab" (0 . 2) (0 . 2)) #("ab" (0 . 2) (0 . 2)) #("ab" (0 . 2) (0 . 2)) (#("do double dou d" (0 . 2)) #("do double dou d" (3 . 9)) #("do double dou d" (10 . 13))) 
+#("a.b" (1 . 2)) #("a*b" (1 . 2)) #("+" (0 . 1)) #("?" (0 . 1)) #("(" (0 . 1)) #(")" (0 . 1)) #("[" (0 . 1)) #("]" (0 . 1)) #("{" (0 . 1)) #("}" (0 . 1)) #("|" (0 . 1)) #("^" (0 . 1)) #("$" (0 . 1)) #("\\" (0 . 1)) 
+#("-" (0 . 1)) #("/" (0 . 1)) #("\"" (0 . 1)) #("#" (0 . 1)) #("&" (0 . 1)) #("~" (0 . 1)) #(" " (0 . 1)) #("é" (0 . 1)) #("_" (0 . 1)) #(":" (0 . 1)) #("," (0 . 1)) #("=" (0 . 1)) #("!" (0 . 1)) #("%" (0 . 1)) #("@" (0 . 1)) 
+#("n\n" (0 . 1)) #("t\t" (0 . 1)) #("a" (0 . 1)) #("e" (0 . 1)) #("abc123d" (6 . 7)) #("A" (0 . 1)) #("z" (0 . 1)) #("A x41" (2 . 5)) #("p" (0 . 1)) #("u" (0 . 1)) #("Q" (0 . 1)) #("0" (0 . 1)) #("k" (0 . 1)) 
+#("foo_bar1 baz" (0 . 8)) #("foo_bar1 baz" (8 . 9)) #("foo \t bar" (3 . 6)) #(" foo \t bar" (1 . 4)) #f #("aw\\" (1 . 3)) 
+#("foobar bar" (7 . 10)) #("foobar bar" (3 . 6)) #("foobar bar" (7 . 10)) #("barx bar" (5 . 8)) #f #f #("ba a" (0 . 1)) #("ab a" (3 . 4)) #f 
+regular-expression-syntax regular-expression-syntax 
+#("xabcabcx" (1 . 7)) #("abcxyzabc" (3 . 6)) #("xabcd-" (1 . 4)) #("xa-b" (1 . 3)) #("xa-b" (1 . 3)) #("x^a" (1 . 3)) #("^a^" (1 . 2)) #("%&,-." (0 . 4)) #("+,-." (0 . 3)) 
+#("]a]b" (0 . 3)) #("]a]b" (3 . 4)) #("a]c" (1 . 2)) #("a\\]b" (1 . 3)) #("n\\\n" (0 . 2)) #("a[[" (1 . 3)) #("a[[" (0 . 3)) #("a[[" (0 . 3)) #("a.b" (1 . 2)) #("a*+?b" (1 . 4)) #("a$^b" (1 . 3)) #("(|)" (0 . 3)) 
+#("a&&" (1 . 3)) #("a&&b" (0 . 4)) #("~a~b" (0 . 4)) #("ab&c" (0 . 4)) #("x:alpha:" (1 . 8)) #("abcxyzd" (0 . 6)) #("xdeadBEEF9g" (1 . 10)) #("a\"'b" (1 . 3)) #("a \t\nb" (1 . 4)) 
+#("12abC3" (2 . 5)) #("ab123c" (2 . 5)) #("ab12ABc" (2 . 6)) #("ab12ABc" (2 . 4)) #("--ab_12--" (2 . 7)) #("abCDef" (2 . 4)) #("ABcdEF" (2 . 4)) 
+#("a \t\nb" (1 . 4)) #("a \t\nb" (1 . 3)) #("a.,;!b" (1 . 5)) #("xyzdeadBEEF9g" (3 . 12)) #("a\a\tb" (1 . 3)) #(" ab! c" (1 . 4)) #("\tab! c\n" (1 . 6)) 
+#("baab" (1 . 3)) #("baab" (1 . 3)) #("ba-ab" (2 . 3)) #("xabcd" (1 . 4)) #("xabcd" (1 . 4)) #("1ab-c2" (1 . 5)) #("  ab1, c" (2 . 5)) 
+regular-expression-syntax regular-expression-syntax regular-expression-syntax regular-expression-syntax regular-expression-syntax regular-expression-syntax regular-expression-syntax regular-expression-syntax regular-expression-syntax regular-expression-syntax 
+#("xabbb" (1 . 4) (3 . 4)) #("a(b){2}" (0 . 7)) #("abbb" (0 . 4)) #("ab+" (0 . 3)) #("b" (0 . 1)) #("a|b" (0 . 3)) #("ac" (0 . 2)) #("ab?c" (0 . 4)) 
+#("*a" (0 . 2)) #("*a" (0 . 2) (0 . 2)) #("*b" (0 . 2)) #("*a" (0 . 2)) #("aaa" (0 . 3)) #("a^b$c" (0 . 5)) #("a" (0 . 1)) #("a" (0 . 1) (0 . 1)) #("b" (0 . 1)) #("a" (0 . 1) (0 . 1)) #("a" (0 . 1)) 
+#("aa" (0 . 0) (0 . 0)) #("abx.yz" (0 . 6)) #("abac" (0 . 4) (2 . 3)) #("aaaa" (0 . 3)) #("aaaa" (0 . 2)) #("ab cd" (0 . 2)) #("a123" (1 . 3)) #("aa{2}" (1 . 5)) 
+regular-expression-syntax regular-expression-syntax regular-expression-syntax regular-expression-syntax regular-expression-syntax 
+#("naïve λ" (2 . 4) (3 . 4)) #("naïve λ" (0 . 5)) #("naïve λ" (6 . 7)) #("naïve λ" (6 . 7)) #f #("aλc" (0 . 3)) #("aλλc" (1 . 3)) #("aλμc" (1 . 3)) #("λ" (0 . 1)) #("abc λμν xyz" (4 . 7)) #("λx. y" (0 . 2)) 
+#("naïve λ" (2 . 4) (3 . 4) (-1 . -1)) "ïv" "v" #f 2 4 3 "na" "e λ" 
+("äb" "çd" "éf") (1 3) "aLbL" "néïvé λ" 
+#("aabbbcc" (2 . 5) (2 . 5) (-1 . -1)) #t #t 3 "aabbbcc" 
+"bbb" "bbb" "bbb" #f out-of-range out-of-range 
+2 2 #f 5 5 #f out-of-range out-of-range 
+"aa" "cc" "aabbbcc" (2 . 5) (-1 . -1) 4 
+#f #f #t #f #f #t out-of-range 
+"el" "h" "lo" 1 
+wrong-type-arg wrong-type-arg wrong-type-arg wrong-type-arg wrong-type-arg 
+#t #t 
+"a\\.b\\*c[+]d[?]e[(]f[)]g\\[h]i[{]j[}]k[|]l\\^m\\$n\\\\o λ" "" "plain" wrong-type-arg 
+#("xxa.b*c+d?e(f)g[h]i{j}k|l^m$n\\o λyy" (2 . 33)) #("xxa.b*c+d?e(f)g[h]i{j}k|l^m$n\\o λyy" (2 . 33)) #("is 1+1=2? yes" (3 . 9)) 
+"aa<bbb>cc" "bbb#fbbb" "" "only" "ccaa" 
+misc-error out-of-range misc-error wrong-type-arg 
+#<unspecified> 
+"aaXcc" 
+aa[bbb]cc
+"aXcaXc" "aX" "XXc" "ccaXaX" "aXcaXcccaXcc" "aXcaXc!!" 
+"abcabc" "abcabc" "" "" "" "a<bbb>c<b>" 
+"ab#fbcab#fbc" "[ba]c[#fa]" out-of-range 
+"aBcaBc" "a42ca42c" "oof rab" 
+"a2b44c666" "a(1 2)ca(4 5)c" 
+misc-error misc-error regular-expression-syntax wrong-type-arg wrong-type-arg 
+"aXcaXc" "-a-b-c-" "-a-b-c-" "-a-c-" "Xaa" "aaX" ">abc" "abc<" 
+" hello big world " "ab X XX" "XXX X" "aXa a" "aX X" "Xb cd" 
+"Xa\nXa\n\nX" "Xaa\nXaa\nX\na" "aaX\naaX\nX\naX" "aa\nX\n\na\nX" 
+"a/b/c" "abc" "&#60;a &#38; b&#62;" 
+#<unspecified> 
+"aXcaXc" 
+h*ll* w*rld
+6000 6000 
+(#("abc 42 def 78" (0 . 3)) #("abc 42 def 78" (7 . 10))) (#("abc" (0 . 0)) #("abc" (1 . 1)) #("abc" (2 . 2)) #("abc" (3 . 3))) (#("axxb" (0 . 0)) #("axxb" (1 . 3)) #("axxb" (4 . 4))) (#("aaa" (0 . 1))) (#("AaA" (1 . 2))) () () 
+("ab" "ac" "ad") ("ab" "a" "ab") ("b" #f "b") 
+("Hello" "World") () (0 1 2) 
+2 ("a5" "x1") 
+(2 1 0) "b" init 
+regular-expression-syntax wrong-type-arg wrong-type-arg wrong-type-arg 
+#("Staff" (0 . 5)) #f #("score.ly" (5 . 8)) #("path/to/file.tar.gz" (0 . 19) (0 . 16) (17 . 19)) #("version 2.24.3 stable" (8 . 14) (8 . 9) (10 . 12) (13 . 14)) 
+("several" "words" "here") "a-b-c-d" "Hello__World__42" "camel-Case-Name" 
+#("one:two:three:four" (0 . 18) (0 . 3) (4 . 7) (8 . 18)) #("key  =  value" (3 . 8)) #("#!/bin/sh" (0 . 2)) #("a 12 b" (1 . 5) (1 . 2) (2 . 4) (4 . 5)) #("text \\markup { }" (5 . 12) (6 . 12)) 

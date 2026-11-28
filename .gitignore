@@ -1,0 +1,6 @@
+/target
+/upstream
+*.pdf
+*.midi
+.DS_Store
+/.work

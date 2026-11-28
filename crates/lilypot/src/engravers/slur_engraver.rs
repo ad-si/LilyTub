@@ -1,0 +1,106 @@
+//! lily/slur-engraver.cc
+
+use std::any::Any;
+
+use lilypot_scheme::{R, Value};
+
+use crate::context::Context;
+use crate::engraver::{GrobInfo, lookup_acknowledger};
+use crate::engravers::slur_proto_engraver::{SlurKind, SlurProtoEngraver};
+use crate::geometry::{Direction, START};
+use crate::prob::Prob;
+use crate::translator::{Translator, TranslatorImpl, add_translator};
+use crate::{engraver_acknowledgers, translator_listeners};
+
+pub struct SlurEngraver {
+    base: SlurProtoEngraver,
+}
+
+impl SlurEngraver {
+    fn create(_context: &'static Context) -> R<Box<dyn TranslatorImpl>> {
+        Ok(Box::new(SlurEngraver { base: SlurProtoEngraver::new(SlurKind::SLUR) }))
+    }
+
+    fn listen_slur(&self, _tr: &'static Translator, ev: &'static Prob) -> R<()> {
+        self.base.listen_slur(ev);
+        Ok(())
+    }
+
+    fn listen_note(&self, _tr: &'static Translator, ev: &'static Prob) -> R<()> {
+        self.base.listen_note(ev)
+    }
+
+    fn acknowledge_note_column(&self, _tr: &'static Translator, info: GrobInfo) -> R<()> {
+        self.base.acknowledge_note_column(info)
+    }
+
+    fn acknowledge_extra_object(&self, _tr: &'static Translator, info: GrobInfo) -> R<()> {
+        self.base.acknowledge_extra_object(info);
+        Ok(())
+    }
+
+    fn acknowledge_script(&self, _tr: &'static Translator, info: GrobInfo) -> R<()> {
+        self.base.acknowledge_script(info);
+        Ok(())
+    }
+}
+
+fn listeners() -> Value {
+    translator_listeners!(SlurEngraver, "Slur_engraver";
+        "slur" => listen_slur,
+        "note" => listen_note,
+    )
+}
+
+impl TranslatorImpl for SlurEngraver {
+    fn class_name(&self) -> &'static str {
+        "Slur_engraver"
+    }
+    fn as_any(&self) -> &dyn Any {
+        self
+    }
+    fn is_engraver(&self) -> bool {
+        true
+    }
+    fn is_midi(&self) -> bool {
+        false
+    }
+    fn listener_list(&self) -> Value {
+        listeners()
+    }
+    fn get_acknowledger(&self, sym: Value, start_end: Direction) -> Value {
+        let table = if start_end == START {
+            engraver_acknowledgers!(SlurEngraver, "Slur_engraver";
+                "inline_accidental" => acknowledge_extra_object,
+                "fingering" => acknowledge_extra_object,
+                "note_column" => acknowledge_note_column,
+                "script" => acknowledge_script,
+                "text_script" => acknowledge_extra_object,
+                "dots" => acknowledge_extra_object,
+                "tuplet_number" => acknowledge_extra_object,
+            )
+        } else {
+            engraver_acknowledgers!(SlurEngraver, "Slur_engraver";
+                "tie" => acknowledge_extra_object,
+            )
+        };
+        lookup_acknowledger(table, sym)
+    }
+
+    fn process_music(&self, tr: &'static Translator) -> R<()> {
+        self.base.process_music(tr)
+    }
+
+    fn stop_translation_timestep(&self, tr: &'static Translator) -> R<()> {
+        self.base.stop_translation_timestep(tr)
+    }
+
+    fn finalize(&self, _tr: &'static Translator) -> R<()> {
+        self.base.finalize();
+        Ok(())
+    }
+}
+
+pub(crate) fn init() {
+    add_translator("Slur_engraver", listeners(), SlurEngraver::create);
+}

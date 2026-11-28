@@ -1,0 +1,7 @@
+"emmentaler-11.otf" () 80554 1701461955 (1 0 4 4 0 1 1 1) 
+"emmentaler-20.otf" () 80207 96679376 (1 0 4 4 0 1 1 1) 
+"emmentaler-26.otf" () 80664 4257932987 (1 0 4 4 0 1 1 1) 
+"emmentaler-20.otf" (0) 80207 96679376 (1 0 4 4 0 1 1 1) 
+"emmentaler-20.otf" (-1) 80207 96679376 (1 0 4 4 0 1 1 1) 
+"emmentaler-20.otf" (3) 80207 96679376 (1 0 4 4 0 1 1 1) 
+(wrong-type-arg "Wrong type argument in position ~A (expecting ~A): ~S" (1 "string" 1) (1)) (wrong-type-arg "Wrong type argument in position ~A (expecting ~A): ~S" (2 "integer" 1.5) (1.5)) 

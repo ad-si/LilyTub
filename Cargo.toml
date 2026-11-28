@@ -1,0 +1,38 @@
+[workspace]
+resolver = "3"
+members = ["crates/scheme", "crates/lalr", "crates/lilypot"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/ad-si/LilyPot"
+
+[workspace.dependencies]
+fontdb = "0.23"
+miniz_oxide = "0.8"
+num-bigint = "0.4"
+num-integer = "0.1"
+num-rational = "0.4"
+num-traits = "0.2"
+png = "0.18"
+regex = "1"
+rustc-hash = "2"
+rustybuzz = "0.20"
+smallvec = "1"
+ttf-parser = "0.25"
+unicode_names2 = { version = "2", default-features = false }
+unicode-bidi = { version = "0.3", default-features = false, features = ["hardcoded-data", "std"] }
+unicode-normalization = "0.1"
+unicode-properties = { version = "0.1", default-features = false, features = ["general-category"] }
+unicode-script = "0.5"
+
+[profile.dev]
+opt-level = 1
+
+# The parser table generator runs in the build script.
+[profile.dev.build-override]
+opt-level = 3
+
+[profile.release]
+debug = "line-tables-only"

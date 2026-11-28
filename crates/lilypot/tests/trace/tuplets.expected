@@ -1,0 +1,619 @@
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+tuplet-span-event (denominator . 3) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (numerator . 2) (span-direction . -1) (tweaks)
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/12>")
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/6>")
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+tuplet-span-event (span-direction . 1)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch f' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/2>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+tuplet-span-event (denominator . 3) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (numerator . 2) (span-direction . -1) (tweaks)
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/12>")
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/6>")
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+tuplet-span-event (span-direction . 1)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch f' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/2>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+tuplet-span-event (denominator . 3) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (numerator . 2) (span-direction . -1) (tweaks)
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/12>")
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/6>")
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+tuplet-span-event (span-direction . 1)
+tuplet-span-event (denominator . 3) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (numerator . 2) (span-direction . -1) (tweaks)
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch f' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/3>")
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch g' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 5/12>")
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch a' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/2>")
+tuplet-span-event (span-direction . 1)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch b' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 3/4>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+tuplet-span-event (denominator . 3) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (numerator . 2) (span-direction . -1) (tweaks)
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/12>")
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/6>")
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+tuplet-span-event (span-direction . 1)
+tuplet-span-event (denominator . 3) (length . "#<Mom 1/6>") (length . "#<Mom 1/6>") (numerator . 2) (span-direction . -1) (tweaks)
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch f' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/3>")
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch g' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 5/12>")
+tuplet-span-event (span-direction . 1)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "") (ops) (type . Score)
+CreateContext (id . "") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+SetProperty (once) (symbol . tupletSpannerDuration) (value . 1/4)
+tuplet-span-event (denominator . 3) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (numerator . 2) (span-direction . -1) (tweaks)
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/12>")
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/6>")
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+tuplet-span-event (span-direction . 1)
+tuplet-span-event (denominator . 3) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (numerator . 2) (span-direction . -1) (tweaks)
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch f' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/3>")
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch g' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 5/12>")
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch a' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/2>")
+tuplet-span-event (span-direction . 1)
+UnsetProperty (once) (symbol . tupletSpannerDuration)
+tuplet-span-event (denominator . 3) (length . "#<Mom 1/2>") (length . "#<Mom 1/2>") (numerator . 2) (span-direction . -1) (tweaks)
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 7/12>")
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 2/3>")
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 3/4>")
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch f' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 5/6>")
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch g' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 11/12>")
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch a' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1>")
+tuplet-span-event (span-direction . 1)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "") (ops) (type . Score)
+SetProperty (once) (symbol . tupletSpannerDuration) (value . 1/8)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+tuplet-span-event (denominator . 5) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (numerator . 4) (span-direction . -1) (tweaks)
+note-event (duration . #<Duration 16*4/5 >) (length . "#<Mom 1/20>") (length . "#<Mom 1/20>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/20>")
+note-event (duration . #<Duration 16*4/5 >) (length . "#<Mom 1/20>") (length . "#<Mom 1/20>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/10>")
+note-event (duration . #<Duration 16*4/5 >) (length . "#<Mom 1/20>") (length . "#<Mom 1/20>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/8>")
+tuplet-span-event (span-direction . 1)
+tuplet-span-event (denominator . 5) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (numerator . 4) (span-direction . -1) (tweaks)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 3/20>")
+note-event (duration . #<Duration 16*4/5 >) (length . "#<Mom 1/20>") (length . "#<Mom 1/20>") (pitch . #<Pitch f' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/5>")
+note-event (duration . #<Duration 16*4/5 >) (length . "#<Mom 1/20>") (length . "#<Mom 1/20>") (pitch . #<Pitch g' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+tuplet-span-event (span-direction . 1)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff=\\new>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+tuplet-span-event (denominator . 3) (length . "#<Mom 1/2>") (length . "#<Mom 1/2>") (numerator . 2) (span-direction . -1) (tweaks)
+note-event (duration . #<Duration 4*2/3 >) (length . "#<Mom 1/6>") (length . "#<Mom 1/6>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/6>")
+tuplet-span-event (denominator . 5) (length . "#<Mom 1/6>") (length . "#<Mom 1/6>") (numerator . 4) (span-direction . -1) (tweaks)
+note-event (duration . #<Duration 16*8/15 >) (length . "#<Mom 1/30>") (length . "#<Mom 1/30>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/5>")
+note-event (duration . #<Duration 16*8/15 >) (length . "#<Mom 1/30>") (length . "#<Mom 1/30>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 7/30>")
+note-event (duration . #<Duration 16*8/15 >) (length . "#<Mom 1/30>") (length . "#<Mom 1/30>") (pitch . #<Pitch f' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 4/15>")
+note-event (duration . #<Duration 16*8/15 >) (length . "#<Mom 1/30>") (length . "#<Mom 1/30>") (pitch . #<Pitch g' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 3/10>")
+note-event (duration . #<Duration 16*8/15 >) (length . "#<Mom 1/30>") (length . "#<Mom 1/30>") (pitch . #<Pitch a' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/3>")
+tuplet-span-event (span-direction . 1)
+note-event (duration . #<Duration 4*2/3 >) (length . "#<Mom 1/6>") (length . "#<Mom 1/6>") (pitch . #<Pitch b' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/2>")
+tuplet-span-event (span-direction . 1)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+tuplet-span-event (denominator . 3) (length . "#<Mom 1/6>") (length . "#<Mom 1/6>") (numerator . 2) (span-direction . -1) (tweaks)
+note-event (duration . #<Duration 4*2/3 >) (length . "#<Mom 1/6>") (length . "#<Mom 1/6>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/6>")
+tuplet-span-event (span-direction . 1)
+tuplet-span-event (denominator . 3) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (numerator . 2) (span-direction . -1) (tweaks)
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/3>")
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch f' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 5/12>")
+tuplet-span-event (span-direction . 1)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0G-1/12>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+tuplet-span-event (denominator . 3) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (numerator . 2) (span-direction . -1) (tweaks)
+GraceChange
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch b >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 0>")
+GraceChange
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/12>")
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/6>")
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+tuplet-span-event (span-direction . 1)
+tuplet-span-event (denominator . 3) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (numerator . 2) (span-direction . -1) (tweaks)
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/3G-1/12>")
+GraceChange
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch b >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/3>")
+GraceChange
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 5/12>")
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/2>")
+tuplet-span-event (span-direction . 1)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+tuplet-span-event (denominator . 3) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (numerator . 2) (span-direction . -1) (tweaks)
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/12>")
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/6>")
+CreateContext (id . "") (ops) (type . Voice)
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>") ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+tuplet-span-event (span-direction . 1)
+CreateContext (id . "") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+tuplet-span-event (denominator . 3) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (numerator . 2) (span-direction . -1) (tweaks)
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>") ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/3>")
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 5/12>")
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/2>")
+tuplet-span-event (span-direction . 1)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch f' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 3/4>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+tuplet-span-event (denominator . 3) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (numerator . 2) (span-direction . -1) (tweaks)
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch c' >)
+note-event (duration . #<Duration 4.*2/3 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch g' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>")) ("<Staff=\\new>" ("<Voice>")) ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/12>")
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>")) ("<Staff=\\new>" ("<Voice>")) ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/6>")
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>")) ("<Staff=\\new>" ("<Voice>")) ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+tuplet-span-event (span-direction . 1)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>")) ("<Staff=\\new>" ("<Voice>")) ("<Staff=\\new>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+tuplet-span-event (denominator . 3) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (numerator . 2) (span-direction . -1) (tweaks ((TupletNumber . text) . "x"))
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/12>")
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/6>")
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+tuplet-span-event (span-direction . 1)
+tuplet-span-event (denominator . 7) (length . "#<Mom 1/2>") (length . "#<Mom 1/2>") (numerator . 4) (span-direction . -1) (tweaks)
+note-event (duration . #<Duration 8*4/7 >) (length . "#<Mom 1/14>") (length . "#<Mom 1/14>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 9/28>")
+note-event (duration . #<Duration 8*4/7 >) (length . "#<Mom 1/14>") (length . "#<Mom 1/14>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 11/28>")
+note-event (duration . #<Duration 8*4/7 >) (length . "#<Mom 1/14>") (length . "#<Mom 1/14>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 13/28>")
+note-event (duration . #<Duration 8*4/7 >) (length . "#<Mom 1/14>") (length . "#<Mom 1/14>") (pitch . #<Pitch f' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 15/28>")
+note-event (duration . #<Duration 8*4/7 >) (length . "#<Mom 1/14>") (length . "#<Mom 1/14>") (pitch . #<Pitch g' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 17/28>")
+note-event (duration . #<Duration 8*4/7 >) (length . "#<Mom 1/14>") (length . "#<Mom 1/14>") (pitch . #<Pitch a' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 19/28>")
+note-event (duration . #<Duration 8*4/7 >) (length . "#<Mom 1/14>") (length . "#<Mom 1/14>") (pitch . #<Pitch b' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 3/4>")
+tuplet-span-event (span-direction . 1)
+tuplet-span-event (denominator . 7) (length . "#<Mom 1/2>") (length . "#<Mom 1/2>") (numerator . 4) (span-direction . -1) (tweaks)
+note-event (duration . #<Duration 8*4/7 >) (length . "#<Mom 1/14>") (length . "#<Mom 1/14>") (pitch . #<Pitch c'' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 23/28>")
+note-event (duration . #<Duration 8*4/7 >) (length . "#<Mom 1/14>") (length . "#<Mom 1/14>") (pitch . #<Pitch d'' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 25/28>")
+note-event (duration . #<Duration 8*4/7 >) (length . "#<Mom 1/14>") (length . "#<Mom 1/14>") (pitch . #<Pitch e'' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 27/28>")
+note-event (duration . #<Duration 8*4/7 >) (length . "#<Mom 1/14>") (length . "#<Mom 1/14>") (pitch . #<Pitch f'' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 29/28>")
+note-event (duration . #<Duration 8*4/7 >) (length . "#<Mom 1/14>") (length . "#<Mom 1/14>") (pitch . #<Pitch g'' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 31/28>")
+note-event (duration . #<Duration 8*4/7 >) (length . "#<Mom 1/14>") (length . "#<Mom 1/14>") (pitch . #<Pitch a'' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 33/28>")
+note-event (duration . #<Duration 8*4/7 >) (length . "#<Mom 1/14>") (length . "#<Mom 1/14>") (pitch . #<Pitch b'' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 5/4>")
+tuplet-span-event (span-direction . 1)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+tuplet-span-event (denominator . 3) (length . "#<Mom 1/2>") (length . "#<Mom 1/2>") (numerator . 2) (span-direction . -1) (tweaks)
+note-event (duration . #<Duration 4*2/3 >) (length . "#<Mom 1/6>") (length . "#<Mom 1/6>") (pitch . #<Pitch c' >)
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch g' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/8>")
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch a' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/6>")
+note-event (duration . #<Duration 4*2/3 >) (length . "#<Mom 1/6>") (length . "#<Mom 1/6>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch b' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/3>")
+note-event (duration . #<Duration 4*2/3 >) (length . "#<Mom 1/6>") (length . "#<Mom 1/6>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 3/8>")
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch c'' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/2>")
+tuplet-span-event (span-direction . 1)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/12>")
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/6>")
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+tuplet-span-event (denominator . 3) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (numerator . 2) (span-direction . -1) (tweaks)
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/3>")
+rest-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 5/12>")
+skip-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/2>")
+tuplet-span-event (span-direction . 1)
+tuplet-span-event (denominator . 3) (length . "#<Mom 1/6>") (length . "#<Mom 1/6>") (numerator . 2) (span-direction . -1) (tweaks)
+SetProperty (once) (symbol . fontSize) (value . 1)
+note-event (duration . #<Duration 4*2/3 >) (length . "#<Mom 1/6>") (length . "#<Mom 1/6>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 2/3>")
+tuplet-span-event (span-direction . 1)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+tuplet-span-event (denominator . 3) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (numerator . 2) (span-direction . -1) (tweaks)
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/12>")
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/6>")
+SetProperty (once) (symbol . tupletSpannerDuration) (value . 1/8)
+note-event (duration . #<Duration 8*2/3 >) (length . "#<Mom 1/12>") (length . "#<Mom 1/12>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+tuplet-span-event (span-direction . 1)
+tuplet-span-event (denominator . 3) (length . "#<Mom 1/6>") (length . "#<Mom 1/6>") (numerator . 2) (span-direction . -1) (tweaks)
+note-event (duration . #<Duration 16*2/3 >) (length . "#<Mom 1/24>") (length . "#<Mom 1/24>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 7/24>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 5/12>")
+tuplet-span-event (span-direction . 1)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+--- diagnostics ---
+exit status: 0

@@ -1,0 +1,95 @@
+;;; Dynamic_align_engraver: the DynamicLineSpanner that keeps hairpins and
+;;; dynamic texts on one line; its children, bounds, direction and support.
+;;;
+;;; PENDING: needs Axis_group_interface::add_element
+;;; (lily/axis-group-interface.cc) and Side_position_interface::add_support
+;;; (lily/side-position-interface.cc).  The expected output is recorded;
+;;; rename this file to dynamic-align-engraver.scm once they are ported.
+
+(load (string-append (dirname (current-filename)) "/engraver-lib.inc"))
+
+(define (note dur . articulations)
+  (make-music 'NoteEvent 'duration dur 'pitch (ly:make-pitch 0 0) 'articulations articulations))
+(define (seq . ms) (make-music 'SequentialMusic 'elements ms))
+(define (override grob prop val) (context-spec-music (make-grob-property-override grob prop val) 'Voice))
+(define q (ly:make-duration 2))
+
+(define (cresc . props) (apply make-music 'CrescendoEvent 'span-direction START props))
+(define (decresc . props) (apply make-music 'DecrescendoEvent 'span-direction START props))
+(define (end-cresc) (make-music 'CrescendoEvent 'span-direction STOP))
+(define (end-decresc) (make-music 'DecrescendoEvent 'span-direction STOP))
+(define (dynamic text . props) (apply make-music 'AbsoluteDynamicEvent 'text text props))
+(define (break-span) (make-music 'BreakDynamicSpanEvent))
+
+(define (now context) (show (ly:context-current-moment context)))
+
+(define lines '())
+
+(define (report tag grob source)
+  (case (grob::name grob)
+    ((DynamicLineSpanner)
+     (if (eq? tag 'new)
+         (begin
+           (set! lines (cons grob lines))
+           (t (now (ly:translator-context source)) 'new 'DynamicLineSpanner (translator-string source) (show (ly:grob-property grob 'cause))))))
+    ((Hairpin DynamicText DynamicTextSpanner)
+     (if (eq? tag 'step)
+         (t 'step (grob::name grob) 'parents (show (ly:grob-parent grob X #f)) (show (ly:grob-parent grob Y #f))
+            'group (show (ly:grob-object grob 'axis-group-parent-X #f)) (show (ly:grob-object grob 'axis-group-parent-Y #f)))))))
+
+;; Stands in for the engravers of note heads, stems and note columns.
+(define (note-column-engraver context)
+  (let ((notes '()))
+    (make-engraver
+     (listeners
+      ((note-event engraver event) (set! notes (cons event notes))))
+     ((process-music engraver)
+      (for-each
+       (lambda (event)
+         (let ((column (ly:engraver-make-grob engraver 'NoteColumn '()))
+               (head (ly:engraver-make-grob engraver 'NoteHead event))
+               (stem (ly:engraver-make-grob engraver 'Stem event)))
+           (ly:pointer-group-interface::add-grob column 'note-heads head)))
+       notes))
+     ((stop-translation-timestep engraver)
+      (set! notes '())))))
+
+(define (run title music)
+  (t title)
+  (set! lines '())
+  (run-engravers
+   (bare-layout `((Score Timing_translator ,column-engraver ,(recording-engraver report))
+                  (Voice ,note-column-engraver Dynamic_engraver Dynamic_align_engraver)))
+   music)
+  (for-each
+   (lambda (line)
+     (t 'finally 'DynamicLineSpanner
+        'bounds (show (ly:spanner-bound line LEFT)) (show (ly:spanner-bound line RIGHT))
+        'direction (ly:grob-property line 'direction)
+        'elements (show (ly:grob-object line 'elements #f))
+        'support (let ((support (ly:grob-object line 'side-support-elements #f)))
+                   (and support (sort (map grob::name (ly:grob-array->list support)) symbol<?)))))
+   (reverse lines)))
+
+(ly:set-option 'warning-as-error #t)
+
+(t (translator-summary 'Dynamic_align_engraver))
+
+(run "a dynamic text" (seq (note q (dynamic "f")) (note q)))
+(run "a hairpin" (seq (note q (cresc)) (note q) (note q (end-cresc)) (note q)))
+(run "hairpin between dynamics" (seq (note q (dynamic "p") (cresc)) (note q) (note q (dynamic "f")) (note q (dynamic "p"))))
+(run "hairpins following each other" (seq (note q (cresc)) (note q (decresc)) (note q (end-decresc)) (note q (dynamic "f"))))
+(run "directions from the events"
+     (seq (note q (dynamic "f" 'direction UP)) (note q (cresc 'direction UP)) (note q (dynamic "p" 'direction DOWN))
+          (note q (end-cresc)) (note q (dynamic "f"))))
+(run "direction changing under a running hairpin"
+     (seq (note q (cresc 'direction DOWN)) (note q (dynamic "f" 'direction UP)) (note q (decresc)) (note q (end-decresc))))
+(run "break the line" (seq (note q (cresc)) (note q (break-span)) (note q (end-cresc) (dynamic "f")) (note q (decresc)) (note q (end-decresc))))
+(run "break the line where the hairpin starts" (seq (note q (cresc) (break-span)) (note q) (note q (end-cresc) (decresc)) (note q (end-decresc))))
+(run "text spanner without line"
+     (seq (override 'DynamicTextSpanner 'style 'none) (note q (cresc 'span-type 'text)) (note q) (note q (end-cresc) (dynamic "f"))))
+(ly:expect-warning "unterminated crescendo")
+(run "unterminated hairpin" (seq (note q (cresc)) (note q)))
+
+(ly:check-expected-warnings)
+(ly:set-option 'warning-as-error #f)

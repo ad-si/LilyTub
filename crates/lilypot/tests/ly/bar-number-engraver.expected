@@ -1,0 +1,216 @@
+---- "default settings" 
+process-music (moment 0 0) #t 
+process-music (moment 1 0) () 
+bar-line 
+bar-number "2" () "#<Translator Bar_number_engraver >" 
+bar-number-at-end #(#f #f #t) (grobs NonMusicalPaperColumn) 
+process-music (moment 3/2 0) #t 
+process-music (moment 2 0) () 
+bar-line 
+bar-number "3" () "#<Translator Bar_number_engraver >" 
+bar-number-at-end #(#f #f #t) (grobs NonMusicalPaperColumn) 
+process-music (moment 3 0) () 
+bar-line 
+bar-number "4" () "#<Translator Bar_number_engraver >" 
+bar-number-at-end #(#f #f #t) (grobs NonMusicalPaperColumn) 
+---- "all bar numbers" 
+process-music (moment 0 0) #t 
+bar-number "1" () "#<Translator Bar_number_engraver >" 
+bar-number-at-end #(#f #f #t) (grobs NonMusicalPaperColumn) 
+process-music (moment 1 0) () 
+bar-line 
+bar-number "2" () "#<Translator Bar_number_engraver >" 
+bar-number-at-end #(#f #f #t) (grobs NonMusicalPaperColumn) 
+process-music (moment 2 0) () 
+bar-line 
+bar-number "3" () "#<Translator Bar_number_engraver >" 
+bar-number-at-end #(#f #f #t) (grobs NonMusicalPaperColumn) 
+process-music (moment 3 0) () 
+bar-line 
+bar-number "4" () "#<Translator Bar_number_engraver >" 
+bar-number-at-end #(#f #f #t) (grobs NonMusicalPaperColumn) 
+---- "the procedures and their arguments" 
+process-music (moment 0 0) #t 
+visibility 1 (moment 0 0) 
+formatter 1 (moment 0 0) -1 (context Score) 
+bar-number (formatted 1 -1) () "#<Translator Bar_number_engraver >" 
+bar-number-at-end #(#f #f #t) (grobs NonMusicalPaperColumn) 
+process-music (moment 1 0) () 
+visibility 2 (moment 0 0) 
+bar-line 
+process-music (moment 2 0) () 
+visibility 3 (moment 0 0) 
+formatter 3 (moment 0 0) -1 (context Score) 
+bar-line 
+bar-number (formatted 3 -1) () "#<Translator Bar_number_engraver >" 
+bar-number-at-end #(#f #f #t) (grobs NonMusicalPaperColumn) 
+process-music (moment 3 0) () 
+visibility 4 (moment 0 0) 
+bar-line 
+process-music (moment 4 0) () 
+visibility 5 (moment 0 0) 
+formatter 5 (moment 0 0) -1 (context Score) 
+bar-line 
+bar-number (formatted 5 -1) () "#<Translator Bar_number_engraver >" 
+bar-number-at-end #(#f #f #t) (grobs NonMusicalPaperColumn) 
+process-music (moment 5 0) () 
+visibility 6 (moment 0 0) 
+bar-line 
+process-music (moment 6 0) () 
+visibility 7 (moment 0 0) 
+formatter 7 (moment 0 0) 1 (context Score) 
+bar-line 
+bar-number (formatted 7 1) () "#<Translator Bar_number_engraver >" 
+bar-number-at-end #(#f #f #t) (grobs NonMusicalPaperColumn) 
+process-music (moment 7 0) () 
+visibility 8 (moment 0 0) 
+bar-line 
+process-music (moment 8 0) () 
+visibility 9 (moment 0 0) 
+formatter 9 (moment 0 0) -1 (context Score) 
+bar-line 
+bar-number (formatted 9 -1) () "#<Translator Bar_number_engraver >" 
+bar-number-at-end #(#f #f #t) (grobs NonMusicalPaperColumn) 
+process-music (moment 9 0) () 
+visibility 10 (moment 0 0) 
+bar-line 
+process-music (moment 10 0) () 
+visibility 11 (moment 0 0) 
+formatter 11 (moment 0 0) -1 (context Score) 
+bar-line 
+bar-number (formatted 11 -1) () "#<Translator Bar_number_engraver >" 
+bar-number-at-end #(#f #f #t) (grobs NonMusicalPaperColumn) 
+process-music (moment 11 0) () 
+visibility 12 (moment 0 0) 
+bar-line 
+---- "breaks allowed between bar lines" 
+process-music (moment 0 0) () 
+bar-number "1" () "#<Translator Bar_number_engraver >" 
+bar-number-at-end #(#f #f #t) (grobs NonMusicalPaperColumn) 
+process-music (moment 1/2 0) () 
+bar-number "(1)" () "#<Translator Bar_number_engraver >" 
+bar-number-at-end #(#f #f #t) (grobs NonMusicalPaperColumn) 
+process-music (moment 1 0) () 
+bar-line 
+bar-number "2" () "#<Translator Bar_number_engraver >" 
+bar-number-at-end #(#t #t #f) (grobs NonMusicalPaperColumn) 
+process-music (moment 3/2 0) () 
+bar-number "(2)" () "#<Translator Bar_number_engraver >" 
+bar-number-at-end #(#t #f #f) (grobs NonMusicalPaperColumn) 
+process-music (moment 2 0) () 
+bar-line 
+bar-number "3" () "#<Translator Bar_number_engraver >" 
+bar-number-at-end procedure (grobs NonMusicalPaperColumn) 
+process-music (moment 5/2 0) () 
+bar-number "(3)" () "#<Translator Bar_number_engraver >" 
+bar-number-at-end #(#f #f #t) (grobs NonMusicalPaperColumn) 
+process-music (moment 3 0) () 
+bar-line 
+bar-number "4" () "#<Translator Bar_number_engraver >" 
+bar-number-at-end procedure (grobs NonMusicalPaperColumn) 
+process-music (moment 7/2 0) () 
+bar-number "(4)" () "#<Translator Bar_number_engraver >" 
+bar-number-at-end #(#t #f #t) (grobs NonMusicalPaperColumn) 
+process-music (moment 4 0) () 
+bar-line 
+bar-number "5" () "#<Translator Bar_number_engraver >" 
+bar-number-at-end procedure (grobs NonMusicalPaperColumn) 
+---- "forced breaks" 
+process-music (moment 0 0) #t 
+bar-number "1" () "#<Translator Bar_number_engraver >" 
+bar-number-at-end #(#f #f #t) (grobs NonMusicalPaperColumn) 
+process-music (moment 1/2 0) #t 
+bar-number "(1)" () "#<Translator Bar_number_engraver >" 
+bar-number-at-end #(#f #f #t) (grobs NonMusicalPaperColumn) 
+process-music (moment 1 0) () 
+bar-line 
+bar-number "2" () "#<Translator Bar_number_engraver >" 
+bar-number-at-end #(#f #f #t) (grobs NonMusicalPaperColumn) 
+process-music (moment 3/2 0) #t 
+process-music (moment 2 0) () 
+bar-line 
+bar-number "3" () "#<Translator Bar_number_engraver >" 
+bar-number-at-end #(#f #f #t) (grobs NonMusicalPaperColumn) 
+process-music (moment 5/2 0) #t 
+---- "nothing to number with" 
+process-music (moment 0 0) #t 
+bar-number "1" () "#<Translator Bar_number_engraver >" 
+bar-number-at-end #(#f #f #t) (grobs NonMusicalPaperColumn) 
+process-music (moment 1 0) () 
+bar-line 
+bar-number () () "#<Translator Bar_number_engraver >" 
+bar-number-at-end #(#f #f #t) (grobs NonMusicalPaperColumn) 
+process-music (moment 2 0) () 
+bar-line 
+process-music (moment 3 0) () 
+bar-line 
+process-music (moment 4 0) () 
+bar-line 
+bar-number () () "#<Translator Bar_number_engraver >" 
+bar-number-at-end #(#f #f #t) (grobs NonMusicalPaperColumn) 
+process-music (moment 5 0) () 
+bar-line 
+bar-number () () "#<Translator Bar_number_engraver >" 
+bar-number-at-end #(#f #f #t) (grobs NonMusicalPaperColumn) 
+process-music (moment 6 0) () 
+bar-line 
+bar-number () () "#<Translator Bar_number_engraver >" 
+bar-number-at-end #(#f #f #t) (grobs NonMusicalPaperColumn) 
+---- "centered bar numbers" 
+process-music (moment 0 0) #t 
+centered new "1" (grob NonMusicalPaperColumn) () (grob NonMusicalPaperColumn) 
+process-music (moment 1 0) () 
+bar-line 
+centered end "1" (grob NonMusicalPaperColumn) (grob NonMusicalPaperColumn) (grob NonMusicalPaperColumn) 
+centered new "2" (grob NonMusicalPaperColumn) () (grob NonMusicalPaperColumn) 
+process-music (moment 3/2 0) #t 
+process-music (moment 2 0) () 
+bar-line 
+centered end "2" (grob NonMusicalPaperColumn) (grob NonMusicalPaperColumn) (grob NonMusicalPaperColumn) 
+centered new "3" (grob NonMusicalPaperColumn) () (grob NonMusicalPaperColumn) 
+process-music (moment 3 0) () 
+bar-line 
+visibility 4 (moment 0 0) 
+centered end "3" (grob NonMusicalPaperColumn) (grob NonMusicalPaperColumn) (grob NonMusicalPaperColumn) 
+process-music (moment 4 0) () 
+bar-line 
+visibility 5 (moment 0 0) 
+centered new "5" (grob NonMusicalPaperColumn) () (grob NonMusicalPaperColumn) 
+process-music (moment 5 0) () 
+bar-line 
+visibility 6 (moment 0 0) 
+centered end "5" (grob NonMusicalPaperColumn) (grob NonMusicalPaperColumn) (grob NonMusicalPaperColumn) 
+process-music (moment 6 0) () 
+bar-line 
+visibility 7 (moment 0 0) 
+centered new "7" (grob NonMusicalPaperColumn) () (grob NonMusicalPaperColumn) 
+process-music (moment 7 0) () 
+bar-line 
+visibility 8 (moment 0 0) 
+centered end "7" (grob NonMusicalPaperColumn) (grob NonMusicalPaperColumn) (grob NonMusicalPaperColumn) 
+---- "centered bar numbers, breaks allowed between bar lines" 
+process-music (moment 0 0) () 
+centered new "1" (grob NonMusicalPaperColumn) () (grob NonMusicalPaperColumn) 
+process-music (moment 1/2 0) () 
+process-music (moment 1 0) () 
+bar-line 
+centered end "1" (grob NonMusicalPaperColumn) (grob NonMusicalPaperColumn) (grob NonMusicalPaperColumn) 
+centered new "2" (grob NonMusicalPaperColumn) () (grob NonMusicalPaperColumn) 
+process-music (moment 3/2 0) () 
+process-music (moment 2 0) () 
+bar-line 
+centered end "2" (grob NonMusicalPaperColumn) (grob NonMusicalPaperColumn) (grob NonMusicalPaperColumn) 
+centered new "3" (grob NonMusicalPaperColumn) () (grob NonMusicalPaperColumn) 
+---- "centerBarNumbers unset" 
+process-music (moment 0 0) () 
+centered new "1" (grob NonMusicalPaperColumn) () (grob NonMusicalPaperColumn) 
+process-music (moment 1/2 0) () 
+process-music (moment 1 0) () 
+bar-line 
+centered end "1" (grob NonMusicalPaperColumn) (grob NonMusicalPaperColumn) (grob NonMusicalPaperColumn) 
+centered new "2" (grob NonMusicalPaperColumn) () (grob NonMusicalPaperColumn) 
+process-music (moment 3/2 0) () 
+process-music (moment 2 0) () 
+bar-line 
+centered end "2" (grob NonMusicalPaperColumn) (grob NonMusicalPaperColumn) (grob NonMusicalPaperColumn) 
+centered new "3" (grob NonMusicalPaperColumn) () (grob NonMusicalPaperColumn) 

@@ -1,0 +1,55 @@
+;;; Completion_heads_engraver: the ties between the pieces of split notes.
+;;;
+;;; PENDING: needs Tie::set_head, Tie::head (lily/tie.cc) and
+;;; Tie_column::add_tie (lily/tie-column.cc).  The expected output is
+;;; recorded; rename this file to completion-note-heads-engraver-ties.scm
+;;; once they are ported.
+;;;
+;;; Only single notes: with a chord, Tie_column::add_tie compares the
+;;; column ranks of note heads, which have no columns in a bare score.
+
+(load (string-append (dirname (current-filename)) "/engraver-lib.inc"))
+(define (note dur octave step . props)
+  (apply make-music 'NoteEvent 'duration dur 'pitch (ly:make-pitch octave step) props))
+(define (seq . ms) (make-music 'SequentialMusic 'elements ms))
+(define (set-in context sym val) (context-spec-music (make-property-set sym val) context))
+(define dur ly:make-duration)
+(define (now context) (show (ly:context-current-moment context)))
+(define (report tag grob source)
+  (if (not (memq (grob::name grob) '(PaperColumn NonMusicalPaperColumn)))
+      (cond ((eq? tag 'new)
+          (let ((cause (ly:grob-property grob 'cause)))
+            (t (now (ly:translator-context source)) (grob::name grob) (translator-string source)
+               (ly:grob-property grob 'staff-position)
+               (if (ly:stream-event? cause)
+                   (map (lambda (sym) (show (ly:event-property cause sym))) '(duration length duration-log pitch autosplit-end))
+                   (show cause)))))
+          ((eq? tag 'end) (t 'end (grob::name grob) (translator-string source)))
+          (else
+            (if (ly:spanner? grob)
+              (t 'step (grob::name grob) (show (ly:spanner-bound grob LEFT)) (show (ly:spanner-bound grob RIGHT))
+                 (show (ly:grob-parent grob X #f)) (show (ly:grob-parent grob Y #f)) (show (ly:grob-object grob 'ties #f))
+                 (map (lambda (b) (and (ly:grob? b) (ly:grob-property b 'staff-position))) (list (ly:spanner-bound grob LEFT) (ly:spanner-bound grob RIGHT)))))))))
+(define (busy-engraver context)
+  (make-engraver
+   ((process-music engraver)
+    (t (now context) 'completionBusy (ly:context-property context 'completionBusy 'unset)))))
+(define (run title music)
+  (t title)
+  (run-engravers
+   (bare-layout `((Score Timing_translator ,column-engraver ,(recording-engraver report))
+                  (Voice Completion_heads_engraver ,busy-engraver)))
+   music))
+;; No warning may go unnoticed.
+(ly:set-option 'warning-as-error #t)
+
+(run "across bar lines" (seq (note (dur 0 1) 0 0) (note (dur -1) 0 1) (note (dur 2) 0 2)))
+(run "5/8 left in 3/4" (seq (set-in 'Score 'measureLength 3/4) (note (dur 3) 0 0) (note (dur 0 0 11/8) 0 1)))
+(run "completion unit, inside and at the start of units"
+     (seq (set-in 'Voice 'completionUnit 1/4) (note (dur 3) 0 0) (note (dur 0) 0 1) (note (dur 3) 0 2) (note (dur 1 2) 0 3)))
+(run "completion factor as number" (seq (set-in 'Voice 'completionFactor 3/2) (note (dur 0 0 3/2) 0 0) (note (dur 1) 0 1)))
+(run "partial measure" (seq (set-in 'Score 'measurePosition (ly:make-moment -1/4)) (note (dur 0) 0 0) (note (dur 1) 0 1)))
+(run "grace" (seq (note (dur 2) 0 0) (make-grace-music (seq (note (dur 0 1) 0 1) (note (dur 3) 0 2))) (note (dur 0) 0 3)))
+
+(ly:check-expected-warnings)
+(ly:set-option 'warning-as-error #f)

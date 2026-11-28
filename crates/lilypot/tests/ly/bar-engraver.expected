@@ -1,0 +1,366 @@
+---- "measure bars" 
+process-music (moment 0 0) () #t 
+stop () 
+process-music (moment 1 0) (grob BarLine) () 
+bar-line ("|" "|" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 3/2 0) () #t 
+stop () 
+process-music (moment 2 0) (grob BarLine) () 
+bar-line ("|" "|" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 3 0) (grob BarLine) () 
+bar-line ("|" "|" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+---- "whichBar, also at the start" 
+process-music (moment 0 0) (grob BarLine) () 
+bar-line (".|:" "" ".|:") () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 1/2 0) (grob BarLine) () 
+bar-line ("||" "||" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 1 0) (grob BarLine) () 
+bar-line ("" "" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 2 0) (grob BarLine) () 
+bar-line ("|" "|" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+---- "section, jumps, fine" 
+process-music (moment 0 0) () #t 
+stop () 
+process-music (moment 1 0) (grob BarLine) () 
+bar-line ("||" "||" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 3/2 0) (grob BarLine) () 
+bar-line ("||" "||" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 2 0) (grob BarLine) () 
+bar-line ("|" "|" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 9/4 0) (grob BarLine) () 
+bar-line ("||" "||" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 5/2 0) (grob BarLine) () 
+bar-line ("||" "||" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 3 0) (grob BarLine) () 
+bar-line ("||" "||" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 4 0) (grob BarLine) () 
+bar-line ("|." "|." #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+---- "fine and section" 
+process-music (moment 0 0) () #t 
+stop () 
+process-music (moment 1/2 0) (grob BarLine) () 
+bar-line ("|." "|." #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+---- "fine within a measure" 
+process-music (moment 0 0) () #t 
+stop () 
+process-music (moment 1/2 0) (grob BarLine) () 
+bar-line ("|." "|." #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+---- "events at the start" 
+process-music (moment 0 0) (grob BarLine) #t 
+process-music (moment 0 0) () #t 
+process-music (moment 0 0) () #t 
+process-music (moment 0 0) () #t 
+bar-line ("||" "||" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+stop () 
+stop () 
+stop () 
+process-music (moment 1 0) (grob BarLine) () 
+bar-line ("|" "|" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 2 0) (grob BarLine) () 
+bar-line ("|" "|" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+---- "fine at the start" 
+process-music (moment 0 0) (grob BarLine) () 
+bar-line ("|." "|." #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+---- "repeat commands" 
+process-music (moment 0 0) () #t 
+stop () 
+process-music (moment 1 0) (grob BarLine) () 
+bar-line (":|." ":|." #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 2 0) (grob BarLine) () 
+bar-line (":..:" ":|." ".|:") () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 3 0) (grob BarLine) () 
+bar-line ("|" "|" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 4 0) (grob BarLine) () 
+bar-line ("|" "|" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 5 0) (grob BarLine) () 
+bar-line (":..:" ":|." ".|:") () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 6 0) (grob BarLine) () 
+bar-line (":..:" ":|." ".|:") () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 13/2 0) (grob BarLine) () 
+bar-line (".|:" "||" ".|:") () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 7 0) (grob BarLine) () 
+bar-line ("|" "|" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 8 0) (grob BarLine) () 
+bar-line ("|" "|" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+---- "initial repeat bar" 
+process-music (moment 0 0) (grob BarLine) () 
+bar-line (".|:" "||" ".|:") () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 1 0) (grob BarLine) () 
+bar-line ("|" "|" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 2 0) (grob BarLine) () 
+bar-line ("|" "|" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+---- "segno as bar line" 
+process-music (moment 0 0) () #t 
+stop () 
+process-music (moment 1 0) (grob BarLine) () 
+bar-line ("S" "|" "S") () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 2 0) (grob BarLine) () 
+bar-line ("S" "|" "S") () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 3 0) (grob BarLine) () 
+bar-line ("S.|:" "|" "S.|:") () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 4 0) (grob BarLine) () 
+bar-line (":|.S" ":|." "S") () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 5 0) (grob BarLine) () 
+bar-line (":|.S.|:" ":|." "S.|:") () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 6 0) (grob BarLine) () 
+bar-line ("|" "|" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 7 0) (grob BarLine) () 
+bar-line ("|" "|" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+---- "segno and fine" 
+process-music (moment 0 0) () #t 
+stop () 
+process-music (moment 1 0) (grob BarLine) () 
+bar-line ("|.S" "|." "S") () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+---- "segno, fine and start of a repeat" 
+process-music (moment 0 0) () #t 
+stop () 
+process-music (moment 1 0) (grob BarLine) () 
+bar-line ("|.S.|:" "|." "S.|:") () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+---- "segno at the start" 
+process-music (moment 0 0) (grob BarLine) () 
+bar-line ("S" "||" "S") () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 1 0) (grob BarLine) () 
+bar-line ("|" "|" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 2 0) (grob BarLine) () 
+bar-line ("|" "|" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+---- "caesura" 
+process-music (moment 0 0) () #t 
+stop () 
+process-music (moment 1/2 0) () #t 
+stop () 
+process-music (moment 1 0) (grob BarLine) () 
+bar-line ("||" "||" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 3/2 0) (grob BarLine) () 
+bar-line ("||" "||" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 7/4 0) (grob BarLine) () 
+bar-line (";" ";" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+transform (context Staff) ((articulations fermata accent) (underlying-bar-line . ";") (bar-line . not-a-string)) () 
+process-music (moment 2 0) (grob BarLine) () 
+bar-line ("'" "'" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 5/2 0) () #t 
+stop () 
+process-music (moment 3 0) (grob BarLine) () 
+bar-line (";" ";" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 4 0) (grob BarLine) () 
+bar-line ("|" "|" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+---- "two caesuras at once" 
+process-music (moment 0 0) () #t 
+stop () 
+process-music (moment 1/2 0) (grob BarLine) () 
+bar-line ("||" "||" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 1 0) (grob BarLine) () 
+bar-line ("|" "|" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+---- "submeasure bars" 
+process-music (moment 0 0) () #t 
+stop () 
+process-music (moment 1/4 0) () #t 
+stop () 
+process-music (moment 1/2 0) () #t 
+stop () 
+process-music (moment 3/4 0) () #t 
+stop () 
+process-music (moment 1 0) (grob BarLine) () 
+bar-line ("|" "|" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 5/4 0) (grob BarLine) () 
+bar-line ("!" "!" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 3/2 0) () #t 
+stop () 
+process-music (moment 7/4 0) (grob BarLine) () 
+bar-line ("!" "!" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 2 0) (grob BarLine) () 
+bar-line ("|" "|" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 17/8 0) () #t 
+stop () 
+process-music (moment 9/4 0) () #t 
+stop () 
+process-music (moment 19/8 0) (grob BarLine) () 
+bar-line ("!" "!" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 5/2 0) () #t 
+stop () 
+process-music (moment 21/8 0) (grob BarLine) () 
+bar-line ("!" "!" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 11/4 0) () #t 
+stop () 
+process-music (moment 23/8 0) () #t 
+stop () 
+process-music (moment 3 0) (grob BarLine) () 
+bar-line ("|" "|" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 13/4 0) () #t 
+stop () 
+process-music (moment 7/2 0) () #t 
+stop () 
+process-music (moment 15/4 0) () #t 
+stop () 
+process-music (moment 4 0) (grob BarLine) () 
+bar-line ("," "," #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 9/2 0) () #t 
+stop () 
+process-music (moment 5 0) (grob BarLine) () 
+bar-line ("," "," #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 11/2 0) () #t 
+stop () 
+---- "submeasure bars and grace notes" 
+process-music (moment 0 0) () #t 
+stop () 
+process-music (moment 1/4 -1/4) (grob BarLine) () 
+bar-line ("!" "!" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 1/4 -1/8) () #t 
+stop () 
+process-music (moment 1/4 0) () #t 
+stop () 
+process-music (moment 1/2 0) (grob BarLine) () 
+bar-line ("!" "!" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 1 0) (grob BarLine) () 
+bar-line ("|" "|" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+---- "breaks between bar lines allowed" 
+process-music (moment 0 0) () () 
+stop () 
+process-music (moment 1/2 0) () () 
+stop () 
+process-music (moment 1 0) (grob BarLine) () 
+bar-line ("|" "|" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+process-music (moment 3/2 0) () () 
+stop () 
+---- "no automatic bar lines" 
+process-music (moment 0 0) () #t 
+stop () 
+process-music (moment 1 0) () #t 
+stop () 
+process-music (moment 2 0) () #t 
+stop () 
+process-music (moment 3 0) () #t 
+stop () 
+---- "spanners ending at bar lines" 
+process-music (moment 0 0) () #t 
+stop () 
+hairpin-bounds (grob PaperColumn) () 
+process-music (moment 1/2 0) () #t 
+stop () 
+hairpin-bounds (grob PaperColumn) () 
+process-music (moment 1 0) (grob BarLine) () 
+bar-line ("|" "|" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+hairpin-bounds (grob PaperColumn) (grob BarLine) 
+process-music (moment 3/2 0) () #t 
+stop () 
+hairpin-bounds (grob PaperColumn) (grob BarLine) 
+---- "span bar stubs" 
+process-music (moment 0 0) () #t 
+stop () 
+stub #f #f 
+process-music (moment 1/2 0) () #t 
+stop () 
+stub #f #f 
+process-music (moment 1 0) (grob BarLine) () 
+bar-line ("|" "|" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+stub #t #t 
+process-music (moment 3/2 0) () #t 
+stop () 
+stub #f #f 
+---- "a staff created later" 
+process-music (moment 0 0) () #t 
+stop () 
+process-music (moment 1 0) (grob BarLine) () 
+process-music (moment 1 0) (grob BarLine) () 
+bar-line ("|" "|" #f) () "#<Translator Bar_engraver >" 
+bar-line ("|" "|" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+stop (grob BarLine) 
+process-music (moment 3/2 0) () #t 
+process-music (moment 3/2 0) () #t 
+stop () 
+stop () 
+process-music (moment 2 0) (grob BarLine) () 
+process-music (moment 2 0) (grob BarLine) () 
+bar-line ("|" "|" #f) () "#<Translator Bar_engraver >" 
+bar-line ("|" "|" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+stop (grob BarLine) 
+process-music (moment 3 0) (grob BarLine) () 
+process-music (moment 3 0) (grob BarLine) () 
+bar-line ("|" "|" #f) () "#<Translator Bar_engraver >" 
+bar-line ("|" "|" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+stop (grob BarLine) 
+process-music (moment 7/2 0) () #t 
+process-music (moment 7/2 0) () #t 
+stop () 
+stop () 
+process-music (moment 4 0) (grob BarLine) () 
+process-music (moment 4 0) (grob BarLine) () 
+bar-line ("|" "|" #f) () "#<Translator Bar_engraver >" 
+bar-line ("|" "|" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+stop (grob BarLine) 
+process-music (moment 5 0) (grob BarLine) () 
+process-music (moment 5 0) (grob BarLine) () 
+bar-line ("|" "|" #f) () "#<Translator Bar_engraver >" 
+bar-line ("|" "|" #f) () "#<Translator Bar_engraver >" 
+stop (grob BarLine) 
+stop (grob BarLine) 

@@ -1,0 +1,7 @@
+() () () (+inf.0 . -inf.0) (+inf.0 . -inf.0) 
+#<unspecified> 
+#<unspecified> (wrong-type-arg ("ly:set-spacing-rods" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Spanner" #<Grob L >) (#<Grob L >))) (wrong-type-arg ("ly:set-spacing-rods" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Spanner" x) (x))) 
+1.0 #<unspecified> 
+#<unspecified> 
+#<unspecified> 
+(wrong-type-arg ("ly:set-spacing-rods" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Spanner" #<Grob L >) (#<Grob L >))) (wrong-type-arg ("ly:set-spacing-rods" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "Spanner" 1) (1))) 

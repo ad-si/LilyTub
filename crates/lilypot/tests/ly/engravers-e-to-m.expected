@@ -1,0 +1,656 @@
+Episema_engraver
+  (properties-written)
+  (properties-read)
+  (events-accepted episema-event)
+  (description . "\nCreate an @emph{Editio Vaticana}-style episema line.\n                ")
+  (grobs-created Episema)
+Extender_engraver
+  (properties-written)
+  (properties-read autoExtenders extendersOverRests)
+  (events-accepted lyric-event hyphen-event extender-event completize-extender-event)
+  (description . "\nCreate lyric extenders.\n                ")
+  (grobs-created LyricExtender)
+Figured_bass_engraver
+  (properties-written)
+  (properties-read figuredBassAlterationDirection figuredBassCenterContinuations figuredBassFormatter implicitBassFigures useBassFigureExtenders ignoreFiguredBassRest)
+  (events-accepted rest-event bass-figure-event)
+  (description . "\nMake figured bass numbers.\n                ")
+  (grobs-created BassFigure BassFigureAlignment BassFigureBracket BassFigureContinuation BassFigureLine)
+Figured_bass_position_engraver
+  (properties-written)
+  (properties-read)
+  (events-accepted)
+  (description . "\nPosition figured bass alignments over notes.\n                ")
+  (grobs-created BassFigureAlignmentPositioning)
+Fingering_column_engraver
+  (properties-written)
+  (properties-read)
+  (events-accepted)
+  (description . "\nFind potentially colliding scripts and put them into a @code{FingeringColumn}\nobject; that will fix the collisions.\n                ")
+  (grobs-created FingeringColumn)
+Fingering_engraver
+  (properties-written)
+  (properties-read)
+  (events-accepted fingering-event)
+  (description . "\nCreate fingering scripts.\n                ")
+  (grobs-created Fingering)
+Font_size_engraver
+  (properties-written)
+  (properties-read fontSize)
+  (events-accepted)
+  (description . "\nPut @code{fontSize} into @code{font-size} grob property.\n                ")
+  (grobs-created)
+Footnote_engraver
+  (properties-written)
+  (properties-read)
+  (events-accepted)
+  (description . "\nCreate footnote texts.\n                ")
+  (grobs-created Footnote)
+Forbid_line_break_engraver
+  (properties-written forbidBreak)
+  (properties-read busyGrobs)
+  (events-accepted)
+  (description . "\nForbid line breaks when note heads are still playing at some point.\n                ")
+  (grobs-created)
+Fretboard_engraver
+  (properties-written)
+  (properties-read chordChanges defaultStrings highStringOne maximumFretStretch minimumFret noteToFretFunction predefinedDiagramTable stringTunings tablatureFormat)
+  (events-accepted note-event string-number-event fingering-event)
+  (description . "\nGenerate fret diagram from one or more events of type @code{NoteEvent}.\n                ")
+  (grobs-created FretBoard)
+Grace_engraver
+  (properties-written)
+  (properties-read graceSettings)
+  (events-accepted)
+  (description . "\nSet font size and other properties for grace notes.\n                ")
+  (grobs-created)
+Grace_spacing_engraver
+  (properties-written)
+  (properties-read currentMusicalColumn)
+  (events-accepted)
+  (description . "\nBookkeeping of shortest starting and playing notes in grace note runs.\n                ")
+  (grobs-created GraceSpacing)
+Grid_line_span_engraver
+  (properties-written)
+  (properties-read)
+  (events-accepted)
+  (description . "\nThis engraver makes cross-staff lines: It catches all normal lines and draws a\nsingle span line across them.\n                ")
+  (grobs-created GridLine)
+Grid_point_engraver
+  (properties-written)
+  (properties-read gridInterval)
+  (events-accepted)
+  (description . "\nGenerate grid points.\n                ")
+  (grobs-created GridPoint)
+Grob_pq_engraver
+  (properties-written busyGrobs)
+  (properties-read busyGrobs)
+  (events-accepted)
+  (description . "\nAdministrate when certain grobs (e.g., note heads) stop playing.\n                ")
+  (grobs-created)
+Horizontal_bracket_engraver
+  (properties-written)
+  (properties-read)
+  (events-accepted note-grouping-event)
+  (description . "\nCreate horizontal brackets over notes for musical analysis purposes.\n                ")
+  (grobs-created HorizontalBracket HorizontalBracketText)
+Hyphen_engraver
+  (properties-written)
+  (properties-read)
+  (events-accepted hyphen-event vowel-transition-event)
+  (description . "\nCreate lyric hyphens, vowel transitions and distance constraints between words.\n                ")
+  (grobs-created LyricHyphen LyricSpace VowelTransition)
+Instrument_name_engraver
+  (properties-written)
+  (properties-read currentCommandColumn instrumentName shortInstrumentName shortVocalName vocalName)
+  (events-accepted)
+  (description . "\nCreate a system start text for instrument or vocal names.\n                ")
+  (grobs-created InstrumentName)
+Instrument_switch_engraver
+  (properties-written)
+  (properties-read instrumentCueName)
+  (events-accepted)
+  (description . "\nCreate a cue text for taking instrument.\n\nThis engraver is deprecated.\n                ")
+  (grobs-created InstrumentSwitch)
+Jump_engraver
+  (properties-written)
+  (properties-read codaMarkCount codaMarkFormatter dalSegnoTextFormatter finalFineTextVisibility fineText segnoMarkCount segnoMarkFormatter stavesFound)
+  (events-accepted ad-hoc-jump-event dal-segno-event fine-event)
+  (description . "\nThis engraver creates instructions such as @emph{D.C.} and @emph{Fine}, placing\nthem vertically outside the set of staves given in the @code{stavesFound}\ncontext property.\n\nIf @code{Jump_@/engraver} is added or moved to another context,\n@iref{Staff_collecting_engraver} also needs to be there so that marks appear at\nthe intended Y@tie{}location.\n                ")
+  (grobs-created JumpScript)
+Keep_alive_together_engraver
+  (properties-written)
+  (properties-read)
+  (events-accepted)
+  (description . "\nThis engraver collects all @code{Hara_kiri_group_spanner}s that are created in\ncontexts at or below its own.  These spanners are then tied together so that\none will be removed only if all are removed.  For example, if a\n@code{StaffGroup} uses this engraver, then the staves in the group will all be\nvisible as long as there is a note in at least one of them.\n                ")
+  (grobs-created)
+Key_engraver
+  (properties-written keyAlterations lastKeyAlterations tonic)
+  (properties-read createKeyOnClefChange explicitKeySignatureVisibility extraNatural forbidBreak forceBreak keyAlterationOrder keyAlterations lastKeyAlterations printKeyCancellation middleCClefPosition)
+  (events-accepted key-change-event)
+  (description . "\nEngrave a key signature.\n                ")
+  (grobs-created KeyCancellation KeySignature)
+Kievan_ligature_engraver
+  (properties-written)
+  (properties-read)
+  (events-accepted ligature-event)
+  (description . "\nHandle @code{Kievan_ligature_events} by glueing Kievan heads together.\n                ")
+  (grobs-created KievanLigature)
+Laissez_vibrer_engraver
+  (properties-written)
+  (properties-read)
+  (events-accepted laissez-vibrer-event)
+  (description . "\nCreate laissez vibrer items.\n                ")
+  (grobs-created LaissezVibrerTie LaissezVibrerTieColumn)
+Ledger_line_engraver
+  (properties-written)
+  (properties-read)
+  (events-accepted)
+  (description . "\nCreate the spanner to draw ledger lines, and notices objects that need ledger\nlines.\n                ")
+  (grobs-created LedgerLineSpanner)
+Ligature_bracket_engraver
+  (properties-written)
+  (properties-read)
+  (events-accepted ligature-event)
+  (description . "\nHandle @code{Ligature_events} by engraving @code{Ligature} brackets.\n                ")
+  (grobs-created LigatureBracket)
+Lyric_engraver
+  (properties-written)
+  (properties-read ignoreMelismata lyricMelismaAlignment searchForVoice)
+  (events-accepted lyric-event)
+  (description . "\nEngrave text for lyrics.\n                ")
+  (grobs-created LyricText)
+Mark_engraver
+  (properties-written)
+  (properties-read codaMarkFormatter currentPerformanceMarkEvent currentRehearsalMarkEvent rehearsalMarkFormatter segnoMarkFormatter stavesFound)
+  (events-accepted)
+  (description . "\nThis engraver creates rehearsal marks, segno and coda marks, and section\nlabels.\n\n@code{Mark_@/engraver} creates marks, formats them, and places them vertically\noutside the set of staves given in the @code{stavesFound} context property.\n\nIf @code{Mark_@/engraver} is added or moved to another context,\n@iref{Staff_collecting_engraver} also needs to be there so that marks appear at\nthe intended Y@tie{}location.\n\nBy default, @code{Mark_@/engravers} in multiple contexts create a common\nsequence of marks chosen by the @code{Score}-level\n@iref{Mark_tracking_translator}.  If independent sequences are desired,\nmultiple @code{Mark_tracking_translators} must be used.\n                ")
+  (grobs-created CodaMark RehearsalMark SectionLabel SegnoMark)
+Melody_engraver
+  (properties-written)
+  (properties-read currentBarLine suspendMelodyDecisions)
+  (events-accepted)
+  (description . "\nCreate information for context dependent typesetting decisions.\n                ")
+  (grobs-created MelodyItem)
+Mensural_ligature_engraver
+  (properties-written)
+  (properties-read)
+  (events-accepted ligature-event)
+  (description . "\nHandle @code{Mensural_ligature_events} by glueing special ligature heads\ntogether.\n                ")
+  (grobs-created MensuralLigature)
+--- lyrics: hyphen and extender 
+ack NoteHead#0 <note-event> #<Translator Note_heads_engraver > <Voice> 
+ack LyricText#1 <lyric-event> #<Translator Lyric_engraver > <Lyrics> 
+ack LyricHyphen#2 <hyphen-event> #<Translator Hyphen_engraver > <Lyrics> 
+step #<Mom 0> ((Staff busyGrobs ((#<Mom 1/4> . NoteHead#0))) (Voice busyGrobs ((#<Mom 1/4> . NoteHead#0)))) 
+ack NoteHead#3 <note-event> #<Translator Note_heads_engraver > <Voice> 
+ack LyricText#4 <lyric-event> #<Translator Lyric_engraver > <Lyrics> 
+ack LyricExtender#5 <extender-event> #<Translator Extender_engraver > <Lyrics> 
+ack LyricSpace#6 LyricText#4 #<Translator Hyphen_engraver > <Lyrics> 
+end LyricHyphen#2 
+step #<Mom 1/4> ((Staff busyGrobs ((#<Mom 1/4> . NoteHead#0) (#<Mom 1/2> . NoteHead#3))) (Voice busyGrobs ((#<Mom 1/4> . NoteHead#0) (#<Mom 1/2> . NoteHead#3)))) 
+ack NoteHead#7 <note-event> #<Translator Note_heads_engraver > <Voice> 
+ack LyricText#8 <lyric-event> #<Translator Lyric_engraver > <Lyrics> 
+ack LyricSpace#9 LyricText#8 #<Translator Hyphen_engraver > <Lyrics> 
+end LyricSpace#6 
+step #<Mom 1/2> ((Staff busyGrobs ((#<Mom 1/2> . NoteHead#3) (#<Mom 1> . NoteHead#7))) (Voice busyGrobs ((#<Mom 1/2> . NoteHead#3) (#<Mom 1> . NoteHead#7)))) 
+ack NoteHead#10 <note-event> #<Translator Note_heads_engraver > <Voice> 
+step #<Mom 1> ((Staff busyGrobs ((#<Mom 1> . NoteHead#7) (#<Mom 5/4> . NoteHead#10))) (Voice busyGrobs ((#<Mom 1> . NoteHead#7) (#<Mom 5/4> . NoteHead#10)))) 
+step #<Mom 5/4> ((Staff busyGrobs ((#<Mom 5/4> . NoteHead#10))) (Voice busyGrobs ((#<Mom 5/4> . NoteHead#10)))) 
+  NoteHead#0  (X #f) ((direction . <note-head::calc-direction>)) () 
+  LyricText#1  (X #f) ((text . <#f>) (font-size . 1.0) (self-alignment-X . <left-align-at-split-notes>)) () 
+  LyricHyphen#2 (bounds LyricText#1 LyricText#4) (X LyricText#1) ((minimum-length . 0.3)) () 
+  NoteHead#3  (X #f) ((direction . <note-head::calc-direction>)) () 
+  LyricText#4  (X #f) ((text . <#f>) (font-size . 1.0) (self-alignment-X . <left-align-at-split-notes>)) () 
+  LyricExtender#5 (bounds LyricText#4 NoteHead#3) (X LyricText#4) ((auto-generated . #f) (minimum-length . 1.5)) ((heads NoteHead#3) (next . LyricText#8)) 
+  LyricSpace#6 (bounds LyricText#4 LyricText#8) (X LyricText#4) () () 
+  NoteHead#7  (X #f) ((direction . <note-head::calc-direction>)) () 
+  LyricText#8  (X #f) ((text . <#f>) (font-size . 1.0) (self-alignment-X . <left-align-at-split-notes>)) () 
+  #f#9 (bounds LyricText#8 ()) (X LyricText#8) () () 
+  NoteHead#10  (X #f) ((direction . <note-head::calc-direction>)) () 
+done 
+--- lyrics: melisma, automatic extenders, vowel transition 
+ack NoteHead#0 <note-event> #<Translator Note_heads_engraver > <Voice> 
+ack LyricText#1 <lyric-event> #<Translator Lyric_engraver > <Lyrics> 
+ack LyricExtender#2 <lyric-event> #<Translator Extender_engraver > <Lyrics> 
+ack LyricSpace#3 LyricText#1 #<Translator Hyphen_engraver > <Lyrics> 
+step #<Mom 0> () 
+ack NoteHead#4 <note-event> #<Translator Note_heads_engraver > <Voice> 
+step #<Mom 1/4> ((Voice melismaBusy #t)) 
+ack NoteHead#5 <note-event> #<Translator Note_heads_engraver > <Voice> 
+step #<Mom 1/2> ((Voice melismaBusy #t)) 
+ack NoteHead#6 <note-event> #<Translator Note_heads_engraver > <Voice> 
+ack LyricText#7 <lyric-event> #<Translator Lyric_engraver > <Lyrics> 
+ack LyricExtender#8 <lyric-event> #<Translator Extender_engraver > <Lyrics> 
+ack LyricSpace#9 LyricText#7 #<Translator Hyphen_engraver > <Lyrics> 
+end LyricSpace#3 
+step #<Mom 3/4> ((Voice melismaBusy #f)) 
+ack NoteHead#10 <note-event> #<Translator Note_heads_engraver > <Voice> 
+ack LyricText#11 <lyric-event> #<Translator Lyric_engraver > <Lyrics> 
+ack LyricExtender#12 <lyric-event> #<Translator Extender_engraver > <Lyrics> 
+ack VowelTransition#13 <vowel-transition-event> #<Translator Hyphen_engraver > <Lyrics> 
+end LyricSpace#9 
+step #<Mom 1> ((Voice melismaBusy #f)) 
+ack NoteHead#14 <note-event> #<Translator Note_heads_engraver > <Voice> 
+step #<Mom 5/4> ((Voice melismaBusy #f)) 
+ack NoteHead#15 <note-event> #<Translator Note_heads_engraver > <Voice> 
+ack LyricText#16 <lyric-event> #<Translator Lyric_engraver > <Lyrics> 
+ack LyricExtender#17 <lyric-event> #<Translator Extender_engraver > <Lyrics> 
+ack LyricSpace#18 LyricText#16 #<Translator Hyphen_engraver > <Lyrics> 
+end VowelTransition#13 
+step #<Mom 3/2> ((Voice melismaBusy #f)) 
+step #<Mom 2> ((Voice melismaBusy #f)) 
+  NoteHead#0  (X #f) ((direction . <note-head::calc-direction>)) () 
+  LyricText#1  (X #f) ((text . <#f>) (font-size . 1.0) (self-alignment-X . -1)) () 
+  LyricExtender#2 (bounds LyricText#1 NoteHead#5) (X LyricText#1) ((auto-generated . #t) (minimum-length . 1.5)) ((heads NoteHead#0 NoteHead#4 NoteHead#5) (next . LyricText#7)) 
+  LyricSpace#3 (bounds LyricText#1 LyricText#7) (X LyricText#1) () () 
+  NoteHead#4  (X #f) ((direction . <note-head::calc-direction>)) () 
+  NoteHead#5  (X #f) ((direction . <note-head::calc-direction>)) () 
+  NoteHead#6  (X #f) ((direction . <note-head::calc-direction>)) () 
+  LyricText#7  (X #f) ((text . <#f>) (font-size . 1.0) (self-alignment-X . <left-align-at-split-notes>)) () 
+  #f#8 (bounds LyricText#7 ()) (X LyricText#7) () () 
+  LyricSpace#9 (bounds LyricText#7 LyricText#11) (X LyricText#7) () () 
+  NoteHead#10  (X #f) ((direction . <note-head::calc-direction>)) () 
+  LyricText#11  (X #f) ((text . <#f>) (font-size . 1.0) (self-alignment-X . -1)) () 
+  LyricExtender#12 (bounds LyricText#11 NoteHead#14) (X LyricText#11) ((auto-generated . #t) (minimum-length . 1.5)) ((heads NoteHead#10 NoteHead#14) (next . LyricText#16)) 
+  VowelTransition#13 (bounds LyricText#11 LyricText#16) (X LyricText#11) ((minimum-length . 1.0)) () 
+  NoteHead#14  (X #f) ((direction . <note-head::calc-direction>)) () 
+  NoteHead#15  (X #f) ((direction . <note-head::calc-direction>)) () 
+  LyricText#16  (X #f) ((text . <#f>) (font-size . 1.0) (self-alignment-X . <left-align-at-split-notes>)) () 
+  #f#17 (bounds LyricText#16 ()) (X LyricText#16) () () 
+  #f#18 (bounds LyricText#16 ()) (X LyricText#16) () () 
+done 
+--- lyrics: no voice, melisma alignment, extenders over rests 
+ack NoteHead#0 <note-event> #<Translator Note_heads_engraver > <Voice> 
+ack LyricText#1 <lyric-event> #<Translator Lyric_engraver > <Lyrics> 
+ack LyricExtender#2 <extender-event> #<Translator Extender_engraver > <Lyrics> 
+ack LyricSpace#3 LyricText#1 #<Translator Hyphen_engraver > <Lyrics> 
+step #<Mom 0> () 
+ack LyricText#4 <lyric-event> #<Translator Lyric_engraver > <Lyrics> 
+ack LyricHyphen#5 <hyphen-event> #<Translator Hyphen_engraver > <Lyrics> 
+end LyricSpace#3 
+step #<Mom 1/4> () 
+ack NoteHead#6 <note-event> #<Translator Note_heads_engraver > <Voice> 
+step #<Mom 1/2> () 
+ack NoteHead#7 <note-event> #<Translator Note_heads_engraver > <Voice> 
+ack LyricText#8 <lyric-event> #<Translator Lyric_engraver > <Lyrics> 
+ack LyricSpace#9 LyricText#8 #<Translator Hyphen_engraver > <Lyrics> 
+end LyricHyphen#5 
+step #<Mom 3/4> () 
+step #<Mom 1> () 
+  NoteHead#0  (X #f) ((direction . <note-head::calc-direction>)) () 
+  LyricText#1  (X #f) ((text . <#f>) (font-size . 1.0) (self-alignment-X . <left-align-at-split-notes>)) () 
+  LyricExtender#2 (bounds LyricText#1 NoteHead#0) (X LyricText#1) ((auto-generated . #f) (minimum-length . 1.5)) ((heads NoteHead#0) (next . LyricText#4)) 
+  LyricSpace#3 (bounds LyricText#1 LyricText#4) (X LyricText#1) () () 
+  LyricText#4  (X #f) ((text . <#f>) (font-size . 1.0) (self-alignment-X . <left-align-at-split-notes>)) () 
+  LyricHyphen#5 (bounds LyricText#4 LyricText#8) (X LyricText#4) ((minimum-length . 0.3)) () 
+  NoteHead#6  (X #f) ((direction . <note-head::calc-direction>)) () 
+  NoteHead#7  (X #f) ((direction . <note-head::calc-direction>)) () 
+  LyricText#8  (X #f) ((text . <#f>) (font-size . 1.0) (self-alignment-X . <left-align-at-split-notes>)) () 
+  #f#9 (bounds LyricText#8 ()) (X LyricText#8) () () 
+done 
+--- lyrics: warnings 
+ack LyricHyphen#0 <hyphen-event> #<Translator Hyphen_engraver > <Lyrics> 
+step #<Mom 0> () 
+ack LyricText#1 <lyric-event> #<Translator Lyric_engraver > <Lyrics> 
+ack LyricHyphen#2 <hyphen-event> #<Translator Hyphen_engraver > <Lyrics> 
+step #<Mom 1/4> () 
+ack LyricHyphen#3 <hyphen-event> #<Translator Hyphen_engraver > <Lyrics> 
+step #<Mom 1/2> () 
+ack LyricText#4 <lyric-event> #<Translator Lyric_engraver > <Lyrics> 
+ack LyricSpace#5 LyricText#4 #<Translator Hyphen_engraver > <Lyrics> 
+end LyricHyphen#3 
+step #<Mom 3/4> () 
+ack LyricText#6 <lyric-event> #<Translator Lyric_engraver > <Lyrics> 
+ack LyricExtender#7 <extender-event> #<Translator Extender_engraver > <Lyrics> 
+ack LyricHyphen#8 <hyphen-event> #<Translator Hyphen_engraver > <Lyrics> 
+end LyricSpace#5 
+step #<Mom 1> () 
+step #<Mom 5/4> () 
+  #f#0 (bounds () LyricText#1) (X #f) () () 
+  LyricText#1  (X #f) ((text . <#f>) (font-size . 1.0) (self-alignment-X . <left-align-at-split-notes>)) () 
+  #f#2 (bounds LyricText#1 ()) (X LyricText#1) () () 
+  LyricHyphen#3 (bounds LyricText#1 LyricText#4) (X LyricText#1) ((minimum-length . 0.3)) () 
+  LyricText#4  (X #f) ((text . <#f>) (font-size . 1.0) (self-alignment-X . <left-align-at-split-notes>)) () 
+  LyricSpace#5 (bounds LyricText#4 LyricText#6) (X LyricText#4) () () 
+  LyricText#6  (X #f) ((text . <#f>) (font-size . 1.0) (self-alignment-X . <left-align-at-split-notes>)) () 
+  LyricExtender#7 (bounds LyricText#6 ()) (X LyricText#6) ((auto-generated . #f) (minimum-length . 1.5)) () 
+  #f#8 (bounds LyricText#6 ()) (X LyricText#6) () () 
+done 
+--- keys 
+ack KeySignature#0 <key-change-event> #<Translator Key_engraver > <Staff> 
+step #<Mom 0> ((Staff keyAlterations ((3 . 1/2) (0 . 1/2))) (Staff lastKeyAlterations ((3 . 1/2) (0 . 1/2))) (Staff tonic #<Pitch d >)) 
+ack KeySignature#1 () #<Translator Key_engraver > <Staff> 
+step #<Mom 1/4> ((Staff keyAlterations ((3 . 1/2) (0 . 1/2))) (Staff lastKeyAlterations ((3 . 1/2) (0 . 1/2))) (Staff tonic #<Pitch d >)) 
+ack KeySignature#2 <key-change-event> #<Translator Key_engraver > <Staff> 
+ack KeyCancellation#3 <key-change-event> #<Translator Key_engraver > <Staff> 
+step #<Mom 1/2> ((Staff keyAlterations ((6 . -1/2))) (Staff lastKeyAlterations ((6 . -1/2))) (Staff tonic #<Pitch f >)) 
+ack KeySignature#4 <key-change-event> #<Translator Key_engraver > <Staff> 
+step #<Mom 3/4> ((Staff keyAlterations ((3 . 1/2))) (Staff lastKeyAlterations ((3 . 1/2))) (Staff tonic #<Pitch g' >)) 
+step #<Mom 1> ((Staff keyAlterations ((3 . 1/2))) (Staff lastKeyAlterations ((3 . 1/2))) (Staff tonic #<Pitch g' >)) 
+ack KeySignature#5 <key-change-event> #<Translator Key_engraver > <Staff> 
+ack KeyCancellation#6 <key-change-event> #<Translator Key_engraver > <Staff> 
+step #<Mom 5/4> ((Staff keyAlterations ()) (Staff lastKeyAlterations ()) (Staff tonic #<Pitch c' >)) 
+ack KeySignature#7 <key-change-event> #<Translator Key_engraver > <Staff> 
+step #<Mom 3/2> ((Staff keyAlterations ((6 . -1/2) (3 . 1/2))) (Staff lastKeyAlterations ((6 . -1/2) (3 . 1/2))) (Staff tonic #<Pitch d' >)) 
+step #<Mom 7/4> ((Staff keyAlterations ((6 . -1/2) (3 . 1/2))) (Staff lastKeyAlterations ((6 . -1/2) (3 . 1/2))) (Staff tonic #<Pitch d' >)) 
+  KeySignature#0  (X #f) ((alteration-alist (0 . 1/2) (3 . 1/2)) (c0-position . -6) (non-default . #t) (break-visibility . #(#t #t #f))) () 
+  KeySignature#1  (X #f) ((alteration-alist (0 . 1/2) (3 . 1/2)) (c0-position . -6) (break-visibility . #(#f #f #t))) () 
+  KeySignature#2  (X #f) ((alteration-alist (6 . -1/2)) (c0-position . -6) (non-default . #t) (break-visibility . #(#t #t #f))) () 
+  KeyCancellation#3  (X #f) ((alteration-alist (0 . 1/2) (3 . 1/2)) (c0-position . -6) (break-visibility . #(#t #t #f))) () 
+  KeySignature#4  (X #f) ((alteration-alist (3 . 1/2)) (c0-position . -6) (non-default . #t) (break-visibility . #(#t #t #f))) () 
+  KeySignature#5  (X #f) ((c0-position . -6) (non-default . #t) (break-visibility . #(#t #t #f))) () 
+  KeyCancellation#6  (X #f) ((alteration-alist (3 . 1/2)) (c0-position . -6) (break-visibility . #(#t #t #f))) () 
+  KeySignature#7  (X #f) ((alteration-alist (3 . 1/2) (6 . -1/2)) (c0-position . -6) (non-default . #t) (break-visibility . #(#t #t #f))) () 
+done 
+--- keys: warnings 
+ack KeySignature#0 <key-change-event> #<Translator Key_engraver > <Staff> 
+step #<Mom 0> ((Staff keyAlterations ((3 . 1/2) (0 . 1/2))) (Staff lastKeyAlterations ((3 . 1/2) (0 . 1/2))) (Staff tonic #<Pitch d >)) 
+ack KeySignature#1 <key-change-event> #<Translator Key_engraver > <Staff> 
+ack KeyCancellation#2 <key-change-event> #<Translator Key_engraver > <Staff> 
+step #<Mom 1/4> ((Staff keyAlterations ((6 . -1/2))) (Staff lastKeyAlterations ((6 . -1/2))) (Staff tonic #<Pitch f >)) 
+ack KeySignature#3 () #<Translator Key_engraver > <Staff> 
+step #<Mom 1/2> ((Staff keyAlterations ((6 . -1/2))) (Staff lastKeyAlterations ((6 . -1/2))) (Staff tonic #<Pitch f >)) 
+  KeySignature#0  (X #f) ((alteration-alist (0 . 1/2) (3 . 1/2)) (c0-position . -6) (non-default . #t) (break-visibility . #(#t #t #t))) () 
+  KeySignature#1  (X #f) ((alteration-alist (6 . -1/2)) (c0-position . -6) (non-default . #t) (break-visibility . #(#t #t #t))) () 
+  KeyCancellation#2  (X #f) ((alteration-alist (0 . 1/2) (3 . 1/2)) (c0-position . -6) (break-visibility . #(#t #t #f))) () 
+  KeySignature#3  (X #f) ((alteration-alist (6 . -1/2)) (c0-position . -6) (break-visibility . #(#f #f #t))) () 
+done 
+--- marks and jumps 
+ack RehearsalMark#0 <rehearsal-mark-event> #<Translator Mark_engraver > <Score> 
+step #<Mom 0> ((Score rehearsalMark 2) (Score codaMarkCount 0) (Score segnoMarkCount 0)) 
+ack SegnoMark#1 <segno-mark-event> #<Translator Mark_engraver > <Score> 
+ack RehearsalMark#2 <rehearsal-mark-event> #<Translator Mark_engraver > <Score> 
+step #<Mom 1/4> ((Score rehearsalMark 3) (Score codaMarkCount 0) (Score segnoMarkCount 1)) 
+ack CodaMark#3 <coda-mark-event> #<Translator Mark_engraver > <Score> 
+ack RehearsalMark#4 <rehearsal-mark-event> #<Translator Mark_engraver > <Score> 
+step #<Mom 1/2> ((Score rehearsalMark 8) (Score codaMarkCount 1) (Score segnoMarkCount 1)) 
+ack SectionLabel#5 <section-label-event> #<Translator Mark_engraver > <Score> 
+ack RehearsalMark#6 <ad-hoc-mark-event> #<Translator Mark_engraver > <Score> 
+step #<Mom 3/4> ((Score rehearsalMark 8) (Score codaMarkCount 1) (Score segnoMarkCount 1)) 
+ack JumpScript#7 <ad-hoc-jump-event> #<Translator Jump_engraver > <Score> 
+ack JumpScript#8 <fine-event> #<Translator Jump_engraver > <Score> 
+step #<Mom 1> ((Score rehearsalMark 8) (Score codaMarkCount 1) (Score segnoMarkCount 1)) 
+ack CodaMark#9 <coda-mark-event> #<Translator Mark_engraver > <Score> 
+ack JumpScript#10 <dal-segno-event> #<Translator Jump_engraver > <Score> 
+step #<Mom 5/4> ((Score rehearsalMark 8) (Score codaMarkCount 4) (Score segnoMarkCount 1)) 
+ack CodaMark#11 <coda-mark-event> #<Translator Mark_engraver > <Score> 
+ack JumpScript#12 <dal-segno-event> #<Translator Jump_engraver > <Score> 
+step #<Mom 3/2> ((Score rehearsalMark 8) (Score codaMarkCount 5) (Score segnoMarkCount 1)) 
+ack JumpScript#13 <dal-segno-event> #<Translator Jump_engraver > <Score> 
+step #<Mom 7/4> ((Score rehearsalMark 8) (Score codaMarkCount 5) (Score segnoMarkCount 1)) 
+ack JumpScript#14 <fine-event> #<Translator Jump_engraver > <Score> 
+step #<Mom 2> ((Score rehearsalMark 8) (Score codaMarkCount 5) (Score segnoMarkCount 1)) 
+  RehearsalMark#0  (X #f) ((text <bold-markup> A) (direction . 1) (font-size . 2) (self-alignment-X . <break-alignable-interface::self-alignment-opposite-of-anchor>) (break-visibility . #(#t #t #t))) ((side-support-elements)) 
+  SegnoMark#1  (X #f) ((text <bold-markup> (<concat-markup> ((<segno-markup>)))) (direction . 1) (font-size . 2) (self-alignment-X . <break-alignable-interface::self-alignment-opposite-of-anchor>) (break-visibility . #(#f #t #t))) ((side-support-elements)) 
+  RehearsalMark#2  (X #f) ((text <bold-markup> B) (direction . 1) (font-size . 2) (self-alignment-X . <break-alignable-interface::self-alignment-opposite-of-anchor>) (break-visibility . #(#f #t #t))) ((side-support-elements)) 
+  CodaMark#3  (X #f) ((text <bold-markup> (<concat-markup> ((<coda-markup>)))) (direction . 1) (font-size . 2) (self-alignment-X . <break-alignable-interface::self-alignment-opposite-of-anchor>) (break-visibility . #(#t #t #f))) ((side-support-elements)) 
+  RehearsalMark#4  (X #f) ((text <bold-markup> G) (direction . 1) (font-size . 2) (self-alignment-X . <break-alignable-interface::self-alignment-opposite-of-anchor>) (break-visibility . #(#f #t #t))) ((side-support-elements)) 
+  SectionLabel#5  (X #f) ((text . Coda) (direction . 1) (font-size . 1.5) (self-alignment-X . -1) (break-visibility . #(#f #t #t))) ((side-support-elements)) 
+  RehearsalMark#6  (X #f) ((text . ad hoc) (direction . 1) (font-size . 2) (self-alignment-X . <break-alignable-interface::self-alignment-opposite-of-anchor>) (break-visibility . #(#f #t #t))) ((side-support-elements)) 
+  JumpScript#7  (X #f) ((text . jump) (direction . -1) (self-alignment-X . 1) (break-visibility . #(#t #t #f))) ((side-support-elements)) 
+  JumpScript#8  (X #f) ((text . Fine) (direction . -1) (self-alignment-X . 1) (break-visibility . #(#t #t #f))) ((side-support-elements)) 
+  CodaMark#9  (X #f) ((text <bold-markup> (<concat-markup> ((<coda-markup>)   4   (<coda-markup>)))) (direction . 1) (font-size . 2) (self-alignment-X . <break-alignable-interface::self-alignment-opposite-of-anchor>) (break-visibility . #(#t #t #f))) ((side-support-elements)) 
+  JumpScript#10  (X #f) ((text <right-column-markup> ((<line-markup> (D.S. (<bold-markup> (<concat-markup> ((<segno-markup>)))))) (<line-markup> (al Fine)))) (direction . -1) (self-alignment-X . 1) (break-visibility . #(#t #t #f))) ((side-support-elements)) 
+  CodaMark#11  (X #f) ((text <bold-markup> (<concat-markup> ((<coda-markup>)   5   (<coda-markup>)))) (direction . 1) (font-size . 2) (self-alignment-X . <break-alignable-interface::self-alignment-opposite-of-anchor>) (break-visibility . #(#t #t #f))) ((side-support-elements)) 
+  JumpScript#12  (X #f) ((text <right-column-markup> ((<line-markup> ((<line-markup> (D.S. (<bold-markup> (<concat-markup> ((<segno-markup>)))))) 3 V.)) (<line-markup> (e poi la (<bold-markup> (<concat-markup> ((<coda-markup>)   5   (<coda-markup>)))))))) (direction . -1) (self-alignment-X . 1) (break-visibility . #(#t #t #f))) ((side-support-elements)) 
+  JumpScript#13  (X #f) ((text <right-column-markup> ((<line-markup> (D.S. (<bold-markup> (<concat-markup> ((<segno-markup>)))))) (<line-markup> (al Fine)))) (direction . -1) (self-alignment-X . 1) (break-visibility . #(#t #t #f))) ((side-support-elements)) 
+  #f#14  (X #f) () () 
+done 
+--- marks and jumps: warnings, final Fine 
+ack RehearsalMark#0 <ad-hoc-mark-event> #<Translator Mark_engraver > <Score> 
+ack JumpScript#1 <ad-hoc-jump-event> #<Translator Jump_engraver > <Score> 
+step #<Mom 0> () 
+ack JumpScript#2 <dal-segno-event> #<Translator Jump_engraver > <Score> 
+ack JumpScript#3 <fine-event> #<Translator Jump_engraver > <Score> 
+step #<Mom 1/4> () 
+ack JumpScript#4 <fine-event> #<Translator Jump_engraver > <Score> 
+step #<Mom 1/2> () 
+  RehearsalMark#0  (X #f) ((direction . 1) (font-size . 2) (self-alignment-X . <break-alignable-interface::self-alignment-opposite-of-anchor>) (break-visibility . #(#t #t #t))) ((side-support-elements)) 
+  JumpScript#1  (X #f) ((direction . -1) (self-alignment-X . 1) (break-visibility . #(#t #t #f))) ((side-support-elements)) 
+  JumpScript#2  (X #f) ((direction . -1) (self-alignment-X . 1) (break-visibility . #(#t #t #f))) ((side-support-elements)) 
+  JumpScript#3  (X #f) ((direction . -1) (self-alignment-X . 1) (break-visibility . #(#t #t #f))) ((side-support-elements)) 
+  JumpScript#4  (X #f) ((text . The End) (direction . -1) (self-alignment-X . 1) (break-visibility . #(#t #t #f))) ((side-support-elements)) 
+done 
+--- grace notes 
+ack NoteHead#0 <note-event> #<Translator Note_heads_engraver > <Voice> 
+ack GraceSpacing#1 () #<Translator Grace_spacing_engraver > <Score> 
+step #<Mom 0G-1/4> () 
+ack NoteHead#2 <note-event> #<Translator Note_heads_engraver > <Voice> 
+step #<Mom 0G-1/8> () 
+ack NoteHead#3 <note-event> #<Translator Note_heads_engraver > <Voice> 
+step #<Mom 0> () 
+ack NoteHead#4 <note-event> #<Translator Note_heads_engraver > <Voice> 
+step #<Mom 1/4> () 
+ack NoteHead#5 <note-event> #<Translator Note_heads_engraver > <Voice> 
+ack GraceSpacing#6 () #<Translator Grace_spacing_engraver > <Score> 
+step #<Mom 1/2G-1/16> () 
+ack NoteHead#7 <note-event> #<Translator Note_heads_engraver > <Voice> 
+step #<Mom 1/2> () 
+step #<Mom 3/4> () 
+  NoteHead#0  (X #f) ((direction . <note-head::calc-direction>) (font-size . -3)) () 
+  GraceSpacing#1 (bounds PaperColumn#8 PaperColumn#9) (X PaperColumn#8) () ((columns PaperColumn#8 PaperColumn#10 PaperColumn#9)) 
+  NoteHead#2  (X #f) ((direction . <note-head::calc-direction>) (font-size . -3)) () 
+  NoteHead#3  (X #f) ((direction . <note-head::calc-direction>)) () 
+  NoteHead#4  (X #f) ((direction . <note-head::calc-direction>) (font-size . -2.0)) () 
+  NoteHead#5  (X #f) ((direction . <note-head::calc-direction>) (font-size . -5.0)) () 
+  GraceSpacing#6 (bounds PaperColumn#11 PaperColumn#12) (X PaperColumn#11) () ((columns PaperColumn#11 PaperColumn#12)) 
+  NoteHead#7  (X #f) ((direction . <note-head::calc-direction>) (font-size . -2.0)) () 
+done 
+--- laissez vibrer 
+ack NoteHead#0 <note-event> #<Translator Note_heads_engraver > <Voice> 
+ack NoteHead#1 <note-event> #<Translator Note_heads_engraver > <Voice> 
+ack LaissezVibrerTie#2 <laissez-vibrer-event> #<Translator Laissez_vibrer_engraver > <Voice> 
+ack LaissezVibrerTieColumn#3 LaissezVibrerTie#2 #<Translator Laissez_vibrer_engraver > <Voice> 
+ack LaissezVibrerTie#4 <laissez-vibrer-event> #<Translator Laissez_vibrer_engraver > <Voice> 
+step #<Mom 0> () 
+ack NoteHead#5 <note-event> #<Translator Note_heads_engraver > <Voice> 
+ack NoteHead#6 <note-event> #<Translator Note_heads_engraver > <Voice> 
+ack NoteHead#7 <note-event> #<Translator Note_heads_engraver > <Voice> 
+ack LaissezVibrerTie#8 <laissez-vibrer-event> #<Translator Laissez_vibrer_engraver > <Voice> 
+ack LaissezVibrerTieColumn#9 LaissezVibrerTie#8 #<Translator Laissez_vibrer_engraver > <Voice> 
+ack LaissezVibrerTie#10 <laissez-vibrer-event> #<Translator Laissez_vibrer_engraver > <Voice> 
+step #<Mom 1/4> () 
+ack NoteHead#11 <note-event> #<Translator Note_heads_engraver > <Voice> 
+step #<Mom 1/2> () 
+ack NoteHead#12 <note-event> #<Translator Note_heads_engraver > <Voice> 
+ack LaissezVibrerTie#13 <laissez-vibrer-event> #<Translator Laissez_vibrer_engraver > <Voice> 
+ack LaissezVibrerTieColumn#14 LaissezVibrerTie#13 #<Translator Laissez_vibrer_engraver > <Voice> 
+step #<Mom 3/4> () 
+step #<Mom 1> () 
+  NoteHead#0  (X #f) ((direction . <note-head::calc-direction>)) () 
+  NoteHead#1  (X #f) ((direction . <note-head::calc-direction>)) () 
+  LaissezVibrerTie#2  (X #f) ((direction . <ly:tie::calc-direction>)) ((note-head . NoteHead#0)) 
+  LaissezVibrerTieColumn#3  (X #f) () ((ties LaissezVibrerTie#2 LaissezVibrerTie#4)) 
+  LaissezVibrerTie#4  (X #f) ((direction . <ly:tie::calc-direction>)) ((note-head . NoteHead#1)) 
+  NoteHead#5  (X #f) ((direction . <note-head::calc-direction>)) () 
+  NoteHead#6  (X #f) ((direction . <note-head::calc-direction>)) () 
+  NoteHead#7  (X #f) ((direction . <note-head::calc-direction>)) () 
+  LaissezVibrerTie#8  (X #f) ((direction . 1)) ((note-head . NoteHead#5)) 
+  LaissezVibrerTieColumn#9  (X #f) () ((ties LaissezVibrerTie#8 LaissezVibrerTie#10)) 
+  LaissezVibrerTie#10  (X #f) ((direction . <ly:tie::calc-direction>)) ((note-head . NoteHead#7)) 
+  NoteHead#11  (X #f) ((direction . <note-head::calc-direction>)) () 
+  NoteHead#12  (X #f) ((direction . <note-head::calc-direction>)) () 
+  LaissezVibrerTie#13  (X #f) ((direction . -1)) ((note-head . NoteHead#12)) 
+  LaissezVibrerTieColumn#14  (X #f) () ((ties LaissezVibrerTie#13)) 
+done 
+--- footnotes 
+ack NoteHead#0 <note-event> #<Translator Note_heads_engraver > <Voice> 
+ack Footnote#1 <footnote-event> #<Translator Note_heads_engraver > <Voice> 
+step #<Mom 0> () 
+ack NoteHead#2 <note-event> #<Translator Note_heads_engraver > <Voice> 
+step #<Mom 1/4> () 
+step #<Mom 1/2> () 
+  NoteHead#0  (X #f) ((direction . <note-head::calc-direction>)) () 
+  Footnote#1  (X NoteHead#0) ((text . <#f>) (break-visibility . <#f>)) ((sticky-host . NoteHead#0)) 
+  NoteHead#2  (X #f) ((direction . <note-head::calc-direction>) (footnote-music . <music SkipEvent>)) () 
+done 
+--- instrument switch 
+step #<Mom 0> () 
+ack InstrumentSwitch#0 () #<Translator Instrument_switch_engraver > <Voice> 
+step #<Mom 1/4> () 
+step #<Mom 1/2> () 
+ack InstrumentSwitch#1 () #<Translator Instrument_switch_engraver > <Voice> 
+step #<Mom 3/4> () 
+step #<Mom 1> () 
+ack InstrumentSwitch#2 () #<Translator Instrument_switch_engraver > <Voice> 
+step #<Mom 5/4> () 
+step #<Mom 3/2> () 
+  InstrumentSwitch#0  (X #f) ((text . Flute) (direction . 1) (self-alignment-X . -1)) () 
+  InstrumentSwitch#1  (X #f) ((text . Oboe) (direction . 1) (self-alignment-X . -1)) () 
+  InstrumentSwitch#2  (X #f) ((text . Oboe) (direction . 1) (self-alignment-X . -1)) () 
+done 
+--- grid points 
+ack GridPoint#0 () #<Translator Grid_point_engraver > <Staff> 
+step #<Mom 0> () 
+step #<Mom 1/8> () 
+ack GridPoint#1 () #<Translator Grid_point_engraver > <Staff> 
+step #<Mom 1/4> () 
+step #<Mom 3/8> () 
+step #<Mom 5/8> () 
+ack GridPoint#2 () #<Translator Grid_point_engraver > <Staff> 
+step #<Mom 3/4> () 
+  GridPoint#0  (X #f) () () 
+  GridPoint#1  (X #f) () () 
+  GridPoint#2  (X #f) () () 
+done 
+--- grid points: no interval 
+step #<Mom 0> () 
+step #<Mom 1/8> () 
+step #<Mom 1/4> () 
+done 
+--- busy grobs 
+ack NoteHead#0 <note-event> #<Translator Note_heads_engraver > <Voice> 
+ack NoteHead#1 <note-event> #<Translator Note_heads_engraver > <Voice> 
+step #<Mom 0> ((Staff busyGrobs ((#<Mom 1/4> . NoteHead#1) (#<Mom 1/2> . NoteHead#0))) (Voice busyGrobs ((#<Mom 1/2> . NoteHead#0))) (Voice busyGrobs ((#<Mom 1/4> . NoteHead#1)))) 
+ack NoteHead#2 <note-event> #<Translator Note_heads_engraver > <Voice> 
+step #<Mom 1/4> ((Score forbidBreak #t) (Staff busyGrobs ((#<Mom 1/4> . NoteHead#1) (#<Mom 1/2> . NoteHead#2) (#<Mom 1/2> . NoteHead#0))) (Voice busyGrobs ((#<Mom 1/2> . NoteHead#0))) (Voice busyGrobs ((#<Mom 1/4> . NoteHead#1) (#<Mom 1/2> . NoteHead#2)))) 
+ack NoteHead#3 <note-event> #<Translator Note_heads_engraver > <Voice> 
+step #<Mom 1/2> ((Staff busyGrobs ((#<Mom 1/2> . NoteHead#2) (#<Mom 1/2> . NoteHead#0) (#<Mom 3/4> . NoteHead#3))) (Voice busyGrobs ((#<Mom 1/2> . NoteHead#0) (#<Mom 3/4> . NoteHead#3))) (Voice busyGrobs ((#<Mom 1/2> . NoteHead#2)))) 
+ack NoteHead#4 <note-event> #<Translator Note_heads_engraver > <Voice> 
+ack NoteHead#5 <note-event> #<Translator Note_heads_engraver > <Voice> 
+step #<Mom 3/4> ((Staff busyGrobs ((#<Mom 3/4> . NoteHead#3) (#<Mom 7/8> . NoteHead#5) (#<Mom 1> . NoteHead#4))) (Voice busyGrobs ((#<Mom 3/4> . NoteHead#3) (#<Mom 1> . NoteHead#4))) (Voice busyGrobs ((#<Mom 7/8> . NoteHead#5)))) 
+ack NoteHead#6 <note-event> #<Translator Note_heads_engraver > <Voice> 
+step #<Mom 7/8> ((Score forbidBreak #t) (Staff busyGrobs ((#<Mom 7/8> . NoteHead#5) (#<Mom 1> . NoteHead#6) (#<Mom 1> . NoteHead#4))) (Voice busyGrobs ((#<Mom 1> . NoteHead#4))) (Voice busyGrobs ((#<Mom 7/8> . NoteHead#5) (#<Mom 1> . NoteHead#6)))) 
+step #<Mom 1> ((Staff busyGrobs ((#<Mom 1> . NoteHead#6) (#<Mom 1> . NoteHead#4))) (Voice busyGrobs ((#<Mom 1> . NoteHead#4))) (Voice busyGrobs ((#<Mom 1> . NoteHead#6)))) 
+  NoteHead#0  (X #f) ((direction . <note-head::calc-direction>)) () 
+  NoteHead#1  (X #f) ((direction . <note-head::calc-direction>)) () 
+  NoteHead#2  (X #f) ((direction . <note-head::calc-direction>)) () 
+  NoteHead#3  (X #f) ((direction . <note-head::calc-direction>)) () 
+  NoteHead#4  (X #f) ((direction . <note-head::calc-direction>)) () 
+  NoteHead#5  (X #f) ((direction . <note-head::calc-direction>)) () 
+  NoteHead#6  (X #f) ((direction . <note-head::calc-direction>)) () 
+done 
+--- keep alive together 
+ack VerticalAxisGroup#0 () #<Translator Scheme_engraver > <Staff> 
+ack VerticalAxisGroup#1 () #<Translator Scheme_engraver > <Staff> 
+ack VerticalAxisGroup#2 () #<Translator Scheme_engraver > <Staff> 
+ack VerticalAxisGroup#3 () #<Translator Scheme_engraver > <Staff> 
+ack VerticalAxisGroup#4 () #<Translator Scheme_engraver > <Staff> 
+ack VerticalAxisGroup#5 () #<Translator Scheme_engraver > <Staff> 
+ack VerticalAxisGroup#6 () #<Translator Scheme_engraver > <Staff> 
+ack VerticalAxisGroup#7 () #<Translator Scheme_engraver > <Staff> 
+ack VerticalAxisGroup#8 () #<Translator Scheme_engraver > <Staff> 
+step #<Mom 0> () 
+step #<Mom 1/4> () 
+  VerticalAxisGroup#0 (bounds () ()) (X #f) () ((keep-alive-with VerticalAxisGroup#1 VerticalAxisGroup#2 VerticalAxisGroup#3 VerticalAxisGroup#5 VerticalAxisGroup#6 VerticalAxisGroup#7 VerticalAxisGroup#8)) 
+  VerticalAxisGroup#1 (bounds () ()) (X #f) () ((keep-alive-with VerticalAxisGroup#6)) 
+  VerticalAxisGroup#2 (bounds () ()) (X #f) () ((keep-alive-with VerticalAxisGroup#0 VerticalAxisGroup#1 VerticalAxisGroup#3 VerticalAxisGroup#4 VerticalAxisGroup#5 VerticalAxisGroup#6 VerticalAxisGroup#7 VerticalAxisGroup#8)) 
+  VerticalAxisGroup#3 (bounds () ()) (X #f) () ((make-dead-when VerticalAxisGroup#1 VerticalAxisGroup#6)) 
+  VerticalAxisGroup#4 (bounds () ()) (X #f) () () 
+  VerticalAxisGroup#5 (bounds () ()) (X #f) () ((keep-alive-with VerticalAxisGroup#4)) 
+  VerticalAxisGroup#6 (bounds () ()) (X #f) () ((keep-alive-with VerticalAxisGroup#1)) 
+  VerticalAxisGroup#7 (bounds () ()) (X #f) () ((keep-alive-with VerticalAxisGroup#8)) 
+  VerticalAxisGroup#8 (bounds () ()) (X #f) () () 
+done 
+--- ledger lines 
+ack NoteHead#0 <note-event> #<Translator Note_heads_engraver > <Voice> 
+ack LedgerLineSpanner#1 () #<Translator Ledger_line_engraver > <Staff> 
+ack StaffSymbol#2 () #<Translator Scheme_engraver > <Staff> 
+step #<Mom 0> () 
+ack NoteHead#3 <note-event> #<Translator Note_heads_engraver > <Voice> 
+ack StaffSymbol#4 () #<Translator Scheme_engraver > <Staff> 
+ack LedgerLineSpanner#5 () #<Translator Ledger_line_engraver > <Staff> 
+step #<Mom 1/4> () 
+ack NoteHead#6 <note-event> #<Translator Note_heads_engraver > <Voice> 
+ack StaffSymbol#7 () #<Translator Scheme_engraver > <Staff> 
+ack LedgerLineSpanner#8 () #<Translator Ledger_line_engraver > <Staff> 
+step #<Mom 1/2> () 
+ack NoteHead#9 <note-event> #<Translator Note_heads_engraver > <Voice> 
+step #<Mom 3/4> () 
+step #<Mom 1> () 
+  NoteHead#0  (X #f) ((direction . <note-head::calc-direction>)) () 
+  LedgerLineSpanner#1 (bounds NonMusicalPaperColumn#10 NonMusicalPaperColumn#11) (X NonMusicalPaperColumn#10) () ((note-heads NoteHead#0)) 
+  StaffSymbol#2 (bounds NonMusicalPaperColumn#10 ()) (X NonMusicalPaperColumn#10) () () 
+  NoteHead#3  (X #f) ((direction . <note-head::calc-direction>)) () 
+  StaffSymbol#4 (bounds PaperColumn#12 ()) (X PaperColumn#12) () () 
+  LedgerLineSpanner#5 (bounds NonMusicalPaperColumn#11 NonMusicalPaperColumn#13) (X NonMusicalPaperColumn#11) () ((note-heads NoteHead#3)) 
+  NoteHead#6  (X #f) ((direction . <note-head::calc-direction>)) () 
+  StaffSymbol#7 (bounds NonMusicalPaperColumn#13 ()) (X NonMusicalPaperColumn#13) () () 
+  LedgerLineSpanner#8 (bounds NonMusicalPaperColumn#13 NonMusicalPaperColumn#14) (X NonMusicalPaperColumn#13) () ((note-heads NoteHead#6)) 
+  NoteHead#9  (X #f) ((direction . <note-head::calc-direction>)) () 
+done 
+--- ligatures without heads 
+step #<Mom 0> () 
+ack KievanLigature#0 () #<Translator Kievan_ligature_engraver > <Voice> 
+step #<Mom 1/4> () 
+step #<Mom 1/2> ((Score forbidBreak #t)) 
+step #<Mom 3/4> () 
+ack KievanLigature#1 () #<Translator Kievan_ligature_engraver > <Voice> 
+step #<Mom 1> () 
+step #<Mom 5/4> ((Score forbidBreak #t)) 
+step #<Mom 3/2> ((Score forbidBreak #t)) 
+  KievanLigature#0 (bounds PaperColumn#2 PaperColumn#3) (X PaperColumn#2) () () 
+  #f#1 (bounds PaperColumn#4 ()) (X PaperColumn#4) () () 
+done 
+--- ligature brackets without columns 
+ack NoteHead#0 <note-event> #<Translator Note_heads_engraver > <Voice> 
+step #<Mom 0> () 
+ack LigatureBracket#1 <ligature-event> #<Translator Ligature_bracket_engraver > <Voice> 
+ack NoteHead#2 <note-event> #<Translator Note_heads_engraver > <Voice> 
+step #<Mom 1/4> () 
+ack NoteHead#3 <note-event> #<Translator Note_heads_engraver > <Voice> 
+step #<Mom 1/2> () 
+ack NoteHead#4 <note-event> #<Translator Note_heads_engraver > <Voice> 
+step #<Mom 3/4> () 
+ack LigatureBracket#5 <ligature-event> #<Translator Ligature_bracket_engraver > <Voice> 
+ack NoteHead#6 <note-event> #<Translator Note_heads_engraver > <Voice> 
+step #<Mom 1> () 
+step #<Mom 5/4> () 
+  NoteHead#0  (X #f) ((direction . <note-head::calc-direction>)) () 
+  LigatureBracket#1 (bounds () ()) (X #f) ((direction . 1)) () 
+  NoteHead#2  (X #f) ((direction . <note-head::calc-direction>)) () 
+  NoteHead#3  (X #f) ((direction . <note-head::calc-direction>)) () 
+  NoteHead#4  (X #f) ((direction . <note-head::calc-direction>)) () 
+  LigatureBracket#5 (bounds () ()) (X #f) ((direction . 1)) () 
+  NoteHead#6  (X #f) ((direction . <note-head::calc-direction>)) () 
+done 
+--- episemata without heads 
+step #<Mom 0> () 
+ack Episema#0 <episema-event> #<Translator Episema_engraver > <Voice> 
+step #<Mom 1/4> () 
+step #<Mom 1/2> () 
+end Episema#0 
+step #<Mom 3/4> () 
+ack Episema#1 <episema-event> #<Translator Episema_engraver > <Voice> 
+end Episema#1 
+step #<Mom 1> () 
+ack Episema#2 <episema-event> #<Translator Episema_engraver > <Voice> 
+step #<Mom 5/4> () 
+step #<Mom 3/2> () 
+  Episema#0 (bounds PaperColumn#3 PaperColumn#4) (X PaperColumn#3) ((direction . 1)) () 
+  Episema#1 (bounds () PaperColumn#5) (X #f) ((direction . 1)) () 
+  #f#2 (bounds PaperColumn#6 ()) (X PaperColumn#6) () () 
+done 
+--- fret boards 
+ack FretBoard#0 <note-event> #<Translator Fretboard_engraver > <FretBoards> 
+step #<Mom 0> () 
+ack FretBoard#1 <note-event> #<Translator Fretboard_engraver > <FretBoards> 
+step #<Mom 1/4> () 
+ack FretBoard#2 <note-event> #<Translator Fretboard_engraver > <FretBoards> 
+step #<Mom 1/2> () 
+step #<Mom 3/4> () 
+  FretBoard#0  (X #f) ((dot-placement-list (mute 1) (mute 2) (open 3) (place-fret 4 2) (place-fret 5 3) (mute 6))) () 
+  FretBoard#1  (X #f) ((dot-placement-list (mute 1) (mute 2) (open 3) (place-fret 4 2) (place-fret 5 3) (mute 6)) (begin-of-line-visible . #t)) () 
+  FretBoard#2  (X #f) ((dot-placement-list (mute 1) (mute 2) (place-fret 3 2) (open 4) (mute 5) (mute 6))) () 
+done 

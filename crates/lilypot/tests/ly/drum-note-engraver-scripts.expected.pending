@@ -1,0 +1,37 @@
+((cross (open . 1) 3) (xcircle #f 3) (cross #f -5) (cross stopped 3)) 
+"scripts" 
+step NoteColumn () staff-position () style () script (() () () () () ()) source #f support #f parents #f #f 
+step Stem (event note-event) staff-position () style () script (() () procedure () () ()) source #f support #f parents #f #f 
+step NoteHead (event note-event) staff-position 3 style cross script (() () procedure () () ()) source #f support #f parents #f #f 
+step Script (event note-event) staff-position () style () script ((feta "open" . "open") 0 1 () outside 0.2) source #f support (NoteColumn NoteHead Stem) parents (grob NoteColumn) (grob NoteHead) 
+step NoteColumn () staff-position () style () script (() () () () () ()) source #f support #f parents #f #f 
+step Stem (event note-event) staff-position () style () script (() () procedure () () ()) source #f support #f parents #f #f 
+step NoteHead (event note-event) staff-position 1 style () script (() () procedure () () ()) source #f support #f parents #f #f 
+step NoteColumn () staff-position () style () script (() () () () () ()) source #f support #f parents #f #f 
+step Stem (event note-event) staff-position () style () script (() () procedure () () ()) source #f support #f parents #f #f 
+step NoteHead (event note-event) staff-position 3 style xcircle script (() () procedure () () ()) source #f support #f parents #f #f 
+step NoteColumn () staff-position () style () script (() () () () () ()) source #f support #f parents #f #f 
+step Stem (event note-event) staff-position () style () script (() () procedure () () ()) source #f support #f parents #f #f 
+step NoteHead (event note-event) staff-position -5 style cross script (() () procedure () () ()) source #f support #f parents #f #f 
+step NoteColumn () staff-position () style () script (() () () () () ()) source #f support #f parents #f #f 
+step Stem (event note-event) staff-position () style () script (() () procedure () () ()) source #f support #f parents #f #f 
+step NoteHead (event note-event) staff-position 3 style cross script (() () procedure () () ()) source #f support #f parents #f #f 
+step Script (event note-event) staff-position () style () script ((feta "open" . "open") 0 1 () outside 0.2) source #f support (NoteColumn NoteHead Stem) parents (grob NoteColumn) (grob NoteHead) 
+step NoteHead (event note-event) staff-position 3 style xcircle script (() () procedure () () ()) source #f support #f parents #f #f 
+"scripts with directions and others" 
+step NoteColumn () staff-position () style () script (() () () () () ()) source #f support #f parents #f #f 
+step Stem (event note-event) staff-position () style () script (() () procedure () () ()) source #f support #f parents #f #f 
+step NoteHead (event note-event) staff-position 2 style cross script (() () procedure () () ()) source #f support #f parents #f #f 
+step Script (event note-event) staff-position () style () script ((feta "open" . "open") 0 1 () outside 0.2) source #f support (NoteColumn NoteHead Stem) parents (grob NoteColumn) (grob NoteHead) 
+step NoteColumn () staff-position () style () script (() () () () () ()) source #f support #f parents #f #f 
+step Stem (event note-event) staff-position () style () script (() () procedure () () ()) source #f support #f parents #f #f 
+step NoteHead (event note-event) staff-position 1 style () script (() () procedure () () ()) source #f support #f parents #f #f 
+step Script (event note-event) staff-position () style () script ((feta "stopped" . "stopped") 0 -1 () inside 0.2) source #f support (NoteColumn NoteHead Stem) parents (grob NoteColumn) (grob NoteHead) 
+step NoteColumn () staff-position () style () script (() () () () () ()) source #f support #f parents #f #f 
+step Stem (event note-event) staff-position () style () script (() () procedure () () ()) source #f support #f parents #f #f 
+step NoteHead (event note-event) staff-position 0 style () script (() () procedure () () ()) source #f support #f parents #f #f 
+step Script (event note-event) staff-position () style () script ((feta "staccato" . "staccato") -100 procedure -1 inside 0.2) source (grob Stem) support (NoteColumn NoteHead Stem) parents (grob NoteColumn) (grob NoteHead) 
+step NoteColumn () staff-position () style () script (() () () () () ()) source #f support #f parents #f #f 
+step Stem (event note-event) staff-position () style () script (() () procedure () () ()) source #f support #f parents #f #f 
+step NoteHead (event note-event) staff-position 0 style () script (() () procedure () () ()) source #f support #f parents #f #f 
+step Script (event note-event) staff-position () style () script ((feta "dmarcato" . "umarcato") 0 procedure -1 inside 0.2) source (grob Stem) support (NoteColumn NoteHead Stem) parents (grob NoteColumn) (grob NoteHead) 

@@ -1,0 +1,1346 @@
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "") (ops) (type . Score)
+CreateContext (id . "") (ops) (type . Staff)
+CreateContext (id . "uniqueContext0") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Lyrics)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "one")
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice=uniqueContext0>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "two")
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice=uniqueContext0>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/2>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "three")
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice=uniqueContext0>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 3/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch f' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "four")
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice=uniqueContext0>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1>")
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice=uniqueContext0>")) ("<Lyrics>")))
+Finish
+final tree: ("<Global>" ("<Score>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "v") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Lyrics)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+lyric-event (articulations) (articulations "<music HyphenEvent>") (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "la")
+hyphen-event (length . "#<Mom 0>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 2 >) (length . "#<Mom 1/2>") (length . "#<Mom 1/2>") (pitch . #<Pitch d' >)
+lyric-event (articulations) (articulations "<music ExtenderEvent>") (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "la")
+extender-event (length . "#<Mom 0>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 3/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "la")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "v") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Lyrics)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+lyric-event (articulations) (articulations "<music HyphenEvent>") (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "la")
+hyphen-event (length . "#<Mom 0>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 2 >) (length . "#<Mom 1/2>") (length . "#<Mom 1/2>") (pitch . #<Pitch d' >)
+lyric-event (articulations) (articulations "<music ExtenderEvent>") (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "la")
+extender-event (length . "#<Mom 0>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 3/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "la")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "") (ops) (type . Staff)
+CreateContext (id . "v") (ops) (type . Voice)
+CreateContext (id . "words") (ops) (type . Lyrics)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "a")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice=v>")) ("<Lyrics=words>")))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "b")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice=v>")) ("<Lyrics=words>")))
+Prepare (moment . "#<Mom 1/2>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice=v>")) ("<Lyrics=words>")))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "v") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Lyrics)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "a")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "b")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/2>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+completize-extender-event (length . "#<Mom 0>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 3/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch f' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>"))))
+Prepare (moment . "#<Mom 1>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "v") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Lyrics)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "a")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "b")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/2>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "v") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Lyrics)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "a")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4>")
+rest-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/2>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "b")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 3/4>")
+skip-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "c")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 5/4>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "v") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Lyrics)
+rest-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "a")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/2>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch f' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . " ")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 3/4>")
+bar-check-event
+multi-measure-rest-event (articulations) (duration . #<Duration 1 >) (length . "#<Mom 1>") (length . "#<Mom 1>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 7/4>")
+bar-check-event
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "c")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 2>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "v") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Lyrics)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>"))))
+Prepare (moment . "#<Mom 1/2>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "v") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Lyrics)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "v") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Lyrics)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "a")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4>")
+SetProperty (once) (symbol . melismaBusy) (value . #t)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/2>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 3/4>")
+UnsetProperty (once) (symbol . melismaBusy)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch f' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "b")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "v") (ops) (type . Voice)
+CreateContext (id . "") (ops (assign ignoreMelismata #t)) (type . Lyrics)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "a")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4>")
+SetProperty (once) (symbol . melismaBusy) (value . #t)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "b")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/2>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "c")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 3/4>")
+UnsetProperty (once) (symbol . melismaBusy)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch f' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "d")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "v") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Lyrics)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "a")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4>")
+SetProperty (once) (symbol . slurMelismaBusy) (value . #t)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/2>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 3/4>")
+UnsetProperty (once) (symbol . slurMelismaBusy)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch f' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "b")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1>")
+SetProperty (once) (symbol . tieMelismaBusy) (value . #t)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch g' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 5/4>")
+UnsetProperty (once) (symbol . tieMelismaBusy)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch a' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "c")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 3/2>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "v") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Lyrics)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "a")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4>")
+SetProperty (once) (symbol . melismaBusy) (value . #t)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/2>")
+SetProperty (once) (symbol . melismaBusyProperties) (value)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "b")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 3/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch f' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "c")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "v") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Lyrics)
+note-event (articulations) (articulations "<music SlurEvent>") (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+slur-event (length . "#<Mom 0>") (span-direction . -1)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "a")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4>")
+note-event (articulations) (articulations "<music SlurEvent>") (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+slur-event (length . "#<Mom 0>") (span-direction . 1)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "b")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/2>")
+note-event (articulations) (articulations "<music BeamEvent>") (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch e' >)
+beam-event (length . "#<Mom 0>") (span-direction . -1)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "c")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 5/8>")
+note-event (articulations) (articulations "<music BeamEvent>") (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch f' >)
+beam-event (length . "#<Mom 0>") (span-direction . 1)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "d")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 3/4>")
+note-event (articulations) (articulations "<music TieEvent>") (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch g' >)
+tie-event (length . "#<Mom 0>")
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "e")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch g' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "f")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 5/4>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "v") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Lyrics)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "a")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+SetProperty (once) (symbol . ignoreMelismata) (value . #t)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "b")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/2>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+UnsetProperty (once) (symbol . ignoreMelismata)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "c")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 3/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch f' >)
+completize-extender-event (length . "#<Mom 0>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "v") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Lyrics)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/2>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "") (ops) (type . Lyrics)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "v") (ops) (type . Voice)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Lyrics>") ("<Staff=\\new>" ("<Voice=v>"))))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Lyrics>") ("<Staff=\\new>" ("<Voice=v>"))))
+Prepare (moment . "#<Mom 1/2>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Lyrics>") ("<Staff=\\new>" ("<Voice=v>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "") (ops) (type . Lyrics)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+note-event (duration . #<Duration 2 >) (length . "#<Mom 1/2>") (length . "#<Mom 1/2>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Lyrics>") ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/2>")
+CreateContext (id . "late") (ops) (type . Voice)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Lyrics>") ("<Staff=\\new>" ("<Voice>") ("<Voice=late>"))))
+Prepare (moment . "#<Mom 3/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Lyrics>") ("<Staff=\\new>" ("<Voice>") ("<Voice=late>"))))
+Prepare (moment . "#<Mom 1>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Lyrics>") ("<Staff=\\new>" ("<Voice>") ("<Voice=late>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Lyrics)
+note-event (duration . #<Duration 2 >) (length . "#<Mom 1/2>") (length . "#<Mom 1/2>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/2>")
+CreateContext (id . "late") (ops) (type . Voice)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "a")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice>") ("<Voice=late>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 3/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "b")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice>") ("<Voice=late>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice>") ("<Voice=late>")) ("<Lyrics>")))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "") (ops) (type . Lyrics)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Lyrics>")))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "") (ops) (type . Lyrics)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Lyrics>")))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "v") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Lyrics)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "a")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "b")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/2>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "c")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 3/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch f' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "d")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "") (ops) (type . Staff)
+CreateContext (id . "v") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Lyrics)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "a")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "b")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/2>")
+CreateContext (id . "v") (ops) (type . Voice)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice=v>") ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 3/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch f' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice=v>") ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice=v>") ("<Voice=v>")) ("<Lyrics>")))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "v") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Lyrics)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "a")
+skip-event (duration . #<Duration 1 >) (length . "#<Mom 1>") (length . "#<Mom 1>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>") ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "b")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>") ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/2>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>") ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "v") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Lyrics)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "a")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "b")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/2>")
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>") ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 3/4>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "blah") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Lyrics)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "oh")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=blah>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "no")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=blah>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/2>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=blah>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 3/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch f' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=blah>"))))
+Prepare (moment . "#<Mom 1>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=blah>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "one") (ops) (type . Voice)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "two") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Lyrics)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch g >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "a")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=one>")) ("<Staff=\\new>" ("<Voice=two>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 2 >) (length . "#<Mom 1/2>") (length . "#<Mom 1/2>") (pitch . #<Pitch d' >)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch a >)
+SetProperty (once) (symbol . associatedVoice) (value . "two")
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "b")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=one>")) ("<Staff=\\new>" ("<Voice=two>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/2>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch b >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "c")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=one>")) ("<Staff=\\new>" ("<Voice=two>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 3/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+SetProperty (once) (symbol . associatedVoice) (value . "one")
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "d")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=one>")) ("<Staff=\\new>" ("<Voice=two>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=one>")) ("<Staff=\\new>" ("<Voice=two>")) ("<Lyrics>")))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "one") (ops) (type . Voice)
+CreateContext (id . "two") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+CreateContext (id . "") (ops (assign associatedVoice "two") (assign associatedVoiceType Staff)) (type . Lyrics)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch g >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "a")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=one>")) ("<Staff=two>" ("<Voice>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 2 >) (length . "#<Mom 1/2>") (length . "#<Mom 1/2>") (pitch . #<Pitch d' >)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch a >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "b")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=one>")) ("<Staff=two>" ("<Voice>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/2>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch b >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "c")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=one>")) ("<Staff=two>" ("<Voice>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 3/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "d")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=one>")) ("<Staff=two>" ("<Voice>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=one>")) ("<Staff=two>" ("<Voice>")) ("<Lyrics>")))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "one") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Lyrics)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "a")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=one>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+SetProperty (once) (symbol . associatedVoice) (value . "nobody")
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "b")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=one>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/2>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=one>")) ("<Lyrics>")))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "s") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Lyrics)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "a")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=s>" ("<Voice>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 2 >) (length . "#<Mom 1/2>") (length . "#<Mom 1/2>") (pitch . #<Pitch d' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "b")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=s>" ("<Voice>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 3/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "c")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=s>" ("<Voice>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=s>" ("<Voice>")) ("<Lyrics>")))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "one") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Lyrics)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "a")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=one>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+voice context: <Voice=one>
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "b")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=one>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/2>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=one>")) ("<Lyrics>")))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "v") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Lyrics)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "a")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4G-1/8>")
+GraceChange
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4>")
+GraceChange
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "b")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/2G-1/8>")
+GraceChange
+note-event (duration . #<Duration 16 >) (length . "#<Mom 1/16>") (length . "#<Mom 1/16>") (pitch . #<Pitch f' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/2G-1/16>")
+note-event (duration . #<Duration 16 >) (length . "#<Mom 1/16>") (length . "#<Mom 1/16>") (pitch . #<Pitch g' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/2>")
+GraceChange
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch a' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "c")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 3/4>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "v") (ops) (type . Voice)
+CreateContext (id . "") (ops (assign includeGraceNotes #t)) (type . Lyrics)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "a")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4G-1/8>")
+GraceChange
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch d' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "b")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4>")
+GraceChange
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "c")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/2G-1/8>")
+GraceChange
+note-event (duration . #<Duration 16 >) (length . "#<Mom 1/16>") (length . "#<Mom 1/16>") (pitch . #<Pitch f' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "d")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/2G-1/16>")
+note-event (duration . #<Duration 16 >) (length . "#<Mom 1/16>") (length . "#<Mom 1/16>") (pitch . #<Pitch g' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "e")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/2>")
+GraceChange
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch a' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "f")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 3/4>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0G-1/8>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "v") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Lyrics)
+GraceChange
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 0>")
+GraceChange
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "a")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch f' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "b")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/2>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "v") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Lyrics)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+lyric-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (text . "a")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4G-1/8>")
+GraceChange
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4>")
+GraceChange
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "") (ops) (type . Score)
+CreateContext (id . "") (ops) (type . Staff)
+CreateContext (id . "uniqueContext1") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Lyrics)
+CreateContext (id . "") (ops) (type . Lyrics)
+CreateContext (id . "") (ops) (type . Lyrics)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "a")
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "c")
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "e")
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice=uniqueContext1>")) ("<Lyrics>") ("<Lyrics>") ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "b")
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "d")
+completize-extender-event (length . "#<Mom 0>")
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice=uniqueContext1>")) ("<Lyrics>") ("<Lyrics>") ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/2>")
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice=uniqueContext1>")) ("<Lyrics>") ("<Lyrics>")))
+Finish
+final tree: ("<Global>" ("<Score>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "") (ops) (type . Staff)
+CreateContext (id . "v") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Voice)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice=v>") ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice=v>") ("<Voice>"))))
+Prepare (moment . "#<Mom 1/2>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice=v>") ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "v") (ops) (type . Voice)
+CreateContext (id . "l") (ops) (type . Lyrics)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+skip-event (duration . #<Duration 2 >) (length . "#<Mom 1/2>") (length . "#<Mom 1/2>")
+lyric-event (duration . #<Duration 2 >) (length . "#<Mom 1/2>") (length . "#<Mom 1/2>") (text . "a")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics=l>")))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+lyric-event (duration . #<Duration 2 >) (length . "#<Mom 1/2>") (length . "#<Mom 1/2>") (text . "b")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics=l>")))
+Prepare (moment . "#<Mom 1/2>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics=l>")))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "v") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Devnull)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Devnull>")))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Devnull>")))
+Prepare (moment . "#<Mom 1/2>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Devnull>")))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "v") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Lyrics)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/2>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "v") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Lyrics)
+volta-repeat-start-event (repeat-count . 2)
+volta-repeat-start-event (repeat-count . 2)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "a")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "b")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/2>")
+alternative-event (alternative-dir . -1) (volta-depth . 1) (volta-numbers 1)
+alternative-event (alternative-dir . -1) (volta-depth . 1) (volta-numbers 1)
+volta-span-event (repeat-count . 2) (span-direction . -1) (volta-depth . 1) (volta-numbers 1)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "c")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 3/4>")
+volta-span-event (repeat-count . 2) (span-direction . 1) (volta-depth . 1) (volta-numbers 1)
+volta-repeat-end-event (alternative-number . 1) (repeat-body-start-moment . "#<Mom 0>") (return-count . 1)
+volta-repeat-end-event (alternative-number . 1) (repeat-body-start-moment . "#<Mom 0>") (return-count . 1)
+alternative-event (alternative-dir . 0) (volta-depth . 1) (volta-numbers 2)
+alternative-event (alternative-dir . 0) (volta-depth . 1) (volta-numbers 2)
+volta-span-event (repeat-count . 2) (span-direction . -1) (volta-depth . 1) (volta-numbers 2)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch f' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "d")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1>")
+volta-span-event (repeat-count . 2) (span-direction . 1) (volta-depth . 1) (volta-numbers 2)
+alternative-event (alternative-dir . 1) (volta-depth . 1) (volta-numbers)
+alternative-event (alternative-dir . 1) (volta-depth . 1) (volta-numbers)
+fine-event (fine-folded . #f) (length . "#<Mom 0>")
+fine-event (fine-folded . #f) (length . "#<Mom 0>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "v") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Lyrics)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "a")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "b")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/2>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "c")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 3/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch f' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "d")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch g' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "e")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 5/4>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "v") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Lyrics)
+segno-mark-event
+segno-mark-event
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "a")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "b")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/2>")
+dal-segno-event (repeat-body-start-moment . "#<Mom 0>") (repeat-count . 2) (return-count . 1)
+dal-segno-event (repeat-body-start-moment . "#<Mom 0>") (repeat-count . 2) (return-count . 1)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "c")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 3/4>")
+repeat-slash-event (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (repeat-count . 2) (slash-count . 1)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice=v>")) ("<Lyrics>")))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "") (ops) (type . PianoStaff)
+CreateContext (id . "up") (ops) (type . Staff)
+CreateContext (id . "v") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Lyrics)
+CreateContext (id . "down") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "a")
+skip-event (duration . #<Duration 2. >) (length . "#<Mom 3/4>") (length . "#<Mom 3/4>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<PianoStaff>" ("<Staff=up>" ("<Voice=v>")) ("<Lyrics>") ("<Staff=down>" ("<Voice>")))))
+Prepare (moment . "#<Mom 1/4>")
+ChangeParent (context . "<Staff=down>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "b")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<PianoStaff>" ("<Staff=up>") ("<Lyrics>") ("<Staff=down>" ("<Voice>") ("<Voice=v>")))))
+Prepare (moment . "#<Mom 1/2>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "c")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<PianoStaff>" ("<Staff=up>") ("<Lyrics>") ("<Staff=down>" ("<Voice>") ("<Voice=v>")))))
+Prepare (moment . "#<Mom 3/4>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<PianoStaff>" ("<Staff=up>") ("<Lyrics>") ("<Staff=down>" ("<Voice>") ("<Voice=v>")))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "") (ops) (type . PianoStaff)
+CreateContext (id . "up") (ops) (type . Staff)
+CreateContext (id . "v") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Lyrics)
+CreateContext (id . "down") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "a")
+skip-event (duration . #<Duration 2. >) (length . "#<Mom 3/4>") (length . "#<Mom 3/4>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<PianoStaff>" ("<Staff=up>" ("<Voice=v>")) ("<Lyrics>") ("<Staff=down>" ("<Voice>")))))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "b")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<PianoStaff>" ("<Staff=up>" ("<Voice=v>")) ("<Lyrics>") ("<Staff=down>" ("<Voice>")))))
+Prepare (moment . "#<Mom 1/2>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "c")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<PianoStaff>" ("<Staff=up>" ("<Voice=v>")) ("<Lyrics>") ("<Staff=down>" ("<Voice>")))))
+Prepare (moment . "#<Mom 3/4>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<PianoStaff>" ("<Staff=up>" ("<Voice=v>")) ("<Lyrics>") ("<Staff=down>" ("<Voice>")))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Lyrics)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "a")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+lyric-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (text . "b")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 3/8>")
+lyric-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (text . "c")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>")) ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/2>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>")) ("<Lyrics>")))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "") (ops) (type . Lyrics)
+lyric-event (duration . #<Duration 2 >) (length . "#<Mom 1/2>") (length . "#<Mom 1/2>") (text . "a")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Lyrics>")))
+Prepare (moment . "#<Mom 1/2>")
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text "<procedure>" ("x"))
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Lyrics>")))
+Prepare (moment . "#<Mom 3/4>")
+lyric-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (text . "long word")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Lyrics>")))
+Prepare (moment . "#<Mom 1>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Lyrics>")))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+--- diagnostics ---
+/Volumes/VERBATIM_SSD_1TB/Projects/LilyPot/crates/lilypot/tests/trace/lyrics.ly:27:63: warning: cannot find context: Voice = nobody
+\trace \layout { } << \new Voice = "v" { c'4 d' } \new Lyrics 
+                                                              \lyricsto "nobody" { a b } >>
+/Volumes/VERBATIM_SSD_1TB/Projects/LilyPot/crates/lilypot/tests/trace/lyrics.ly:28:35: warning: cannot find context: Voice = v
+\trace \layout { } << \new Lyrics 
+                                  \lyricsto "v" { a b } \new Voice = "v" { c'4 d' } >>
+/Volumes/VERBATIM_SSD_1TB/Projects/LilyPot/crates/lilypot/tests/trace/lyrics.ly:29:35: warning: cannot find context: Voice = late
+\trace \layout { } << \new Lyrics 
+                                  \lyricsto "late" { a b } { c'2 \new Voice = "late" { d'4 e' } } >>
+/Volumes/VERBATIM_SSD_1TB/Projects/LilyPot/crates/lilypot/tests/trace/lyrics.ly:31:20: warning: cannot determine music length
+\trace \layout { } 
+                   << \new Lyrics \lyricsto "v" { a b } >>
+/Volumes/VERBATIM_SSD_1TB/Projects/LilyPot/crates/lilypot/tests/trace/lyrics.ly:31:35: warning: cannot find context: Voice = v
+\trace \layout { } << \new Lyrics 
+                                  \lyricsto "v" { a b } >>
+/Volumes/VERBATIM_SSD_1TB/Projects/LilyPot/crates/lilypot/tests/trace/lyrics.ly:32:20: warning: cannot determine music length
+\trace \layout { } 
+                   \new Lyrics \lyricsto "v" { a b }
+/Volumes/VERBATIM_SSD_1TB/Projects/LilyPot/crates/lilypot/tests/trace/lyrics.ly:32:32: warning: cannot find context: Voice = v
+\trace \layout { } \new Lyrics 
+                               \lyricsto "v" { a b }
+/Volumes/VERBATIM_SSD_1TB/Projects/LilyPot/crates/lilypot/tests/trace/lyrics.ly:33:20: warning: cannot determine music length
+\trace \layout { } 
+                   \lyricsto "v" { a b }
+/Volumes/VERBATIM_SSD_1TB/Projects/LilyPot/crates/lilypot/tests/trace/lyrics.ly:33:34: warning: argument of \lyricsto should contain Lyrics context
+\trace \layout { } \lyricsto "v" 
+                                 { a b }
+/Volumes/VERBATIM_SSD_1TB/Projects/LilyPot/crates/lilypot/tests/trace/lyrics.ly:33:20: warning: cannot find context: Voice = v
+\trace \layout { } 
+                   \lyricsto "v" { a b }
+/Volumes/VERBATIM_SSD_1TB/Projects/LilyPot/crates/lilypot/tests/trace/lyrics.ly:57:76: warning: argument of \lyricsto should contain Lyrics context
+\trace \layout { } \new Staff << \new Voice = "v" { c'4 d' } \lyricsto "v" 
+                                                                           { a b } >>
+/Volumes/VERBATIM_SSD_1TB/Projects/LilyPot/crates/lilypot/tests/trace/lyrics.ly:57:62: warning: cannot find context: Voice = v
+\trace \layout { } \new Staff << \new Voice = "v" { c'4 d' } 
+                                                             \lyricsto "v" { a b } >>
+warning: argument of \lyricsto should contain Lyrics context
+/Volumes/VERBATIM_SSD_1TB/Projects/LilyPot/crates/lilypot/tests/trace/lyrics.ly:59:66: warning: cannot find context: Voice = v
+\trace \layout { } << \new Voice = "v" { c'4 d' } \new Devnull { 
+                                                                 #(make-music 'LyricCombineMusic 'element (make-music 'LyricEvent 'text "x" 'duration (ly:make-duration 2)) 'associated-context "v") } >>
+/Volumes/VERBATIM_SSD_1TB/Projects/LilyPot/crates/lilypot/tests/trace/lyrics.ly:60:65: warning: cannot find context: Staff = v
+\trace \layout { } << \new Voice = "v" { c'4 d' } \new Lyrics { 
+                                                                #(make-music 'LyricCombineMusic 'element #{ \lyricmode { a b } #} 'associated-context "v" 'associated-context-type 'Staff) } >>
+/Volumes/VERBATIM_SSD_1TB/Projects/LilyPot/crates/lilypot/tests/trace/lyrics.ly:69:122: warning: cannot find context to change from: Staff
+\trace \layout { } \new PianoStaff << \new Staff = "up" << \new Voice = "v" { c'4 d'4 e' } \new Lyrics \lyricsto "v" { a 
+                                                                                                                         \change Staff = "down" b c } >> \new Staff = "down" { s2. } >>
+exit status: 0

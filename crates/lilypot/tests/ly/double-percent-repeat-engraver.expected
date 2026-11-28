@@ -1,0 +1,63 @@
+(Double_percent_repeat_engraver "\nMake double measure repeats.\n                " (grobs-created DoublePercentRepeat DoublePercentRepeatCounter) (events-accepted double-percent-event) (properties-read countPercentRepeats measureLength repeatCountVisibility) (properties-written forbidBreak)) 
+"two measures three times" 
+(moment 0 0) forbidBreak unset 
+(moment 1 0) forbidBreak unset 
+(moment 2 0) forbidBreak unset 
+(moment 3 0) forbidBreak #t 
+(moment 3 0) new DoublePercentRepeat "#<Translator Double_percent_repeat_engraver >" (event double-percent-event) (2 (moment 2 0)) 
+step DoublePercentRepeat parents #f #f text () 
+(moment 4 0) forbidBreak #t 
+(moment 5 0) forbidBreak #t 
+(moment 5 0) new DoublePercentRepeat "#<Translator Double_percent_repeat_engraver >" (event double-percent-event) (3 (moment 2 0)) 
+step DoublePercentRepeat parents #f #f text () 
+(moment 6 0) forbidBreak #t 
+"in 3/4" 
+(moment 0 0) forbidBreak unset 
+(moment 3/4 0) forbidBreak unset 
+(moment 3/2 0) forbidBreak unset 
+(moment 7/4 0) forbidBreak unset 
+(moment 9/4 0) forbidBreak unset 
+(moment 3 0) forbidBreak #t 
+(moment 3 0) new DoublePercentRepeat "#<Translator Double_percent_repeat_engraver >" (event double-percent-event) (2 (moment 3/2 0)) 
+step DoublePercentRepeat parents #f #f text () 
+(moment 15/4 0) forbidBreak #t 
+"one measure and four measures make no double percent" 
+(moment 0 0) forbidBreak unset 
+(moment 1 0) forbidBreak unset 
+(moment 2 0) forbidBreak unset 
+(moment 3 0) forbidBreak unset 
+(moment 4 0) forbidBreak unset 
+(moment 5 0) forbidBreak unset 
+(moment 6 0) forbidBreak unset 
+(moment 7 0) forbidBreak unset 
+(moment 8 0) forbidBreak unset 
+(moment 9 0) forbidBreak unset 
+(moment 10 0) forbidBreak unset 
+"counting, but the counter is not visible" 
+(moment 0 0) forbidBreak unset 
+(moment 1 0) forbidBreak unset 
+(moment 2 0) forbidBreak unset 
+visible? 2 Voice 
+(moment 3 0) forbidBreak #t 
+(moment 3 0) new DoublePercentRepeat "#<Translator Double_percent_repeat_engraver >" (event double-percent-event) (2 (moment 2 0)) 
+step DoublePercentRepeat parents #f #f text () 
+(moment 4 0) forbidBreak #t 
+visible? 3 Voice 
+(moment 5 0) forbidBreak #t 
+(moment 5 0) new DoublePercentRepeat "#<Translator Double_percent_repeat_engraver >" (event double-percent-event) (3 (moment 2 0)) 
+step DoublePercentRepeat parents #f #f text () 
+(moment 6 0) forbidBreak #t 
+visible? 4 Voice 
+(moment 7 0) forbidBreak #t 
+(moment 7 0) new DoublePercentRepeat "#<Translator Double_percent_repeat_engraver >" (event double-percent-event) (4 (moment 2 0)) 
+step DoublePercentRepeat parents #f #f text () 
+(moment 8 0) forbidBreak #t 
+"measure length changing under the repeat" 
+(moment 0 0) forbidBreak unset 
+(moment 1 0) forbidBreak unset 
+(moment 3/2 0) forbidBreak unset 
+(moment 2 0) forbidBreak unset 
+(moment 5/2 0) forbidBreak unset 
+(moment 3 0) forbidBreak unset 
+(moment 7/2 0) forbidBreak unset 
+(moment 4 0) forbidBreak unset 

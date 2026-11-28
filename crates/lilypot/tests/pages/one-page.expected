@@ -1,0 +1,134 @@
+== one short page
+  1 page(s)
+  page 1: 2 line(s), last #t/#t, head empty, foot (-0.453199 . 3.0), height 1000000.0, bottom-edge 17.952583
+   configuration (4.0 6.154417)
+  paper: height 23.643135 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 1, footnote table of 0
+== boxes
+  1 page(s)
+  page 1: 40 line(s), last #t/#t, head empty, foot (-0.453199 . 3.0), height 1000000.0, bottom-edge 421.14375
+   configuration (11.0 21.0 31.0 41.0 51.0 61.0 71.0 81.0 91.0 101.0 111.0 121.0 131.0 141.0 151.0 161.0 171.0 181.0 191.0 201.0 211.0 221.0 231.0 241.0 251.0 261.0 271.0 281.0 291.0 301.0 311.0 321.0 331.0 341.0 351.0 361.0 371.0 381.0 391.0 401.0)
+  paper: height 426.834301 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 1, footnote table of 0
+== boxes of different heights
+  1 page(s)
+  page 1: 6 line(s), last #t/#t, head empty, foot (-0.453199 . 3.0), height 1000000.0, bottom-edge 273.64375
+   configuration (31.0 81.5 102.0 172.5 183.0 223.5)
+  paper: height 279.334301 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 1, footnote table of 0
+== a low last line
+  1 page(s)
+  page 1: 2 line(s), last #t/#t, head empty, foot (-0.453199 . 3.0), height 1000000.0, bottom-edge 71.14375
+   configuration (31.0 32.5)
+  paper: height 76.834301 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 1, footnote table of 0
+== last-bottom-spacing
+  1 page(s)
+  page 1: 5 line(s), last #t/#t, head empty, foot (-0.453199 . 3.0), height 1000000.0, bottom-edge 100.14375
+   configuration (11.0 21.0 31.0 41.0 51.0)
+  paper: height 105.834301 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 1, footnote table of 0
+== last-bottom-spacing with exact numbers and padding only
+  1 page(s)
+  page 1: 5 line(s), last #t/#t, head empty, foot (-0.453199 . 3.0), height 1000000.0, bottom-edge 73.64375
+   configuration (11.0 21.0 31.0 41.0 51.0)
+  paper: height 79.334301 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 1, footnote table of 0
+== no last-bottom-spacing
+  1 page(s)
+  page 1: 5 line(s), last #t/#t, head empty, foot (-0.453199 . 3.0), height 1000000.0, bottom-edge 70.14375
+   configuration (11.0 21.0 31.0 41.0 51.0)
+  paper: height 75.834301 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 1, footnote table of 0
+== titles, header and footer
+  1 page(s)
+  page 1: 6 line(s), last #t/#t, head (0.0 . 7.0), foot (0.0 . 9.0), height 1000000.0, bottom-edge 82.833199
+   configuration (8.0 21.126034 31.126034 41.126034 51.126034 61.126034)
+  paper: height 85.10942 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 1, footnote table of 0
+== forced page breaks
+  1 page(s)
+  page 1: 7 line(s), last #t/#t, head empty, foot (-0.453199 . 3.0), height 1000000.0, bottom-edge 91.64375
+   configuration (11.0 21.0 31.0 41.5 51.5 61.5 71.5)
+  paper: height 97.334301 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 1, footnote table of 0
+== forbidden page breaks
+  1 page(s)
+  page 1: 9 line(s), last #t/#t, head empty, foot (-0.453199 . 3.0), height 1000000.0, bottom-edge 103.64375
+   configuration (11.0 21.0 31.0 36.5 43.0 53.5 63.5 73.5 83.5)
+  paper: height 109.334301 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 1, footnote table of 0
+== text
+  1 page(s)
+  page 1: 120 line(s), last #t/#t, head empty, foot (-0.453199 . 3.0), height 1000000.0, bottom-edge 374.14375
+   configuration (4.0 7.0 10.0 13.0 16.0 19.0 22.0 25.0 28.0 31.0 34.0 37.0 40.0 43.0 46.0 49.0 52.0 55.0 58.0 61.0 64.0 67.0 70.0 73.0 76.0 79.0 82.0 85.0 88.0 91.0 94.0 97.0 100.0 103.0 106.0 109.0 112.0 115.0 118.0 121.0 124.0 127.0 130.0 133.0 136.0 139.0 142.0 145.0 148.0 151.0 154.0 157.0 160.0 163.0 166.0 169.0 172.0 175.0 178.0 181.0 184.0 187.0 190.0 193.0 196.0 199.0 202.0 205.0 208.0 211.0 214.0 217.0 220.0 223.0 226.0 229.0 232.0 235.0 238.0 241.0 244.0 247.0 250.0 253.0 256.0 259.0 262.0 265.0 268.0 271.0 274.0 277.0 280.0 283.0 286.0 289.0 292.0 295.0 298.0 301.0 304.0 307.0 310.0 313.0 316.0 319.0 322.0 325.0 328.0 331.0 334.0 337.0 340.0 343.0 346.0 349.0 352.0 355.0 358.0 361.0)
+  paper: height 379.834301 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 1, footnote table of 0
+== book parts
+  1 page(s)
+  page 1: 20 line(s), last #t/#f, head empty, foot empty, height 1000000.0, bottom-edge 217.690551
+   configuration (11.0 21.0 31.0 41.0 51.0 61.0 71.0 81.0 91.0 101.0 111.0 121.0 131.0 141.0 151.0 161.0 171.0 181.0 191.0 201.0)
+  paper: height 223.381102 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 1, footnote table of 0
+  1 page(s)
+  page 2: 30 line(s), last #t/#t, head (0.0 . 1.548852), foot (-0.453199 . 3.0), height 1000000.0, bottom-edge 322.692603
+   configuration (12.548852 22.548852 32.548852 42.548852 52.548852 62.548852 72.548852 82.548852 92.548852 102.548852 112.548852 122.548852 132.548852 142.548852 152.548852 162.548852 172.548852 182.548852 192.548852 202.548852 212.548852 222.548852 232.548852 242.548852 252.548852 262.548852 272.548852 282.548852 292.548852 302.548852)
+  paper: height 328.383154 width 119.501575 first-page-number 2
+  labels ()
+  absolute ()
+  strings ()
+  counter 2, footnote table of 0
+== one-line-breaking without scores
+  0 page(s)
+  paper: height 169.00937 width 3.983386 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter (), footnote table of 0
+== one-line-auto-height-breaking without scores
+  0 page(s)
+  paper: height 3.983386 width 17.071654 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter (), footnote table of 0
+--- diagnostics ---
+warning: too few pages: 1 (should have at least 2)
+warning: tried to space systems on a bad number of pages
+exit status: 0

@@ -1,0 +1,117 @@
+(Axis_group_engraver "\nGroup all objects created in this context in a @code{VerticalAxisGroup}\nspanner.\n                " (grobs-created VerticalAxisGroup) (events-accepted) (properties-read currentCommandColumn hasAxisGroup keepAliveInterfaces) (properties-written hasAxisGroup)) 
+Voice hasAxisGroup unset here unset 
+Staff hasAxisGroup unset here unset 
+Score hasAxisGroup unset here unset 
+Voice hasAxisGroup unset here unset 
+Staff hasAxisGroup unset here unset 
+Score hasAxisGroup unset here unset 
+Voice hasAxisGroup unset here unset 
+Staff hasAxisGroup unset here unset 
+Score hasAxisGroup unset here unset 
+
+new VerticalAxisGroup "#<Translator Axis_group_engraver >" () ((grob NonMusicalPaperColumn) #f) (grob NonMusicalPaperColumn) #f #f 
+Voice hasAxisGroup #t here unset 
+Staff hasAxisGroup #t here #t 
+Score hasAxisGroup unset here unset 
+step VerticalAxisGroup #f () ((grob NonMusicalPaperColumn) #f) (grob NonMusicalPaperColumn) #f #f 
+Voice hasAxisGroup #t here unset 
+Staff hasAxisGroup #t here #t 
+Score hasAxisGroup unset here unset 
+Voice hasAxisGroup #t here unset 
+Staff hasAxisGroup #t here #t 
+Score hasAxisGroup unset here unset 
+final VerticalAxisGroup ((grob NonMusicalPaperColumn) (grob NonMusicalPaperColumn)) (grobs) #f 
+
+new VerticalAxisGroup "#<Translator Axis_group_engraver >" () ((grob NonMusicalPaperColumn) #f) (grob NonMusicalPaperColumn) #f #f 
+Voice hasAxisGroup #t here #t 
+Staff hasAxisGroup unset here unset 
+Score hasAxisGroup unset here unset 
+step VerticalAxisGroup #f () ((grob NonMusicalPaperColumn) #f) (grob NonMusicalPaperColumn) #f #f 
+Voice hasAxisGroup #t here #t 
+Staff hasAxisGroup unset here unset 
+Score hasAxisGroup unset here unset 
+Voice hasAxisGroup #t here #t 
+Staff hasAxisGroup unset here unset 
+Score hasAxisGroup unset here unset 
+final VerticalAxisGroup ((grob NonMusicalPaperColumn) (grob NonMusicalPaperColumn)) (grobs) #f 
+
+new VerticalAxisGroup "#<Translator Axis_group_engraver >" () ((grob NonMusicalPaperColumn) #f) (grob NonMusicalPaperColumn) #f #f 
+Voice hasAxisGroup #t here unset 
+Staff hasAxisGroup #t here #t 
+Score hasAxisGroup unset here unset 
+step VerticalAxisGroup #f () ((grob NonMusicalPaperColumn) #f) (grob NonMusicalPaperColumn) #f #f 
+Voice hasAxisGroup #t here unset 
+Staff hasAxisGroup #t here #t 
+Score hasAxisGroup unset here unset 
+Voice hasAxisGroup #t here unset 
+Staff hasAxisGroup #t here #t 
+Score hasAxisGroup unset here unset 
+final VerticalAxisGroup ((grob NonMusicalPaperColumn) (grob NonMusicalPaperColumn)) (grobs) #f 
+
+new NoteHead #f 
+new VerticalAxisGroup "#<Translator Axis_group_engraver >" () ((grob NonMusicalPaperColumn) #f) (grob NonMusicalPaperColumn) #f #f 
+Voice hasAxisGroup #t here unset 
+Staff hasAxisGroup #t here #t 
+Score hasAxisGroup unset here unset 
+step NoteHead #f 
+step VerticalAxisGroup #f () ((grob NonMusicalPaperColumn) #f) (grob NonMusicalPaperColumn) #f #f 
+Voice hasAxisGroup #t here unset 
+Staff hasAxisGroup #t here #t 
+Score hasAxisGroup unset here unset 
+Voice hasAxisGroup #t here unset 
+Staff hasAxisGroup #t here #t 
+Score hasAxisGroup unset here unset 
+final VerticalAxisGroup ((grob NonMusicalPaperColumn) (grob NonMusicalPaperColumn)) (grobs) #f 
+
+new NoteHead #f 
+new VerticalAxisGroup "#<Translator Axis_group_engraver >" () ((grob NonMusicalPaperColumn) #f) (grob NonMusicalPaperColumn) #f #f 
+Voice hasAxisGroup #t here unset 
+Staff hasAxisGroup #t here #t 
+Score hasAxisGroup unset here unset 
+step NoteHead #f 
+step VerticalAxisGroup #f () ((grob NonMusicalPaperColumn) #f) (grob NonMusicalPaperColumn) #f #f 
+Voice hasAxisGroup #t here unset 
+Staff hasAxisGroup #t here #t 
+Score hasAxisGroup unset here unset 
+final VerticalAxisGroup ((grob NonMusicalPaperColumn) (grob NonMusicalPaperColumn)) (grobs) #f 
+
+new VerticalAxisGroup "#<Translator Axis_group_engraver >" () ((grob NonMusicalPaperColumn) #f) (grob NonMusicalPaperColumn) #f #f 
+Voice hasAxisGroup #t here unset 
+Staff hasAxisGroup #t here #t 
+Score hasAxisGroup unset here unset 
+step VerticalAxisGroup #f () ((grob NonMusicalPaperColumn) #f) (grob NonMusicalPaperColumn) #f #f 
+new VerticalAxisGroup "#<Translator Axis_group_engraver >" () ((grob NonMusicalPaperColumn) #f) (grob NonMusicalPaperColumn) #f #f 
+Voice hasAxisGroup #t here unset 
+Staff hasAxisGroup #t here #t 
+Voice hasAxisGroup #t here unset 
+Staff hasAxisGroup #t here #t 
+Score hasAxisGroup unset here unset 
+step VerticalAxisGroup #f () ((grob NonMusicalPaperColumn) #f) (grob NonMusicalPaperColumn) #f #f 
+Voice hasAxisGroup #t here unset 
+Staff hasAxisGroup #t here #t 
+Voice hasAxisGroup #t here unset 
+Staff hasAxisGroup #t here #t 
+Score hasAxisGroup unset here unset 
+final VerticalAxisGroup ((grob NonMusicalPaperColumn) (grob NonMusicalPaperColumn)) (grobs) #f 
+final VerticalAxisGroup ((grob NonMusicalPaperColumn) (grob NonMusicalPaperColumn)) (grobs) #f 
+
+new VerticalAxisGroup "#<Translator Axis_group_engraver >" () ((grob NonMusicalPaperColumn) #f) (grob NonMusicalPaperColumn) #f #f 
+new VerticalAxisGroup "#<Translator Axis_group_engraver >" () ((grob NonMusicalPaperColumn) #f) (grob NonMusicalPaperColumn) #f #f 
+Voice hasAxisGroup #t here unset 
+Staff hasAxisGroup #t here #t 
+Voice hasAxisGroup #t here unset 
+Staff hasAxisGroup #t here #t 
+Score hasAxisGroup unset here unset 
+step VerticalAxisGroup #f () ((grob NonMusicalPaperColumn) #f) (grob NonMusicalPaperColumn) #f #f 
+step VerticalAxisGroup #f () ((grob NonMusicalPaperColumn) #f) (grob NonMusicalPaperColumn) #f #f 
+Voice hasAxisGroup #t here unset 
+Staff hasAxisGroup #t here #t 
+Voice hasAxisGroup #t here unset 
+Staff hasAxisGroup #t here #t 
+Score hasAxisGroup unset here unset 
+Voice hasAxisGroup #t here unset 
+Staff hasAxisGroup #t here #t 
+Score hasAxisGroup unset here unset 
+final VerticalAxisGroup ((grob NonMusicalPaperColumn) (grob NonMusicalPaperColumn)) (grobs) #f 
+final VerticalAxisGroup ((grob NonMusicalPaperColumn) (grob NonMusicalPaperColumn)) (grobs) #f 
+

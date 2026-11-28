@@ -1,0 +1,186 @@
+"across bar lines" 
+(moment 0 0) completionBusy unset 
+(moment 0 0) NoteHead "#<Translator Completion_heads_engraver >" -6 ((duration 0 0 1) (moment 1 0) 0 (pitch 0 0 0) #t) 
+(moment 1 0) completionBusy #t 
+(moment 1 0) NoteHead "#<Translator Completion_heads_engraver >" -6 ((duration 1 0 1) (moment 1/2 0) 1 (pitch 0 0 0) #f) 
+(moment 1 0) Tie "#<Translator Completion_heads_engraver >" () () 
+end Tie "#<Translator Completion_heads_engraver >" 
+(moment 1 0) TieColumn "#<Translator Completion_heads_engraver >" () (grob Tie) 
+step Tie (grob NoteHead) (grob NoteHead) (grob NoteHead) (grob TieColumn) #f (-6 -6) 
+step TieColumn (grob NoteHead) (grob NoteHead) (grob NoteHead) #f (grobs Tie) (-6 -6) 
+(moment 3/2 0) completionBusy #f 
+(moment 3/2 0) NoteHead "#<Translator Completion_heads_engraver >" -5 ((duration 1 0 1) (moment 1/2 0) 1 (pitch 0 1 0) #t) 
+(moment 2 0) completionBusy #t 
+(moment 2 0) NoteHead "#<Translator Completion_heads_engraver >" -5 ((duration 0 0 1) (moment 1 0) 0 (pitch 0 1 0) #t) 
+(moment 2 0) Tie "#<Translator Completion_heads_engraver >" () () 
+end Tie "#<Translator Completion_heads_engraver >" 
+(moment 2 0) TieColumn "#<Translator Completion_heads_engraver >" () (grob Tie) 
+step Tie (grob NoteHead) (grob NoteHead) (grob NoteHead) (grob TieColumn) #f (-5 -5) 
+step TieColumn (grob NoteHead) (grob NoteHead) (grob NoteHead) #f (grobs Tie) (-5 -5) 
+(moment 3 0) completionBusy #t 
+(moment 3 0) NoteHead "#<Translator Completion_heads_engraver >" -5 ((duration 1 0 1) (moment 1/2 0) 1 (pitch 0 1 0) #f) 
+(moment 3 0) Tie "#<Translator Completion_heads_engraver >" () () 
+end Tie "#<Translator Completion_heads_engraver >" 
+(moment 3 0) TieColumn "#<Translator Completion_heads_engraver >" () (grob Tie) 
+step Tie (grob NoteHead) (grob NoteHead) (grob NoteHead) (grob TieColumn) #f (-5 -5) 
+step TieColumn (grob NoteHead) (grob NoteHead) (grob NoteHead) #f (grobs Tie) (-5 -5) 
+(moment 7/2 0) completionBusy #f 
+(moment 7/2 0) NoteHead "#<Translator Completion_heads_engraver >" -4 ((duration 2 0 1) (moment 1/4 0) 2 (pitch 0 2 0) #f) 
+(moment 15/4 0) completionBusy #f 
+"5/8 left in 3/4" 
+(moment 0 0) completionBusy unset 
+(moment 0 0) NoteHead "#<Translator Completion_heads_engraver >" -6 ((duration 3 0 1) (moment 1/8 0) 3 (pitch 0 0 0) #f) 
+(moment 1/8 0) completionBusy #f 
+(moment 1/8 0) NoteHead "#<Translator Completion_heads_engraver >" -5 ((duration 1 0 1) (moment 1/2 0) 1 (pitch 0 1 0) #t) 
+(moment 5/8 0) completionBusy #t 
+(moment 5/8 0) NoteHead "#<Translator Completion_heads_engraver >" -5 ((duration 3 0 1) (moment 1/8 0) 3 (pitch 0 1 0) #t) 
+(moment 5/8 0) Tie "#<Translator Completion_heads_engraver >" () () 
+end Tie "#<Translator Completion_heads_engraver >" 
+(moment 5/8 0) TieColumn "#<Translator Completion_heads_engraver >" () (grob Tie) 
+step Tie (grob NoteHead) (grob NoteHead) (grob NoteHead) (grob TieColumn) #f (-5 -5) 
+step TieColumn (grob NoteHead) (grob NoteHead) (grob NoteHead) #f (grobs Tie) (-5 -5) 
+(moment 3/4 0) completionBusy #t 
+(moment 3/4 0) NoteHead "#<Translator Completion_heads_engraver >" -5 ((duration 1 1 1) (moment 3/4 0) 1 (pitch 0 1 0) #f) 
+(moment 3/4 0) Tie "#<Translator Completion_heads_engraver >" () () 
+end Tie "#<Translator Completion_heads_engraver >" 
+(moment 3/4 0) TieColumn "#<Translator Completion_heads_engraver >" () (grob Tie) 
+step Tie (grob NoteHead) (grob NoteHead) (grob NoteHead) (grob TieColumn) #f (-5 -5) 
+step TieColumn (grob NoteHead) (grob NoteHead) (grob NoteHead) #f (grobs Tie) (-5 -5) 
+(moment 3/2 0) completionBusy #f 
+"completion unit, inside and at the start of units" 
+(moment 0 0) completionBusy unset 
+(moment 0 0) NoteHead "#<Translator Completion_heads_engraver >" -6 ((duration 3 0 1) (moment 1/8 0) 3 (pitch 0 0 0) #f) 
+(moment 1/8 0) completionBusy #f 
+(moment 1/8 0) NoteHead "#<Translator Completion_heads_engraver >" -5 ((duration 3 0 1) (moment 1/8 0) 3 (pitch 0 1 0) #t) 
+(moment 1/4 0) completionBusy #t 
+(moment 1/4 0) NoteHead "#<Translator Completion_heads_engraver >" -5 ((duration 1 0 1) (moment 1/2 0) 1 (pitch 0 1 0) #t) 
+(moment 1/4 0) Tie "#<Translator Completion_heads_engraver >" () () 
+end Tie "#<Translator Completion_heads_engraver >" 
+(moment 1/4 0) TieColumn "#<Translator Completion_heads_engraver >" () (grob Tie) 
+step Tie (grob NoteHead) (grob NoteHead) (grob NoteHead) (grob TieColumn) #f (-5 -5) 
+step TieColumn (grob NoteHead) (grob NoteHead) (grob NoteHead) #f (grobs Tie) (-5 -5) 
+(moment 3/4 0) completionBusy #t 
+(moment 3/4 0) NoteHead "#<Translator Completion_heads_engraver >" -5 ((duration 2 0 1) (moment 1/4 0) 2 (pitch 0 1 0) #t) 
+(moment 3/4 0) Tie "#<Translator Completion_heads_engraver >" () () 
+end Tie "#<Translator Completion_heads_engraver >" 
+(moment 3/4 0) TieColumn "#<Translator Completion_heads_engraver >" () (grob Tie) 
+step Tie (grob NoteHead) (grob NoteHead) (grob NoteHead) (grob TieColumn) #f (-5 -5) 
+step TieColumn (grob NoteHead) (grob NoteHead) (grob NoteHead) #f (grobs Tie) (-5 -5) 
+(moment 1 0) completionBusy #t 
+(moment 1 0) NoteHead "#<Translator Completion_heads_engraver >" -5 ((duration 3 0 1) (moment 1/8 0) 3 (pitch 0 1 0) #f) 
+(moment 1 0) Tie "#<Translator Completion_heads_engraver >" () () 
+end Tie "#<Translator Completion_heads_engraver >" 
+(moment 1 0) TieColumn "#<Translator Completion_heads_engraver >" () (grob Tie) 
+step Tie (grob NoteHead) (grob NoteHead) (grob NoteHead) (grob TieColumn) #f (-5 -5) 
+step TieColumn (grob NoteHead) (grob NoteHead) (grob NoteHead) #f (grobs Tie) (-5 -5) 
+(moment 9/8 0) completionBusy #f 
+(moment 9/8 0) NoteHead "#<Translator Completion_heads_engraver >" -4 ((duration 3 0 1) (moment 1/8 0) 3 (pitch 0 2 0) #f) 
+(moment 5/4 0) completionBusy #f 
+(moment 5/4 0) NoteHead "#<Translator Completion_heads_engraver >" -3 ((duration 1 0 1) (moment 1/2 0) 1 (pitch 0 3 0) #t) 
+(moment 7/4 0) completionBusy #t 
+(moment 7/4 0) NoteHead "#<Translator Completion_heads_engraver >" -3 ((duration 2 0 1) (moment 1/4 0) 2 (pitch 0 3 0) #t) 
+(moment 7/4 0) Tie "#<Translator Completion_heads_engraver >" () () 
+end Tie "#<Translator Completion_heads_engraver >" 
+(moment 7/4 0) TieColumn "#<Translator Completion_heads_engraver >" () (grob Tie) 
+step Tie (grob NoteHead) (grob NoteHead) (grob NoteHead) (grob TieColumn) #f (-3 -3) 
+step TieColumn (grob NoteHead) (grob NoteHead) (grob NoteHead) #f (grobs Tie) (-3 -3) 
+(moment 2 0) completionBusy #t 
+(moment 2 0) NoteHead "#<Translator Completion_heads_engraver >" -3 ((duration 3 0 1) (moment 1/8 0) 3 (pitch 0 3 0) #f) 
+(moment 2 0) Tie "#<Translator Completion_heads_engraver >" () () 
+end Tie "#<Translator Completion_heads_engraver >" 
+(moment 2 0) TieColumn "#<Translator Completion_heads_engraver >" () (grob Tie) 
+step Tie (grob NoteHead) (grob NoteHead) (grob NoteHead) (grob TieColumn) #f (-3 -3) 
+step TieColumn (grob NoteHead) (grob NoteHead) (grob NoteHead) #f (grobs Tie) (-3 -3) 
+(moment 17/8 0) completionBusy #f 
+"completion factor as number" 
+(moment 0 0) completionBusy unset 
+(moment 0 0) NoteHead "#<Translator Completion_heads_engraver >" -6 ((duration 1 0 3/2) (moment 3/4 0) 1 (pitch 0 0 0) #t) 
+(moment 3/4 0) completionBusy #t 
+(moment 3/4 0) NoteHead "#<Translator Completion_heads_engraver >" -6 ((duration 3 0 3/2) (moment 3/16 0) 3 (pitch 0 0 0) #t) 
+(moment 3/4 0) Tie "#<Translator Completion_heads_engraver >" () () 
+end Tie "#<Translator Completion_heads_engraver >" 
+(moment 3/4 0) TieColumn "#<Translator Completion_heads_engraver >" () (grob Tie) 
+step Tie (grob NoteHead) (grob NoteHead) (grob NoteHead) (grob TieColumn) #f (-6 -6) 
+step TieColumn (grob NoteHead) (grob NoteHead) (grob NoteHead) #f (grobs Tie) (-6 -6) 
+(moment 15/16 0) completionBusy #t 
+(moment 15/16 0) NoteHead "#<Translator Completion_heads_engraver >" -6 ((duration 5 0 3/2) (moment 3/64 0) 5 (pitch 0 0 0) #t) 
+(moment 15/16 0) Tie "#<Translator Completion_heads_engraver >" () () 
+end Tie "#<Translator Completion_heads_engraver >" 
+(moment 15/16 0) TieColumn "#<Translator Completion_heads_engraver >" () (grob Tie) 
+step Tie (grob NoteHead) (grob NoteHead) (grob NoteHead) (grob TieColumn) #f (-6 -6) 
+step TieColumn (grob NoteHead) (grob NoteHead) (grob NoteHead) #f (grobs Tie) (-6 -6) 
+(moment 63/64 0) completionBusy #t 
+(moment 63/64 0) NoteHead "#<Translator Completion_heads_engraver >" -6 ((duration 6 0 1) (moment 1/64 0) 6 (pitch 0 0 0) #t) 
+(moment 63/64 0) Tie "#<Translator Completion_heads_engraver >" () () 
+end Tie "#<Translator Completion_heads_engraver >" 
+(moment 63/64 0) TieColumn "#<Translator Completion_heads_engraver >" () (grob Tie) 
+step Tie (grob NoteHead) (grob NoteHead) (grob NoteHead) (grob TieColumn) #f (-6 -6) 
+step TieColumn (grob NoteHead) (grob NoteHead) (grob NoteHead) #f (grobs Tie) (-6 -6) 
+(moment 1 0) completionBusy #t 
+(moment 1 0) NoteHead "#<Translator Completion_heads_engraver >" -6 ((duration 2 0 3/2) (moment 3/8 0) 2 (pitch 0 0 0) #t) 
+(moment 1 0) Tie "#<Translator Completion_heads_engraver >" () () 
+end Tie "#<Translator Completion_heads_engraver >" 
+(moment 1 0) TieColumn "#<Translator Completion_heads_engraver >" () (grob Tie) 
+step Tie (grob NoteHead) (grob NoteHead) (grob NoteHead) (grob TieColumn) #f (-6 -6) 
+step TieColumn (grob NoteHead) (grob NoteHead) (grob NoteHead) #f (grobs Tie) (-6 -6) 
+(moment 11/8 0) completionBusy #t 
+(moment 11/8 0) NoteHead "#<Translator Completion_heads_engraver >" -6 ((duration 4 0 3/2) (moment 3/32 0) 4 (pitch 0 0 0) #t) 
+(moment 11/8 0) Tie "#<Translator Completion_heads_engraver >" () () 
+end Tie "#<Translator Completion_heads_engraver >" 
+(moment 11/8 0) TieColumn "#<Translator Completion_heads_engraver >" () (grob Tie) 
+step Tie (grob NoteHead) (grob NoteHead) (grob NoteHead) (grob TieColumn) #f (-6 -6) 
+step TieColumn (grob NoteHead) (grob NoteHead) (grob NoteHead) #f (grobs Tie) (-6 -6) 
+(moment 47/32 0) completionBusy #t 
+(moment 47/32 0) NoteHead "#<Translator Completion_heads_engraver >" -6 ((duration 6 0 3/2) (moment 3/128 0) 6 (pitch 0 0 0) #t) 
+(moment 47/32 0) Tie "#<Translator Completion_heads_engraver >" () () 
+end Tie "#<Translator Completion_heads_engraver >" 
+(moment 47/32 0) TieColumn "#<Translator Completion_heads_engraver >" () (grob Tie) 
+step Tie (grob NoteHead) (grob NoteHead) (grob NoteHead) (grob TieColumn) #f (-6 -6) 
+step TieColumn (grob NoteHead) (grob NoteHead) (grob NoteHead) #f (grobs Tie) (-6 -6) 
+(moment 191/128 0) completionBusy #t 
+(moment 191/128 0) NoteHead "#<Translator Completion_heads_engraver >" -6 ((duration 6 0 1/2) (moment 1/128 0) 6 (pitch 0 0 0) #f) 
+(moment 191/128 0) Tie "#<Translator Completion_heads_engraver >" () () 
+end Tie "#<Translator Completion_heads_engraver >" 
+(moment 191/128 0) TieColumn "#<Translator Completion_heads_engraver >" () (grob Tie) 
+step Tie (grob NoteHead) (grob NoteHead) (grob NoteHead) (grob TieColumn) #f (-6 -6) 
+step TieColumn (grob NoteHead) (grob NoteHead) (grob NoteHead) #f (grobs Tie) (-6 -6) 
+(moment 3/2 0) completionBusy #f 
+(moment 3/2 0) NoteHead "#<Translator Completion_heads_engraver >" -5 ((duration 1 0 1) (moment 1/2 0) 1 (pitch 0 1 0) #f) 
+(moment 2 0) completionBusy #f 
+"partial measure" 
+(moment 0 0) completionBusy unset 
+(moment 0 0) NoteHead "#<Translator Completion_heads_engraver >" -6 ((duration 2 0 1) (moment 1/4 0) 2 (pitch 0 0 0) #t) 
+(moment 1/4 0) completionBusy #t 
+(moment 1/4 0) NoteHead "#<Translator Completion_heads_engraver >" -6 ((duration 1 1 1) (moment 3/4 0) 1 (pitch 0 0 0) #f) 
+(moment 1/4 0) Tie "#<Translator Completion_heads_engraver >" () () 
+end Tie "#<Translator Completion_heads_engraver >" 
+(moment 1/4 0) TieColumn "#<Translator Completion_heads_engraver >" () (grob Tie) 
+step Tie (grob NoteHead) (grob NoteHead) (grob NoteHead) (grob TieColumn) #f (-6 -6) 
+step TieColumn (grob NoteHead) (grob NoteHead) (grob NoteHead) #f (grobs Tie) (-6 -6) 
+(moment 1 0) completionBusy #f 
+(moment 1 0) NoteHead "#<Translator Completion_heads_engraver >" -5 ((duration 2 0 1) (moment 1/4 0) 2 (pitch 0 1 0) #t) 
+(moment 5/4 0) completionBusy #t 
+(moment 5/4 0) NoteHead "#<Translator Completion_heads_engraver >" -5 ((duration 2 0 1) (moment 1/4 0) 2 (pitch 0 1 0) #f) 
+(moment 5/4 0) Tie "#<Translator Completion_heads_engraver >" () () 
+end Tie "#<Translator Completion_heads_engraver >" 
+(moment 5/4 0) TieColumn "#<Translator Completion_heads_engraver >" () (grob Tie) 
+step Tie (grob NoteHead) (grob NoteHead) (grob NoteHead) (grob TieColumn) #f (-5 -5) 
+step TieColumn (grob NoteHead) (grob NoteHead) (grob NoteHead) #f (grobs Tie) (-5 -5) 
+(moment 3/2 0) completionBusy #f 
+"grace" 
+(moment 0 0) completionBusy unset 
+(moment 0 0) NoteHead "#<Translator Completion_heads_engraver >" -6 ((duration 2 0 1) (moment 1/4 0) 2 (pitch 0 0 0) #f) 
+(moment 1/4 -13/8) completionBusy #f 
+(moment 1/4 -13/8) NoteHead "#<Translator Completion_heads_engraver >" -5 ((duration 1 1 1) (moment 3/4 0) 1 (pitch 0 1 0) #t) 
+(moment 1/4 -1/8) completionBusy #f 
+(moment 1/4 -1/8) NoteHead "#<Translator Completion_heads_engraver >" -4 ((duration 3 0 1) (moment 1/8 0) 3 (pitch 0 2 0) #f) 
+(moment 1/4 0) completionBusy #f 
+(moment 1/4 0) NoteHead "#<Translator Completion_heads_engraver >" -3 ((duration 1 1 1) (moment 3/4 0) 1 (pitch 0 3 0) #t) 
+(moment 1 0) completionBusy #t 
+(moment 1 0) NoteHead "#<Translator Completion_heads_engraver >" -3 ((duration 2 0 1) (moment 1/4 0) 2 (pitch 0 3 0) #f) 
+(moment 1 0) Tie "#<Translator Completion_heads_engraver >" () () 
+end Tie "#<Translator Completion_heads_engraver >" 
+(moment 1 0) TieColumn "#<Translator Completion_heads_engraver >" () (grob Tie) 
+step Tie (grob NoteHead) (grob NoteHead) (grob NoteHead) (grob TieColumn) #f (-3 -3) 
+step TieColumn (grob NoteHead) (grob NoteHead) (grob NoteHead) #f (grobs Tie) (-3 -3) 
+(moment 5/4 0) completionBusy #f 

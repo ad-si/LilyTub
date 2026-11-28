@@ -1,0 +1,50 @@
+a #{hello world}# #{}# #{1}# #{1+}# a.b #:kw 
+#\a #\space #\newline #\nul #\tab #\delete #\λ #\esc #\nul 
+"a\nb\t\"q\"\\" "λ é" "" "ab" 
+(1 #(2 "s" #\c) q) (1 . 2) (1 2 . 3) (quote x) (quasiquote (a (unquote b) (unquote-splicing c))) #() () #t #f 
+#{a;b}# #{a\x28;b}# - ... + -a +a #{.}# .. #{#foo}# #{foo#}# 
+#{a b}# A FooBar #{1/2x}# #{-1}# a'b #{'a}# 
+(a b 1.5 c d e)
+astrsym1/2
+#<unspecified> 
+#<procedure car (_)> #<procedure cons (_ _)> 
+((1 2 . 3) #(a b) "s\n" #\A #t #f foo 1.5 #:key) 
+((quote a) (quasiquote (b (unquote c) (unquote-splicing d))) e f g) 
+((1 2) 3/2 16 -5 5 100.0 0.5 0.5 - + ... a.b |) 
+read-error 
+#t #t 
+"hix\n" 
+"\"q\"5z" 
+#\a #\b #\b #\newline 1 0 
+#\c 1 
+"line one" "line two" "" "last" #t 
+"abc 1.5" 
+"(1 \"two\" #\\3)" 
+"x and \"y\"\n" "1~" 
+"str \"str\" 42" "   42|ab   |\"cd\" |" "3.14 3. 1.5   2.0" 
+"ff 10 101" "1, 2, 3" "a=1;b=2;" 
+"x" "     right|" "left      |" "007" "1,234,567" 
+"1\n2" "one" "yes" "a" " s" 
+"0.001" "0.13" "1.01" "0.1" "-0.00" "3.14" 
+1 2 three #f default #t 
+#f 2 
+((1 . 1) (2 . 4) (3 . 9) (4 . 16) (5 . 25)) 
+55 
+15 #f (2 . 4) 
+list-key float-key #f 
+(b . 2) (2 . b) ("b" . 2) #f 
+3 4 3 #t #f #f 
+10 20 
+1 7 #t #f 
+(point 10) (point3 1 7) (number 5) (number 1.5) (string "s") 
+11 3 
+#<point 10> (#<point 10>) 
+#t <point> #t #t 
+20 
+goops-error 
+#t #f "box" 3 
+9 
+#(0 x 0) 3 x (0 x 0) #(1 2) #<unspecified> 
+#t abc #:xyz #t foobar #t 
+#t#t#t"uvw"
+(#t #f)416(system-error "open-fdes" 17)(#t #f "first line")"second"#<eof>(system-error "open-fdes" "~A" 2)

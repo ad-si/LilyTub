@@ -1,0 +1,83 @@
+(Cluster_spanner_engraver "\nEngrave a cluster using @code{Spanner} notation.\n                " (grobs-created ClusterSpanner ClusterSpannerBeacon) (events-accepted cluster-note-event) (properties-read) (properties-written)) 
+new "ClusterSpannerBeacon-1" "#<Translator Cluster_spanner_engraver >" (event cluster-note-event) (-6 . -6) #f 
+new "ClusterSpanner-2" "#<Translator Cluster_spanner_engraver >" (event cluster-note-event) #f "ClusterSpannerBeacon-1" 
+step "ClusterSpannerBeacon-1" #f (event cluster-note-event) (-6 . -6) #f 
+step "ClusterSpanner-2" #f (event cluster-note-event) #f "ClusterSpannerBeacon-1" 
+moment (moment 1/4 0) 
+new "ClusterSpannerBeacon-3" "#<Translator Cluster_spanner_engraver >" (event cluster-note-event) (-11 . 2) #f 
+step "ClusterSpannerBeacon-3" #f (event cluster-note-event) (-11 . 2) #f 
+moment (moment 1/2 0) 
+new "ClusterSpannerBeacon-4" "#<Translator Cluster_spanner_engraver >" (event cluster-note-event) (0 . 0) #f 
+step "ClusterSpannerBeacon-4" #f (event cluster-note-event) (0 . 0) #f 
+moment (moment 3/4 0) 
+final "ClusterSpanner-2" "ClusterSpannerBeacon-1" "ClusterSpannerBeacon-4" ("ClusterSpannerBeacon-1" "ClusterSpannerBeacon-3" "ClusterSpannerBeacon-4") 
+
+new "ClusterSpannerBeacon-1" "#<Translator Cluster_spanner_engraver >" (event cluster-note-event) (-3 . -3) #f 
+new "ClusterSpanner-2" "#<Translator Cluster_spanner_engraver >" (event cluster-note-event) #f "ClusterSpannerBeacon-1" 
+step "ClusterSpannerBeacon-1" #f (event cluster-note-event) (-3 . -3) #f 
+step "ClusterSpanner-2" #f (event cluster-note-event) #f "ClusterSpannerBeacon-1" 
+moment (moment 1/4 0) 
+final "ClusterSpanner-2" "ClusterSpannerBeacon-1" "ClusterSpannerBeacon-1" ("ClusterSpannerBeacon-1") 
+
+new "ClusterSpannerBeacon-1" "#<Translator Cluster_spanner_engraver >" (event cluster-note-event) (-6 . -6) #f 
+new "ClusterSpanner-2" "#<Translator Cluster_spanner_engraver >" (event cluster-note-event) #f "ClusterSpannerBeacon-1" 
+step "ClusterSpannerBeacon-1" #f (event cluster-note-event) (-6 . -6) #f 
+step "ClusterSpanner-2" #f (event cluster-note-event) #f "ClusterSpannerBeacon-1" 
+moment (moment 1/4 0) 
+new "ClusterSpannerBeacon-3" "#<Translator Cluster_spanner_engraver >" (event cluster-note-event) (-5 . -5) #f 
+step "ClusterSpannerBeacon-3" #f (event cluster-note-event) (-5 . -5) #f 
+moment (moment 1/2 0) 
+new "NoteColumn-4" "#<Translator Scheme_engraver >" () #f #f 
+step "NoteColumn-4" #f () #f #f 
+moment (moment 3/4 0) 
+new "ClusterSpannerBeacon-5" "#<Translator Cluster_spanner_engraver >" (event cluster-note-event) (-4 . -4) #f 
+new "ClusterSpanner-6" "#<Translator Cluster_spanner_engraver >" (event cluster-note-event) #f "ClusterSpannerBeacon-5" 
+step "ClusterSpannerBeacon-5" #f (event cluster-note-event) (-4 . -4) #f 
+step "ClusterSpanner-6" #f (event cluster-note-event) #f "ClusterSpannerBeacon-5" 
+moment (moment 1 0) 
+moment (moment 5/4 0) 
+new "ClusterSpannerBeacon-7" "#<Translator Cluster_spanner_engraver >" (event cluster-note-event) (-3 . -3) #f 
+step "ClusterSpannerBeacon-7" #f (event cluster-note-event) (-3 . -3) #f 
+moment (moment 3/2 0) 
+new "ClusterSpannerBeacon-8" "#<Translator Cluster_spanner_engraver >" (event cluster-note-event) (-2 . -2) #f 
+step "ClusterSpannerBeacon-8" #f (event cluster-note-event) (-2 . -2) #f 
+moment (moment 7/4 0) 
+new "NoteColumn-9" "#<Translator Scheme_engraver >" () #f #f 
+step "NoteColumn-9" #f () #f #f 
+moment (moment 2 0) 
+final "ClusterSpanner-2" "ClusterSpannerBeacon-1" "ClusterSpannerBeacon-3" ("ClusterSpannerBeacon-1" "ClusterSpannerBeacon-3") 
+final "ClusterSpanner-6" "ClusterSpannerBeacon-5" "ClusterSpannerBeacon-8" ("ClusterSpannerBeacon-5" "ClusterSpannerBeacon-7" "ClusterSpannerBeacon-8") 
+
+new "ClusterSpannerBeacon-1" "#<Translator Cluster_spanner_engraver >" (event cluster-note-event) (-6 . -6) #f 
+new "ClusterSpanner-2" "#<Translator Cluster_spanner_engraver >" (event cluster-note-event) #f "ClusterSpannerBeacon-1" 
+step "ClusterSpannerBeacon-1" #f (event cluster-note-event) (-6 . -6) #f 
+step "ClusterSpanner-2" #f (event cluster-note-event) #f "ClusterSpannerBeacon-1" 
+moment (moment 1/4 0) 
+new "ClusterSpannerBeacon-3" "#<Translator Cluster_spanner_engraver >" (event cluster-note-event) (-5 . -5) #f 
+new "NoteColumn-4" "#<Translator Scheme_engraver >" () #f #f 
+step "ClusterSpannerBeacon-3" #f (event cluster-note-event) (-5 . -5) #f 
+step "NoteColumn-4" #f () #f #f 
+moment (moment 1/2 0) 
+new "ClusterSpannerBeacon-5" "#<Translator Cluster_spanner_engraver >" (event cluster-note-event) (-4 . -4) #f 
+step "ClusterSpannerBeacon-5" #f (event cluster-note-event) (-4 . -4) #f 
+moment (moment 3/4 0) 
+final "ClusterSpanner-2" "ClusterSpannerBeacon-1" "ClusterSpannerBeacon-5" ("ClusterSpannerBeacon-1" "ClusterSpannerBeacon-3" "ClusterSpannerBeacon-5") 
+
+new "ClusterSpannerBeacon-1" "#<Translator Cluster_spanner_engraver >" (event cluster-note-event) (6 . 6) #f 
+new "ClusterSpanner-2" "#<Translator Cluster_spanner_engraver >" (event cluster-note-event) #f "ClusterSpannerBeacon-1" 
+step "ClusterSpannerBeacon-1" #f (event cluster-note-event) (6 . 6) #f 
+step "ClusterSpanner-2" #f (event cluster-note-event) #f "ClusterSpannerBeacon-1" 
+moment (moment 1/4 0) 
+new "ClusterSpannerBeacon-3" "#<Translator Cluster_spanner_engraver >" (event cluster-note-event) (1 . 3) #f 
+step "ClusterSpannerBeacon-3" #f (event cluster-note-event) (1 . 3) #f 
+moment (moment 1/2 0) 
+new "ClusterSpannerBeacon-4" "#<Translator Cluster_spanner_engraver >" (event cluster-note-event) (-6 . 1) #f 
+step "ClusterSpannerBeacon-4" #f (event cluster-note-event) (-6 . 1) #f 
+moment (moment 3/4 0) 
+final "ClusterSpanner-2" "ClusterSpannerBeacon-1" "ClusterSpannerBeacon-4" ("ClusterSpannerBeacon-1" "ClusterSpannerBeacon-3" "ClusterSpannerBeacon-4") 
+
+new "NoteColumn-1" "#<Translator Scheme_engraver >" () #f #f 
+step "NoteColumn-1" #f () #f #f 
+moment (moment 1/4 0) 
+moment (moment 1/2 0) 
+

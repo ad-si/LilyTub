@@ -1,0 +1,29 @@
+ly:alternative-sequence-iterator::constructor -> #<Sequential_iterator> #t
+ly:apply-context-iterator::constructor -> #<Simple_music_iterator> #t
+ly:change-iterator::constructor -> #<Change_iterator> #t
+ly:context-specced-music-iterator::constructor -> #<Music_wrapper_iterator> #t
+ly:event-chord-iterator::constructor -> #<Event_chord_iterator> #t
+ly:event-iterator::constructor -> #<Event_iterator> #t
+ly:fine-iterator::constructor -> #<Simple_music_iterator> #t
+ly:grace-iterator::constructor -> #<Grace_iterator> #t
+ly:initial-context-music-iterator::constructor -> #<Initial_context_music_iterator> #t
+ly:lyric-combine-music-iterator::constructor -> #<Music_iterator> #t
+ly:music-iterator::constructor -> #<Music_iterator> #t
+ly:music-wrapper-iterator::constructor -> #<Music_wrapper_iterator> #t
+ly:part-combine-iterator::constructor -> #<Simultaneous_music_iterator> #t
+ly:percent-repeat-iterator::constructor -> #<Percent_repeat_iterator> #t
+ly:pop-property-iterator::constructor -> #<Pop_property_iterator> #t
+ly:property-iterator::constructor -> #<Property_iterator> #t
+ly:property-unset-iterator::constructor -> #<Property_unset_iterator> #t
+ly:push-property-iterator::constructor -> #<Push_property_iterator> #t
+ly:quote-iterator::constructor -> #<Music_wrapper_iterator> #t
+ly:rhythmic-music-iterator::constructor -> #<Rhythmic_music_iterator> #t
+ly:sequential-iterator::constructor -> #<Sequential_iterator> #t
+ly:simple-music-iterator::constructor -> #<Simple_music_iterator> #t
+ly:simultaneous-music-iterator::constructor -> #<Simultaneous_music_iterator> #t
+ly:tuplet-iterator::constructor -> #<Tuplet_iterator> #t
+ly:volta-repeat-iterator::constructor -> #<Sequential_iterator> #t
+ly:volta-specced-music-iterator::constructor -> #<Music_wrapper_iterator> #t
+#f #f
+--- diagnostics ---
+exit status: 0

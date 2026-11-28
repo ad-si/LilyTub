@@ -1,0 +1,695 @@
+== one short page
+  1 page(s)
+  page 1: 2 line(s), last #t/#t, head empty, foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (4.0 6.154417)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 1, footnote table of 0
+== boxes
+  3 page(s)
+  page 1: 3 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (41.0 81.0 121.0)
+  page 2: 3 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (41.548852 81.548852 121.548852)
+  page 3: 2 line(s), last #t/#t, head (-0.032976 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (41.581829 81.581829)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 3, footnote table of 0
+== boxes, starting on a left page
+  3 page(s)
+  page 2: 3 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (41.0 81.0 121.0)
+  page 3: 3 line(s), last #f/#t, head (-0.032976 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (41.581829 81.581829 121.581829)
+  page 4: 2 line(s), last #t/#t, head (0.0 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (41.548852 81.548852)
+  paper: height 169.00937 width 119.501575 first-page-number 2
+  labels ()
+  absolute ()
+  strings ()
+  counter 3, footnote table of 0
+== boxes, auto-first-page-number
+  3 page(s)
+  page 1: 3 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (41.0 81.0 121.0)
+  page 2: 3 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (41.548852 81.548852 121.548852)
+  page 3: 2 line(s), last #t/#t, head (-0.032976 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (41.581829 81.581829)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 3, footnote table of 0
+== three pages, auto-first-page-number
+  4 page(s)
+  page 2: 3 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (41.0 81.0 121.0)
+  page 3: 3 line(s), last #f/#t, head (-0.032976 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (41.581829 81.581829 121.581829)
+  page 4: 3 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (41.548852 81.548852 121.548852)
+  page 5: 3 line(s), last #t/#t, head (-0.032976 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (41.581829 81.581829 121.581829)
+  paper: height 169.00937 width 119.501575 first-page-number 2
+  labels ()
+  absolute ()
+  strings ()
+  counter 4, footnote table of 0
+== three pages, starting on a left page
+  4 page(s)
+  page 2: 3 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (41.0 81.0 121.0)
+  page 3: 3 line(s), last #f/#t, head (-0.032976 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (41.581829 81.581829 121.581829)
+  page 4: 3 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (41.548852 81.548852 121.548852)
+  page 5: 3 line(s), last #t/#t, head (-0.032976 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (41.581829 81.581829 121.581829)
+  paper: height 169.00937 width 119.501575 first-page-number 2
+  labels ()
+  absolute ()
+  strings ()
+  counter 4, footnote table of 0
+== three pages, ragged-last-bottom off
+  4 page(s)
+  page 1: 3 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (41.0 81.0 121.0)
+  page 2: 3 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (41.548852 81.548852 121.548852)
+  page 3: 3 line(s), last #f/#t, head (-0.032976 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (41.581829 81.581829 121.581829)
+  page 4: 3 line(s), last #t/#t, head (0.0 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (41.548852 81.548852 121.548852)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 4, footnote table of 0
+== boxes of different heights, ragged-bottom
+  4 page(s)
+  page 1: 3 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (31.0 81.5 102.0)
+  page 2: 3 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (72.548852 83.048852 123.548852)
+  page 3: 4 line(s), last #f/#t, head (-0.032976 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (62.581829 68.081829 93.581829 139.081829)
+  page 4: 2 line(s), last #t/#t, head (0.0 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (37.548852 53.048852)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 4, footnote table of 0
+== page turn commands
+  2 page(s)
+  page 1: 2 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (41.0 81.5)
+  page 2: 2 line(s), last #t/#t, head (0.0 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (42.548852 83.048852)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 2, footnote table of 0
+== forced and forbidden page breaks
+  4 page(s)
+  page 1: 2 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (41.0 81.0)
+  page 2: 1 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (42.548852)
+  page 3: 3 line(s), last #f/#t, head (-0.032976 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (41.581829 82.081829 122.581829)
+  page 4: 1 line(s), last #t/#t, head (0.0 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (42.548852)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 4, footnote table of 0
+== systems-per-page
+  1 page(s)
+  page 1: 8 line(s), last #t/#t, head empty, foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (41.0 60.021884 79.043767 98.065651 117.087534 136.109418 155.131301 174.153185)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 1, footnote table of 0
+== min-systems-per-page
+  1 page(s)
+  page 1: 8 line(s), last #t/#t, head empty, foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (41.0 60.021884 79.043767 98.065651 117.087534 136.109418 155.131301 174.153185)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 1, footnote table of 0
+== a box that is higher than the page
+  3 page(s)
+  page 1: 1 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (21.956267)
+  page 2: 1 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (202.548852)
+  page 3: 1 line(s), last #t/#t, head (-0.032976 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (22.581829)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 3, footnote table of 0
+== a book of page markers only
+  0 page(s)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter (), footnote table of 0
+== a title that allows a page turn
+  1 page(s)
+  page 1: 3 line(s), last #t/#t, head empty, foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (4.0 47.126034 87.126034)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 1, footnote table of 0
+== a title that allows a page turn, before two pages
+  3 page(s)
+  page 1: 1 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (21.956267)
+  page 2: 3 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (42.548852 82.548852 122.548852)
+  page 3: 3 line(s), last #t/#t, head (-0.032976 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (41.581829 81.581829 121.581829)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 3, footnote table of 0
+== a title that allows a page turn, before three pages
+  5 page(s)
+  page 1: 1 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (21.956267)
+  page 2: 3 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (42.548852 82.548852 122.548852)
+  page 3: 2 line(s), last #f/#t, head (-0.032976 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (41.581829 81.581829)
+  page 4: 3 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (41.548852 81.548852 121.548852)
+  page 5: 2 line(s), last #t/#t, head (-0.032976 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (41.581829 81.581829)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 5, footnote table of 0
+== a title that allows a page turn, starting on a left page
+  2 page(s)
+  page 2: 4 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (7.470851 50.596885 90.596885 130.596885)
+  page 3: 3 line(s), last #t/#t, head (-0.032976 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (41.581829 81.581829 121.581829)
+  paper: height 169.00937 width 119.501575 first-page-number 2
+  labels ()
+  absolute ()
+  strings ()
+  counter 2, footnote table of 0
+== a title that allows a page turn, auto-first-page-number
+  2 page(s)
+  page 2: 4 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (7.470851 50.596885 90.596885 130.596885)
+  page 3: 3 line(s), last #t/#t, head (-0.032976 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (41.581829 81.581829 121.581829)
+  paper: height 169.00937 width 119.501575 first-page-number 2
+  labels ()
+  absolute ()
+  strings ()
+  counter 2, footnote table of 0
+== a title that allows a page turn, cheap blank pages
+  3 page(s)
+  page 1: 1 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (21.956267)
+  page 2: 3 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (42.548852 82.548852 122.548852)
+  page 3: 3 line(s), last #t/#t, head (-0.032976 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (41.581829 81.581829 121.581829)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 3, footnote table of 0
+== a title that allows a page turn, expensive blank pages
+  3 page(s)
+  page 1: 1 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (21.956267)
+  page 2: 3 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (42.548852 82.548852 122.548852)
+  page 3: 3 line(s), last #t/#t, head (-0.032976 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (41.581829 81.581829 121.581829)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 3, footnote table of 0
+== a title that forces a page turn
+  3 page(s)
+  page 1: 1 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (21.956267)
+  page 2: 3 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (42.548852 82.548852 122.548852)
+  page 3: 3 line(s), last #t/#t, head (-0.032976 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (41.581829 81.581829 121.581829)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 3, footnote table of 0
+== a title that forces a page turn, starting on a left page
+  4 page(s)
+  page 2: 1 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (21.956267)
+  page 3: 0 line(s), last #f/#t, head (-0.032976 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration ()
+  page 4: 3 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (42.548852 82.548852 122.548852)
+  page 5: 3 line(s), last #t/#t, head (-0.032976 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (41.581829 81.581829 121.581829)
+  paper: height 169.00937 width 119.501575 first-page-number 2
+  labels ()
+  absolute ()
+  strings ()
+  counter 4, footnote table of 0
+== a title that allows a page turn but no page break
+  2 page(s)
+  page 1: 4 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (7.470851 50.596885 90.596885 130.596885)
+  page 2: 3 line(s), last #t/#t, head (0.0 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (41.548852 81.548852 121.548852)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 2, footnote table of 0
+== book parts with titles that allow page turns
+  3 page(s)
+  page 1: 1 line(s), last #f/#f, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (21.956267)
+  page 2: 3 line(s), last #f/#f, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (42.548852 82.548852 122.548852)
+  page 3: 3 line(s), last #t/#f, head (-0.032976 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (41.581829 81.581829 121.581829)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 3, footnote table of 0
+  1 page(s)
+  page 4: 4 line(s), last #t/#f, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (4.0 47.073652 87.073652 127.073652)
+  paper: height 169.00937 width 119.501575 first-page-number 4
+  labels ()
+  absolute ()
+  strings ()
+  counter 4, footnote table of 0
+  2 page(s)
+  page 6: 4 line(s), last #f/#t, head (-0.032976 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (7.470851 50.596885 90.596885 130.596885)
+  page 7: 2 line(s), last #t/#t, head (-0.030776 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (41.579628 81.579628)
+  paper: height 169.00937 width 119.501575 first-page-number 6
+  labels ()
+  absolute ()
+  strings ()
+  counter 6, footnote table of 0
+--- diagnostics ---
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+warning: cannot fit the first page turn onto a single page.  Consider setting first-page-number to an even number.
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+warning: cannot fit the first page turn onto a single page.  Consider setting first-page-number to an even number.
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+warning: cannot fit the first page turn onto a single page.  Consider setting first-page-number to an even number.
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+warning: cannot fit the first page turn onto a single page.  Consider setting first-page-number to an even number.
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+warning: compressing over-full page by 167.8 staff-spaces
+warning: page 1 has been compressed
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+warning: compressing over-full page by 167.8 staff-spaces
+warning: page 1 has been compressed
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+warning: cannot fit the first page turn onto a single page.  Consider setting first-page-number to an even number.
+warning: compressing over-full page by 45.9 staff-spaces
+warning: page 2 has been compressed
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+warning: cannot fit the first page turn onto a single page.  Consider setting first-page-number to an even number.
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+programming error: found a page-turnable place which was not breakable
+continuing, cross fingers
+exit status: 0

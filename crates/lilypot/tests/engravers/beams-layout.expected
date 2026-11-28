@@ -1,0 +1,594 @@
+beam: bounds ("s0@0" "s6@3/8") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/8 ((0) 0) direction callback
+  s4@1/4 ((0) 0) direction callback
+  s6@3/8 ((0) . #f) direction callback
+beam: bounds ("s8@1/2" "s14@11/16") gap-count ()
+  s8@1/2 (#f 1 0) direction callback
+  s10@9/16 ((1 0) 1 0) direction callback
+  s12@5/8 ((1 0) 1 0) direction callback
+  s14@11/16 ((1 0) . #f) direction callback
+beam: bounds ("s16@3/4" "s20@15/16") gap-count ()
+  s16@3/4 (#f 0) direction callback
+  s18@7/8 ((0) 1 0) direction callback
+  s20@15/16 ((1 0) . #f) direction callback
+numbers: ()
+layout: mode 0
+  s0@0 (#f 0)
+  s2@1/8 ((0) 0)
+  s4@1/4 ((0) 0)
+  s6@3/8 ((0) . #f)
+  segments (((vertical-count . 0) (horizontal -0.065 . 5.725)))
+  X-positions (-0.065 . 5.725)
+  stencil (-0.065 . 5.725) (-2.49 . -1.76) (translate-stencil (-0.0 . 0.0) (translate-stencil (0.0 . -2.0) (translate-stencil (-0.065 . 0.0) (polygon (5.755 -0.045 5.755 -0.455 0.035 -0.205 0.035 0.205) 0.07 #t))))
+layout: mode 1
+  s8@1/2 (#f 1 0)
+  s10@9/16 ((1 0) 1 0)
+  s12@5/8 ((1 0) 1 0)
+  s14@11/16 ((1 0) . #f)
+  segments (((vertical-count . 0) (horizontal -0.065 . 5.945)) ((vertical-count . 1) (horizontal -0.065 . 5.945)))
+  X-positions (-0.065 . 5.945)
+  stencil (-0.065 . 5.945) (0.01 . 2.3) (translate-stencil (-0.0 . 0.0) (combine-stencil (translate-stencil (0.0 . 2.06) (translate-stencil (-0.065 . 0.0) (polygon (5.975 -0.795 5.975 -1.205 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 1.25) (translate-stencil (-0.065 . 0.0) (polygon (5.975 -0.795 5.975 -1.205 0.035 -0.205 0.035 0.205) 0.07 #t)))))
+layout: mode 2
+  s16@3/4 (#f 0)
+  s18@7/8 ((0) 1 0)
+  s20@15/16 ((0 1) . #f)
+  segments (((vertical-count . 0) (horizontal -0.065 . 5.615)) ((vertical-count . 1) (horizontal 2.785 . 5.615)))
+  X-positions (-0.065 . 5.615)
+  stencil (-0.065 . 5.615) (-2.24 . 0.49) (translate-stencil (-0.0 . 0.0) (combine-stencil (translate-stencil (0.0 . -0.06896) (translate-stencil (2.785 . 0.0) (polygon (2.795 -0.91604 2.795 -1.32604 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 0.25) (translate-stencil (-0.065 . 0.0) (polygon (5.645 -2.045 5.645 -2.455 0.035 -0.205 0.035 0.205) 0.07 #t)))))
+
+beam: bounds ("s0@0" "s12@11/32") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/8 ((0) 1 0) direction callback
+  s4@3/16 ((1 0) 1 0) direction callback
+  s6@1/4 ((1 0) 2 1 0) direction callback
+  s8@9/32 ((2 1 0) 2 1 0) direction callback
+  s10@5/16 ((2 1 0) 2 1 0) direction callback
+  s12@11/32 ((2 1 0) . #f) direction callback
+beam: bounds ("s14@3/8" "s18@9/16") gap-count ()
+  s14@3/8 (#f 1 0) direction callback
+  s16@7/16 ((0) 0) direction callback
+  s18@9/16 ((1 0) . #f) direction callback
+beam: bounds ("s20@5/8" "s22@13/16") gap-count ()
+  s20@5/8 (#f 0) direction callback
+  s22@13/16 ((1 0) . #f) direction callback
+numbers: ()
+layout: mode 0
+  s0@0 (#f 0)
+  s2@1/8 ((0) -1 0)
+  s4@3/16 ((-1 0) -1 0)
+  s6@1/4 ((-1 0) -2 -1 0)
+  s8@9/32 ((-2 -1 0) -2 -1 0)
+  s10@5/16 ((-2 -1 0) -2 -1 0)
+  s12@11/32 ((-2 -1 0) . #f)
+  segments (((vertical-count . 0) (horizontal -0.065 . 11.375)) ((vertical-count . 1) (horizontal 2.045 . 11.375)) ((vertical-count . 2) (horizontal 5.595 . 11.375)))
+  X-positions (-0.065 . 11.375)
+  stencil (-0.065 . 11.375) (-2.49 . -0.26369) (translate-stencil (-0.0 . 0.0) (combine-stencil (translate-stencil (0.0 . -0.50369) (translate-stencil (5.595 . 0.0) (polygon (5.745 0.07869 5.745 -0.33131 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -1.23611) (translate-stencil (2.045 . 0.0) (polygon (9.295 0.00111 9.295 -0.40889 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -2.0) (translate-stencil (-0.065 . 0.0) (polygon (11.405 -0.045 11.405 -0.455 0.035 -0.205 0.035 0.205) 0.07 #t)))))
+layout: mode 1
+  s14@3/8 (#f 1 0)
+  s16@7/16 ((0) 0)
+  s18@9/16 ((1 0) . #f)
+  segments (((vertical-count . 0) (horizontal -0.065 . 4.505)) ((vertical-count . 1) (horizontal -0.065 . 1.1)) ((vertical-count . 1) (horizontal 3.34 . 4.505)))
+  X-positions (-0.065 . 4.505)
+  stencil (-0.065 . 4.505) (0.01 . 2.3) (translate-stencil (-0.0 . 0.0) (combine-stencil (translate-stencil (0.0 . 1.31492) (translate-stencil (3.34 . 0.0) (polygon (1.13 -0.04992 1.13 -0.45992 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 2.06) (translate-stencil (-0.065 . 0.0) (polygon (1.13 -0.04992 1.13 -0.45992 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 1.25) (translate-stencil (-0.065 . 0.0) (polygon (4.535 -0.795 4.535 -1.205 0.035 -0.205 0.035 0.205) 0.07 #t)))))
+layout: mode 2
+  s20@5/8 (#f 0)
+  s22@13/16 ((1 0) . #f)
+  segments (((vertical-count . 0) (horizontal -0.065 . 2.915)) ((vertical-count . 1) (horizontal 1.75 . 2.915)))
+  X-positions (-0.065 . 2.915)
+  stencil (-0.065 . 2.915) (-2.24 . 0.49) (translate-stencil (-0.0 . 0.0) (combine-stencil (translate-stencil (0.0 . -0.31039) (translate-stencil (1.75 . 0.0) (polygon (1.13 -0.67461 1.13 -1.08461 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 0.25) (translate-stencil (-0.065 . 0.0) (polygon (2.945 -2.045 2.945 -2.455 0.035 -0.205 0.035 0.205) 0.07 #t)))))
+
+beam: bounds ("s0@0" "s14@1/2") gap-count ()
+  s0@0 (#f 1 0) direction callback
+  s2@1/16 ((0) 0) direction callback
+  s4@3/16 ((0) 1 0) direction callback
+  s6@1/4 ((2 1 0) 0) direction callback
+  s8@9/32 ((0) 0) direction callback
+  s10@13/32 ((0) 2 1 0) direction callback
+  s12@7/16 ((1 0) 1 0) direction callback
+  s14@1/2 ((1 0) . #f) direction callback
+beam: bounds ("s16@9/16" "s24@25/32") gap-count ()
+  s16@9/16 (#f 0) direction callback
+  s18@11/16 ((0) 2 1 0) direction callback
+  s20@23/32 ((2 1 0) 2 1 0) direction callback
+  s22@3/4 ((2 1 0) 2 1 0) direction callback
+  s24@25/32 ((2 1 0) . #f) direction callback
+numbers: ()
+layout: mode 0
+  s0@0 (#f -1 0)
+  s2@1/16 ((0) 0)
+  s4@3/16 ((0) -1 0)
+  s6@1/4 ((-2 -1 0) 0)
+  s8@9/32 ((0) 0)
+  s10@13/32 ((0) -2 -1 0)
+  s12@7/16 ((-1 0) -1 0)
+  s14@1/2 ((-1 0) . #f)
+  segments (((vertical-count . 0) (horizontal -0.065 . 1.1)) ((vertical-count . 1) (horizontal -0.065 . 10.75)) ((vertical-count . 2) (horizontal 3.265 . 5.725)) ((vertical-count . 2) (horizontal 9.585 . 14.145)) ((vertical-count . 3) (horizontal 4.56 . 5.725)) ((vertical-count . 3) (horizontal 9.585 . 14.145)))
+  X-positions (-0.065 . 14.145)
+  stencil (-0.065 . 14.145) (-2.2605 . 0.58863) (translate-stencil (-0.0 . 0.0) (combine-stencil (translate-stencil (0.0 . 0.26023) (translate-stencil (9.585 . 0.0) (polygon (4.525 0.12477 4.525 -0.28523 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 0.34863) (translate-stencil (4.56 . 0.0) (polygon (1.13 0.1845 1.13 -0.2255 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -0.54977) (translate-stencil (9.585 . 0.0) (polygon (4.525 0.12477 4.525 -0.28523 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -0.43859) (translate-stencil (3.265 . 0.0) (polygon (2.425 0.16172 2.425 -0.24828 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -1.19) (translate-stencil (-0.065 . 0.0) (polygon (10.78 0.01473 10.78 -0.39527 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -2.0) (translate-stencil (-0.065 . 0.0) (polygon (1.13 0.1845 1.13 -0.2255 0.035 -0.205 0.035 0.205) 0.07 #t)))))
+layout: mode 1
+  s16@9/16 (#f 0)
+  s18@11/16 ((0) 2 1 0)
+  s20@23/32 ((2 1 0) 2 1 0)
+  s22@3/4 ((2 1 0) 2 1 0)
+  s24@25/32 ((2 1 0) . #f)
+  segments (((vertical-count . 0) (horizontal -0.065 . 8.865)) ((vertical-count . 1) (horizontal 2.415 . 8.865)) ((vertical-count . 2) (horizontal 2.415 . 8.865)))
+  X-positions (-0.065 . 8.865)
+  stencil (-0.065 . 8.865) (0.01 . 2.83228) (translate-stencil (-0.0 . 0.0) (combine-stencil (translate-stencil (0.0 . 2.59228) (translate-stencil (2.415 . 0.0) (polygon (6.415 -0.51728 6.415 -0.92728 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 1.78228) (translate-stencil (2.415 . 0.0) (polygon (6.415 -0.51728 6.415 -0.92728 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 1.25) (translate-stencil (-0.065 . 0.0) (polygon (8.895 -0.795 8.895 -1.205 0.035 -0.205 0.035 0.205) 0.07 #t)))))
+
+beam: bounds ("s0@0" "s14@7/32") gap-count ()
+  s0@0 (#f 2 1 0) direction callback
+  s2@1/32 ((2 1 0) 1 0) direction callback
+  s4@1/16 ((1 0) 2 1 0) direction callback
+  s6@3/32 ((2 1 0) 0) direction callback
+  s8@1/8 ((0) 2 1 0) direction callback
+  s10@5/32 ((2 1 0) 1 0) direction callback
+  s12@3/16 ((1 0) 2 1 0) direction callback
+  s14@7/32 ((2 1 0) . #f) direction callback
+beam: bounds ("s16@1/4" "s28@15/32") gap-count ()
+  s16@1/4 (#f 1 0) direction callback
+  s18@5/16 ((1 0) 2 1 0) direction callback
+  s20@11/32 ((2 1 0) 0) direction callback
+  s22@3/8 ((0) 2 1 0) direction callback
+  s24@13/32 ((2 1 0) 1 0) direction callback
+  s26@7/16 ((1 0) 2 1 0) direction callback
+  s28@15/32 ((2 1 0) . #f) direction callback
+beam: bounds ("s30@1/2" "s40@23/32") gap-count ()
+  s30@1/2 (#f 2 1 0) direction callback
+  s32@17/32 ((2 1 0) 1 0) direction callback
+  s34@9/16 ((1 0) 0) direction callback
+  s36@5/8 ((0) 1 0) direction callback
+  s38@11/16 ((1 0) 2 1 0) direction callback
+  s40@23/32 ((2 1 0) . #f) direction callback
+numbers: ()
+layout: mode 0
+  s0@0 (#f -2 -1 0)
+  s2@1/32 ((-2 -1 0) -1 0)
+  s4@1/16 ((-1 0) -2 -1 0)
+  s6@3/32 ((-2 -1 0) 0)
+  s8@1/8 ((0) -2 -1 0)
+  s10@5/32 ((-2 -1 0) -1 0)
+  s12@3/16 ((-1 0) -2 -1 0)
+  s14@7/32 ((-2 -1 0) . #f)
+  segments (((vertical-count . 0) (horizontal -0.065 . 14.145)) ((vertical-count . 1) (horizontal -0.065 . 5.725)) ((vertical-count . 1) (horizontal 7.035 . 14.145)) ((vertical-count . 2) (horizontal -0.065 . 2.175)) ((vertical-count . 2) (horizontal 3.265 . 5.725)) ((vertical-count . 2) (horizontal 7.035 . 9.715)) ((vertical-count . 2) (horizontal 11.245 . 14.145)))
+  X-positions (-0.065 . 14.145)
+  stencil (-0.065 . 14.145) (-2.49 . -0.14) (translate-stencil (-0.0 . 0.0) (combine-stencil (translate-stencil (0.0 . -0.57898) (translate-stencil (11.245 . 0.0) (polygon (2.865 0.15398 2.865 -0.25602 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -0.50491) (translate-stencil (7.035 . 0.0) (polygon (2.645 0.15785 2.645 -0.25215 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -0.43859) (translate-stencil (3.265 . 0.0) (polygon (2.425 0.16172 2.425 -0.24828 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -0.38) (translate-stencil (-0.065 . 0.0) (polygon (2.205 0.16559 2.205 -0.24441 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -1.31491) (translate-stencil (7.035 . 0.0) (polygon (7.075 0.07991 7.075 -0.33009 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -1.19) (translate-stencil (-0.065 . 0.0) (polygon (5.755 0.10314 5.755 -0.30686 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -2.0) (translate-stencil (-0.065 . 0.0) (polygon (14.175 -0.045 14.175 -0.455 0.035 -0.205 0.035 0.205) 0.07 #t)))))
+layout: mode 1
+  s16@1/4 (#f 1 0)
+  s18@5/16 ((1 0) 2 1 0)
+  s20@11/32 ((2 1 0) 0)
+  s22@3/8 ((0) 2 1 0)
+  s24@13/32 ((2 1 0) 1 0)
+  s26@7/16 ((1 0) 2 1 0)
+  s28@15/32 ((2 1 0) . #f)
+  segments (((vertical-count . 0) (horizontal -0.065 . 13.145)) ((vertical-count . 1) (horizontal -0.065 . 4.505)) ((vertical-count . 1) (horizontal 5.815 . 13.145)) ((vertical-count . 2) (horizontal 2.415 . 4.505)) ((vertical-count . 2) (horizontal 5.815 . 8.865)) ((vertical-count . 2) (horizontal 11.135 . 13.145)))
+  X-positions (-0.065 . 13.145)
+  stencil (-0.065 . 13.145) (0.01 . 2.92226) (translate-stencil (-0.0 . 0.0) (combine-stencil (translate-stencil (0.0 . 2.02216) (translate-stencil (11.135 . 0.0) (polygon (1.975 0.05284 1.975 -0.35716 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 2.42488) (translate-stencil (5.815 . 0.0) (polygon (3.015 -0.02589 3.015 -0.43589 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 2.68226) (translate-stencil (2.415 . 0.0) (polygon (2.055 0.04679 2.055 -0.36321 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 1.61488) (translate-stencil (5.815 . 0.0) (polygon (7.295 -0.34988 7.295 -0.75988 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 2.06) (translate-stencil (-0.065 . 0.0) (polygon (4.535 -0.14095 4.535 -0.55095 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 1.25) (translate-stencil (-0.065 . 0.0) (polygon (13.175 -0.795 13.175 -1.205 0.035 -0.205 0.035 0.205) 0.07 #t)))))
+layout: mode 2
+  s30@1/2 (#f -2 -1 0)
+  s32@17/32 ((0 -1 -2) -1 -2)
+  s34@9/16 ((-2 -1) -1)
+  s36@5/8 ((-1) -2 -1)
+  s38@11/16 ((-2 -1) -3 -2 -1)
+  s40@23/32 ((-1 -2 -3) . #f)
+  segments (((vertical-count . -6) (horizontal 11.65 . 12.815)) ((vertical-count . -5) (horizontal 10.435 . 12.815)) ((vertical-count . -4) (horizontal 9.4 . 12.815)) ((vertical-count . -3) (horizontal 9.4 . 11.6)) ((vertical-count . -2) (horizontal 8.035 . 9.2)) ((vertical-count . -1) (horizontal 7.0 . 9.2)) ((vertical-count . 0) (horizontal -0.065 . 3.95)) ((vertical-count . 1) (horizontal -0.065 . 6.65)) ((vertical-count . 2) (horizontal -0.065 . 2.915)) ((vertical-count . 2) (horizontal 4.45 . 5.615)))
+  X-positions (-0.065 . 12.815)
+  stencil (-0.065 . 12.815) (-7.1 . 2.11) (translate-stencil (-0.0 . 0.0) (combine-stencil (translate-stencil (0.0 . 1.08128) (translate-stencil (4.45 . 0.0) (polygon (1.13 0.00149 1.13 -0.40851 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 1.87) (translate-stencil (-0.065 . 0.0) (polygon (2.945 -0.31557 2.945 -0.72557 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 1.06) (translate-stencil (-0.065 . 0.0) (polygon (6.68 -0.96804 6.68 -1.37804 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 0.25) (translate-stencil (-0.065 . 0.0) (polygon (3.98 -0.49638 3.98 -0.90638 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -1.79418) (translate-stencil (7.0 . 0.0) (polygon (2.165 -0.17932 2.165 -0.58932 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -2.78498) (translate-stencil (8.035 . 0.0) (polygon (1.13 0.00149 1.13 -0.40851 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -3.83344) (translate-stencil (9.4 . 0.0) (polygon (2.165 -0.17932 2.165 -0.58932 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -4.64344) (translate-stencil (9.4 . 0.0) (polygon (3.38 -0.39156 3.38 -0.80156 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -5.63424) (translate-stencil (10.435 . 0.0) (polygon (2.345 -0.21076 2.345 -0.62076 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -6.65649) (translate-stencil (11.65 . 0.0) (polygon (1.13 0.00149 1.13 -0.40851 0.035 -0.205 0.035 0.205) 0.07 #t)))))
+
+beam: bounds ("s0@0" "s10@5/16") gap-count ()
+  s0@0 (#f 1 0) direction callback
+  s2@1/16 ((1 0) 1 0) direction callback
+  s4@1/8 ((1 0) 1 0) direction callback
+  s6@3/16 ((1 0) 1 0) direction callback
+  s8@1/4 ((1 0) 1 0) direction callback
+  s10@5/16 ((1 0) . #f) direction callback
+beam: bounds ("s12@3/8" "s20@11/16") gap-count ()
+  s12@3/8 (#f 0) direction callback
+  s14@1/2 ((0) 1 0) direction callback
+  s16@9/16 ((1 0) 1 0) direction callback
+  s18@5/8 ((1 0) 1 0) direction callback
+  s20@11/16 ((1 0) . #f) direction callback
+beam: bounds ("s22@3/4" "s26@1") gap-count ()
+  s22@3/4 (#f 0) direction callback
+  s24@15/16 ((1 0) 0) direction callback
+  s26@1 ((0) . #f) direction callback
+beam: bounds ("s28@9/8" "s34@11/8") gap-count ()
+  s28@9/8 (#f 1 0) direction callback
+  s30@19/16 ((0) 0) direction callback
+  s32@21/16 ((1 0) 0) direction callback
+  s34@11/8 ((0) . #f) direction callback
+numbers: ()
+layout: mode 0
+  s0@0 (#f -1 0)
+  s2@1/16 ((-1 0) -1 0)
+  s4@1/8 ((-1 0) -1 0)
+  s6@3/16 ((-1 0) -1 0)
+  s8@1/4 ((-1 0) -1 0)
+  s10@5/16 ((-1 0) . #f)
+  segments (((vertical-count . 0) (horizontal -0.065 . 9.715)) ((vertical-count . 1) (horizontal -0.065 . 9.715)))
+  X-positions (-0.065 . 9.715)
+  stencil (-0.065 . 9.715) (-2.49 . -0.95) (translate-stencil (-0.0 . 0.0) (combine-stencil (translate-stencil (0.0 . -1.19) (translate-stencil (-0.065 . 0.0) (polygon (9.745 -0.045 9.745 -0.455 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -2.0) (translate-stencil (-0.065 . 0.0) (polygon (9.745 -0.045 9.745 -0.455 0.035 -0.205 0.035 0.205) 0.07 #t)))))
+layout: mode 1
+  s12@3/8 (#f 0)
+  s14@1/2 ((0) 1 0)
+  s16@9/16 ((1 0) 1 0)
+  s18@5/8 ((1 0) 1 0)
+  s20@11/16 ((1 0) . #f)
+  segments (((vertical-count . 0) (horizontal -0.065 . 8.865)) ((vertical-count . 1) (horizontal 2.415 . 8.865)))
+  X-positions (-0.065 . 8.865)
+  stencil (-0.065 . 8.865) (0.01 . 2.02228) (translate-stencil (-0.0 . 0.0) (combine-stencil (translate-stencil (0.0 . 1.78228) (translate-stencil (2.415 . 0.0) (polygon (6.415 -0.51728 6.415 -0.92728 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 1.25) (translate-stencil (-0.065 . 0.0) (polygon (8.895 -0.795 8.895 -1.205 0.035 -0.205 0.035 0.205) 0.07 #t)))))
+layout: mode 2
+  s22@3/4 (#f 0)
+  s24@15/16 ((1 0) 0)
+  s26@1 ((0) . #f)
+  segments (((vertical-count . 0) (horizontal -0.065 . 5.615)) ((vertical-count . 1) (horizontal 1.75 . 2.915)))
+  X-positions (-0.065 . 5.615)
+  stencil (-0.065 . 5.615) (-2.24 . 0.58103) (translate-stencil (-0.0 . 0.0) (combine-stencil (translate-stencil (0.0 . 0.34103) (translate-stencil (1.75 . 0.0) (polygon (1.13 -0.25649 1.13 -0.66649 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 0.25) (translate-stencil (-0.065 . 0.0) (polygon (5.645 -2.045 5.645 -2.455 0.035 -0.205 0.035 0.205) 0.07 #t)))))
+layout: mode 3
+  s28@9/8 (#f -1 0)
+  s30@19/16 ((0) 0)
+  s32@21/16 ((-1 0) 0)
+  s34@11/8 ((0) . #f)
+  segments (((vertical-count . 0) (horizontal -0.065 . 0.915)) ((vertical-count . 1) (horizontal -0.065 . 4.385)) ((vertical-count . 2) (horizontal 1.58 . 2.725)))
+  X-positions (-0.065 . 4.385)
+  stencil (-0.065 . 4.385) (-0.99 . 1.55) (translate-stencil (-0.0 . 0.0) (combine-stencil (translate-stencil (0.0 . -0.75) (translate-stencil (1.58 . 0.0) (polygon (1.11 0.94346 1.11 0.53346 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -0.75) (translate-stencil (-0.065 . 0.0) (polygon (4.415 2.265 4.415 1.855 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -0.75) (translate-stencil (-0.065 . 0.0) (polygon (0.945 0.48028 0.945 0.07028 0.035 -0.205 0.035 0.205) 0.07 #t)))))
+
+beam: bounds ("s0@0" "s6@1/6") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/12 ((0) 1 0) direction callback
+  s4@1/8 ((1 0) 0) direction callback
+  s6@1/6 ((0) . #f) direction callback
+beam: bounds ("s20@1/2" "s30@17/24") gap-count ()
+  s20@1/2 (#f 1 0) direction callback
+  s22@13/24 ((1 0) 1 0) direction callback
+  s24@7/12 ((1 0) 1 0) direction callback
+  s26@5/8 ((1 0) 1 0) direction callback
+  s28@2/3 ((1 0) 1 0) direction callback
+  s30@17/24 ((1 0) . #f) direction callback
+beam: bounds ("s8@1/4" "s18@9/20") gap-count ()
+  s8@1/4 (#f 1 0) direction callback
+  s10@3/10 ((1 0) 2 1 0) direction callback
+  s12@13/40 ((2 1 0) 1 0) direction callback
+  s14@7/20 ((1 0) 1 0) direction callback
+  s16@2/5 ((1 0) 1 0) direction callback
+  s18@9/20 ((1 0) . #f) direction callback
+bracket: bounds ("c1@0" "c7@1/6") columns ("c1@0" "c3@1/12" "c5@1/8" "c7@1/6") scripts () inner () number-bounds ("c1@0" "c7@1/6") parents (#t #t #t)
+bracket: bounds ("c9@1/4" "c19@9/20") columns ("c9@1/4" "c11@3/10" "c13@13/40" "c15@7/20" "c17@2/5" "c19@9/20") scripts () inner () number-bounds ("c9@1/4" "c19@9/20") parents (#t #t #t)
+bracket: bounds ("c21@1/2" "c25@7/12") columns ("c21@1/2" "c23@13/24" "c25@7/12") scripts () inner () number-bounds ("c21@1/2" "c25@7/12") parents (#t #t #t)
+bracket: bounds ("c27@5/8" "c31@17/24") columns ("c27@5/8" "c29@2/3" "c31@17/24") scripts () inner () number-bounds ("c27@5/8" "c31@17/24") parents (#t #t #t)
+numbers: (live live live live)
+layout: mode 0
+  s0@0 (#f 0)
+  s2@1/12 ((0) -1 0)
+  s4@1/8 ((-1 0) 0)
+  s6@1/6 ((0) . #f)
+  segments (((vertical-count . 0) (horizontal -0.065 . 5.725)) ((vertical-count . 1) (horizontal 2.045 . 3.395)))
+  X-positions (-0.065 . 5.725)
+  stencil (-0.065 . 5.725) (-2.49 . -1.04111) (translate-stencil (-0.0 . 0.0) (combine-stencil (translate-stencil (0.0 . -1.28111) (translate-stencil (2.045 . 0.0) (polygon (1.315 0.14671 1.315 -0.26329 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -2.0) (translate-stencil (-0.065 . 0.0) (polygon (5.755 -0.045 5.755 -0.455 0.035 -0.205 0.035 0.205) 0.07 #t)))))
+layout: mode 1
+  s20@1/2 (#f 1 0)
+  s22@13/24 ((1 0) 1 0)
+  s24@7/12 ((1 0) 1 0)
+  s26@5/8 ((1 0) 1 0)
+  s28@2/3 ((1 0) 1 0)
+  s30@17/24 ((1 0) . #f)
+  segments (((vertical-count . 0) (horizontal -0.065 . 11.265)) ((vertical-count . 1) (horizontal -0.065 . 11.265)))
+  X-positions (-0.065 . 11.265)
+  stencil (-0.065 . 11.265) (0.01 . 2.3) (translate-stencil (-0.0 . 0.0) (combine-stencil (translate-stencil (0.0 . 2.06) (translate-stencil (-0.065 . 0.0) (polygon (11.295 -0.795 11.295 -1.205 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 1.25) (translate-stencil (-0.065 . 0.0) (polygon (11.295 -0.795 11.295 -1.205 0.035 -0.205 0.035 0.205) 0.07 #t)))))
+layout: mode 2
+  s8@1/4 (#f -1 0)
+  s10@3/10 ((0 -1) 1 0 -1)
+  s12@13/40 ((-1 0 1) 0 1)
+  s14@7/20 ((1 0) 1 0)
+  s16@2/5 ((0 1) 0 1)
+  s18@9/20 ((1 0) . #f)
+  segments (((vertical-count . 0) (horizontal -0.065 . 1.1)) ((vertical-count . 0) (horizontal 2.785 . 12.815)) ((vertical-count . 1) (horizontal -0.065 . 12.815)) ((vertical-count . 2) (horizontal 1.75 . 5.615)))
+  X-positions (-0.065 . 12.815)
+  stencil (-0.065 . 12.815) (-2.24 . 1.79294) (translate-stencil (-0.0 . 0.0) (combine-stencil (translate-stencil (0.0 . 1.55294) (translate-stencil (1.75 . 0.0) (polygon (3.83 -0.47017 3.83 -0.88017 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 1.06) (translate-stencil (-0.065 . 0.0) (polygon (12.845 -2.045 12.845 -2.455 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -0.24786) (translate-stencil (2.785 . 0.0) (polygon (9.995 -1.54714 9.995 -1.95714 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 0.25) (translate-stencil (-0.065 . 0.0) (polygon (1.13 0.00149 1.13 -0.40851 0.035 -0.205 0.035 0.205) 0.07 #t)))))
+
+beam: bounds ("s0@0" "s2@1/4") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/4 ((0) . #f) direction callback
+beam: bounds ("s4@3/8" "s8@9/16") gap-count ()
+  s4@3/8 (#f 1 0) direction callback
+  s6@15/32 ((2 1 0) 1 0) direction callback
+  s8@9/16 ((1 0) . #f) direction callback
+beam: bounds ("s10@5/8" "s12@13/16") gap-count ()
+  s10@5/8 (#f 0) direction callback
+  s12@13/16 ((1 0) . #f) direction callback
+beam: bounds ("s14@15/16" "s16@17/16") gap-count ()
+  s14@15/16 (#f 1 0) direction callback
+  s16@17/16 ((1 0) . #f) direction callback
+numbers: ()
+layout: mode 0
+  s0@0 (#f 0)
+  s2@1/4 ((0) . #f)
+  segments (((vertical-count . 0) (horizontal -0.065 . 2.175)))
+  X-positions (-0.065 . 2.175)
+  stencil (-0.065 . 2.175) (-2.49 . -1.76) (translate-stencil (-0.0 . 0.0) (translate-stencil (0.0 . -2.0) (translate-stencil (-0.065 . 0.0) (polygon (2.205 -0.045 2.205 -0.455 0.035 -0.205 0.035 0.205) 0.07 #t))))
+layout: mode 1
+  s4@3/8 (#f 1 0)
+  s6@15/32 ((2 1 0) 1 0)
+  s8@9/16 ((1 0) . #f)
+  segments (((vertical-count . 0) (horizontal -0.065 . 4.505)) ((vertical-count . 1) (horizontal -0.065 . 4.505)) ((vertical-count . 2) (horizontal 1.38 . 2.545)))
+  X-positions (-0.065 . 4.505)
+  stencil (-0.065 . 4.505) (0.01 . 2.79381) (translate-stencil (-0.0 . 0.0) (combine-stencil (translate-stencil (0.0 . 2.55381) (translate-stencil (1.38 . 0.0) (polygon (1.13 -0.04992 1.13 -0.45992 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 2.06) (translate-stencil (-0.065 . 0.0) (polygon (4.535 -0.795 4.535 -1.205 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 1.25) (translate-stencil (-0.065 . 0.0) (polygon (4.535 -0.795 4.535 -1.205 0.035 -0.205 0.035 0.205) 0.07 #t)))))
+layout: mode 2
+  s10@5/8 (#f 0)
+  s12@13/16 ((1 0) . #f)
+  segments (((vertical-count . 0) (horizontal -0.065 . 2.915)) ((vertical-count . 1) (horizontal 1.75 . 2.915)))
+  X-positions (-0.065 . 2.915)
+  stencil (-0.065 . 2.915) (-2.24 . 0.49) (translate-stencil (-0.0 . 0.0) (combine-stencil (translate-stencil (0.0 . -0.31039) (translate-stencil (1.75 . 0.0) (polygon (1.13 -0.67461 1.13 -1.08461 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 0.25) (translate-stencil (-0.065 . 0.0) (polygon (2.945 -2.045 2.945 -2.455 0.035 -0.205 0.035 0.205) 0.07 #t)))))
+layout: mode 3
+  s14@15/16 (#f -1 0)
+  s16@17/16 ((0 -1) . #f)
+  segments (((vertical-count . 0) (horizontal -0.065 . 1.285)) ((vertical-count . 1) (horizontal -0.065 . 1.285)))
+  X-positions (-0.065 . 1.285)
+  stencil (-0.065 . 1.285) (-0.99 . 1.55) (translate-stencil (-0.0 . 0.0) (combine-stencil (translate-stencil (0.0 . -0.75) (translate-stencil (-0.065 . 0.0) (polygon (1.315 2.265 1.315 1.855 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -0.75) (translate-stencil (-0.065 . 0.0) (polygon (1.315 1.455 1.315 1.045 0.035 -0.205 0.035 0.205) 0.07 #t)))))
+
+beam: bounds ("s0@0" "s2@1/2") gap-count 2
+  s0@0 (() 1 0) direction callback
+  s2@1/2 ((1 0)) direction callback
+beam: bounds ("s4@1" "s6@9/8") gap-count 3
+  s4@1 (() 2 1 0) direction callback
+  s6@9/8 ((2 1 0)) direction callback
+beam: bounds ("s8@5/4" "s10@3/2") gap-count ()
+  s8@5/4 (() 0) direction callback
+  s10@3/2 ((0)) direction callback
+numbers: ()
+layout: mode 0
+  s0@0 (() -1 0)
+  s2@1/2 ((-1 0))
+  segments (((vertical-count . 0) (horizontal 1.95 . -0.15)) ((vertical-count . 1) (horizontal 1.95 . -0.15)))
+  X-positions (0.0 . 0.0)
+  stencil (1.95 . 1.95) (-2.365 . -1.075) (translate-stencil (-0.0 . 0.0) (combine-stencil (translate-stencil (0.0 . -1.315) (translate-stencil (1.95 . 0.0) (polygon (-0.035 0.205 -0.035 -0.205 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -2.125) (translate-stencil (1.95 . 0.0) (polygon (-0.035 0.205 -0.035 -0.205 0.035 -0.205 0.035 0.205) 0.07 #t)))))
+layout: mode 1
+  s4@1 (() 2 1 0)
+  s6@9/8 ((2 1 0))
+  segments (((vertical-count . 0) (horizontal 0.735 . 1.745)) ((vertical-count . 1) (horizontal 0.735 . 1.745)) ((vertical-count . 2) (horizontal 0.735 . 1.745)))
+  X-positions (0.735 . 1.745)
+  stencil (0.735 . 1.745) (0.01 . 3.11) (translate-stencil (-0.0 . 0.0) (combine-stencil (translate-stencil (0.0 . 2.87) (translate-stencil (0.735 . 0.0) (polygon (0.975 -0.795 0.975 -1.205 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 2.06) (translate-stencil (0.735 . 0.0) (polygon (0.975 -0.795 0.975 -1.205 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 1.25) (translate-stencil (0.735 . 0.0) (polygon (0.975 -0.795 0.975 -1.205 0.035 -0.205 0.035 0.205) 0.07 #t)))))
+layout: mode 2
+  s8@5/4 (() 0)
+  s10@3/2 ((0))
+  segments (((vertical-count . 0) (horizontal -0.065 . 2.915)))
+  X-positions (-0.065 . 2.915)
+  stencil (-0.065 . 2.915) (-2.24 . 0.49) (translate-stencil (-0.0 . 0.0) (translate-stencil (0.0 . 0.25) (translate-stencil (-0.065 . 0.0) (polygon (2.945 -2.045 2.945 -2.455 0.035 -0.205 0.035 0.205) 0.07 #t))))
+
+beam: bounds ("s0@0" "s14@3/16") gap-count ()
+  s0@0 (#f 3 2 1 0) direction callback
+  s2@1/64 ((3 2 1 0) 3 2 1 0) direction callback
+  s4@1/32 ((3 2 1 0) 3 2 1 0) direction callback
+  s6@3/64 ((3 2 1 0) 2 1 0) direction callback
+  s8@1/16 ((2 1 0) 2 1 0) direction callback
+  s10@3/32 ((2 1 0) 1 0) direction callback
+  s12@1/8 ((1 0) 0) direction callback
+  s14@3/16 ((0) . #f) direction callback
+beam: bounds ("s16@5/16" "s24@35/64") gap-count ()
+  s16@5/16 (#f 0) direction callback
+  s18@7/16 ((0) 1 0) direction callback
+  s20@1/2 ((1 0) 2 1 0) direction callback
+  s22@17/32 ((2 1 0) 3 2 1 0) direction callback
+  s24@35/64 ((3 2 1 0) . #f) direction callback
+beam: bounds ("s26@9/16" "s34@19/32") gap-count ()
+  s26@9/16 (#f 4 3 2 1 0) direction callback
+  s28@73/128 ((4 3 2 1 0) 4 3 2 1 0) direction callback
+  s30@37/64 ((4 3 2 1 0) 4 3 2 1 0) direction callback
+  s32@75/128 ((4 3 2 1 0) 2 1 0) direction callback
+  s34@19/32 ((2 1 0) . #f) direction callback
+numbers: ()
+layout: mode 0
+  s0@0 (#f -3 -2 -1 0)
+  s2@1/64 ((-3 -2 -1 0) -3 -2 -1 0)
+  s4@1/32 ((-3 -2 -1 0) -3 -2 -1 0)
+  s6@3/64 ((-3 -2 -1 0) -2 -1 0)
+  s8@1/16 ((-2 -1 0) -2 -1 0)
+  s10@3/32 ((-2 -1 0) -1 0)
+  s12@1/8 ((-1 0) 0)
+  s14@3/16 ((0) . #f)
+  segments (((vertical-count . 0) (horizontal -0.065 . 14.145)) ((vertical-count . 1) (horizontal -0.065 . 11.375)) ((vertical-count . 2) (horizontal -0.065 . 9.715)) ((vertical-count . 3) (horizontal -0.065 . 5.725)))
+  X-positions (-0.065 . 14.145)
+  stencil (-0.065 . 14.145) (-2.49 . 0.86) (translate-stencil (-0.0 . 0.0) (combine-stencil (translate-stencil (0.0 . 0.62) (translate-stencil (-0.065 . 0.0) (polygon (5.755 0.10314 5.755 -0.30686 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -0.25333) (translate-stencil (-0.065 . 0.0) (polygon (9.745 0.03294 9.745 -0.37706 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -1.12667) (translate-stencil (-0.065 . 0.0) (polygon (11.405 0.00373 11.405 -0.40627 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -2.0) (translate-stencil (-0.065 . 0.0) (polygon (14.175 -0.045 14.175 -0.455 0.035 -0.205 0.035 0.205) 0.07 #t)))))
+layout: mode 1
+  s16@5/16 (#f 0)
+  s18@7/16 ((0) 1 0)
+  s20@1/2 ((1 0) 2 1 0)
+  s22@17/32 ((2 1 0) 3 2 1 0)
+  s24@35/64 ((3 2 1 0) . #f)
+  segments (((vertical-count . 0) (horizontal -0.065 . 8.865)) ((vertical-count . 1) (horizontal 2.415 . 8.865)) ((vertical-count . 2) (horizontal 4.375 . 8.865)) ((vertical-count . 3) (horizontal 5.815 . 8.865)))
+  X-positions (-0.065 . 8.865)
+  stencil (-0.065 . 8.865) (0.01 . 3.45155) (translate-stencil (-0.0 . 0.0) (combine-stencil (translate-stencil (0.0 . 3.21155) (translate-stencil (5.815 . 0.0) (polygon (3.015 -0.13655 3.015 -0.54655 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 2.49947) (translate-stencil (4.375 . 0.0) (polygon (4.455 -0.2978 4.455 -0.7078 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 1.84562) (translate-stencil (2.415 . 0.0) (polygon (6.415 -0.51728 6.415 -0.92728 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 1.25) (translate-stencil (-0.065 . 0.0) (polygon (8.895 -0.795 8.895 -1.205 0.035 -0.205 0.035 0.205) 0.07 #t)))))
+layout: mode 2
+  s26@9/16 (#f -4 -3 -2 -1 0)
+  s28@73/128 ((0 -1 -2 -3 -4) 0 -1 -2 -3 -4)
+  s30@37/64 ((-4 -3 -2 -1 0) -4 -3 -2 -1 0)
+  s32@75/128 ((0 -1 -2 -3 -4) -2 -3 -4)
+  s34@19/32 ((-4 -3 -2) . #f)
+  segments (((vertical-count . 0) (horizontal -0.065 . 9.2)) ((vertical-count . 1) (horizontal -0.065 . 9.2)) ((vertical-count . 2) (horizontal -0.065 . 10.565)) ((vertical-count . 3) (horizontal -0.065 . 8.165)) ((vertical-count . 3) (horizontal 9.4 . 10.565)) ((vertical-count . 4) (horizontal -0.065 . 8.165)) ((vertical-count . 4) (horizontal 9.4 . 10.565)))
+  X-positions (-0.065 . 10.565)
+  stencil (-0.065 . 10.565) (-1.95108 . 3.98333) (translate-stencil (-0.0 . 0.0) (combine-stencil (translate-stencil (0.0 . 1.73992) (translate-stencil (9.4 . 0.0) (polygon (1.13 -0.04159 1.13 -0.45159 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 3.74333) (translate-stencil (-0.065 . 0.0) (polygon (8.195 -1.537 8.195 -1.947 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 0.86659) (translate-stencil (9.4 . 0.0) (polygon (1.13 -0.04159 1.13 -0.45159 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 2.87) (translate-stencil (-0.065 . 0.0) (polygon (8.195 -1.537 8.195 -1.947 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 1.99667) (translate-stencil (-0.065 . 0.0) (polygon (10.595 -2.045 10.595 -2.455 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 1.12333) (translate-stencil (-0.065 . 0.0) (polygon (9.23 -1.75608 9.23 -2.16608 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 0.25) (translate-stencil (-0.065 . 0.0) (polygon (9.23 -1.75608 9.23 -2.16608 0.035 -0.205 0.035 0.205) 0.07 #t)))))
+
+beam: bounds ("s0@0" "s6@5/16") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@3/16 ((0) 1 0) direction callback
+  s4@1/4 ((1 0) 0) direction callback
+  s6@5/16 ((0) . #f) direction callback
+beam: bounds ("s8@1/2" "s12@11/16") gap-count ()
+  s8@1/2 (#f 1 0) direction callback
+  s10@9/16 ((0) 0) direction callback
+  s12@11/16 ((1 0) . #f) direction callback
+beam: bounds ("s14@3/4" "s18@31/32") gap-count ()
+  s14@3/4 (#f 0) direction callback
+  s16@7/8 ((0) 1 0) direction callback
+  s18@31/32 ((2 1 0) . #f) direction callback
+numbers: ()
+layout: mode 0
+  s0@0 (#f 0)
+  s2@3/16 ((0) -1 0)
+  s4@1/4 ((-1 0) 0)
+  s6@5/16 ((0) . #f)
+  segments (((vertical-count . 0) (horizontal -0.065 . 5.725)) ((vertical-count . 1) (horizontal 2.045 . 3.395)))
+  X-positions (-0.065 . 5.725)
+  stencil (-0.065 . 5.725) (-2.49 . -1.04111) (translate-stencil (-0.0 . 0.0) (combine-stencil (translate-stencil (0.0 . -1.28111) (translate-stencil (2.045 . 0.0) (polygon (1.315 0.14671 1.315 -0.26329 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -2.0) (translate-stencil (-0.065 . 0.0) (polygon (5.755 -0.045 5.755 -0.455 0.035 -0.205 0.035 0.205) 0.07 #t)))))
+layout: mode 1
+  s8@1/2 (#f 1 0)
+  s10@9/16 ((0) 0)
+  s12@11/16 ((1 0) . #f)
+  segments (((vertical-count . 0) (horizontal -0.065 . 4.505)) ((vertical-count . 1) (horizontal -0.065 . 2.0)) ((vertical-count . 1) (horizontal 3.94 . 4.505)))
+  X-positions (-0.065 . 4.505)
+  stencil (-0.065 . 4.505) (0.01 . 2.3) (translate-stencil (-0.0 . 0.0) (combine-stencil (translate-stencil (0.0 . 1.18363) (translate-stencil (3.94 . 0.0) (polygon (0.53 0.08137 0.53 -0.32863 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 2.06) (translate-stencil (-0.065 . 0.0) (polygon (2.03 -0.24686 2.03 -0.65686 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 1.25) (translate-stencil (-0.065 . 0.0) (polygon (4.535 -0.795 4.535 -1.205 0.035 -0.205 0.035 0.205) 0.07 #t)))))
+layout: mode 2
+  s14@3/4 (#f 0)
+  s16@7/8 ((0) 1 0)
+  s18@31/32 ((-1 0 1) . #f)
+  segments (((vertical-count . -1) (horizontal 5.05 . 5.615)) ((vertical-count . 0) (horizontal -0.065 . 5.615)) ((vertical-count . 1) (horizontal 2.785 . 5.615)))
+  X-positions (-0.065 . 5.615)
+  stencil (-0.065 . 5.615) (-3.05 . 0.49) (translate-stencil (-0.0 . 0.0) (combine-stencil (translate-stencil (0.0 . -0.06896) (translate-stencil (2.785 . 0.0) (polygon (2.795 -0.91604 2.795 -1.32604 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 0.25) (translate-stencil (-0.065 . 0.0) (polygon (5.645 -2.045 5.645 -2.455 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -2.58619) (translate-stencil (5.05 . 0.0) (polygon (0.53 -0.01881 0.53 -0.42881 0.035 -0.205 0.035 0.205) 0.07 #t)))))
+
+beam: bounds ("s0@0" "s6@3/16") gap-count ()
+  s0@0 (#f 1 0) direction callback
+  s2@1/16 ((1 0) 1 0) direction callback
+  s4@1/8 ((1 0) 1 0) direction callback
+  s6@3/16 ((1 0) . #f) direction callback
+beam: bounds ("s8@1/4" "s14@11/32") gap-count ()
+  s8@1/4 (#f 2 1 0) direction callback
+  s10@9/32 ((2 1 0) 2 1 0) direction callback
+  s12@5/16 ((2 1 0) 2 1 0) direction callback
+  s14@11/32 ((2 1 0) . #f) direction callback
+numbers: ()
+layout: mode 0
+  s0@0 (#f -1 0)
+  s2@1/16 ((-1 0) -1 0)
+  s4@1/8 ((-1 0) -1 0)
+  s6@3/16 ((-1 0) . #f)
+  segments (((vertical-count . 0) (horizontal -0.065 . 5.725)) ((vertical-count . 1) (horizontal -0.065 . 1.1)) ((vertical-count . 1) (horizontal 1.01 . 2.175)) ((vertical-count . 1) (horizontal 2.045 . 3.025)) ((vertical-count . 1) (horizontal 2.415 . 3.395)) ((vertical-count . 1) (horizontal 3.265 . 4.43)) ((vertical-count . 1) (horizontal 4.56 . 5.725)))
+  X-positions (-0.065 . 5.725)
+  stencil (-0.065 . 5.725) (-2.49 . -0.95) (translate-stencil (-0.0 . 0.0) (combine-stencil (translate-stencil (0.0 . -1.3897) (translate-stencil (4.56 . 0.0) (polygon (1.13 0.1547 1.13 -0.2553 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -1.33378) (translate-stencil (3.265 . 0.0) (polygon (1.13 0.1547 1.13 -0.2553 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -1.29708) (translate-stencil (2.415 . 0.0) (polygon (0.945 0.16269 0.945 -0.24731 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -1.28111) (translate-stencil (2.045 . 0.0) (polygon (0.945 0.16269 0.945 -0.24731 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -1.23642) (translate-stencil (1.01 . 0.0) (polygon (1.13 0.1547 1.13 -0.2553 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -1.19) (translate-stencil (-0.065 . 0.0) (polygon (1.13 0.1547 1.13 -0.2553 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -2.0) (translate-stencil (-0.065 . 0.0) (polygon (5.755 -0.045 5.755 -0.455 0.035 -0.205 0.035 0.205) 0.07 #t)))))
+layout: mode 1
+  s8@1/4 (#f 2 1 0)
+  s10@9/32 ((2 1 0) 2 1 0)
+  s12@5/16 ((2 1 0) 2 1 0)
+  s14@11/32 ((2 1 0) . #f)
+  segments (((vertical-count . 0) (horizontal -0.065 . 5.945)) ((vertical-count . 1) (horizontal -0.065 . 5.945)) ((vertical-count . 2) (horizontal -0.065 . 1.1)) ((vertical-count . 2) (horizontal 1.38 . 2.545)) ((vertical-count . 2) (horizontal 2.415 . 3.58)) ((vertical-count . 2) (horizontal 3.34 . 4.505)) ((vertical-count . 2) (horizontal 4.375 . 5.52)) ((vertical-count . 2) (horizontal 4.8 . 5.945)))
+  X-positions (-0.065 . 5.945)
+  stencil (-0.065 . 5.945) (0.01 . 3.11) (translate-stencil (-0.0 . 0.0) (combine-stencil (translate-stencil (0.0 . 2.06052) (translate-stencil (4.8 . 0.0) (polygon (1.11 0.01448 1.11 -0.39552 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 2.13123) (translate-stencil (4.375 . 0.0) (polygon (1.11 0.01448 1.11 -0.39552 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 2.30344) (translate-stencil (3.34 . 0.0) (polygon (1.13 0.01116 1.13 -0.39884 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 2.45735) (translate-stencil (2.415 . 0.0) (polygon (1.13 0.01116 1.13 -0.39884 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 2.62957) (translate-stencil (1.38 . 0.0) (polygon (1.13 0.01116 1.13 -0.39884 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 2.87) (translate-stencil (-0.065 . 0.0) (polygon (1.13 0.01116 1.13 -0.39884 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 2.06) (translate-stencil (-0.065 . 0.0) (polygon (5.975 -0.795 5.975 -1.205 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 1.25) (translate-stencil (-0.065 . 0.0) (polygon (5.975 -0.795 5.975 -1.205 0.035 -0.205 0.035 0.205) 0.07 #t)))))
+
+beam: bounds ("s0@0" "s6@3/16") gap-count 1
+  s0@0 (#f 1 0) direction callback
+  s2@1/16 ((1 0) 1 0) direction callback
+  s4@1/8 ((1 0) 1 0) direction callback
+  s6@3/16 ((1 0) . #f) direction callback
+beam: bounds ("s8@1/4" "s14@3/8") gap-count 3
+  s8@1/4 (#f 2 1 0) direction callback
+  s10@9/32 ((2 1 0) 1 0) direction callback
+  s12@5/16 ((1 0) 1 0) direction callback
+  s14@3/8 ((1 0) . #f) direction callback
+numbers: ()
+layout: mode 0
+  s0@0 (#f -1 0)
+  s2@1/16 ((-1 0) -1 0)
+  s4@1/8 ((-1 0) -1 0)
+  s6@3/16 ((-1 0) . #f)
+  segments (((vertical-count . 0) (horizontal 1.435 . 4.225)) ((vertical-count . 1) (horizontal -0.065 . 5.725)))
+  X-positions (-0.065 . 5.725)
+  stencil (-0.065 . 5.725) (-2.42523 . -0.95) (translate-stencil (-0.0 . 0.0) (combine-stencil (translate-stencil (0.0 . -1.19) (translate-stencil (-0.065 . 0.0) (polygon (5.755 -0.045 5.755 -0.455 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -2.06477) (translate-stencil (1.435 . 0.0) (polygon (2.755 0.08453 2.755 -0.32547 0.035 -0.205 0.035 0.205) 0.07 #t)))))
+layout: mode 1
+  s8@1/4 (#f 2 1 0)
+  s10@9/32 ((2 1 0) 1 0)
+  s12@5/16 ((1 0) 1 0)
+  s14@3/8 ((1 0) . #f)
+  segments (((vertical-count . 0) (horizontal 1.435 . 4.445)) ((vertical-count . 1) (horizontal 1.435 . 4.445)) ((vertical-count . 2) (horizontal 1.435 . 1.045)))
+  X-positions (1.435 . 4.445)
+  stencil (1.435 . 4.445) (0.01 . 3.11) (translate-stencil (-0.0 . 0.0) (combine-stencil (translate-stencil (0.0 . 2.87) (translate-stencil (1.435 . 0.0) (polygon (-0.035 0.205 -0.035 -0.205 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 2.06) (translate-stencil (1.435 . 0.0) (polygon (2.975 -0.795 2.975 -1.205 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 1.25) (translate-stencil (1.435 . 0.0) (polygon (2.975 -0.795 2.975 -1.205 0.035 -0.205 0.035 0.205) 0.07 #t)))))
+
+beam: bounds ("s0@0" "s10@7/32") gap-count ()
+  s0@0 (#f 1 0) direction callback
+  s2@1/16 ((1 0) 1 0) direction callback
+  s4@1/8 ((1 0) 2 1 0) direction callback
+  s6@5/32 ((2 1 0) 2 1 0) direction callback
+  s8@3/16 ((2 1 0) 2 1 0) direction callback
+  s10@7/32 ((2 1 0) . #f) direction callback
+numbers: ()
+layout: mode 0
+  s0@0 (#f -1 0)
+  s2@1/16 ((-1 0) -1 0)
+  s4@1/8 ((-1 0) -2 -1 0)
+  s6@5/32 ((-2 -1 0) -2 -1 0)
+  s8@3/16 ((-2 -1 0) -2 -1 0)
+  s10@7/32 ((-2 -1 0) . #f)
+  segments (((vertical-count . 0) (horizontal -0.125 . 9.775)) ((vertical-count . 1) (horizontal -0.125 . 9.775)) ((vertical-count . 2) (horizontal 3.205 . 9.775)))
+  X-positions (-0.125 . 9.775)
+  stencil (-0.125 . 9.775) (-2.4 . -0.55409) (translate-stencil (-0.0 . 0.0) (combine-stencil (translate-stencil (0.0 . -0.70409) (translate-stencil (3.205 . 0.0) (polygon (6.535 -0.05091 6.535 -0.28091 0.035 -0.115 0.035 0.115) 0.07 #t))) (translate-stencil (0.0 . -1.31) (translate-stencil (-0.125 . 0.0) (polygon (9.865 -0.135 9.865 -0.365 0.035 -0.115 0.035 0.115) 0.07 #t))) (translate-stencil (0.0 . -2.0) (translate-stencil (-0.125 . 0.0) (polygon (9.865 -0.135 9.865 -0.365 0.035 -0.115 0.035 0.115) 0.07 #t)))))
+
+beam: bounds ("s0@0" "s10@7/32") gap-count ()
+  s0@0 ((1 0) 1 0) direction callback
+  s2@1/16 ((1 0) 1 0) direction callback
+  s4@1/8 ((1 0) 2 1 0) direction callback
+  s6@5/32 ((2 1 0) 2 1 0) direction callback
+  s8@3/16 ((2 1 0) 2 1 0) direction callback
+  s10@7/32 ((2 1 0) 2 1 0) direction callback
+beam: bounds ("s12@1/4" "s14@3/8") gap-count ()
+  s12@1/4 ((0) 0) direction callback
+  s14@3/8 ((0) 0) direction callback
+numbers: ()
+layout: mode 0
+  s0@0 ((-1 0) -1 0)
+  s2@1/16 ((-1 0) -1 0)
+  s4@1/8 ((-1 0) -2 -1 0)
+  s6@5/32 ((-2 -1 0) -2 -1 0)
+  s8@3/16 ((-2 -1 0) -2 -1 0)
+  s10@7/32 ((-2 -1 0) -2 -1 0)
+  segments (((vertical-count . 0) (horizontal -1.1 . 10.75)) ((vertical-count . 1) (horizontal -1.1 . 10.75)) ((vertical-count . 2) (horizontal 3.265 . 10.75)))
+  X-positions (-1.1 . 10.75)
+  stencil (-1.1 . 10.75) (-2.49 . -0.23209) (translate-stencil (-0.0 . 0.0) (combine-stencil (translate-stencil (0.0 . -0.47209) (translate-stencil (3.265 . 0.0) (polygon (7.45 0.04709 7.45 -0.36291 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -1.19) (translate-stencil (-1.1 . 0.0) (polygon (11.815 -0.045 11.815 -0.455 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -2.0) (translate-stencil (-1.1 . 0.0) (polygon (11.815 -0.045 11.815 -0.455 0.035 -0.205 0.035 0.205) 0.07 #t)))))
+layout: mode 1
+  s12@1/4 ((0) 0)
+  s14@3/8 ((0) 0)
+  segments (((vertical-count . 0) (horizontal -1.1 . 3.58)))
+  X-positions (-1.1 . 3.58)
+  stencil (-1.1 . 3.58) (0.01 . 1.49) (translate-stencil (-0.0 . 0.0) (translate-stencil (0.0 . 1.25) (translate-stencil (-1.1 . 0.0) (polygon (4.645 -0.795 4.645 -1.205 0.035 -0.205 0.035 0.205) 0.07 #t))))
+
+beam: bounds ("s0@0/g-1/4" "s6@0/g-1/16") gap-count ()
+  s0@0/g-1/4 (#f 1 0) direction callback
+  s2@0/g-3/16 ((1 0) 1 0) direction callback
+  s4@0/g-1/8 ((1 0) 1 0) direction callback
+  s6@0/g-1/16 ((1 0) . #f) direction callback
+beam: bounds ("s10@1/4/g-1/8" "s14@1/4/g-1/32") gap-count ()
+  s10@1/4/g-1/8 (#f 2 1 0) direction callback
+  s12@1/4/g-3/32 ((1 0) 1 0) direction callback
+  s14@1/4/g-1/32 ((2 1 0) . #f) direction callback
+numbers: ()
+layout: mode 0
+  s0@0/g-1/4 (#f -1 0)
+  s2@0/g-3/16 ((-1 0) -1 0)
+  s4@0/g-1/8 ((-1 0) -1 0)
+  s6@0/g-1/16 ((-1 0) . #f)
+  segments (((vertical-count . 0) (horizontal -0.065 . 5.725)) ((vertical-count . 1) (horizontal -0.065 . 5.725)))
+  X-positions (-0.065 . 5.725)
+  stencil (-0.065 . 5.725) (-2.49 . -0.95) (translate-stencil (-0.0 . 0.0) (combine-stencil (translate-stencil (0.0 . -1.19) (translate-stencil (-0.065 . 0.0) (polygon (5.755 -0.045 5.755 -0.455 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . -2.0) (translate-stencil (-0.065 . 0.0) (polygon (5.755 -0.045 5.755 -0.455 0.035 -0.205 0.035 0.205) 0.07 #t)))))
+layout: mode 1
+  s10@1/4/g-1/8 (#f 2 1 0)
+  s12@1/4/g-3/32 ((1 0) 1 0)
+  s14@1/4/g-1/32 ((2 1 0) . #f)
+  segments (((vertical-count . 0) (horizontal -0.065 . 4.505)) ((vertical-count . 1) (horizontal -0.065 . 4.505)) ((vertical-count . 2) (horizontal -0.065 . 1.1)) ((vertical-count . 2) (horizontal 3.34 . 4.505)))
+  X-positions (-0.065 . 4.505)
+  stencil (-0.065 . 4.505) (0.01 . 3.11) (translate-stencil (-0.0 . 0.0) (combine-stencil (translate-stencil (0.0 . 2.12492) (translate-stencil (3.34 . 0.0) (polygon (1.13 -0.04992 1.13 -0.45992 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 2.87) (translate-stencil (-0.065 . 0.0) (polygon (1.13 -0.04992 1.13 -0.45992 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 2.06) (translate-stencil (-0.065 . 0.0) (polygon (4.535 -0.795 4.535 -1.205 0.035 -0.205 0.035 0.205) 0.07 #t))) (translate-stencil (0.0 . 1.25) (translate-stencil (-0.065 . 0.0) (polygon (4.535 -0.795 4.535 -1.205 0.035 -0.205 0.035 0.205) 0.07 #t)))))
+
+beam: bounds ("s0@0" "s2@1/4") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/4 ((0) . #f) direction callback
+beam: bounds (#f #f) gap-count ()
+numbers: ()
+layout: mode 0
+  s0@0 (#f 0)
+  s2@1/4 ((0) . #f)
+  segments (((vertical-count . 0) (horizontal -0.065 . 2.175)))
+  X-positions (-0.065 . 2.175)
+  stencil (-0.065 . 2.175) (-2.49 . -1.76) (translate-stencil (-0.0 . 0.0) (translate-stencil (0.0 . -2.0) (translate-stencil (-0.065 . 0.0) (polygon (2.205 -0.045 2.205 -0.455 0.035 -0.205 0.035 0.205) 0.07 #t))))
+layout: mode 1
+  segments ()
+  X-positions (0.0 . 0.0)
+  stencil ()
+
+--- diagnostics ---
+exit status: 0

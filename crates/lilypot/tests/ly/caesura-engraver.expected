@@ -1,0 +1,53 @@
+(Caesura_engraver "\nNotate a short break in sound that does not shorten the previous note.\n\nDepending on the result of passing the value of @code{caesuraType} through\n@code{caesuraTypeTransform}, this engraver may create a @code{BreathingSign}\nwith @code{CaesuraScript} grobs aligned to it, or it may create\n@code{CaesuraScript} grobs and align them to a @code{BarLine}.\n\nIf this engraver observes a @code{BarLine}, it calls\n@code{caesuraTypeTransform} again with the new information, and if necessary,\nrecreates its grobs.\n                " (grobs-created BreathingSign CaesuraScript) (events-accepted caesura-event) (properties-read breathMarkDefinitions caesuraType caesuraTypeTransform scriptDefinitions) (properties-written)) 
+moment (moment 1/4 0) 
+transform Staff ((articulations)) () 
+moment (moment 1/2 0) 
+transform Staff ((articulations)) () 
+moment (moment 3/4 0) 
+
+moment (moment 1/4 0) 
+new BarLine "#<Translator Scheme_engraver >" 
+step BarLine #f 
+moment (moment 1/2 0) 
+
+moment (moment 1/4 0) 
+transform Staff ((articulations) (underlying-bar-line . "|")) () 
+transform Staff ((articulations) (underlying-bar-line . "|")) (bar-line) 
+new BarLine "#<Translator Scheme_engraver >" 
+step BarLine #f 
+moment (moment 1/2 0) 
+
+moment (moment 1/4 0) 
+transform Staff ((articulations)) () 
+new SpanBar "#<Translator Scheme_engraver >" 
+step SpanBar #f 
+moment (moment 1/2 0) 
+
+moment (moment 1/4 0) 
+transform Staff ((articulations fermata henzelongfermata) (scripts)) () 
+transform Staff ((articulations fermata henzelongfermata) (scripts)) (bar-line) 
+new BarLine "#<Translator Scheme_engraver >" 
+step BarLine #f 
+moment (moment 1/2 0) 
+
+moment (moment 1/4 0) 
+new BarLine "#<Translator Scheme_engraver >" 
+step BarLine #f 
+moment (moment 1/2 0) 
+
+moment (moment 1/4 0) 
+moment (moment 1/2 0) 
+
+moment (moment 1/4 0) 
+transform Staff ((articulations)) () 
+transform Staff ((articulations)) (bar-line) 
+new BarLine "#<Translator Scheme_engraver >" 
+step BarLine #f 
+moment (moment 1/2 0) 
+
+moment (moment 1/4 0) 
+transform Staff ((articulations)) () 
+moment (moment 1/2 0) 
+transform Staff ((articulations)) () 
+moment (moment 3/4 0) 
+

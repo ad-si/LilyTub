@@ -1,0 +1,49 @@
+;;; Drum_notes_engraver: the percussion signs (Script grobs) of drums whose
+;;; entry in the drum style table names one.
+;;;
+;;; PENDING: needs make_script_from_event (lily/script-engraver.cc),
+;;; Side_position_interface::add_support and
+;;; Side_position_interface::is_on_y_axis
+;;; (lily/side-position-interface.cc).  The expected output is recorded;
+;;; rename this file to drum-note-engraver-scripts.scm once they are ported.
+
+(load (string-append (dirname (current-filename)) "/engraver-lib.inc"))
+(define (drum dur type) (make-music 'NoteEvent 'duration dur 'drum-type type))
+(define (seq . ms) (make-music 'SequentialMusic 'elements ms))
+(define (set-in context sym val) (context-spec-music (make-property-set sym val) context))
+(define q (ly:make-duration 2))
+(define (report tag grob source)
+  (if (and (eq? tag 'step) (not (memq (grob::name grob) '(PaperColumn NonMusicalPaperColumn))))
+      (t 'step (grob::name grob)
+         (show (ly:grob-property grob 'cause))
+         'staff-position (ly:grob-property grob 'staff-position)
+         'style (ly:grob-property-data grob 'style)
+         'script (map (lambda (p) (show (ly:grob-property-data grob p))) '(script-stencil script-priority direction side-relative-direction avoid-slur padding))
+         'source (show (ly:grob-object grob 'direction-source #f))
+         'support (let ((support (ly:grob-object grob 'side-support-elements #f)))
+                   (and support (sort (map grob::name (ly:grob-array->list support)) symbol<?)))
+         'parents (show (ly:grob-parent grob X #f)) (show (ly:grob-parent grob Y #f)))))
+;; Stands in for the stem and note column engravers; scripts are on the Y axis.
+(define (note-column-engraver context)
+  (let ((notes '()))
+    (make-engraver
+     (listeners ((note-event engraver event) (set! notes (cons event notes))))
+     ((process-music engraver)
+      (if (pair? notes) (begin (ly:engraver-make-grob engraver 'NoteColumn '()) (ly:engraver-make-grob engraver 'Stem (car notes)))))
+     ((stop-translation-timestep engraver) (set! notes '())))))
+(define (run title music)
+  (t title)
+  (run-engravers
+   (bare-layout `((Score Timing_translator ,column-engraver ,(recording-engraver report))
+                  (Voice ,note-column-engraver Drum_notes_engraver)))
+   music))
+(ly:set-option 'warning-as-error #t)
+(t (map (lambda (type) (hashq-ref drums-style type)) '(openhihat halfopenhihat pedalhihat closedhihat)))
+(run "scripts" (seq (set-in 'Voice 'drumStyleTable drums-style) (drum q 'openhihat) (drum q 'snare) (drum q 'halfopenhihat) (drum q 'pedalhihat)
+   (make-event-chord (list (drum q 'openhihat) (drum q 'halfopenhihat)))))
+(run "scripts with directions and others"
+     (seq (set-in 'Voice 'drumStyleTable
+                  (alist->hash-table `((a cross (open . 1) 2) (b () (stopped . -1) 1) (c () (staccato . 5) 0) (d () #t 0) (e () (marcato) 0))))
+          (drum q 'a) (drum q 'b) (drum q 'c) (drum q 'e)))
+(ly:check-expected-warnings)
+(ly:set-option 'warning-as-error #f)

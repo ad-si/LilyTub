@@ -1,0 +1,351 @@
+(Dynamic_engraver "\nCreate hairpins, dynamic texts and dynamic text spanners.\n                " (grobs-created DynamicText DynamicTextSpanner Hairpin) (events-accepted absolute-dynamic-event break-dynamic-span-event span-dynamic-event) (properties-read crescendoSpanner crescendoText currentMusicalColumn decrescendoSpanner decrescendoText) (properties-written)) 
+"hairpin over notes" 
+(moment 0 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 0 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 0 0) new Hairpin "#<Translator Dynamic_engraver >" (event crescendo-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+step Hairpin bounds (grob NoteColumn) () parents (grob NoteColumn) #f broken () text () adjacent #f 
+(moment 1/4 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 1/4 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+(moment 1/2 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 1/2 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 1/2 0) end Hairpin "#<Translator Dynamic_engraver >" (event crescendo-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+(moment 3/4 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 3/4 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+finally Hairpin alive #t bounds (grob NoteColumn) (grob NoteColumn) broken () text () adjacent #f 
+"hairpin over skips: bounds are columns" 
+(moment 0 0) new Hairpin "#<Translator Dynamic_engraver >" (event decrescendo-event) 
+step Hairpin bounds (grob PaperColumn) () parents (grob PaperColumn) #f broken () text () adjacent #f 
+(moment 1/2 0) end Hairpin "#<Translator Dynamic_engraver >" (event decrescendo-event) 
+finally Hairpin alive #t bounds (grob PaperColumn) (grob PaperColumn) broken () text () adjacent #f 
+"hairpin over rests" 
+(moment 0 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 0 0) new Rest "#<Translator Scheme_engraver >" (event rest-event) 
+(moment 0 0) new Hairpin "#<Translator Dynamic_engraver >" (event crescendo-event) 
+step NoteColumn parents #f #f text () 
+step Rest parents #f #f text () 
+step Hairpin bounds (grob NoteColumn) () parents (grob NoteColumn) #f broken () text () adjacent #f 
+(moment 1/4 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 1/4 0) new Rest "#<Translator Scheme_engraver >" (event rest-event) 
+(moment 1/4 0) end Hairpin "#<Translator Dynamic_engraver >" (event crescendo-event) 
+step NoteColumn parents #f #f text () 
+step Rest parents #f #f text () 
+finally Hairpin alive #t bounds (grob NoteColumn) (grob NoteColumn) broken () text () adjacent #f 
+"absolute dynamics on a note, a rest and a skip" 
+(moment 0 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 0 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 0 0) new DynamicText "#<Translator Dynamic_engraver >" (event absolute-dynamic-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+step DynamicText parents (grob NoteColumn) #f text "f" 
+(moment 1/4 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 1/4 0) new Rest "#<Translator Scheme_engraver >" (event rest-event) 
+(moment 1/4 0) new DynamicText "#<Translator Dynamic_engraver >" (event absolute-dynamic-event) 
+step NoteColumn parents #f #f text () 
+step Rest parents #f #f text () 
+step DynamicText parents (grob Rest) #f text "p" 
+(moment 1/2 0) new DynamicText "#<Translator Dynamic_engraver >" (event absolute-dynamic-event) 
+step DynamicText parents #f #f text "mf" 
+"hairpin between dynamics" 
+(moment 0 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 0 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 0 0) new Hairpin "#<Translator Dynamic_engraver >" (event crescendo-event) 
+(moment 0 0) new DynamicText "#<Translator Dynamic_engraver >" (event absolute-dynamic-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+step Hairpin bounds (grob DynamicText) () parents (grob DynamicText) #f broken () text () adjacent #f 
+step DynamicText parents (grob NoteColumn) #f text "p" 
+(moment 1/4 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 1/4 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+(moment 1/2 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 1/2 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 1/2 0) end Hairpin "#<Translator Dynamic_engraver >" (event crescendo-event) 
+(moment 1/2 0) new DynamicText "#<Translator Dynamic_engraver >" (event absolute-dynamic-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+step DynamicText parents (grob NoteColumn) #f text "f" 
+finally Hairpin alive #t bounds (grob DynamicText) (grob DynamicText) broken () text () adjacent #f 
+"hairpin ended by the next hairpin" 
+(moment 0 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 0 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 0 0) new Hairpin "#<Translator Dynamic_engraver >" (event crescendo-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+step Hairpin bounds (grob NoteColumn) () parents (grob NoteColumn) #f broken () text () adjacent #f 
+(moment 1/4 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 1/4 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 1/4 0) end Hairpin "#<Translator Dynamic_engraver >" (event crescendo-event) 
+(moment 1/4 0) new Hairpin "#<Translator Dynamic_engraver >" (event decrescendo-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+step Hairpin bounds (grob NoteColumn) () parents (grob NoteColumn) #f broken () text () adjacent (grobs Hairpin) 
+(moment 1/2 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 1/2 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 1/2 0) end Hairpin "#<Translator Dynamic_engraver >" (event decrescendo-event) 
+(moment 1/2 0) new Hairpin "#<Translator Dynamic_engraver >" (event crescendo-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+step Hairpin bounds (grob NoteColumn) () parents (grob NoteColumn) #f broken () text () adjacent (grobs Hairpin) 
+(moment 3/4 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 3/4 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 3/4 0) end Hairpin "#<Translator Dynamic_engraver >" (event crescendo-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+finally Hairpin alive #t bounds (grob NoteColumn) (grob NoteColumn) broken () text () adjacent (grobs Hairpin) 
+finally Hairpin alive #t bounds (grob NoteColumn) (grob NoteColumn) broken () text () adjacent (grobs Hairpin Hairpin) 
+finally Hairpin alive #t bounds (grob NoteColumn) (grob NoteColumn) broken () text () adjacent (grobs Hairpin) 
+"stop and start at once" 
+(moment 0 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 0 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 0 0) new Hairpin "#<Translator Dynamic_engraver >" (event crescendo-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+step Hairpin bounds (grob NoteColumn) () parents (grob NoteColumn) #f broken () text () adjacent #f 
+(moment 1/4 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 1/4 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 1/4 0) end Hairpin "#<Translator Dynamic_engraver >" (event crescendo-event) 
+(moment 1/4 0) new Hairpin "#<Translator Dynamic_engraver >" (event decrescendo-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+step Hairpin bounds (grob NoteColumn) () parents (grob NoteColumn) #f broken () text () adjacent (grobs Hairpin) 
+(moment 1/2 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 1/2 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 1/2 0) end Hairpin "#<Translator Dynamic_engraver >" (event decrescendo-event) 
+(moment 1/2 0) new DynamicText "#<Translator Dynamic_engraver >" (event absolute-dynamic-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+step DynamicText parents (grob NoteColumn) #f text "pp" 
+finally Hairpin alive #t bounds (grob NoteColumn) (grob NoteColumn) broken () text () adjacent (grobs Hairpin) 
+finally Hairpin alive #t bounds (grob NoteColumn) (grob DynamicText) broken () text () adjacent (grobs Hairpin) 
+"text spanners from the context" 
+(moment 0 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 0 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 0 0) new DynamicTextSpanner "#<Translator Dynamic_engraver >" (event crescendo-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+step DynamicTextSpanner bounds (grob NoteColumn) () parents (grob NoteColumn) #f broken () text "cresc." adjacent #f 
+(moment 1/4 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 1/4 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 1/4 0) end DynamicTextSpanner "#<Translator Dynamic_engraver >" (event crescendo-event) 
+(moment 1/4 0) new DynamicTextSpanner "#<Translator Dynamic_engraver >" (event decrescendo-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+step DynamicTextSpanner bounds (grob NoteColumn) () parents (grob NoteColumn) #f broken () text () adjacent #f 
+(moment 1/2 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 1/2 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 1/2 0) end DynamicTextSpanner "#<Translator Dynamic_engraver >" (event decrescendo-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+finally DynamicTextSpanner alive #t bounds (grob NoteColumn) (grob NoteColumn) broken () text "cresc." adjacent #f 
+finally DynamicTextSpanner alive #t bounds (grob NoteColumn) (grob NoteColumn) broken () text () adjacent #f 
+"text spanner and hairpin from the events" 
+(moment 0 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 0 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 0 0) new DynamicTextSpanner "#<Translator Dynamic_engraver >" (event crescendo-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+step DynamicTextSpanner bounds (grob NoteColumn) () parents (grob NoteColumn) #f broken () text "poco" adjacent #f 
+(moment 1/4 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 1/4 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 1/4 0) end DynamicTextSpanner "#<Translator Dynamic_engraver >" (event crescendo-event) 
+(moment 1/4 0) new Hairpin "#<Translator Dynamic_engraver >" (event decrescendo-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+step Hairpin bounds (grob NoteColumn) () parents (grob NoteColumn) #f broken () text () adjacent (grobs DynamicTextSpanner) 
+(moment 1/2 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 1/2 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 1/2 0) end Hairpin "#<Translator Dynamic_engraver >" (event decrescendo-event) 
+(moment 1/2 0) new DynamicTextSpanner "#<Translator Dynamic_engraver >" (event decrescendo-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+step DynamicTextSpanner bounds (grob NoteColumn) () parents (grob NoteColumn) #f broken () text () adjacent #f 
+(moment 3/4 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 3/4 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 3/4 0) end DynamicTextSpanner "#<Translator Dynamic_engraver >" (event decrescendo-event) 
+(moment 3/4 0) new DynamicTextSpanner "#<Translator Dynamic_engraver >" (event crescendo-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+step DynamicTextSpanner bounds (grob NoteColumn) () parents (grob NoteColumn) #f broken () text (#<procedure line-markup (layout props args)> ((#<procedure italic-markup (layout props arg)> "molto"))) adjacent #f 
+(moment 1 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 1 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 1 0) end DynamicTextSpanner "#<Translator Dynamic_engraver >" (event crescendo-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+finally DynamicTextSpanner alive #t bounds (grob NoteColumn) (grob NoteColumn) broken () text "poco" adjacent #f 
+finally Hairpin alive #t bounds (grob NoteColumn) (grob NoteColumn) broken () text () adjacent (grobs DynamicTextSpanner DynamicTextSpanner) 
+finally DynamicTextSpanner alive #t bounds (grob NoteColumn) (grob NoteColumn) broken () text () adjacent #f 
+finally DynamicTextSpanner alive #t bounds (grob NoteColumn) (grob NoteColumn) broken () text (#<procedure line-markup (layout props args)> ((#<procedure italic-markup (layout props arg)> "molto"))) adjacent #f 
+"text spanner without line" 
+(moment 0 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 0 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 0 0) new DynamicTextSpanner "#<Translator Dynamic_engraver >" (event crescendo-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+step DynamicTextSpanner bounds (grob NoteColumn) () parents (grob NoteColumn) #f broken #t text () adjacent #f 
+(moment 1/4 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 1/4 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 1/4 0) end DynamicTextSpanner "#<Translator Dynamic_engraver >" (event crescendo-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+finally DynamicTextSpanner alive #t bounds (grob NoteColumn) (grob NoteColumn) broken #t text () adjacent #f 
+"break the running spanner" 
+(moment 0 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 0 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 0 0) new Hairpin "#<Translator Dynamic_engraver >" (event crescendo-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+step Hairpin bounds (grob NoteColumn) () parents (grob NoteColumn) #f broken () text () adjacent #f 
+(moment 1/4 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 1/4 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+(moment 1/2 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 1/2 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 1/2 0) end Hairpin "#<Translator Dynamic_engraver >" (event crescendo-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+finally Hairpin alive #t bounds (grob NoteColumn) (grob NoteColumn) broken #t text () adjacent #f 
+"break the spanner that starts" 
+(moment 0 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 0 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 0 0) new Hairpin "#<Translator Dynamic_engraver >" (event crescendo-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+step Hairpin bounds (grob NoteColumn) () parents (grob NoteColumn) #f broken #t text () adjacent #f 
+(moment 1/4 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 1/4 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 1/4 0) end Hairpin "#<Translator Dynamic_engraver >" (event crescendo-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+(moment 1/2 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 1/2 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+finally Hairpin alive #t bounds (grob NoteColumn) (grob NoteColumn) broken #t text () adjacent #f 
+"unknown style" 
+(moment 0 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 0 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 0 0) new Hairpin "#<Translator Dynamic_engraver >" (event crescendo-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+step Hairpin bounds (grob NoteColumn) () parents (grob NoteColumn) #f broken () text () adjacent #f 
+(moment 1/4 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 1/4 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 1/4 0) end Hairpin "#<Translator Dynamic_engraver >" (event crescendo-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+finally Hairpin alive #t bounds (grob NoteColumn) (grob NoteColumn) broken () text () adjacent #f 
+"unknown style from the event" 
+(moment 0 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 0 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 0 0) new Hairpin "#<Translator Dynamic_engraver >" (event decrescendo-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+step Hairpin bounds (grob NoteColumn) () parents (grob NoteColumn) #f broken () text () adjacent #f 
+(moment 1/4 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 1/4 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 1/4 0) end Hairpin "#<Translator Dynamic_engraver >" (event decrescendo-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+finally Hairpin alive #t bounds (grob NoteColumn) (grob NoteColumn) broken () text () adjacent #f 
+"unterminated crescendo" 
+(moment 0 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 0 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 0 0) new Hairpin "#<Translator Dynamic_engraver >" (event crescendo-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+step Hairpin bounds (grob NoteColumn) () parents (grob NoteColumn) #f broken () text () adjacent #f 
+(moment 1/4 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 1/4 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+finally #f alive #f bounds (grob NoteColumn) () broken () text () adjacent #f 
+"unterminated text decrescendo" 
+(moment 0 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 0 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+(moment 1/4 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 1/4 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 1/4 0) new DynamicTextSpanner "#<Translator Dynamic_engraver >" (event decrescendo-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+step DynamicTextSpanner bounds (grob NoteColumn) () parents (grob NoteColumn) #f broken () text () adjacent #f 
+finally #f alive #f bounds (grob NoteColumn) () broken () text () adjacent #f 
+"two dynamics at once" 
+(moment 0 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 0 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 0 0) new DynamicText "#<Translator Dynamic_engraver >" (event absolute-dynamic-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+step DynamicText parents (grob NoteColumn) #f text "f" 
+(moment 1/4 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 1/4 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 1/4 0) new DynamicText "#<Translator Dynamic_engraver >" (event absolute-dynamic-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+step DynamicText parents (grob NoteColumn) #f text "f" 
+"two hairpins at once" 
+(moment 0 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 0 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 0 0) new Hairpin "#<Translator Dynamic_engraver >" (event crescendo-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+step Hairpin bounds (grob NoteColumn) () parents (grob NoteColumn) #f broken () text () adjacent #f 
+(moment 1/4 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 1/4 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 1/4 0) end Hairpin "#<Translator Dynamic_engraver >" (event crescendo-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+finally Hairpin alive #t bounds (grob NoteColumn) (grob NoteColumn) broken () text () adjacent #f 
+"stop without start" 
+(moment 0 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 0 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+(moment 1/4 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 1/4 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 1/4 0) new DynamicText "#<Translator Dynamic_engraver >" (event absolute-dynamic-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+step DynamicText parents (grob NoteColumn) #f text "f" 
+"two voices" 
+(moment 0 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 0 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 0 0) new Hairpin "#<Translator Dynamic_engraver >" (event crescendo-event) 
+(moment 0 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 0 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 0 0) new DynamicText "#<Translator Dynamic_engraver >" (event absolute-dynamic-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+step Hairpin bounds (grob NoteColumn) () parents (grob NoteColumn) #f broken () text () adjacent #f 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+step DynamicText parents (grob NoteColumn) #f text "f" 
+(moment 1/4 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 1/4 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 1/4 0) end Hairpin "#<Translator Dynamic_engraver >" (event crescendo-event) 
+(moment 1/4 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 1/4 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 1/4 0) new Hairpin "#<Translator Dynamic_engraver >" (event decrescendo-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+step Hairpin bounds (grob NoteColumn) () parents (grob NoteColumn) #f broken () text () adjacent #f 
+(moment 1/2 0) new NoteColumn "#<Translator Scheme_engraver >" () 
+(moment 1/2 0) new NoteHead "#<Translator Scheme_engraver >" (event note-event) 
+(moment 1/2 0) end Hairpin "#<Translator Dynamic_engraver >" (event decrescendo-event) 
+step NoteColumn parents #f #f text () 
+step NoteHead parents #f #f text () 
+finally Hairpin alive #t bounds (grob NoteColumn) (grob NoteColumn) broken () text () adjacent #f 
+finally Hairpin alive #t bounds (grob NoteColumn) (grob NoteColumn) broken () text () adjacent #f 

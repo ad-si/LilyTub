@@ -1,0 +1,1650 @@
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music
+        'NoteEvent
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 0))
+       (make-music
+        'NoteEvent
+        'duration
+        (ly:make-duration 3 1)
+        'pitch
+        (ly:make-pitch 0 1))
+       (make-music
+        'NoteEvent
+        'duration
+        (ly:make-duration 4)
+        'pitch
+        (ly:make-pitch 0 2))
+       (make-music
+        'NoteEvent
+        'duration
+        (ly:make-duration 1)
+        'pitch
+        (ly:make-pitch 0 3))))
+
+
+(make-music
+ 'RelativeOctaveMusic
+ 'element
+ (make-music
+  'SequentialMusic
+  'elements
+  (list (make-music
+         'NoteEvent
+         'duration
+         (ly:make-duration 2)
+         'pitch
+         (ly:make-pitch 0 0))
+        (make-music
+         'NoteEvent
+         'pitch
+         (ly:make-pitch 0 2)
+         'duration
+         (ly:make-duration 2))
+        (make-music
+         'NoteEvent
+         'pitch
+         (ly:make-pitch 0 4)
+         'duration
+         (ly:make-duration 2))
+        (make-music
+         'NoteEvent
+         'pitch
+         (ly:make-pitch 1 0)
+         'duration
+         (ly:make-duration 2))
+        (make-music 'BarCheckEvent)
+        (make-music
+         'NoteEvent
+         'duration
+         (ly:make-duration 1)
+         'pitch
+         (ly:make-pitch -1 6))
+        (make-music 'RestEvent 'duration (ly:make-duration 1)))))
+
+
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music
+        'EventChord
+        'elements
+        (list (make-music
+               'NoteEvent
+               'duration
+               (ly:make-duration 2)
+               'pitch
+               (ly:make-pitch 0 0))
+              (make-music
+               'NoteEvent
+               'duration
+               (ly:make-duration 2)
+               'pitch
+               (ly:make-pitch 0 2))
+              (make-music
+               'NoteEvent
+               'duration
+               (ly:make-duration 2)
+               'pitch
+               (ly:make-pitch 0 4))))
+       (make-music
+        'EventChord
+        'elements
+        (list (make-music
+               'NoteEvent
+               'duration
+               (ly:make-duration 3)
+               'pitch
+               (ly:make-pitch 0 1))
+              (make-music
+               'NoteEvent
+               'duration
+               (ly:make-duration 3)
+               'pitch
+               (ly:make-pitch 0 3))
+              (make-music 'ArticulationEvent 'articulation-type 'tenuto)))
+       (make-music 'RestEvent 'duration (ly:make-duration 3))
+       (make-music 'SkipEvent 'duration (ly:make-duration 2))
+       (make-music
+        'MultiMeasureRestMusic
+        'duration
+        (ly:make-duration 0)
+        'articulations
+        '())))
+
+
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music
+        'NoteEvent
+        'articulations
+        (list (make-music 'SlurEvent 'span-direction -1))
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 0))
+       (make-music
+        'NoteEvent
+        'articulations
+        (list (make-music 'SlurEvent 'span-direction 1))
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 1))
+       (make-music
+        'NoteEvent
+        'articulations
+        (list (make-music 'PhrasingSlurEvent 'span-direction -1))
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 2))
+       (make-music
+        'NoteEvent
+        'articulations
+        (list (make-music 'PhrasingSlurEvent 'span-direction 1))
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 3))
+       (make-music
+        'NoteEvent
+        'articulations
+        (list (make-music 'BeamEvent 'span-direction -1))
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 4))
+       (make-music
+        'NoteEvent
+        'articulations
+        (list (make-music 'BeamEvent 'span-direction 1) (make-music 'TieEvent))
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 5))
+       (make-music
+        'NoteEvent
+        'pitch
+        (ly:make-pitch 0 5)
+        'duration
+        (ly:make-duration 2))))
+
+
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music
+        'NoteEvent
+        'articulations
+        (list (make-music 'AbsoluteDynamicEvent 'text "f"))
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 0))
+       (make-music
+        'NoteEvent
+        'articulations
+        (list (make-music 'CrescendoEvent 'span-direction -1))
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 1))
+       (make-music
+        'NoteEvent
+        'articulations
+        (list (make-music 'CrescendoEvent 'span-direction 1))
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 2))
+       (make-music
+        'NoteEvent
+        'articulations
+        (list (make-music 'DecrescendoEvent 'span-direction -1))
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 3))
+       (make-music
+        'NoteEvent
+        'articulations
+        (list (make-music 'AbsoluteDynamicEvent 'text "pp"))
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 4))))
+
+
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music
+        'NoteEvent
+        'articulations
+        (list (make-music 'FingeringEvent 'digit 1))
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 0))
+       (make-music
+        'NoteEvent
+        'articulations
+        (list (make-music
+               'ArticulationEvent
+               'midi-extra-velocity
+               20
+               'articulation-type
+               'accent))
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 1))
+       (make-music
+        'NoteEvent
+        'articulations
+        (list (make-music
+               'TextScriptEvent
+               'direction
+               1
+               'text
+               (markup #:line ("hi"))))
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 2))
+       (make-music
+        'NoteEvent
+        'articulations
+        (list (make-music 'TextScriptEvent 'direction -1 'text "lo"))
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 3))
+       (make-music
+        'NoteEvent
+        'articulations
+        (list (make-music 'ArticulationEvent 'articulation-type 'tenuto))
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 4))))
+
+
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music
+        'ReferenceTimeSignatureMusic
+        'beat-structure
+        '()
+        'time-signature
+        (cons 3 4))
+       (make-music
+        'KeyChangeEvent
+        'pitch-alist
+        (list (cons 1 0)
+              (cons 2 0)
+              (cons 3 1/2)
+              (cons 4 0)
+              (cons 5 0)
+              (cons 6 0)
+              (cons 0 1/2))
+        'tonic
+        (ly:make-pitch -1 1))
+       (make-music
+        'ContextSpeccedMusic
+        'context-type
+        'Staff
+        'element
+        (make-music
+         'SequentialMusic
+         'elements
+         (list (make-music 'PropertySet 'value "clefs.F" 'symbol 'clefGlyph)
+               (make-music 'PropertySet 'value 6 'symbol 'middleCClefPosition)
+               (make-music 'PropertySet 'value 2 'symbol 'clefPosition)
+               (make-music 'PropertySet 'value 0 'symbol 'clefTransposition)
+               (make-music
+                'PropertySet
+                'value
+                'default
+                'symbol
+                'clefTranspositionStyle)
+               (make-music 'ApplyContext 'procedure ly:set-middle-C!))))
+       (make-music
+        'NoteEvent
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch -1 0))
+       (make-music
+        'NoteEvent
+        'pitch
+        (ly:make-pitch -1 1)
+        'duration
+        (ly:make-duration 2))
+       (make-music
+        'NoteEvent
+        'pitch
+        (ly:make-pitch -1 2)
+        'duration
+        (ly:make-duration 2))))
+
+
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music
+        'TimeScaledMusic
+        'duration
+        '()
+        'denominator
+        3
+        'numerator
+        2
+        'element
+        (make-music
+         'SequentialMusic
+         'elements
+         (list (make-music
+                'NoteEvent
+                'duration
+                (ly:make-duration 3 0 2/3)
+                'pitch
+                (ly:make-pitch 0 0))
+               (make-music
+                'NoteEvent
+                'pitch
+                (ly:make-pitch 0 1)
+                'duration
+                (ly:make-duration 3 0 2/3))
+               (make-music
+                'NoteEvent
+                'pitch
+                (ly:make-pitch 0 2)
+                'duration
+                (ly:make-duration 3 0 2/3)))))
+       (make-music
+        'GraceMusic
+        'element
+        (make-music
+         'SequentialMusic
+         'elements
+         (list (make-music
+                'InitialContextMusic
+                'element
+                (make-music
+                 'NoteEvent
+                 'duration
+                 (ly:make-duration 4)
+                 'pitch
+                 (ly:make-pitch 0 1)))
+               (make-music 'SequentialMusic 'elements '())
+               (make-music
+                'NoteEvent
+                'duration
+                (ly:make-duration 4)
+                'pitch
+                (ly:make-pitch 0 1))
+               (make-music 'SequentialMusic 'elements '()))))
+       (make-music
+        'NoteEvent
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 0))
+       (make-music
+        'GraceMusic
+        'element
+        (make-music
+         'SequentialMusic
+         'elements
+         (list (make-music
+                'InitialContextMusic
+                'element
+                (make-music
+                 'NoteEvent
+                 'duration
+                 (ly:make-duration 3)
+                 'pitch
+                 (ly:make-pitch 0 2)))
+               (make-music
+                'SequentialMusic
+                'elements
+                (list (make-music
+                       'EventChord
+                       'elements
+                       (list (make-music
+                              'SlurEvent
+                              'spanner-id
+                              'grace
+                              'span-direction
+                              -1)))
+                      (make-music
+                       'ContextSpeccedMusic
+                       'context-type
+                       'Bottom
+                       'element
+                       (make-music
+                        'OverrideProperty
+                        'pop-first
+                        '()
+                        'grob-value
+                        "grace"
+                        'grob-property-path
+                        (list 'stroke-style)
+                        'symbol
+                        'Flag))))
+               (make-music
+                'NoteEvent
+                'duration
+                (ly:make-duration 3)
+                'pitch
+                (ly:make-pitch 0 2))
+               (make-music
+                'SequentialMusic
+                'elements
+                (list (make-music
+                       'ContextSpeccedMusic
+                       'context-type
+                       'Bottom
+                       'element
+                       (make-music
+                        'RevertProperty
+                        'grob-property-path
+                        (list 'stroke-style)
+                        'symbol
+                        'Flag))
+                      (make-music
+                       'EventChord
+                       'elements
+                       (list (make-music
+                              'SlurEvent
+                              'spanner-id
+                              'grace
+                              'span-direction
+                              1))))))))
+       (make-music
+        'NoteEvent
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 1))))
+
+
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music
+        'VoltaRepeatedMusic
+        'elements
+        (list (make-music
+               'VoltaSpeccedMusic
+               'volta-numbers
+               (list 1)
+               'element
+               (make-music
+                'SequentialMusic
+                'elements
+                (list (make-music
+                       'NoteEvent
+                       'duration
+                       (ly:make-duration 2)
+                       'pitch
+                       (ly:make-pitch 0 2)))))
+              (make-music
+               'VoltaSpeccedMusic
+               'volta-numbers
+               (list 2)
+               'element
+               (make-music
+                'SequentialMusic
+                'elements
+                (list (make-music
+                       'NoteEvent
+                       'duration
+                       (ly:make-duration 2)
+                       'pitch
+                       (ly:make-pitch 0 3))))))
+        'repeat-count
+        2
+        'element
+        (make-music
+         'SequentialMusic
+         'elements
+         (list (make-music
+                'NoteEvent
+                'duration
+                (ly:make-duration 2)
+                'pitch
+                (ly:make-pitch 0 0))
+               (make-music
+                'NoteEvent
+                'pitch
+                (ly:make-pitch 0 1)
+                'duration
+                (ly:make-duration 2)))))))
+
+
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music
+        'UnfoldedRepeatedMusic
+        'elements
+        '()
+        'repeat-count
+        3
+        'element
+        (make-music
+         'NoteEvent
+         'duration
+         (ly:make-duration 3)
+         'pitch
+         (ly:make-pitch 0 0)))
+       (make-music
+        'PercentRepeatedMusic
+        'elements
+        '()
+        'repeat-count
+        2
+        'element
+        (make-music
+         'SequentialMusic
+         'elements
+         (list (make-music
+                'NoteEvent
+                'duration
+                (ly:make-duration 2)
+                'pitch
+                (ly:make-pitch 0 1)))))
+       (make-music
+        'TremoloRepeatedMusic
+        'elements
+        '()
+        'repeat-count
+        4
+        'element
+        (make-music
+         'SequentialMusic
+         'elements
+         (list (make-music
+                'NoteEvent
+                'duration
+                (ly:make-duration 4)
+                'pitch
+                (ly:make-pitch 0 0))
+               (make-music
+                'NoteEvent
+                'pitch
+                (ly:make-pitch 0 2)
+                'duration
+                (ly:make-duration 4)))))))
+
+
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music
+        'NoteEvent
+        'duration
+        (ly:make-duration 2 0 2/3)
+        'pitch
+        (ly:make-pitch 0 0))
+       (make-music
+        'NoteEvent
+        'duration
+        (ly:make-duration -1)
+        'pitch
+        (ly:make-pitch 0 1))
+       (make-music
+        'NoteEvent
+        'duration
+        (ly:make-duration -2)
+        'pitch
+        (ly:make-pitch 0 2))
+       (make-music
+        'NoteEvent
+        'duration
+        (ly:make-duration 0 0 3)
+        'pitch
+        (ly:make-pitch 0 3))
+       (make-music
+        'NoteEvent
+        'duration
+        (ly:make-duration 2 2)
+        'pitch
+        (ly:make-pitch 0 4))))
+
+
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music
+        'NoteEvent
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 0 1/2))
+       (make-music
+        'NoteEvent
+        'pitch
+        (ly:make-pitch 0 2 -1/2)
+        'duration
+        (ly:make-duration 2))
+       (make-music
+        'NoteEvent
+        'pitch
+        (ly:make-pitch 0 3 1)
+        'duration
+        (ly:make-duration 2))
+       (make-music
+        'NoteEvent
+        'pitch
+        (ly:make-pitch 0 4 -1)
+        'duration
+        (ly:make-duration 2))
+       (make-music
+        'NoteEvent
+        'pitch
+        (ly:make-pitch 0 5 1/4)
+        'duration
+        (ly:make-duration 2))
+       (make-music
+        'NoteEvent
+        'pitch
+        (ly:make-pitch 0 6 -1/4)
+        'duration
+        (ly:make-duration 2))
+       (make-music
+        'NoteEvent
+        'force-accidental
+        #t
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 0))
+       (make-music
+        'NoteEvent
+        'force-accidental
+        #t
+        'cautionary
+        #t
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 1))))
+
+
+(make-music
+ 'SimultaneousMusic
+ 'elements
+ (list (make-music
+        'SequentialMusic
+        'elements
+        (list (make-music
+               'NoteEvent
+               'duration
+               (ly:make-duration 2)
+               'pitch
+               (ly:make-pitch 0 0))
+              (make-music
+               'NoteEvent
+               'pitch
+               (ly:make-pitch 0 1)
+               'duration
+               (ly:make-duration 2))))
+       (make-music 'VoiceSeparator)
+       (make-music
+        'SequentialMusic
+        'elements
+        (list (make-music
+               'NoteEvent
+               'duration
+               (ly:make-duration 2)
+               'pitch
+               (ly:make-pitch -1 2))
+              (make-music
+               'NoteEvent
+               'pitch
+               (ly:make-pitch -1 3)
+               'duration
+               (ly:make-duration 2))))))
+
+
+(make-music
+ 'ContextSpeccedMusic
+ 'create-new
+ #t
+ 'property-operations
+ (list (list 'assign 'instrumentName "Vln") (list 'remove "Clef_engraver"))
+ 'context-type
+ 'Staff
+ 'element
+ (make-music
+  'SequentialMusic
+  'elements
+  (list (make-music
+         'NoteEvent
+         'duration
+         (ly:make-duration 2)
+         'pitch
+         (ly:make-pitch 0 0)))))
+
+
+(make-music
+ 'ContextSpeccedMusic
+ 'property-operations
+ '()
+ 'context-id
+ "one"
+ 'context-type
+ 'Voice
+ 'element
+ (make-music
+  'SequentialMusic
+  'elements
+  (list (make-music
+         'ContextSpeccedMusic
+         'context-type
+         'Bottom
+         'element
+         (make-music
+          'OverrideProperty
+          'pop-first
+          #t
+          'grob-value
+          (list 1.0 0.0 0.0)
+          'grob-property-path
+          (list 'color)
+          'symbol
+          'NoteHead))
+        (make-music
+         'NoteEvent
+         'duration
+         (ly:make-duration 2)
+         'pitch
+         (ly:make-pitch 0 0))
+        (make-music
+         'ContextSpeccedMusic
+         'context-type
+         'Bottom
+         'element
+         (make-music
+          'RevertProperty
+          'grob-property-path
+          (list 'color)
+          'symbol
+          'NoteHead))
+        (make-music
+         'ContextSpeccedMusic
+         'context-type
+         'Staff
+         'element
+         (make-music 'PropertySet 'once #t 'value -2 'symbol 'fontSize))
+        (make-music
+         'NoteEvent
+         'pitch
+         (ly:make-pitch 0 1)
+         'duration
+         (ly:make-duration 2)))))
+
+
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music
+        'SequentialMusic
+        'elements
+        (list (make-music
+               'TempoChangeEvent
+               'metronome-count
+               120
+               'tempo-unit
+               (ly:make-duration 2)
+               'text
+               '())
+              (make-music
+               'ContextSpeccedMusic
+               'context-type
+               'Score
+               'element
+               (make-music
+                'PropertySet
+                'value
+                30
+                'symbol
+                'tempoWholesPerMinute))))
+       (make-music
+        'NoteEvent
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 0))
+       (make-music
+        'SequentialMusic
+        'elements
+        (list (make-music
+               'TempoChangeEvent
+               'metronome-count
+               (cons 60 72)
+               'tempo-unit
+               (ly:make-duration 1 1)
+               'text
+               "Allegro")
+              (make-music
+               'ContextSpeccedMusic
+               'context-type
+               'Score
+               'element
+               (make-music
+                'PropertySet
+                'value
+                99/2
+                'symbol
+                'tempoWholesPerMinute))))
+       (make-music
+        'NoteEvent
+        'pitch
+        (ly:make-pitch 0 1)
+        'duration
+        (ly:make-duration 2))
+       (make-music 'RehearsalMarkEvent)
+       (make-music 'BarEvent 'bar-type "||")))
+
+
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music
+        'NoteEvent
+        'articulations
+        (list (make-music 'TremoloEvent 'tremolo-type 16))
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 0))
+       (make-music
+        'NoteEvent
+        'articulations
+        (list (make-music 'TremoloEvent 'tremolo-type 32))
+        'duration
+        (ly:make-duration 3)
+        'pitch
+        (ly:make-pitch 0 1))
+       (make-music
+        'TransposedMusic
+        'element
+        (make-music
+         'SequentialMusic
+         'elements
+         (list (make-music
+                'NoteEvent
+                'duration
+                (ly:make-duration 2)
+                'pitch
+                (ly:make-pitch 0 3 1/2)))))
+       (make-music
+        'RelativeOctaveMusic
+        'element
+        (make-music
+         'SequentialMusic
+         'elements
+         (list (make-music
+                'NoteEvent
+                'duration
+                (ly:make-duration 2)
+                'pitch
+                (ly:make-pitch 1 3)))))))
+
+
+(make-music
+ 'UnrelativableMusic
+ 'element
+ (make-music
+  'SequentialMusic
+  'elements
+  (list (make-music
+         'EventChord
+         'elements
+         (list (make-music
+                'NoteEvent
+                'pitch
+                (ly:make-pitch 0 0)
+                'duration
+                (ly:make-duration 0))
+               (make-music
+                'NoteEvent
+                'pitch
+                (ly:make-pitch 0 2)
+                'duration
+                (ly:make-duration 0))
+               (make-music
+                'NoteEvent
+                'pitch
+                (ly:make-pitch 0 4)
+                'duration
+                (ly:make-duration 0))))
+        (make-music
+         'EventChord
+         'elements
+         (list (make-music
+                'NoteEvent
+                'pitch
+                (ly:make-pitch 0 1)
+                'duration
+                (ly:make-duration 0))
+               (make-music
+                'NoteEvent
+                'pitch
+                (ly:make-pitch 0 3)
+                'duration
+                (ly:make-duration 0))
+               (make-music
+                'NoteEvent
+                'pitch
+                (ly:make-pitch 0 5)
+                'duration
+                (ly:make-duration 0))
+               (make-music
+                'NoteEvent
+                'pitch
+                (ly:make-pitch 1 0)
+                'duration
+                (ly:make-duration 0))))
+        (make-music
+         'EventChord
+         'elements
+         (list (make-music
+                'NoteEvent
+                'inversion
+                #t
+                'octavation
+                -1
+                'pitch
+                (ly:make-pitch -1 4 1/2)
+                'duration
+                (ly:make-duration 0))
+               (make-music
+                'NoteEvent
+                'octavation
+                -1
+                'pitch
+                (ly:make-pitch -1 6)
+                'duration
+                (ly:make-duration 0))
+               (make-music
+                'NoteEvent
+                'octavation
+                -1
+                'pitch
+                (ly:make-pitch 0 1 1/2)
+                'duration
+                (ly:make-duration 0))
+               (make-music
+                'NoteEvent
+                'pitch
+                (ly:make-pitch 0 2)
+                'duration
+                (ly:make-duration 0))))
+        (make-music
+         'EventChord
+         'elements
+         (list (make-music
+                'NoteEvent
+                'pitch
+                (ly:make-pitch 0 3)
+                'duration
+                (ly:make-duration 0))
+               (make-music
+                'NoteEvent
+                'pitch
+                (ly:make-pitch 0 6 -1/2)
+                'duration
+                (ly:make-duration 0))
+               (make-music
+                'NoteEvent
+                'pitch
+                (ly:make-pitch 1 0)
+                'duration
+                (ly:make-duration 0))))
+        (make-music
+         'EventChord
+         'elements
+         (list (make-music
+                'NoteEvent
+                'pitch
+                (ly:make-pitch 0 4)
+                'duration
+                (ly:make-duration 0))
+               (make-music
+                'NoteEvent
+                'pitch
+                (ly:make-pitch 0 6)
+                'duration
+                (ly:make-duration 0))
+               (make-music
+                'NoteEvent
+                'pitch
+                (ly:make-pitch 1 1)
+                'duration
+                (ly:make-duration 0))
+               (make-music
+                'NoteEvent
+                'pitch
+                (ly:make-pitch 1 3)
+                'duration
+                (ly:make-duration 0))
+               (make-music
+                'NoteEvent
+                'pitch
+                (ly:make-pitch 1 5 -1/2)
+                'duration
+                (ly:make-duration 0)))))))
+
+
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music
+        'LyricEvent
+        'articulations
+        (list (make-music 'HyphenEvent))
+        'text
+        "Hel"
+        'duration
+        (ly:make-duration 0))
+       (make-music
+        'LyricEvent
+        'articulations
+        (list (make-music 'ExtenderEvent))
+        'text
+        "lo"
+        'duration
+        (ly:make-duration 0))
+       (make-music 'LyricEvent 'text "world" 'duration (ly:make-duration 0))
+       (make-music 'LyricEvent 'text "quo ted" 'duration (ly:make-duration 0))
+       (make-music 'SkipMusic 'duration (ly:make-duration 2))
+       (make-music 'LyricEvent 'text "la" 'duration (ly:make-duration 2))
+       (make-music 'LyricEvent 'text "la" 'duration (ly:make-duration 3))))
+
+
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music
+        'NoteEvent
+        'drum-type
+        'bassdrum
+        'duration
+        (ly:make-duration 2))
+       (make-music 'NoteEvent 'drum-type 'snare 'duration (ly:make-duration 3))
+       (make-music 'NoteEvent 'drum-type 'hihat 'duration (ly:make-duration 3))
+       (make-music 'NoteEvent 'drum-type 'hihat 'duration (ly:make-duration 3))
+       (make-music
+        'EventChord
+        'elements
+        (list (make-music
+               'NoteEvent
+               'duration
+               (ly:make-duration 2)
+               'drum-type
+               'bassdrum)
+              (make-music
+               'NoteEvent
+               'duration
+               (ly:make-duration 2)
+               'drum-type
+               'snare)))))
+
+
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music
+        'EventChord
+        'elements
+        (list (make-music
+               'BassFigureEvent
+               'duration
+               (ly:make-duration 2)
+               'figure
+               6)
+              (make-music
+               'BassFigureEvent
+               'duration
+               (ly:make-duration 2)
+               'figure
+               4)))
+       (make-music
+        'EventChord
+        'elements
+        (list (make-music
+               'BassFigureEvent
+               'duration
+               (ly:make-duration 1)
+               'alteration
+               1/2
+               'figure
+               7)
+              (make-music
+               'BassFigureEvent
+               'duration
+               (ly:make-duration 1)
+               'alteration
+               -1/2
+               'figure
+               5)))
+       (make-music
+        'EventChord
+        'elements
+        (list (make-music 'BassFigureEvent 'duration (ly:make-duration 2))
+              (make-music
+               'BassFigureEvent
+               'duration
+               (ly:make-duration 2)
+               'alteration
+               0
+               'figure
+               3)))))
+
+
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music
+        'RestEvent
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 0))
+       (make-music
+        'NoteEvent
+        'articulations
+        (list (make-music 'StringNumberEvent 'string-number 2))
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 1))
+       (make-music
+        'NoteEvent
+        'articulations
+        (list (make-music 'HarmonicEvent))
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 2))
+       (make-music
+        'EventChord
+        'elements
+        (list (make-music
+               'NoteEvent
+               'duration
+               (ly:make-duration 2)
+               'pitch
+               (ly:make-pitch 0 0))
+              (make-music
+               'NoteEvent
+               'duration
+               (ly:make-duration 2)
+               'articulations
+               (list (make-music 'StringNumberEvent 'string-number 3))
+               'pitch
+               (ly:make-pitch 0 2))))))
+
+
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music
+        'ContextSpeccedMusic
+        'context-type
+        'Timing
+        'element
+        (make-music 'PartialSet 'duration (ly:make-duration 2)))
+       (make-music
+        'NoteEvent
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 0))
+       (make-music 'BarCheckEvent)
+       (make-music
+        'ContextSpeccedMusic
+        'context-type
+        'Timing
+        'element
+        (make-music 'PropertySet 'value #f 'symbol 'timing))
+       (make-music
+        'NoteEvent
+        'duration
+        (ly:make-duration 0)
+        'pitch
+        (ly:make-pitch 0 1))
+       (make-music
+        'ContextSpeccedMusic
+        'context-type
+        'Timing
+        'element
+        (make-music 'PropertySet 'value #t 'symbol 'timing))
+       (make-music
+        'ContextSpeccedMusic
+        'context-type
+        'Bottom
+        'element
+        (make-music
+         'OverrideProperty
+         'pop-first
+         #t
+         'grob-value
+         1
+         'grob-property-path
+         (list 'direction)
+         'symbol
+         'Stem))
+       (make-music
+        'NoteEvent
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 2))
+       (make-music
+        'ContextSpeccedMusic
+        'context-type
+        'Voice
+        'element
+        (make-music
+         'SequentialMusic
+         'elements
+         (list (make-music
+                'OverrideProperty
+                'pop-first
+                #t
+                'grob-value
+                1
+                'grob-property
+                'direction
+                'symbol
+                'AccidentalSuggestion)
+               (make-music
+                'OverrideProperty
+                'pop-first
+                #t
+                'grob-value
+                1
+                'grob-property
+                'direction
+                'symbol
+                'DotColumn)
+               (make-music
+                'OverrideProperty
+                'pop-first
+                #t
+                'grob-value
+                1
+                'grob-property
+                'direction
+                'symbol
+                'Dots)
+               (make-music
+                'OverrideProperty
+                'pop-first
+                #t
+                'grob-value
+                1
+                'grob-property
+                'direction
+                'symbol
+                'Fingering)
+               (make-music
+                'OverrideProperty
+                'pop-first
+                #t
+                'grob-value
+                1
+                'grob-property
+                'direction
+                'symbol
+                'LaissezVibrerTie)
+               (make-music
+                'OverrideProperty
+                'pop-first
+                #t
+                'grob-value
+                1
+                'grob-property
+                'direction
+                'symbol
+                'LigatureBracket)
+               (make-music
+                'OverrideProperty
+                'pop-first
+                #t
+                'grob-value
+                1
+                'grob-property
+                'direction
+                'symbol
+                'MultiMeasureRest)
+               (make-music
+                'OverrideProperty
+                'pop-first
+                #t
+                'grob-value
+                1
+                'grob-property
+                'direction
+                'symbol
+                'PhrasingSlur)
+               (make-music
+                'OverrideProperty
+                'pop-first
+                #t
+                'grob-value
+                1
+                'grob-property
+                'direction
+                'symbol
+                'RepeatTie)
+               (make-music
+                'OverrideProperty
+                'pop-first
+                #t
+                'grob-value
+                1
+                'grob-property
+                'direction
+                'symbol
+                'Rest)
+               (make-music
+                'OverrideProperty
+                'pop-first
+                #t
+                'grob-value
+                1
+                'grob-property
+                'direction
+                'symbol
+                'Script)
+               (make-music
+                'OverrideProperty
+                'pop-first
+                #t
+                'grob-value
+                1
+                'grob-property
+                'direction
+                'symbol
+                'Slur)
+               (make-music
+                'OverrideProperty
+                'pop-first
+                #t
+                'grob-value
+                1
+                'grob-property
+                'direction
+                'symbol
+                'Stem)
+               (make-music
+                'OverrideProperty
+                'pop-first
+                #t
+                'grob-value
+                1
+                'grob-property
+                'direction
+                'symbol
+                'TextScript)
+               (make-music
+                'OverrideProperty
+                'pop-first
+                #t
+                'grob-value
+                1
+                'grob-property
+                'direction
+                'symbol
+                'Tie)
+               (make-music
+                'OverrideProperty
+                'pop-first
+                #t
+                'grob-value
+                1
+                'grob-property
+                'direction
+                'symbol
+                'TupletBracket)
+               (make-music
+                'OverrideProperty
+                'pop-first
+                #t
+                'grob-value
+                1
+                'grob-property
+                'direction
+                'symbol
+                'TrillSpanner)
+               (make-music
+                'PropertySet
+                'value
+                (list (list 'Voice 'Stem 'font-size -3)
+                      (list 'Voice 'Flag 'font-size -3)
+                      (list 'Voice 'NoteHead 'font-size -3)
+                      (list 'Voice 'TabNoteHead 'font-size -4)
+                      (list 'Voice 'Dots 'font-size -3)
+                      (list 'Voice 'Stem 'length-fraction 0.8)
+                      (list 'Voice 'Stem 'no-stem-extend #t)
+                      (list 'Voice 'Beam 'beam-thickness 0.384)
+                      (list 'Voice 'Beam 'length-fraction 0.8)
+                      (list 'Voice 'Accidental 'font-size -4)
+                      (list 'Voice 'AccidentalCautionary 'font-size -4)
+                      (list 'Voice 'Script 'font-size -3)
+                      (list 'Voice 'Fingering 'font-size -8)
+                      (list 'Voice 'StringNumber 'font-size -8))
+                'symbol
+                'graceSettings)
+               (make-music
+                'OverrideProperty
+                'pop-first
+                #t
+                'grob-value
+                0
+                'grob-property
+                'horizontal-shift
+                'symbol
+                'NoteColumn))))
+       (make-music
+        'NoteEvent
+        'pitch
+        (ly:make-pitch 0 3)
+        'duration
+        (ly:make-duration 2))))
+
+
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music
+        'NoteEvent
+        'articulations
+        (list (make-music 'TrillSpanEvent 'span-direction -1))
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 0))
+       (make-music
+        'NoteEvent
+        'articulations
+        (list (make-music 'TrillSpanEvent 'span-direction 1))
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 1))
+       (make-music
+        'NoteEvent
+        'articulations
+        (list (make-music 'SustainEvent 'span-direction -1))
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 2))
+       (make-music
+        'NoteEvent
+        'articulations
+        (list (make-music 'SustainEvent 'span-direction 1))
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 3))
+       (make-music 'OttavaEvent 'ottava-number 1)
+       (make-music
+        'NoteEvent
+        'pitch
+        (ly:make-pitch 1 4)
+        'duration
+        (ly:make-duration 2))))
+
+
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music
+        'NoteEvent
+        'articulations
+        (list (make-music 'LaissezVibrerEvent))
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 0))
+       (make-music
+        'NoteEvent
+        'articulations
+        (list (make-music 'GlissandoEvent))
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 1))
+       (make-music
+        'NoteEvent
+        'pitch
+        (ly:make-pitch 0 2)
+        'duration
+        (ly:make-duration 2))
+       (make-music
+        'ContextSpeccedMusic
+        'property-operations
+        '()
+        'context-type
+        'Bottom
+        'element
+        (make-music
+         'SimultaneousMusic
+         'elements
+         (list (make-music
+                'NoteEvent
+                'duration
+                (ly:make-duration 1)
+                'pitch
+                (ly:make-pitch 0 3))
+               (make-music
+                'SequentialMusic
+                'elements
+                (list (make-music
+                       'SkipMusic
+                       'duration
+                       (ly:make-duration 0 0 3/8))
+                      (make-music
+                       'GraceMusic
+                       'element
+                       (make-music
+                        'SequentialMusic
+                        'elements
+                        (list (make-music
+                               'NoteEvent
+                               'duration
+                               (ly:make-duration 4)
+                               'pitch
+                               (ly:make-pitch 0 4))))))))))
+       (make-music 'BreathingEvent)))
+
+
+\absolute {
+  \time 6/8
+  c''4. ~ c''8 d''8-. e''8-> |
+  < c'' e'' g'' >2.\fermata \bar "|."
+ 
+}
+
+{ \tuplet 3/2 4 { c'8 d'8 e'8 f'8 g'8 a'8 } \new Voice = "x" { {
+      \override Voice.AccidentalSuggestion.direction = #-1
+      \override Voice.DotColumn.direction = #-1
+      \override Voice.Dots.direction = #-1
+      \override Voice.Fingering.direction = #-1
+      \override Voice.LaissezVibrerTie.direction = #-1
+      \override Voice.LigatureBracket.direction = #-1
+      \override Voice.MultiMeasureRest.direction = #-1
+      \override Voice.PhrasingSlur.direction = #-1
+      \override Voice.RepeatTie.direction = #-1
+      \override Voice.Rest.direction = #-1
+      \override Voice.Script.direction = #-1
+      \override Voice.Slur.direction = #-1
+      \override Voice.Stem.direction = #-1
+      \override Voice.TextScript.direction = #-1
+      \override Voice.Tie.direction = #-1
+      \override Voice.TupletBracket.direction = #-1
+      \override Voice.TrillSpanner.direction = #-1
+      \set Voice.graceSettings = #'((Voice Stem font-size -3) (Voice Flag font-size -3) (Voice NoteHead font-size -3) (Voice TabNoteHead font-size -4) (Voice Dots font-size -3) (Voice Stem length-fraction 0.8) (Voice Stem no-stem-extend #t) (Voice Beam beam-thickness 0.384) (Voice Beam length-fraction 0.8) (Voice Accidental font-size -4) (Voice AccidentalCautionary font-size -4) (Voice Script font-size -3) (Voice Fingering font-size -8) (Voice StringNumber font-size -8))
+      \override Voice.NoteColumn.horizontal-shift = #0
+     
+    } c4 } }
+
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music
+        'ReferenceTimeSignatureMusic
+        'beat-structure
+        '()
+        'time-signature
+        (list (cons (list 3 1) 8) (cons 2 4)))
+       (make-music
+        'NoteEvent
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 0))
+       (make-music
+        'ReferenceTimeSignatureMusic
+        'beat-structure
+        '()
+        'time-signature
+        (cons (list 3 2) 8))
+       (make-music
+        'NoteEvent
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 1))
+       (make-music
+        'ReferenceTimeSignatureMusic
+        'beat-structure
+        '()
+        'time-signature
+        (list (cons 2 4) (cons 5 32)))
+       (make-music
+        'NoteEvent
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 2))))
+
+
+--- diagnostics ---
+exit status: 0

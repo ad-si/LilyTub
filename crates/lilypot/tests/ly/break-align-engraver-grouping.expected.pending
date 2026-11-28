@@ -1,0 +1,97 @@
+---- "grouped" 
+process-music (moment 0 0) 
+new BarLine "#<Translator Scheme_engraver >" (grob BreakAlignGroup) #f () staff-bar #f 
+new Clef "#<Translator Scheme_engraver >" (grob BreakAlignGroup) #f () clef #f 
+new BarLine "#<Translator Scheme_engraver >" (grob BreakAlignGroup) #f () staff-bar #f 
+new BreakAlignment "#<Translator Break_align_engraver >" #f #f () () (grobs BreakAlignGroup BreakAlignGroup BreakAlignGroup) 
+new LeftEdge "#<Translator Scheme_engraver >" (grob BreakAlignGroup) #f () left-edge #f 
+new BreakAlignGroup "#<Translator Break_align_engraver >" (grob BreakAlignment) (grob BreakAlignment) (grob LeftEdge) left-edge (grobs LeftEdge) 
+new BreakAlignGroup "#<Translator Break_align_engraver >" (grob BreakAlignment) (grob BreakAlignment) (grob BarLine) staff-bar (grobs BarLine BarLine) 
+new BreakAlignGroup "#<Translator Break_align_engraver >" (grob BreakAlignment) (grob BreakAlignment) (grob Clef) clef (grobs Clef) 
+step BarLine #f (grob BreakAlignGroup) #f () staff-bar #f 
+step Clef #f (grob BreakAlignGroup) #f () clef #f 
+step BarLine #f (grob BreakAlignGroup) #f () staff-bar #f 
+step BreakAlignment #f #f #f () () (grobs BreakAlignGroup BreakAlignGroup BreakAlignGroup) 
+step LeftEdge #f (grob BreakAlignGroup) #f () left-edge #f 
+step BreakAlignGroup #f (grob BreakAlignment) (grob BreakAlignment) (grob LeftEdge) left-edge (grobs LeftEdge) 
+step BreakAlignGroup #f (grob BreakAlignment) (grob BreakAlignment) (grob BarLine) staff-bar (grobs BarLine BarLine) 
+step BreakAlignGroup #f (grob BreakAlignment) (grob BreakAlignment) (grob Clef) clef (grobs Clef) 
+process-music (moment 1/4 0) 
+new KeySignature "#<Translator Scheme_engraver >" (grob BreakAlignGroup) #f () key-signature #f 
+new BarNumber "#<Translator Scheme_engraver >" (grob BreakAlignment) #f () () #f 
+new BarLine "#<Translator Scheme_engraver >" (grob NonMusicalPaperColumn) #f () staff-bar #f 
+new Clef "#<Translator Scheme_engraver >" #f #f () () #f 
+new Clef "#<Translator Scheme_engraver >" (grob BreakAlignGroup) #f () clef #f 
+new BreakAlignment "#<Translator Break_align_engraver >" #f #f () () (grobs BreakAlignGroup BreakAlignGroup BreakAlignGroup) 
+new LeftEdge "#<Translator Scheme_engraver >" (grob BreakAlignGroup) #f () left-edge #f 
+new BreakAlignGroup "#<Translator Break_align_engraver >" (grob BreakAlignment) (grob BreakAlignment) (grob LeftEdge) left-edge (grobs LeftEdge) 
+new BreakAlignGroup "#<Translator Break_align_engraver >" (grob BreakAlignment) (grob BreakAlignment) (grob KeySignature) key-signature (grobs KeySignature) 
+new BreakAlignGroup "#<Translator Break_align_engraver >" (grob BreakAlignment) (grob BreakAlignment) (grob Clef) clef (grobs Clef) 
+step KeySignature #f (grob BreakAlignGroup) #f () key-signature #f 
+step BarNumber #f (grob BreakAlignment) #f () () #f 
+step BarLine #f (grob NonMusicalPaperColumn) #f () staff-bar #f 
+step Clef #f #f #f () () #f 
+step Clef #f (grob BreakAlignGroup) #f () clef #f 
+step BreakAlignment #f #f #f () () (grobs BreakAlignGroup BreakAlignGroup BreakAlignGroup) 
+step LeftEdge #f (grob BreakAlignGroup) #f () left-edge #f 
+step BreakAlignGroup #f (grob BreakAlignment) (grob BreakAlignment) (grob LeftEdge) left-edge (grobs LeftEdge) 
+step BreakAlignGroup #f (grob BreakAlignment) (grob BreakAlignment) (grob KeySignature) key-signature (grobs KeySignature) 
+step BreakAlignGroup #f (grob BreakAlignment) (grob BreakAlignment) (grob Clef) clef (grobs Clef) 
+process-music (moment 1/2 0) 
+process-music (moment 3/4 0) 
+new BreathingSign "#<Translator Scheme_engraver >" (grob BreakAlignGroup) #f () breathing-sign #f 
+new BreathingSign "#<Translator Scheme_engraver >" (grob BreakAlignGroup) #f () breathing-sign #f 
+new BreakAlignment "#<Translator Break_align_engraver >" #f #f () () (grobs BreakAlignGroup BreakAlignGroup) 
+new LeftEdge "#<Translator Scheme_engraver >" (grob BreakAlignGroup) #f () left-edge #f 
+new BreakAlignGroup "#<Translator Break_align_engraver >" (grob BreakAlignment) (grob BreakAlignment) (grob LeftEdge) left-edge (grobs LeftEdge) 
+new BreakAlignGroup "#<Translator Break_align_engraver >" (grob BreakAlignment) (grob BreakAlignment) (grob BreathingSign) breathing-sign (grobs BreathingSign BreathingSign) 
+step BreathingSign #f (grob BreakAlignGroup) #f () breathing-sign #f 
+step BreathingSign #f (grob BreakAlignGroup) #f () breathing-sign #f 
+step BreakAlignment #f #f #f () () (grobs BreakAlignGroup BreakAlignGroup) 
+step LeftEdge #f (grob BreakAlignGroup) #f () left-edge #f 
+step BreakAlignGroup #f (grob BreakAlignment) (grob BreakAlignment) (grob LeftEdge) left-edge (grobs LeftEdge) 
+step BreakAlignGroup #f (grob BreakAlignment) (grob BreakAlignment) (grob BreathingSign) breathing-sign (grobs BreathingSign BreathingSign) 
+process-music (moment 1 0) 
+process-music (moment 5/4 0) 
+---- "no left edge for grobs from contexts without createSpacing" 
+process-music (moment 0 0) 
+new BarLine "#<Translator Scheme_engraver >" (grob BreakAlignGroup) #f () staff-bar #f 
+new Clef "#<Translator Scheme_engraver >" (grob BreakAlignGroup) #f () clef #f 
+new BreakAlignment "#<Translator Break_align_engraver >" #f #f () () (grobs BreakAlignGroup BreakAlignGroup) 
+new BreakAlignGroup "#<Translator Break_align_engraver >" (grob BreakAlignment) (grob BreakAlignment) (grob BarLine) staff-bar (grobs BarLine) 
+new BreakAlignGroup "#<Translator Break_align_engraver >" (grob BreakAlignment) (grob BreakAlignment) (grob Clef) clef (grobs Clef) 
+step BarLine #f (grob BreakAlignGroup) #f () staff-bar #f 
+step Clef #f (grob BreakAlignGroup) #f () clef #f 
+step BreakAlignment #f #f #f () () (grobs BreakAlignGroup BreakAlignGroup) 
+step BreakAlignGroup #f (grob BreakAlignment) (grob BreakAlignment) (grob BarLine) staff-bar (grobs BarLine) 
+step BreakAlignGroup #f (grob BreakAlignment) (grob BreakAlignment) (grob Clef) clef (grobs Clef) 
+process-music (moment 1/4 0) 
+new BarLine "#<Translator Scheme_engraver >" (grob BreakAlignGroup) #f () staff-bar #f 
+new Clef "#<Translator Scheme_engraver >" (grob BreakAlignGroup) #f () clef #f 
+new BreakAlignment "#<Translator Break_align_engraver >" #f #f () () (grobs BreakAlignGroup BreakAlignGroup BreakAlignGroup) 
+new LeftEdge "#<Translator Scheme_engraver >" (grob BreakAlignGroup) #f () left-edge #f 
+new BreakAlignGroup "#<Translator Break_align_engraver >" (grob BreakAlignment) (grob BreakAlignment) (grob LeftEdge) left-edge (grobs LeftEdge) 
+new BreakAlignGroup "#<Translator Break_align_engraver >" (grob BreakAlignment) (grob BreakAlignment) (grob BarLine) staff-bar (grobs BarLine) 
+new BreakAlignGroup "#<Translator Break_align_engraver >" (grob BreakAlignment) (grob BreakAlignment) (grob Clef) clef (grobs Clef) 
+step BarLine #f (grob BreakAlignGroup) #f () staff-bar #f 
+step Clef #f (grob BreakAlignGroup) #f () clef #f 
+step BreakAlignment #f #f #f () () (grobs BreakAlignGroup BreakAlignGroup BreakAlignGroup) 
+step LeftEdge #f (grob BreakAlignGroup) #f () left-edge #f 
+step BreakAlignGroup #f (grob BreakAlignment) (grob BreakAlignment) (grob LeftEdge) left-edge (grobs LeftEdge) 
+step BreakAlignGroup #f (grob BreakAlignment) (grob BreakAlignment) (grob BarLine) staff-bar (grobs BarLine) 
+step BreakAlignGroup #f (grob BreakAlignment) (grob BreakAlignment) (grob Clef) clef (grobs Clef) 
+process-music (moment 1/2 0) 
+new BarLine "#<Translator Scheme_engraver >" (grob BreakAlignGroup) #f () staff-bar #f 
+new Clef "#<Translator Scheme_engraver >" (grob BreakAlignGroup) #f () clef #f 
+new BreakAlignment "#<Translator Break_align_engraver >" #f #f () () (grobs BreakAlignGroup BreakAlignGroup BreakAlignGroup) 
+new LeftEdge "#<Translator Scheme_engraver >" (grob BreakAlignGroup) #f () left-edge #f 
+new BreakAlignGroup "#<Translator Break_align_engraver >" (grob BreakAlignment) (grob BreakAlignment) (grob LeftEdge) left-edge (grobs LeftEdge) 
+new BreakAlignGroup "#<Translator Break_align_engraver >" (grob BreakAlignment) (grob BreakAlignment) (grob BarLine) staff-bar (grobs BarLine) 
+new BreakAlignGroup "#<Translator Break_align_engraver >" (grob BreakAlignment) (grob BreakAlignment) (grob Clef) clef (grobs Clef) 
+step BarLine #f (grob BreakAlignGroup) #f () staff-bar #f 
+step Clef #f (grob BreakAlignGroup) #f () clef #f 
+step BreakAlignment #f #f #f () () (grobs BreakAlignGroup BreakAlignGroup BreakAlignGroup) 
+step LeftEdge #f (grob BreakAlignGroup) #f () left-edge #f 
+step BreakAlignGroup #f (grob BreakAlignment) (grob BreakAlignment) (grob LeftEdge) left-edge (grobs LeftEdge) 
+step BreakAlignGroup #f (grob BreakAlignment) (grob BreakAlignment) (grob BarLine) staff-bar (grobs BarLine) 
+step BreakAlignGroup #f (grob BreakAlignment) (grob BreakAlignment) (grob Clef) clef (grobs Clef) 

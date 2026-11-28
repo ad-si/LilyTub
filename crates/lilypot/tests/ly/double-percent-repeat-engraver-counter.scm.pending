@@ -1,0 +1,40 @@
+;;; Double_percent_repeat_engraver: the repeat counter.
+;;;
+;;; PENDING: needs Side_position_interface::add_support
+;;; (lily/side-position-interface.cc).  The expected output is recorded;
+;;; rename this file to double-percent-repeat-engraver-counter.scm once
+;;; that function is ported.
+
+(load (string-append (dirname (current-filename)) "/engraver-lib.inc"))
+
+(define (note dur) (make-music 'NoteEvent 'duration dur 'pitch (ly:make-pitch 0 0)))
+(define (seq . ms) (make-music 'SequentialMusic 'elements ms))
+(define (set-in context sym val) (context-spec-music (make-property-set sym val) context))
+(define (percent count . ms) (make-music 'PercentRepeatedMusic 'repeat-count count 'element (apply seq ms)))
+(define dur ly:make-duration)
+
+(define (report tag grob source)
+  (if (and (eq? tag 'step) (not (memq (grob::name grob) '(PaperColumn NonMusicalPaperColumn))))
+      (t 'step (grob::name grob) (show (ly:grob-property grob 'cause))
+         'parents (show (ly:grob-parent grob X #f)) (show (ly:grob-parent grob Y #f))
+         'text (ly:grob-property grob 'text)
+         'support (show (ly:grob-object grob 'side-support-elements #f)))))
+
+(define (run title music)
+  (t title)
+  (run-engravers
+   (bare-layout `((Score Timing_translator ,column-engraver ,(recording-engraver report))
+                  (Voice Double_percent_repeat_engraver)))
+   music))
+
+(ly:set-option 'warning-as-error #t)
+
+(run "counting" (seq (set-in 'Score 'countPercentRepeats #t) (percent 4 (note (dur 0)) (note (dur 0)))))
+(run "counting every other repeat"
+     (seq (set-in 'Score 'countPercentRepeats #t)
+          (set-in 'Score 'repeatCountVisibility (lambda (count context) (odd? count)))
+          (percent 5 (note (dur -1)))))
+(run "not counting" (seq (set-in 'Score 'countPercentRepeats #f) (percent 3 (note (dur -1)))))
+
+(ly:check-expected-warnings)
+(ly:set-option 'warning-as-error #f)

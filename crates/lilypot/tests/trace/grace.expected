@@ -1,0 +1,1098 @@
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4G-1/8>")
+GraceChange
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+GraceChange
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/2>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0G-1/8>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+GraceChange
+note-event (duration . #<Duration 16 >) (length . "#<Mom 1/16>") (length . "#<Mom 1/16>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 0G-1/16>")
+note-event (duration . #<Duration 16 >) (length . "#<Mom 1/16>") (length . "#<Mom 1/16>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 0>")
+GraceChange
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch f' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/2>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4G-1/8>")
+GraceChange
+note-event (duration . #<Duration 16 >) (length . "#<Mom 1/16>") (length . "#<Mom 1/16>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4G-1/16>")
+note-event (duration . #<Duration 16 >) (length . "#<Mom 1/16>") (length . "#<Mom 1/16>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+GraceChange
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0G-1/8>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+GraceChange
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 0>")
+GraceChange
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4G-1/8>")
+GraceChange
+note-event (duration . #<Duration 16 >) (length . "#<Mom 1/16>") (length . "#<Mom 1/16>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4G-1/16>")
+note-event (duration . #<Duration 16 >) (length . "#<Mom 1/16>") (length . "#<Mom 1/16>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+GraceChange
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch f' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/2G-1/8>")
+GraceChange
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch g' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/2>")
+GraceChange
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch a' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 3/4>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0G-1/8>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+GraceChange
+slur-event (length . "#<Mom 0>") (span-direction . -1) (spanner-id . grace)
+Override (once) (property-path stroke-style) (symbol . Flag) (value . "grace")
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 0>")
+GraceChange
+Revert (once) (property-path stroke-style) (symbol . Flag)
+slur-event (length . "#<Mom 0>") (span-direction . 1) (spanner-id . grace)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4G-1/8>")
+GraceChange
+slur-event (length . "#<Mom 0>") (span-direction . -1) (spanner-id . grace)
+note-event (duration . #<Duration 16 >) (length . "#<Mom 1/16>") (length . "#<Mom 1/16>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4G-1/16>")
+note-event (duration . #<Duration 16 >) (length . "#<Mom 1/16>") (length . "#<Mom 1/16>") (pitch . #<Pitch f' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+GraceChange
+slur-event (length . "#<Mom 0>") (span-direction . 1) (spanner-id . grace)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch g' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/2G-1/8>")
+GraceChange
+Override (once) (property-path stencil) (symbol . Beam) (value . "<procedure>")
+Override (once) (property-path stroke-style) (symbol . Flag) (value . "grace")
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch a' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/2>")
+GraceChange
+Revert (once) (property-path stencil) (symbol . Beam)
+Revert (once) (property-path stroke-style) (symbol . Flag)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch b' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 3/4>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "") (ops) (type . Score)
+CreateContext (id . "") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+note-event (duration . #<Duration 2 >) (length . "#<Mom 1/2>") (length . "#<Mom 1/2>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 3/8G-1/8>")
+GraceChange
+note-event (duration . #<Duration 16 >) (length . "#<Mom 1/16>") (length . "#<Mom 1/16>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 3/8G-1/16>")
+note-event (duration . #<Duration 16 >) (length . "#<Mom 1/16>") (length . "#<Mom 1/16>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 3/8>")
+GraceChange
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/2>")
+note-event (duration . #<Duration 2 >) (length . "#<Mom 1/2>") (length . "#<Mom 1/2>") (pitch . #<Pitch f' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1>")
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "") (ops) (type . Score)
+CreateContext (id . "") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+note-event (duration . #<Duration 1 >) (length . "#<Mom 1>") (length . "#<Mom 1>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 15/16G-1/8>")
+GraceChange
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 15/16>")
+GraceChange
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1>")
+note-event (duration . #<Duration 1 >) (length . "#<Mom 1>") (length . "#<Mom 1>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 2>")
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "") (ops) (type . Score)
+CreateContext (id . "") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+note-event (duration . #<Duration 2 >) (length . "#<Mom 1/2>") (length . "#<Mom 1/2>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 3/8G-1/8>")
+GraceChange
+note-event (duration . #<Duration 16 >) (length . "#<Mom 1/16>") (length . "#<Mom 1/16>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 3/8G-1/16>")
+note-event (duration . #<Duration 16 >) (length . "#<Mom 1/16>") (length . "#<Mom 1/16>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 3/8>")
+GraceChange
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/2>")
+note-event (duration . #<Duration 2 >) (length . "#<Mom 1/2>") (length . "#<Mom 1/2>") (pitch . #<Pitch f' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1>")
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4G-1/4>")
+GraceChange
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4G-1/8>")
+GraceChange
+GraceChange
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+GraceChange
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch f' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/2>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4G-1/4>")
+GraceChange
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4G-1/8>")
+GraceChange
+bar-event (bar-type . "||") (length . "#<Mom 0>")
+GraceChange
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+GraceChange
+SetProperty (once) (symbol . clefGlyph) (value . "clefs.F")
+SetProperty (once) (symbol . middleCClefPosition) (value . 6)
+SetProperty (once) (symbol . clefPosition) (value . 2)
+SetProperty (once) (symbol . clefTransposition) (value . 0)
+SetProperty (once) (symbol . clefTranspositionStyle) (value . default)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch f >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/2>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0G-1/4>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+GraceChange
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 0G-1/8>")
+note-event (duration . #<Duration 16 >) (length . "#<Mom 1/16>") (length . "#<Mom 1/16>") (pitch . #<Pitch d' >)
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 0>")
+GraceChange
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch f' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/2G-1/8>")
+GraceChange
+skip-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/2>")
+GraceChange
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 3/4>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0G-1/8>")
+CreateContext (id . "") (ops) (type . Score)
+CreateContext (id . "") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+Revert (property-path direction) (symbol . Stem)
+Override (once) (property-path direction) (symbol . Stem) (value . 1)
+GraceChange
+Revert (property-path direction) (symbol . Stem)
+Override (once) (property-path direction) (symbol . Stem) (value . -1)
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 0>")
+GraceChange
+Revert (once) (property-path direction) (symbol . Stem)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch g' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>")) ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4G-1/8>")
+GraceChange
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>")) ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+GraceChange
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch a' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>")) ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/2>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>")) ("<Staff=\\new>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0G-1/8>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+GraceChange
+note-event (duration . #<Duration 16 >) (length . "#<Mom 1/16>") (length . "#<Mom 1/16>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 0G-1/16>")
+note-event (duration . #<Duration 16 >) (length . "#<Mom 1/16>") (length . "#<Mom 1/16>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 0>")
+GraceChange
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch g' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch f' >)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch a' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/2>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0G-1/8>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+GraceChange
+note-event (duration . #<Duration 16 >) (length . "#<Mom 1/16>") (length . "#<Mom 1/16>") (pitch . #<Pitch c' >)
+GraceChange
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch b' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 0G-1/16>")
+note-event (duration . #<Duration 16 >) (length . "#<Mom 1/16>") (length . "#<Mom 1/16>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 0>")
+GraceChange
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+GraceChange
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch g' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch a' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4G-3/16>")
+GraceChange
+note-event (duration . #<Duration 16 >) (length . "#<Mom 1/16>") (length . "#<Mom 1/16>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4G-1/8>")
+note-event (duration . #<Duration 16 >) (length . "#<Mom 1/16>") (length . "#<Mom 1/16>") (pitch . #<Pitch e' >)
+GraceChange
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch b' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4G-1/16>")
+note-event (duration . #<Duration 16 >) (length . "#<Mom 1/16>") (length . "#<Mom 1/16>") (pitch . #<Pitch f' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+GraceChange
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch g' >)
+GraceChange
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c'' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/2>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "") (ops) (type . Score)
+CreateContext (id . "") (ops) (type . Staff)
+CreateContext (id . "1") (ops) (type . Voice)
+CreateContext (id . "2") (ops) (type . Voice)
+Revert (property-path direction) (symbol . AccidentalSuggestion)
+Override (once) (property-path direction) (symbol . AccidentalSuggestion) (value . 1)
+Revert (property-path direction) (symbol . DotColumn)
+Override (once) (property-path direction) (symbol . DotColumn) (value . 1)
+Revert (property-path direction) (symbol . Dots)
+Override (once) (property-path direction) (symbol . Dots) (value . 1)
+Revert (property-path direction) (symbol . Fingering)
+Override (once) (property-path direction) (symbol . Fingering) (value . 1)
+Revert (property-path direction) (symbol . LaissezVibrerTie)
+Override (once) (property-path direction) (symbol . LaissezVibrerTie) (value . 1)
+Revert (property-path direction) (symbol . LigatureBracket)
+Override (once) (property-path direction) (symbol . LigatureBracket) (value . 1)
+Revert (property-path direction) (symbol . MultiMeasureRest)
+Override (once) (property-path direction) (symbol . MultiMeasureRest) (value . 1)
+Revert (property-path direction) (symbol . PhrasingSlur)
+Override (once) (property-path direction) (symbol . PhrasingSlur) (value . 1)
+Revert (property-path direction) (symbol . RepeatTie)
+Override (once) (property-path direction) (symbol . RepeatTie) (value . 1)
+Revert (property-path direction) (symbol . Rest)
+Override (once) (property-path direction) (symbol . Rest) (value . 1)
+Revert (property-path direction) (symbol . Script)
+Override (once) (property-path direction) (symbol . Script) (value . 1)
+Revert (property-path direction) (symbol . Slur)
+Override (once) (property-path direction) (symbol . Slur) (value . 1)
+Revert (property-path direction) (symbol . Stem)
+Override (once) (property-path direction) (symbol . Stem) (value . 1)
+Revert (property-path direction) (symbol . TextScript)
+Override (once) (property-path direction) (symbol . TextScript) (value . 1)
+Revert (property-path direction) (symbol . Tie)
+Override (once) (property-path direction) (symbol . Tie) (value . 1)
+Revert (property-path direction) (symbol . TupletBracket)
+Override (once) (property-path direction) (symbol . TupletBracket) (value . 1)
+Revert (property-path direction) (symbol . TrillSpanner)
+Override (once) (property-path direction) (symbol . TrillSpanner) (value . 1)
+SetProperty (once) (symbol . graceSettings) (value (Voice Stem font-size -3) (Voice Flag font-size -3) (Voice NoteHead font-size -3) (Voice TabNoteHead font-size -4) (Voice Dots font-size -3) (Voice Stem length-fraction 0.8) (Voice Stem no-stem-extend #t) (Voice Beam beam-thickness 0.384) (Voice Beam length-fraction 0.8) (Voice Accidental font-size -4) (Voice AccidentalCautionary font-size -4) (Voice Script font-size -3) (Voice Fingering font-size -8) (Voice StringNumber font-size -8))
+Revert (property-path horizontal-shift) (symbol . NoteColumn)
+Override (once) (property-path horizontal-shift) (symbol . NoteColumn) (value . 0)
+note-event (duration . #<Duration 2 >) (length . "#<Mom 1/2>") (length . "#<Mom 1/2>") (pitch . #<Pitch c' >)
+Revert (property-path direction) (symbol . AccidentalSuggestion)
+Override (once) (property-path direction) (symbol . AccidentalSuggestion) (value . -1)
+Revert (property-path direction) (symbol . DotColumn)
+Override (once) (property-path direction) (symbol . DotColumn) (value . -1)
+Revert (property-path direction) (symbol . Dots)
+Override (once) (property-path direction) (symbol . Dots) (value . -1)
+Revert (property-path direction) (symbol . Fingering)
+Override (once) (property-path direction) (symbol . Fingering) (value . -1)
+Revert (property-path direction) (symbol . LaissezVibrerTie)
+Override (once) (property-path direction) (symbol . LaissezVibrerTie) (value . -1)
+Revert (property-path direction) (symbol . LigatureBracket)
+Override (once) (property-path direction) (symbol . LigatureBracket) (value . -1)
+Revert (property-path direction) (symbol . MultiMeasureRest)
+Override (once) (property-path direction) (symbol . MultiMeasureRest) (value . -1)
+Revert (property-path direction) (symbol . PhrasingSlur)
+Override (once) (property-path direction) (symbol . PhrasingSlur) (value . -1)
+Revert (property-path direction) (symbol . RepeatTie)
+Override (once) (property-path direction) (symbol . RepeatTie) (value . -1)
+Revert (property-path direction) (symbol . Rest)
+Override (once) (property-path direction) (symbol . Rest) (value . -1)
+Revert (property-path direction) (symbol . Script)
+Override (once) (property-path direction) (symbol . Script) (value . -1)
+Revert (property-path direction) (symbol . Slur)
+Override (once) (property-path direction) (symbol . Slur) (value . -1)
+Revert (property-path direction) (symbol . Stem)
+Override (once) (property-path direction) (symbol . Stem) (value . -1)
+Revert (property-path direction) (symbol . TextScript)
+Override (once) (property-path direction) (symbol . TextScript) (value . -1)
+Revert (property-path direction) (symbol . Tie)
+Override (once) (property-path direction) (symbol . Tie) (value . -1)
+Revert (property-path direction) (symbol . TupletBracket)
+Override (once) (property-path direction) (symbol . TupletBracket) (value . -1)
+Revert (property-path direction) (symbol . TrillSpanner)
+Override (once) (property-path direction) (symbol . TrillSpanner) (value . -1)
+SetProperty (once) (symbol . graceSettings) (value (Voice Stem font-size -3) (Voice Flag font-size -3) (Voice NoteHead font-size -3) (Voice TabNoteHead font-size -4) (Voice Dots font-size -3) (Voice Stem length-fraction 0.8) (Voice Stem no-stem-extend #t) (Voice Beam beam-thickness 0.384) (Voice Beam length-fraction 0.8) (Voice Accidental font-size -4) (Voice AccidentalCautionary font-size -4) (Voice Script font-size -3) (Voice Fingering font-size -8) (Voice StringNumber font-size -8))
+Revert (property-path horizontal-shift) (symbol . NoteColumn)
+Override (once) (property-path horizontal-shift) (symbol . NoteColumn) (value . 0)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch g >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice=1>") ("<Voice=2>"))))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch g >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice=1>") ("<Voice=2>"))))
+Prepare (moment . "#<Mom 1/2G-1/8>")
+GraceChange
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice=1>") ("<Voice=2>"))))
+Prepare (moment . "#<Mom 1/2>")
+GraceChange
+note-event (duration . #<Duration 2 >) (length . "#<Mom 1/2>") (length . "#<Mom 1/2>") (pitch . #<Pitch e' >)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch g >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice=1>") ("<Voice=2>"))))
+Prepare (moment . "#<Mom 3/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch g >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice=1>") ("<Voice=2>"))))
+Prepare (moment . "#<Mom 1>")
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice=1>") ("<Voice=2>"))))
+Finish
+final tree: ("<Global>" ("<Score>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch a' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/8>")
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch a' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4G-3/16>")
+GraceChange
+note-event (duration . #<Duration 16 >) (length . "#<Mom 1/16>") (length . "#<Mom 1/16>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4G-1/8>")
+note-event (duration . #<Duration 16 >) (length . "#<Mom 1/16>") (length . "#<Mom 1/16>") (pitch . #<Pitch e' >)
+GraceChange
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch b' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4G-1/16>")
+note-event (duration . #<Duration 16 >) (length . "#<Mom 1/16>") (length . "#<Mom 1/16>") (pitch . #<Pitch f' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+GraceChange
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch g' >)
+GraceChange
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c'' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/2>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4G-1/8>")
+GraceChange
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+GraceChange
+CreateContext (id . "") (ops) (type . Voice)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>") ("<Voice>"))))
+Prepare (moment . "#<Mom 1/2G-1/8>")
+CreateContext (id . "") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+GraceChange
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch f' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>") ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/2>")
+GraceChange
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch g' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 3/4>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+CreateContext (id . "") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+skip-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4G-1/8>")
+GraceChange
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+GraceChange
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch f' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/2>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>")) ("<Staff>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4G-1/8>")
+GraceChange
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+GraceChange
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/2G-1/8>")
+GraceChange
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch f' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/2>")
+GraceChange
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch g' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 3/4>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4G-1/8>")
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch d' >)
+GraceChange
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+GraceChange
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch f' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/2>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4G-5/16>")
+GraceChange
+note-event (duration . #<Duration 16 >) (length . "#<Mom 1/16>") (length . "#<Mom 1/16>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4G-1/4>")
+note-event (duration . #<Duration 16 >) (length . "#<Mom 1/16>") (length . "#<Mom 1/16>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4G-3/16>")
+GraceChange
+GraceChange
+note-event (duration . #<Duration 16 >) (length . "#<Mom 1/16>") (length . "#<Mom 1/16>") (pitch . #<Pitch f' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4G-1/8>")
+GraceChange
+GraceChange
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch a' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch g' >)
+GraceChange
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch b' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/2>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0G-1/8>")
+CreateContext (id . "") (ops) (type . Score)
+partial-event (duration . #<Duration 4 >) (length . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+GraceChange
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 0>")
+GraceChange
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+note-event (duration . #<Duration 1 >) (length . "#<Mom 1>") (length . "#<Mom 1>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 5/4>")
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff=\\new>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score>"))
+
+Prepare (moment . "#<Mom 0G-1/8>")
+CreateContext (id . "") (ops) (type . Score)
+CreateContext (id . "") (ops) (type . Staff)
+GraceChange
+SetProperty (once) (symbol . fontSize) (value . -3)
+CreateContext (id . "") (ops) (type . Voice)
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 0>")
+GraceChange
+UnsetProperty (once) (symbol . fontSize)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score>"))
+
+Prepare (moment . "#<Mom 0>")
+CreateContext (id . "\\new") (ops) (type . Score)
+CreateContext (id . "\\new") (ops) (type . Staff)
+CreateContext (id . "") (ops) (type . Voice)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4G-1/8>")
+Override (once . #t) (property-path color) (symbol . NoteHead) (value 1.0 0.0 0.0)
+GraceChange
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch d' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4>")
+GraceChange
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Prepare (moment . "#<Mom 1/2>")
+OneTimeStep
+  tree: ("<Global>" ("<Score=\\new>" ("<Staff=\\new>" ("<Voice>"))))
+Finish
+final tree: ("<Global>" ("<Score=\\new>"))
+
+Prepare (moment . "#<Mom 0G-1/8>")
+CreateContext (id . "") (ops) (type . Score)
+CreateContext (id . "") (ops) (type . Staff)
+CreateContext (id . "1") (ops) (type . Voice)
+CreateContext (id . "2") (ops) (type . Voice)
+Revert (property-path direction) (symbol . AccidentalSuggestion)
+Override (once) (property-path direction) (symbol . AccidentalSuggestion) (value . -1)
+Revert (property-path direction) (symbol . DotColumn)
+Override (once) (property-path direction) (symbol . DotColumn) (value . -1)
+Revert (property-path direction) (symbol . Dots)
+Override (once) (property-path direction) (symbol . Dots) (value . -1)
+Revert (property-path direction) (symbol . Fingering)
+Override (once) (property-path direction) (symbol . Fingering) (value . -1)
+Revert (property-path direction) (symbol . LaissezVibrerTie)
+Override (once) (property-path direction) (symbol . LaissezVibrerTie) (value . -1)
+Revert (property-path direction) (symbol . LigatureBracket)
+Override (once) (property-path direction) (symbol . LigatureBracket) (value . -1)
+Revert (property-path direction) (symbol . MultiMeasureRest)
+Override (once) (property-path direction) (symbol . MultiMeasureRest) (value . -1)
+Revert (property-path direction) (symbol . PhrasingSlur)
+Override (once) (property-path direction) (symbol . PhrasingSlur) (value . -1)
+Revert (property-path direction) (symbol . RepeatTie)
+Override (once) (property-path direction) (symbol . RepeatTie) (value . -1)
+Revert (property-path direction) (symbol . Rest)
+Override (once) (property-path direction) (symbol . Rest) (value . -1)
+Revert (property-path direction) (symbol . Script)
+Override (once) (property-path direction) (symbol . Script) (value . -1)
+Revert (property-path direction) (symbol . Slur)
+Override (once) (property-path direction) (symbol . Slur) (value . -1)
+Revert (property-path direction) (symbol . Stem)
+Override (once) (property-path direction) (symbol . Stem) (value . -1)
+Revert (property-path direction) (symbol . TextScript)
+Override (once) (property-path direction) (symbol . TextScript) (value . -1)
+Revert (property-path direction) (symbol . Tie)
+Override (once) (property-path direction) (symbol . Tie) (value . -1)
+Revert (property-path direction) (symbol . TupletBracket)
+Override (once) (property-path direction) (symbol . TupletBracket) (value . -1)
+Revert (property-path direction) (symbol . TrillSpanner)
+Override (once) (property-path direction) (symbol . TrillSpanner) (value . -1)
+SetProperty (once) (symbol . graceSettings) (value (Voice Stem font-size -3) (Voice Flag font-size -3) (Voice NoteHead font-size -3) (Voice TabNoteHead font-size -4) (Voice Dots font-size -3) (Voice Stem length-fraction 0.8) (Voice Stem no-stem-extend #t) (Voice Beam beam-thickness 0.384) (Voice Beam length-fraction 0.8) (Voice Accidental font-size -4) (Voice AccidentalCautionary font-size -4) (Voice Script font-size -3) (Voice Fingering font-size -8) (Voice StringNumber font-size -8))
+Revert (property-path horizontal-shift) (symbol . NoteColumn)
+Override (once) (property-path horizontal-shift) (symbol . NoteColumn) (value . 0)
+GraceChange
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch e' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice=1>") ("<Voice=2>"))))
+Prepare (moment . "#<Mom 0>")
+Revert (property-path direction) (symbol . AccidentalSuggestion)
+Override (once) (property-path direction) (symbol . AccidentalSuggestion) (value . 1)
+Revert (property-path direction) (symbol . DotColumn)
+Override (once) (property-path direction) (symbol . DotColumn) (value . 1)
+Revert (property-path direction) (symbol . Dots)
+Override (once) (property-path direction) (symbol . Dots) (value . 1)
+Revert (property-path direction) (symbol . Fingering)
+Override (once) (property-path direction) (symbol . Fingering) (value . 1)
+Revert (property-path direction) (symbol . LaissezVibrerTie)
+Override (once) (property-path direction) (symbol . LaissezVibrerTie) (value . 1)
+Revert (property-path direction) (symbol . LigatureBracket)
+Override (once) (property-path direction) (symbol . LigatureBracket) (value . 1)
+Revert (property-path direction) (symbol . MultiMeasureRest)
+Override (once) (property-path direction) (symbol . MultiMeasureRest) (value . 1)
+Revert (property-path direction) (symbol . PhrasingSlur)
+Override (once) (property-path direction) (symbol . PhrasingSlur) (value . 1)
+Revert (property-path direction) (symbol . RepeatTie)
+Override (once) (property-path direction) (symbol . RepeatTie) (value . 1)
+Revert (property-path direction) (symbol . Rest)
+Override (once) (property-path direction) (symbol . Rest) (value . 1)
+Revert (property-path direction) (symbol . Script)
+Override (once) (property-path direction) (symbol . Script) (value . 1)
+Revert (property-path direction) (symbol . Slur)
+Override (once) (property-path direction) (symbol . Slur) (value . 1)
+Revert (property-path direction) (symbol . Stem)
+Override (once) (property-path direction) (symbol . Stem) (value . 1)
+Revert (property-path direction) (symbol . TextScript)
+Override (once) (property-path direction) (symbol . TextScript) (value . 1)
+Revert (property-path direction) (symbol . Tie)
+Override (once) (property-path direction) (symbol . Tie) (value . 1)
+Revert (property-path direction) (symbol . TupletBracket)
+Override (once) (property-path direction) (symbol . TupletBracket) (value . 1)
+Revert (property-path direction) (symbol . TrillSpanner)
+Override (once) (property-path direction) (symbol . TrillSpanner) (value . 1)
+SetProperty (once) (symbol . graceSettings) (value (Voice Stem font-size -3) (Voice Flag font-size -3) (Voice NoteHead font-size -3) (Voice TabNoteHead font-size -4) (Voice Dots font-size -3) (Voice Stem length-fraction 0.8) (Voice Stem no-stem-extend #t) (Voice Beam beam-thickness 0.384) (Voice Beam length-fraction 0.8) (Voice Accidental font-size -4) (Voice AccidentalCautionary font-size -4) (Voice Script font-size -3) (Voice Fingering font-size -8) (Voice StringNumber font-size -8))
+Revert (property-path horizontal-shift) (symbol . NoteColumn)
+Override (once) (property-path horizontal-shift) (symbol . NoteColumn) (value . 0)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch c' >)
+GraceChange
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch g' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice=1>") ("<Voice=2>"))))
+Prepare (moment . "#<Mom 1/4G-3/16>")
+CreateContext (id . "") (ops) (type . Voice)
+GraceChange
+note-event (duration . #<Duration 16 >) (length . "#<Mom 1/16>") (length . "#<Mom 1/16>") (pitch . #<Pitch a' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice=1>") ("<Voice=2>") ("<Voice>"))))
+Prepare (moment . "#<Mom 1/4G-1/8>")
+GraceChange
+CreateContext (id . "1") (ops) (type . Voice)
+CreateContext (id . "2") (ops) (type . Voice)
+Revert (property-path direction) (symbol . AccidentalSuggestion)
+Override (once) (property-path direction) (symbol . AccidentalSuggestion) (value . -1)
+Revert (property-path direction) (symbol . DotColumn)
+Override (once) (property-path direction) (symbol . DotColumn) (value . -1)
+Revert (property-path direction) (symbol . Dots)
+Override (once) (property-path direction) (symbol . Dots) (value . -1)
+Revert (property-path direction) (symbol . Fingering)
+Override (once) (property-path direction) (symbol . Fingering) (value . -1)
+Revert (property-path direction) (symbol . LaissezVibrerTie)
+Override (once) (property-path direction) (symbol . LaissezVibrerTie) (value . -1)
+Revert (property-path direction) (symbol . LigatureBracket)
+Override (once) (property-path direction) (symbol . LigatureBracket) (value . -1)
+Revert (property-path direction) (symbol . MultiMeasureRest)
+Override (once) (property-path direction) (symbol . MultiMeasureRest) (value . -1)
+Revert (property-path direction) (symbol . PhrasingSlur)
+Override (once) (property-path direction) (symbol . PhrasingSlur) (value . -1)
+Revert (property-path direction) (symbol . RepeatTie)
+Override (once) (property-path direction) (symbol . RepeatTie) (value . -1)
+Revert (property-path direction) (symbol . Rest)
+Override (once) (property-path direction) (symbol . Rest) (value . -1)
+Revert (property-path direction) (symbol . Script)
+Override (once) (property-path direction) (symbol . Script) (value . -1)
+Revert (property-path direction) (symbol . Slur)
+Override (once) (property-path direction) (symbol . Slur) (value . -1)
+Revert (property-path direction) (symbol . Stem)
+Override (once) (property-path direction) (symbol . Stem) (value . -1)
+Revert (property-path direction) (symbol . TextScript)
+Override (once) (property-path direction) (symbol . TextScript) (value . -1)
+Revert (property-path direction) (symbol . Tie)
+Override (once) (property-path direction) (symbol . Tie) (value . -1)
+Revert (property-path direction) (symbol . TupletBracket)
+Override (once) (property-path direction) (symbol . TupletBracket) (value . -1)
+Revert (property-path direction) (symbol . TrillSpanner)
+Override (once) (property-path direction) (symbol . TrillSpanner) (value . -1)
+SetProperty (once) (symbol . graceSettings) (value (Voice Stem font-size -3) (Voice Flag font-size -3) (Voice NoteHead font-size -3) (Voice TabNoteHead font-size -4) (Voice Dots font-size -3) (Voice Stem length-fraction 0.8) (Voice Stem no-stem-extend #t) (Voice Beam beam-thickness 0.384) (Voice Beam length-fraction 0.8) (Voice Accidental font-size -4) (Voice AccidentalCautionary font-size -4) (Voice Script font-size -3) (Voice Fingering font-size -8) (Voice StringNumber font-size -8))
+Revert (property-path horizontal-shift) (symbol . NoteColumn)
+Override (once) (property-path horizontal-shift) (symbol . NoteColumn) (value . 0)
+GraceChange
+note-event (duration . #<Duration 8 >) (length . "#<Mom 1/8>") (length . "#<Mom 1/8>") (pitch . #<Pitch c'' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>") ("<Voice=1>") ("<Voice=2>"))))
+Prepare (moment . "#<Mom 1/4>")
+Revert (property-path direction) (symbol . AccidentalSuggestion)
+Override (once) (property-path direction) (symbol . AccidentalSuggestion) (value . 1)
+Revert (property-path direction) (symbol . DotColumn)
+Override (once) (property-path direction) (symbol . DotColumn) (value . 1)
+Revert (property-path direction) (symbol . Dots)
+Override (once) (property-path direction) (symbol . Dots) (value . 1)
+Revert (property-path direction) (symbol . Fingering)
+Override (once) (property-path direction) (symbol . Fingering) (value . 1)
+Revert (property-path direction) (symbol . LaissezVibrerTie)
+Override (once) (property-path direction) (symbol . LaissezVibrerTie) (value . 1)
+Revert (property-path direction) (symbol . LigatureBracket)
+Override (once) (property-path direction) (symbol . LigatureBracket) (value . 1)
+Revert (property-path direction) (symbol . MultiMeasureRest)
+Override (once) (property-path direction) (symbol . MultiMeasureRest) (value . 1)
+Revert (property-path direction) (symbol . PhrasingSlur)
+Override (once) (property-path direction) (symbol . PhrasingSlur) (value . 1)
+Revert (property-path direction) (symbol . RepeatTie)
+Override (once) (property-path direction) (symbol . RepeatTie) (value . 1)
+Revert (property-path direction) (symbol . Rest)
+Override (once) (property-path direction) (symbol . Rest) (value . 1)
+Revert (property-path direction) (symbol . Script)
+Override (once) (property-path direction) (symbol . Script) (value . 1)
+Revert (property-path direction) (symbol . Slur)
+Override (once) (property-path direction) (symbol . Slur) (value . 1)
+Revert (property-path direction) (symbol . Stem)
+Override (once) (property-path direction) (symbol . Stem) (value . 1)
+Revert (property-path direction) (symbol . TextScript)
+Override (once) (property-path direction) (symbol . TextScript) (value . 1)
+Revert (property-path direction) (symbol . Tie)
+Override (once) (property-path direction) (symbol . Tie) (value . 1)
+Revert (property-path direction) (symbol . TupletBracket)
+Override (once) (property-path direction) (symbol . TupletBracket) (value . 1)
+Revert (property-path direction) (symbol . TrillSpanner)
+Override (once) (property-path direction) (symbol . TrillSpanner) (value . 1)
+SetProperty (once) (symbol . graceSettings) (value (Voice Stem font-size -3) (Voice Flag font-size -3) (Voice NoteHead font-size -3) (Voice TabNoteHead font-size -4) (Voice Dots font-size -3) (Voice Stem length-fraction 0.8) (Voice Stem no-stem-extend #t) (Voice Beam beam-thickness 0.384) (Voice Beam length-fraction 0.8) (Voice Accidental font-size -4) (Voice AccidentalCautionary font-size -4) (Voice Script font-size -3) (Voice Fingering font-size -8) (Voice StringNumber font-size -8))
+Revert (property-path horizontal-shift) (symbol . NoteColumn)
+Override (once) (property-path horizontal-shift) (symbol . NoteColumn) (value . 0)
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch b' >)
+GraceChange
+note-event (duration . #<Duration 4 >) (length . "#<Mom 1/4>") (length . "#<Mom 1/4>") (pitch . #<Pitch d'' >)
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>") ("<Voice=1>") ("<Voice=2>"))))
+Prepare (moment . "#<Mom 1/2>")
+OneTimeStep
+  tree: ("<Global>" ("<Score>" ("<Staff>" ("<Voice>") ("<Voice=1>") ("<Voice=2>"))))
+Finish
+final tree: ("<Global>" ("<Score>"))
+
+--- diagnostics ---
+exit status: 0

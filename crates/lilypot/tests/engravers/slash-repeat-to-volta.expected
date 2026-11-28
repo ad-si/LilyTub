@@ -1,0 +1,850 @@
+Slash_repeat_engraver
+ step 0/0
+  announce #0:RepeatSlash from #<Translator Slash_repeat_engraver >
+ step 1/4/0
+  announce #1:RepeatSlash from #<Translator Slash_repeat_engraver >
+ step 1/2/0
+ step 3/4/0
+ step 7/8/0
+  announce #2:RepeatSlash from #<Translator Slash_repeat_engraver >
+ step 1/0
+ step 5/4/0
+ step 23/16/0
+  announce #3:DoubleRepeatSlash from #<Translator Slash_repeat_engraver >
+ step 3/2/0
+ step 7/4/0
+ grobs
+ #0:RepeatSlash cause="<repeat-slash-event>" parents=(() . "System")
+ #1:RepeatSlash cause="<repeat-slash-event>" parents=(() . "System")
+ #2:RepeatSlash cause="<repeat-slash-event>" parents=(() . "System")
+ #3:DoubleRepeatSlash cause="<repeat-slash-event>" parents=(() . "System")
+
+Slur_engraver
+  announce #0:PaperColumn from #<Translator Scheme_engraver >
+  announce #1:Slur from #<Translator Slur_engraver >
+  Voice.slurMelismaBusy = #t
+ step 0/0
+  announce #2:PaperColumn from #<Translator Scheme_engraver >
+  Voice.slurMelismaBusy = #f
+ step 1/4/0
+  end #1:Slur from #<Translator Slur_engraver >
+  announce #3:PaperColumn from #<Translator Scheme_engraver >
+  announce #4:Slur from #<Translator Slur_engraver >
+  Voice.slurMelismaBusy = #t
+ step 1/2/0
+  announce #5:PaperColumn from #<Translator Scheme_engraver >
+  announce #6:Slur from #<Translator Slur_engraver >
+  Voice.slurMelismaBusy = #t
+ step 3/4/0
+  announce #7:PaperColumn from #<Translator Scheme_engraver >
+  Voice.slurMelismaBusy = #t
+ step 1/0
+  end #4:Slur from #<Translator Slur_engraver >
+  announce #8:PaperColumn from #<Translator Scheme_engraver >
+  Voice.slurMelismaBusy = #f
+ step 5/4/0
+  end #6:Slur from #<Translator Slur_engraver >
+  announce #9:PaperColumn from #<Translator Scheme_engraver >
+  announce #10:Slur from #<Translator Slur_engraver >
+  Voice.slurMelismaBusy = #t
+ step 3/2/0
+  announce #11:PaperColumn from #<Translator Scheme_engraver >
+  Voice.slurMelismaBusy = #t
+ step 7/4/0
+  announce #12:PaperColumn from #<Translator Scheme_engraver >
+  Voice.slurMelismaBusy = #f
+ step 2/0
+  end #10:Slur from #<Translator Slur_engraver >
+  announce #13:PaperColumn from #<Translator Scheme_engraver >
+  Voice.slurMelismaBusy = #f
+ step 9/4/0
+  announce #14:PaperColumn from #<Translator Scheme_engraver >
+  announce #15:Slur from #<Translator Slur_engraver >
+  announce #16:Slur from #<Translator Slur_engraver >
+  Voice.slurMelismaBusy = #t
+ step 5/2/0
+  announce #17:PaperColumn from #<Translator Scheme_engraver >
+  Voice.slurMelismaBusy = #f
+ step 11/4/0
+  end #16:Slur from #<Translator Slur_engraver >
+  end #15:Slur from #<Translator Slur_engraver >
+  announce #18:PaperColumn from #<Translator Scheme_engraver >
+  announce #19:Slur from #<Translator Slur_engraver >
+  Voice.slurMelismaBusy = #t
+ step 3/0
+  announce #20:PaperColumn from #<Translator Scheme_engraver >
+  Voice.slurMelismaBusy = #f
+ step 13/4/0
+  end #19:Slur from #<Translator Slur_engraver >
+  announce #21:PaperColumn from #<Translator Scheme_engraver >
+  announce #22:Slur from #<Translator Slur_engraver >
+  Voice.slurMelismaBusy = #t
+ step 7/2/0
+  announce #23:PaperColumn from #<Translator Scheme_engraver >
+  Voice.slurMelismaBusy = #f
+ step 15/4/0
+  end #22:Slur from #<Translator Slur_engraver >
+  announce #24:PaperColumn from #<Translator Scheme_engraver >
+  announce #25:Slur from #<Translator Slur_engraver >
+  announce #26:Slur from #<Translator Slur_engraver >
+  Voice.slurMelismaBusy = #t
+ step 4/0
+  announce #27:PaperColumn from #<Translator Scheme_engraver >
+  Voice.slurMelismaBusy = #f
+ step 17/4/0
+  end #26:Slur from #<Translator Slur_engraver >
+  end #25:Slur from #<Translator Slur_engraver >
+  announce #28:PaperColumn from #<Translator Scheme_engraver >
+  announce #29:Slur from #<Translator Slur_engraver >
+  announce #30:Slur from #<Translator Slur_engraver >
+  Voice.slurMelismaBusy = #t
+ step 9/2/0
+  announce #31:PaperColumn from #<Translator Scheme_engraver >
+  Voice.slurMelismaBusy = #f
+ step 19/4/0
+  end #30:Slur from #<Translator Slur_engraver >
+  end #29:Slur from #<Translator Slur_engraver >
+  announce #32:PaperColumn from #<Translator Scheme_engraver >
+  Voice.slurMelismaBusy = #f
+ step 5/0
+  announce #33:PaperColumn from #<Translator Scheme_engraver >
+  announce #34:Slur from #<Translator Slur_engraver >
+  Voice.slurMelismaBusy = #t
+ step 21/4/0
+  announce #35:PaperColumn from #<Translator Scheme_engraver >
+  Voice.slurMelismaBusy = #f
+ step 11/2/0
+  end #34:Slur from #<Translator Slur_engraver >
+  announce #36:PaperColumn from #<Translator Scheme_engraver >
+  announce #37:Slur from #<Translator Slur_engraver >
+  Voice.slurMelismaBusy = #t
+ step 23/4/0
+  announce #38:PaperColumn from #<Translator Scheme_engraver >
+  Voice.slurMelismaBusy = #t
+ step 6/0
+ grobs
+ #0:PaperColumn cause=() parents=(() . "System")
+ #1:Slur cause="<slur-event>" bounds=(() . "#2:PaperColumn") parents=(() . "System") direction="<procedure>"
+ #2:PaperColumn cause=() parents=(() . "System")
+ #3:PaperColumn cause=() parents=(() . "System")
+ #4:Slur cause="<slur-event>" bounds=(() . "#7:PaperColumn") parents=(() . "System") spanner-id=1 direction="<procedure>"
+ #5:PaperColumn cause=() parents=(() . "System")
+ #6:Slur cause="<slur-event>" bounds=(() . "#8:PaperColumn") parents=(() . "System") spanner-id=2 direction=1
+ #7:PaperColumn cause=() parents=(() . "System")
+ #8:PaperColumn cause=() parents=(() . "System")
+ #9:PaperColumn cause=() parents=(() . "System")
+ #10:Slur cause="<slur-event>" bounds=(() . "#12:PaperColumn") parents=(() . "System") direction="<procedure>"
+ #11:PaperColumn cause=() parents=(() . "System")
+ #12:PaperColumn cause=() parents=(() . "System")
+ #13:PaperColumn cause=() parents=(() . "System")
+ #14:PaperColumn cause=() parents=(() . "System")
+ #15:Slur cause="<slur-event>" bounds=(() . "#17:PaperColumn") parents=(() . "System") direction=1
+ #16:Slur cause="<slur-event>" bounds=(() . "#17:PaperColumn") parents=(() . "System") direction=-1
+ #17:PaperColumn cause=() parents=(() . "System")
+ #18:PaperColumn cause=() parents=(() . "System")
+ #19:Slur cause="<slur-event>" bounds=(() . "#20:PaperColumn") parents=(() . "System") direction=-1
+ #20:PaperColumn cause=() parents=(() . "System")
+ #21:PaperColumn cause=() parents=(() . "System")
+ #22:Slur cause="<slur-event>" bounds=(() . "#23:PaperColumn") parents=(() . "System") direction=1
+ #23:PaperColumn cause=() parents=(() . "System")
+ #24:PaperColumn cause=() parents=(() . "System")
+ #25:Slur cause="<slur-event>" bounds=(() . "#27:PaperColumn") parents=(() . "System") spanner-id=4 direction=-1
+ #26:Slur cause="<slur-event>" bounds=(() . "#27:PaperColumn") parents=(() . "System") spanner-id=3 direction="<procedure>"
+ #27:PaperColumn cause=() parents=(() . "System")
+ #28:PaperColumn cause=() parents=(() . "System")
+ #29:Slur cause="<slur-event>" bounds=(() . "#31:PaperColumn") parents=(() . "System") direction=-1
+ #30:Slur cause="<slur-event>" bounds=(() . "#31:PaperColumn") parents=(() . "System") direction=1
+ #31:PaperColumn cause=() parents=(() . "System")
+ #32:PaperColumn cause=() parents=(() . "System")
+ #33:PaperColumn cause=() parents=(() . "System")
+ #34:Slur cause="<slur-event>" bounds=(() . "#35:PaperColumn") parents=(() . "System") direction="<procedure>"
+ #35:PaperColumn cause=() parents=(() . "System")
+ #36:PaperColumn cause=() parents=(() . "System")
+ #37:Slur (dead)
+ #38:PaperColumn cause=() parents=(() . "System")
+
+Spacing_engraver
+  announce #0:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+  announce #1:PaperColumn from #<Translator Scheme_engraver >
+  announce #2:NoteHead from #<Translator Note_heads_engraver >
+  announce #3:NoteSpacing from #<Translator Scheme_engraver >
+  announce #4:StaffSpacing from #<Translator Scheme_engraver >
+  announce #5:NoteHead from #<Translator Note_heads_engraver >
+  announce #6:NoteSpacing from #<Translator Scheme_engraver >
+  announce #7:StaffSpacing from #<Translator Scheme_engraver >
+  announce #8:SpacingSpanner from #<Translator Spacing_engraver >
+ step 0/0
+  announce #9:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+  announce #10:PaperColumn from #<Translator Scheme_engraver >
+  announce #11:NoteHead from #<Translator Note_heads_engraver >
+  announce #12:NoteSpacing from #<Translator Scheme_engraver >
+ step 1/4/0
+  announce #13:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+  announce #14:PaperColumn from #<Translator Scheme_engraver >
+  announce #15:NoteHead from #<Translator Note_heads_engraver >
+  announce #16:NoteSpacing from #<Translator Scheme_engraver >
+ step 1/2/0
+  announce #17:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+  announce #18:PaperColumn from #<Translator Scheme_engraver >
+  announce #19:NoteHead from #<Translator Note_heads_engraver >
+  announce #20:NoteSpacing from #<Translator Scheme_engraver >
+  announce #21:NoteHead from #<Translator Note_heads_engraver >
+  announce #22:NoteSpacing from #<Translator Scheme_engraver >
+ step 3/4/0
+  announce #23:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+  announce #24:PaperColumn from #<Translator Scheme_engraver >
+  announce #25:NoteHead from #<Translator Note_heads_engraver >
+  announce #26:NoteSpacing from #<Translator Scheme_engraver >
+ step 7/8/0
+  announce #27:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+  announce #28:PaperColumn from #<Translator Scheme_engraver >
+  announce #29:NoteHead from #<Translator Note_heads_engraver >
+  announce #30:NoteSpacing from #<Translator Scheme_engraver >
+ step 1/-1/8
+  announce #31:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+  announce #32:PaperColumn from #<Translator Scheme_engraver >
+  announce #33:NoteHead from #<Translator Note_heads_engraver >
+  announce #34:NoteSpacing from #<Translator Scheme_engraver >
+  announce #35:NoteHead from #<Translator Note_heads_engraver >
+  announce #36:NoteHead from #<Translator Note_heads_engraver >
+  announce #37:NoteSpacing from #<Translator Scheme_engraver >
+  announce #38:NoteSpacing from #<Translator Scheme_engraver >
+ step 1/0
+  announce #39:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+  announce #40:PaperColumn from #<Translator Scheme_engraver >
+ step 7/4/0
+  announce #41:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+  announce #42:PaperColumn from #<Translator Scheme_engraver >
+  announce #43:NoteHead from #<Translator Note_heads_engraver >
+  announce #44:NoteSpacing from #<Translator Scheme_engraver >
+  announce #45:NoteHead from #<Translator Note_heads_engraver >
+  announce #46:NoteSpacing from #<Translator Scheme_engraver >
+  announce #47:SpacingSpanner from #<Translator Spacing_engraver >
+ step 2/0
+  announce #48:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+  announce #49:PaperColumn from #<Translator Scheme_engraver >
+  announce #50:NoteHead from #<Translator Note_heads_engraver >
+  announce #51:NoteSpacing from #<Translator Scheme_engraver >
+  announce #52:NoteHead from #<Translator Note_heads_engraver >
+  announce #53:NoteSpacing from #<Translator Scheme_engraver >
+ step 9/4/0
+  announce #54:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+  announce #55:PaperColumn from #<Translator Scheme_engraver >
+ step 5/2/0
+ grobs
+ #0:NonMusicalPaperColumn cause=() parents=(() . "System") spacing=>"#8:SpacingSpanner"
+ #1:PaperColumn cause=() parents=(() . "System") shortest-playing-duration=1/4 shortest-starter-duration=1/4 spacing=>"#8:SpacingSpanner"
+ #2:NoteHead cause="<note-event>" parents=(() . "System")
+ #3:NoteSpacing cause="<note-event>" parents=(() . "System")
+ #4:StaffSpacing cause=() parents=(() . "System")
+ #5:NoteHead cause="<note-event>" parents=(() . "System")
+ #6:NoteSpacing cause="<note-event>" parents=(() . "System")
+ #7:StaffSpacing cause=() parents=(() . "System")
+ #8:SpacingSpanner cause=() bounds=("#0:NonMusicalPaperColumn" . "#41:NonMusicalPaperColumn") parents=("#0:NonMusicalPaperColumn" . "System") wishes=>("#3:NoteSpacing" "#4:StaffSpacing" "#6:NoteSpacing" "#7:StaffSpacing" "#12:NoteSpacing" "#16:NoteSpacing" "#20:NoteSpacing" "#22:NoteSpacing" "#26:NoteSpacing" "#30:NoteSpacing" "#34:NoteSpacing" "#37:NoteSpacing" "#38:NoteSpacing")
+ #9:NonMusicalPaperColumn cause=() parents=(() . "System") spacing=>"#8:SpacingSpanner"
+ #10:PaperColumn cause=() parents=(() . "System") shortest-playing-duration=1/2 shortest-starter-duration=1/2 spacing=>"#8:SpacingSpanner"
+ #11:NoteHead cause="<note-event>" parents=(() . "System")
+ #12:NoteSpacing cause="<note-event>" parents=(() . "System")
+ #13:NonMusicalPaperColumn cause=() parents=(() . "System") spacing=>"#8:SpacingSpanner"
+ #14:PaperColumn cause=() parents=(() . "System") shortest-playing-duration=1/4 shortest-starter-duration=1/4 spacing=>"#8:SpacingSpanner"
+ #15:NoteHead cause="<note-event>" parents=(() . "System")
+ #16:NoteSpacing cause="<note-event>" parents=(() . "System")
+ #17:NonMusicalPaperColumn cause=() parents=(() . "System") spacing=>"#8:SpacingSpanner"
+ #18:PaperColumn cause=() parents=(() . "System") shortest-playing-duration=1/8 shortest-starter-duration=1/8 spacing=>"#8:SpacingSpanner"
+ #19:NoteHead cause="<note-event>" parents=(() . "System")
+ #20:NoteSpacing cause="<note-event>" parents=(() . "System")
+ #21:NoteHead cause="<note-event>" parents=(() . "System")
+ #22:NoteSpacing cause="<note-event>" parents=(() . "System")
+ #23:NonMusicalPaperColumn cause=() parents=(() . "System") spacing=>"#8:SpacingSpanner"
+ #24:PaperColumn cause=() parents=(() . "System") shortest-playing-duration=1/8 shortest-starter-duration=1/8 spacing=>"#8:SpacingSpanner"
+ #25:NoteHead cause="<note-event>" parents=(() . "System")
+ #26:NoteSpacing cause="<note-event>" parents=(() . "System")
+ #27:NonMusicalPaperColumn cause=() parents=(() . "System") spacing=>"#8:SpacingSpanner"
+ #28:PaperColumn cause=() parents=(() . "System") shortest-playing-duration=+inf.0 shortest-starter-duration=+inf.0 spacing=>"#8:SpacingSpanner"
+ #29:NoteHead cause="<note-event>" parents=(() . "System")
+ #30:NoteSpacing cause="<note-event>" parents=(() . "System")
+ #31:NonMusicalPaperColumn cause=() parents=(() . "System") spacing=>"#8:SpacingSpanner"
+ #32:PaperColumn cause=() parents=(() . "System") shortest-playing-duration=3/4 shortest-starter-duration=3/4 spacing=>"#8:SpacingSpanner"
+ #33:NoteHead cause="<note-event>" parents=(() . "System")
+ #34:NoteSpacing cause="<note-event>" parents=(() . "System")
+ #35:NoteHead cause="<note-event>" parents=(() . "System")
+ #36:NoteHead cause="<note-event>" parents=(() . "System")
+ #37:NoteSpacing cause="<note-event>" parents=(() . "System")
+ #38:NoteSpacing cause="<note-event>" parents=(() . "System")
+ #39:NonMusicalPaperColumn cause=() parents=(() . "System") spacing=>"#8:SpacingSpanner"
+ #40:PaperColumn cause=() parents=(() . "System") shortest-playing-duration=1 shortest-starter-duration=+inf.0 spacing=>"#8:SpacingSpanner"
+ #41:NonMusicalPaperColumn cause=() parents=(() . "System") spacing=>"#47:SpacingSpanner"
+ #42:PaperColumn cause=() parents=(() . "System") shortest-playing-duration=1/8 shortest-starter-duration=1/8 used=#t spacing=>"#47:SpacingSpanner"
+ #43:NoteHead cause="<note-event>" parents=(() . "System")
+ #44:NoteSpacing cause="<note-event>" parents=(() . "System")
+ #45:NoteHead cause="<note-event>" parents=(() . "System")
+ #46:NoteSpacing cause="<note-event>" parents=(() . "System")
+ #47:SpacingSpanner cause=() bounds=("#41:NonMusicalPaperColumn" . "#54:NonMusicalPaperColumn") parents=("#41:NonMusicalPaperColumn" . "System") wishes=>("#44:NoteSpacing" "#46:NoteSpacing" "#51:NoteSpacing" "#53:NoteSpacing")
+ #48:NonMusicalPaperColumn cause=() parents=(() . "System") spacing=>"#47:SpacingSpanner"
+ #49:PaperColumn cause=() parents=(() . "System") shortest-playing-duration=1/8 shortest-starter-duration=1/8 used=#t spacing=>"#47:SpacingSpanner"
+ #50:NoteHead cause="<note-event>" parents=(() . "System")
+ #51:NoteSpacing cause="<note-event>" parents=(() . "System")
+ #52:NoteHead cause="<note-event>" parents=(() . "System")
+ #53:NoteSpacing cause="<note-event>" parents=(() . "System")
+ #54:NonMusicalPaperColumn cause=() parents=(() . "System") spacing=>"#47:SpacingSpanner"
+ #55:PaperColumn cause=() parents=(() . "System") shortest-playing-duration=1/8 shortest-starter-duration=1/8 used=#t spacing=>"#47:SpacingSpanner"
+
+Span_arpeggio_engraver
+  announce #0:Arpeggio from #<Translator Scheme_engraver >
+  announce #1:Arpeggio from #<Translator Scheme_engraver >
+  announce #2:Arpeggio from #<Translator Scheme_engraver >
+  announce #3:Arpeggio from #<Translator Span_arpeggio_engraver >
+ step 0/0
+  announce #4:Arpeggio from #<Translator Scheme_engraver >
+ step 1/4/0
+  announce #5:Arpeggio from #<Translator Scheme_engraver >
+ step 1/2/0
+  announce #6:Arpeggio from #<Translator Scheme_engraver >
+  announce #7:Arpeggio from #<Translator Scheme_engraver >
+  announce #8:Arpeggio from #<Translator Scheme_engraver >
+ step 3/4/0
+ step 1/0
+ grobs
+ #0:Arpeggio cause="<arpeggio-event>" parents=(() . "System") transparent=#t vertically-spanning-surrogate=>"#3:Arpeggio"
+ #1:Arpeggio cause="<arpeggio-event>" parents=(() . "System") transparent=#t vertically-spanning-surrogate=>"#3:Arpeggio"
+ #2:Arpeggio cause="<arpeggio-event>" parents=(() . "System") transparent=#t vertically-spanning-surrogate=>"#3:Arpeggio"
+ #3:Arpeggio cause=() parents=(() . "System")
+ #4:Arpeggio cause="<arpeggio-event>" parents=(() . "System")
+ #5:Arpeggio cause="<arpeggio-event>" parents=(() . "System")
+ #6:Arpeggio cause="<arpeggio-event>" parents=(() . "System")
+ #7:Arpeggio cause="<arpeggio-event>" parents=(() . "System")
+ #8:Arpeggio cause="<arpeggio-event>" parents=(() . "System")
+
+Span_bar_engraver
+ step 0/0
+  announce #0:BarLine from #<Translator Scheme_engraver >
+  announce #1:SpanBarStub from #<Translator Scheme_engraver >
+  announce #2:BarLine from #<Translator Scheme_engraver >
+  announce #3:BarLine from #<Translator Scheme_engraver >
+  announce #4:SpanBar from #<Translator Span_bar_engraver >
+ step 1/0
+  announce #5:BarLine from #<Translator Scheme_engraver >
+  announce #6:SpanBarStub from #<Translator Scheme_engraver >
+  announce #7:BarLine from #<Translator Scheme_engraver >
+  announce #8:BarLine from #<Translator Scheme_engraver >
+  announce #9:SpanBar from #<Translator Span_bar_engraver >
+ step 2/0
+  announce #10:BarLine from #<Translator Scheme_engraver >
+  announce #11:SpanBarStub from #<Translator Scheme_engraver >
+  announce #12:BarLine from #<Translator Scheme_engraver >
+  announce #13:SpanBar from #<Translator Span_bar_engraver >
+ step 3/0
+ step 4/0
+ grobs
+ #0:BarLine cause="<bar-event>" parents=(() . "System") allow-span-bar=#t allow-span-bar-above=#t has-span-bar=>("#4:SpanBar" . #f)
+ #1:SpanBarStub cause="<bar-event>" parents=(() . "System") allow-span-bar=#t allow-span-bar-above=#t
+ #2:BarLine cause="<bar-event>" parents=(() . "System") allow-span-bar=#f allow-span-bar-above=#t has-span-bar=>(#f . "#4:SpanBar")
+ #3:BarLine cause="<bar-event>" parents=(() . "System") allow-span-bar=#t allow-span-bar-above=#t has-span-bar=>(#f . #f)
+ #4:SpanBar cause=() parents=(() . "System") allow-span-bar=#t elements=>("#0:BarLine" "#2:BarLine" "#3:BarLine")
+ #5:BarLine cause="<bar-event>" parents=(() . "System") allow-span-bar=#t allow-span-bar-above=#t has-span-bar=>("#9:SpanBar" . #f)
+ #6:SpanBarStub cause="<bar-event>" parents=(() . "System") allow-span-bar=#f allow-span-bar-above=#t has-span-bar=>(#f . "#9:SpanBar")
+ #7:BarLine cause="<bar-event>" parents=(() . "System") allow-span-bar=#f allow-span-bar-above=#t has-span-bar=>(#f . "#9:SpanBar")
+ #8:BarLine cause="<bar-event>" parents=(() . "System") allow-span-bar=#t allow-span-bar-above=#t has-span-bar=>("#9:SpanBar" . #f)
+ #9:SpanBar cause=() parents=(() . "System") allow-span-bar=#t elements=>("#5:BarLine" "#7:BarLine" "#8:BarLine" "#6:SpanBarStub")
+ #10:BarLine cause="<bar-event>" parents=(() . "System") allow-span-bar=#t allow-span-bar-above=#t has-span-bar=>("#13:SpanBar" . #f)
+ #11:SpanBarStub cause="<bar-event>" parents=(() . "System") allow-span-bar=#f allow-span-bar-above=#t has-span-bar=>(#f . #f)
+ #12:BarLine cause="<bar-event>" parents=(() . "System") allow-span-bar=#f allow-span-bar-above=#t has-span-bar=>(#f . "#13:SpanBar")
+ #13:SpanBar cause=() parents=(() . "System") allow-span-bar=#t elements=>("#10:BarLine" "#12:BarLine" "#11:SpanBarStub")
+
+Span_bar_stub_engraver without axis groups
+ step 0/0
+  announce #0:BarLine from #<Translator Scheme_engraver >
+  announce #1:BarLine from #<Translator Scheme_engraver >
+  announce #2:SpanBar from #<Translator Span_bar_engraver >
+ step 1/0
+ step 2/0
+ grobs
+ #0:BarLine cause="<bar-event>" parents=(() . "System")
+ #1:BarLine cause="<bar-event>" parents=(() . "System")
+ #2:SpanBar cause=() parents=(() . "System") elements=>("#0:BarLine" "#1:BarLine")
+
+Span_bar_stub_engraver without alignment
+  announce #0:VerticalAxisGroup from #<Translator Scheme_engraver >
+  announce #1:VerticalAxisGroup from #<Translator Scheme_engraver >
+ step 0/0
+  announce #2:BarLine from #<Translator Scheme_engraver >
+  announce #3:BarLine from #<Translator Scheme_engraver >
+  announce #4:SpanBar from #<Translator Span_bar_engraver >
+ step 1/0
+ step 2/0
+ grobs
+ #0:VerticalAxisGroup cause=() bounds=(()) parents=(() . "System")
+ #1:VerticalAxisGroup cause=() bounds=(()) parents=(() . "System")
+ #2:BarLine cause="<bar-event>" parents=(() . "System")
+ #3:BarLine cause="<bar-event>" parents=(() . "System")
+ #4:SpanBar cause=() parents=(() . "System") elements=>("#2:BarLine" "#3:BarLine")
+
+Spanner_break_forbid_engraver
+  announce #0:Beam from #<Translator Scheme_engraver >
+  Score.forbidBreak = #f
+ step 0/0
+  Score.forbidBreak = #t
+ step 1/8/0
+  end #0:Beam from #<Translator Scheme_engraver >
+  Score.forbidBreak = #t
+ step 1/4/0
+  Score.forbidBreak = #f
+ step 3/8/0
+  announce #1:Beam from #<Translator Scheme_engraver >
+  Score.forbidBreak = #f
+ step 1/2/0
+  end #1:Beam from #<Translator Scheme_engraver >
+  Score.forbidBreak = #f
+ step 5/8/0
+  announce #2:Beam from #<Translator Scheme_engraver >
+  Score.forbidBreak = #f
+ step 3/4/0
+  end #2:Beam from #<Translator Scheme_engraver >
+  Score.forbidBreak = #t
+ step 7/8/0
+  Score.forbidBreak = #f
+ step 1/0
+  Score.forbidBreak = #f
+ step 9/8/0
+ grobs
+ #0:Beam cause="<beam-event>" bounds=(()) parents=(() . "System")
+ #1:Beam cause="<beam-event>" bounds=(()) parents=(() . "System") breakable=#t
+ #2:Beam cause="<beam-event>" bounds=(()) parents=(() . "System")
+
+Staff_symbol_engraver, Staff_collecting_engraver
+  announce #0:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+  announce #1:NoteHead from #<Translator Note_heads_engraver >
+  announce #2:StaffSymbol from #<Translator Staff_symbol_engraver >
+  announce #3:NoteHead from #<Translator Note_heads_engraver >
+  Score.stavesFound = ("#2:StaffSymbol")
+ step 0/0
+  announce #4:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+  announce #5:NoteHead from #<Translator Note_heads_engraver >
+  announce #6:NoteHead from #<Translator Note_heads_engraver >
+  Score.stavesFound = ("#2:StaffSymbol")
+ step 1/4/0
+  end #2:StaffSymbol from #<Translator Staff_symbol_engraver >
+  announce #7:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+  announce #8:NoteHead from #<Translator Note_heads_engraver >
+  announce #9:StaffSymbol from #<Translator Staff_symbol_engraver >
+  announce #10:NoteHead from #<Translator Note_heads_engraver >
+  Score.stavesFound = ("#9:StaffSymbol")
+ step 1/2/0
+  announce #11:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+  announce #12:NoteHead from #<Translator Note_heads_engraver >
+  announce #13:StaffSymbol from #<Translator Staff_symbol_engraver >
+  announce #14:NoteHead from #<Translator Note_heads_engraver >
+  announce #15:StaffSymbol from #<Translator Staff_symbol_engraver >
+  Score.stavesFound = ("#15:StaffSymbol" "#13:StaffSymbol" "#9:StaffSymbol")
+ step 3/4/0
+  end #9:StaffSymbol from #<Translator Staff_symbol_engraver >
+  announce #16:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+  announce #17:NoteHead from #<Translator Note_heads_engraver >
+  announce #18:NoteHead from #<Translator Note_heads_engraver >
+  Score.stavesFound = ("#15:StaffSymbol" "#13:StaffSymbol")
+ step 1/0
+  announce #19:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+  Score.stavesFound = ("#15:StaffSymbol" "#13:StaffSymbol")
+ step 5/4/0
+ grobs
+ #0:NonMusicalPaperColumn cause=() parents=(() . "System")
+ #1:NoteHead cause="<note-event>" parents=(() . "System") staff-symbol=>"#2:StaffSymbol"
+ #2:StaffSymbol cause=() bounds=("#0:NonMusicalPaperColumn" . "#4:NonMusicalPaperColumn") parents=("#0:NonMusicalPaperColumn" . "System") line-count=5 staff-symbol=>"#2:StaffSymbol"
+ #3:NoteHead cause="<note-event>" parents=(() . "System")
+ #4:NonMusicalPaperColumn cause=() parents=(() . "System")
+ #5:NoteHead cause="<note-event>" parents=(() . "System") staff-symbol=>"#2:StaffSymbol"
+ #6:NoteHead cause="<note-event>" parents=(() . "System")
+ #7:NonMusicalPaperColumn cause=() parents=(() . "System")
+ #8:NoteHead cause="<note-event>" parents=(() . "System") staff-symbol=>"#9:StaffSymbol"
+ #9:StaffSymbol cause=() bounds=("#7:NonMusicalPaperColumn" . "#11:NonMusicalPaperColumn") parents=("#7:NonMusicalPaperColumn" . "System") line-count=5 staff-symbol=>"#9:StaffSymbol"
+ #10:NoteHead cause="<note-event>" parents=(() . "System")
+ #11:NonMusicalPaperColumn cause=() parents=(() . "System")
+ #12:NoteHead cause="<note-event>" parents=(() . "System") staff-symbol=>"#13:StaffSymbol"
+ #13:StaffSymbol cause=() bounds=("#11:NonMusicalPaperColumn" . "#19:NonMusicalPaperColumn") parents=("#11:NonMusicalPaperColumn" . "System") line-count=5 staff-symbol=>"#13:StaffSymbol"
+ #14:NoteHead cause="<note-event>" parents=(() . "System") staff-symbol=>"#15:StaffSymbol"
+ #15:StaffSymbol cause=() bounds=("#11:NonMusicalPaperColumn" . "#19:NonMusicalPaperColumn") parents=("#11:NonMusicalPaperColumn" . "System") line-count=5 staff-symbol=>"#15:StaffSymbol"
+ #16:NonMusicalPaperColumn cause=() parents=(() . "System")
+ #17:NoteHead cause="<note-event>" parents=(() . "System") staff-symbol=>"#13:StaffSymbol"
+ #18:NoteHead cause="<note-event>" parents=(() . "System") staff-symbol=>"#15:StaffSymbol"
+ #19:NonMusicalPaperColumn cause=() parents=(() . "System")
+
+Tab_staff_symbol_engraver
+  announce #0:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+  announce #1:StaffSymbol from #<Translator Staff_symbol_engraver >
+  announce #2:StaffSymbol from #<Translator Staff_symbol_engraver >
+  announce #3:StaffSymbol from #<Translator Staff_symbol_engraver >
+ step 0/0
+  announce #4:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+ step 1/4/0
+ grobs
+ #0:NonMusicalPaperColumn cause=() parents=(() . "System")
+ #1:StaffSymbol cause=() bounds=("#0:NonMusicalPaperColumn" . "#4:NonMusicalPaperColumn") parents=("#0:NonMusicalPaperColumn" . "System") line-count=4
+ #2:StaffSymbol cause=() bounds=("#0:NonMusicalPaperColumn" . "#4:NonMusicalPaperColumn") parents=("#0:NonMusicalPaperColumn" . "System") line-count=0
+ #3:StaffSymbol cause=() bounds=("#0:NonMusicalPaperColumn" . "#4:NonMusicalPaperColumn") parents=("#0:NonMusicalPaperColumn" . "System") line-count=6
+ #4:NonMusicalPaperColumn cause=() parents=(() . "System")
+
+Stanza_number_engraver
+  announce #0:StanzaNumber from #<Translator Stanza_number_engraver >
+ step 0/0
+ step 1/4/0
+  announce #1:StanzaNumber from #<Translator Stanza_number_engraver >
+ step 1/2/0
+ step 3/4/0
+  announce #2:StanzaNumber from #<Translator Stanza_number_engraver >
+ step 1/0
+ step 5/4/0
+ grobs
+ #0:StanzaNumber cause=() parents=(() . "System") text="1."
+ #1:StanzaNumber cause=() parents=(() . "System") text=("<procedure>" "2.")
+ #2:StanzaNumber cause=() parents=(() . "System") text="2."
+
+System_start_delimiter_engraver
+  announce #0:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+  announce #1:StaffSymbol from #<Translator Staff_symbol_engraver >
+  announce #2:StaffSymbol from #<Translator Staff_symbol_engraver >
+  announce #3:SystemStartBar from #<Translator System_start_delimiter_engraver >
+ step 0/0
+  announce #4:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+ step 1/4/0
+  announce #5:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+ step 1/2/0
+ grobs
+ #0:NonMusicalPaperColumn cause=() parents=(() . "System")
+ #1:StaffSymbol cause=() bounds=("#0:NonMusicalPaperColumn" . "#5:NonMusicalPaperColumn") parents=("#0:NonMusicalPaperColumn" . "System")
+ #2:StaffSymbol cause=() bounds=("#0:NonMusicalPaperColumn" . "#5:NonMusicalPaperColumn") parents=("#0:NonMusicalPaperColumn" . "System")
+ #3:SystemStartBar cause=() bounds=("#0:NonMusicalPaperColumn" . "#5:NonMusicalPaperColumn") parents=("#0:NonMusicalPaperColumn" . "System") elements=>("#1:StaffSymbol" "#2:StaffSymbol")
+ #4:NonMusicalPaperColumn cause=() parents=(() . "System")
+ #5:NonMusicalPaperColumn cause=() parents=(() . "System")
+
+System_start_delimiter_engraver with a hierarchy
+  announce #0:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+  announce #1:StaffSymbol from #<Translator Staff_symbol_engraver >
+  announce #2:StaffSymbol from #<Translator Staff_symbol_engraver >
+  announce #3:StaffSymbol from #<Translator Staff_symbol_engraver >
+  announce #4:SystemStartSquare from #<Translator System_start_delimiter_engraver >
+ step 0/0
+  announce #5:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+ step 1/4/0
+  end #3:StaffSymbol from #<Translator Staff_symbol_engraver >
+  announce #6:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+  announce #7:StaffSymbol from #<Translator Staff_symbol_engraver >
+ step 1/2/0
+  end #1:StaffSymbol from #<Translator Staff_symbol_engraver >
+  end #2:StaffSymbol from #<Translator Staff_symbol_engraver >
+  announce #8:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+ step 3/4/0
+ grobs
+ #0:NonMusicalPaperColumn cause=() parents=(() . "System")
+ #1:StaffSymbol cause=() bounds=("#0:NonMusicalPaperColumn" . "#6:NonMusicalPaperColumn") parents=("#0:NonMusicalPaperColumn" . "System")
+ #2:StaffSymbol cause=() bounds=("#0:NonMusicalPaperColumn" . "#6:NonMusicalPaperColumn") parents=("#0:NonMusicalPaperColumn" . "System")
+ #3:StaffSymbol cause=() bounds=("#0:NonMusicalPaperColumn" . "#5:NonMusicalPaperColumn") parents=("#0:NonMusicalPaperColumn" . "System")
+ #4:SystemStartSquare cause=() bounds=("#0:NonMusicalPaperColumn" . "#8:NonMusicalPaperColumn") parents=("#0:NonMusicalPaperColumn" . "System") elements=>("#1:StaffSymbol" "#2:StaffSymbol" "#3:StaffSymbol" "#7:StaffSymbol")
+ #5:NonMusicalPaperColumn cause=() parents=(() . "System")
+ #6:NonMusicalPaperColumn cause=() parents=(() . "System")
+ #7:StaffSymbol cause=() bounds=("#6:NonMusicalPaperColumn" . "#8:NonMusicalPaperColumn") parents=("#6:NonMusicalPaperColumn" . "System")
+ #8:NonMusicalPaperColumn cause=() parents=(() . "System")
+
+Tab_note_heads_engraver
+  announce #0:TabNoteHead from #<Translator Tab_note_heads_engraver >
+ step 0/0
+  announce #1:TabNoteHead from #<Translator Tab_note_heads_engraver >
+  announce #2:TabNoteHead from #<Translator Tab_note_heads_engraver >
+ step 1/4/0
+  announce #3:TabNoteHead from #<Translator Tab_note_heads_engraver >
+ step 1/2/0
+  announce #4:TabNoteHead from #<Translator Tab_note_heads_engraver >
+  announce #5:TabNoteHead from #<Translator Tab_note_heads_engraver >
+ step 3/4/0
+  announce #6:TabNoteHead from #<Translator Tab_note_heads_engraver >
+ step 1/0
+  announce #7:TabNoteHead from #<Translator Tab_note_heads_engraver >
+  announce #8:TabNoteHead from #<Translator Tab_note_heads_engraver >
+  announce #9:TabNoteHead from #<Translator Tab_note_heads_engraver >
+ step 5/4/0
+ step 3/2/0
+ grobs
+ #0:TabNoteHead cause="<note-event>" parents=(() . "System") text=("<procedure>" "1") staff-position=3
+ #1:TabNoteHead cause="<note-event>" parents=(() . "System") text=("<procedure>" "5") staff-position=3
+ #2:TabNoteHead cause="<note-event>" parents=(() . "System") text=("<procedure>" "3") staff-position=5
+ #3:TabNoteHead cause="<note-event>" parents=(() . "System") text=("<procedure>" "5") staff-position=3
+ #4:TabNoteHead cause="<note-event>" parents=(() . "System") text=("<procedure>" "15") staff-position=-3
+ #5:TabNoteHead cause="<note-event>" parents=(() . "System") text=("<procedure>" "14") staff-position=-1
+ #6:TabNoteHead cause="<note-event>" parents=(() . "System") text=("<procedure>" "7") staff-position=-1
+ #7:TabNoteHead cause="<note-event>" parents=(() . "System") text=("<procedure>" "7") staff-position=1
+ #8:TabNoteHead cause="<note-event>" parents=(() . "System") text=("<procedure>" "6") staff-position=3
+ #9:TabNoteHead cause="<note-event>" parents=(() . "System") text=("<procedure>" "5") staff-position=5
+
+Text_engraver
+  announce #0:TextScript from #<Translator Text_engraver >
+  announce #1:TextScript from #<Translator Text_engraver >
+  announce #2:TextScript from #<Translator Text_engraver >
+ step 0/0
+  announce #3:TextScript from #<Translator Text_engraver >
+  announce #4:TextScript from #<Translator Text_engraver >
+ step 1/4/0
+  announce #5:TextScript from #<Translator Text_engraver >
+  announce #6:TextScript from #<Translator Text_engraver >
+ step 1/2/0
+ step 3/4/0
+ grobs
+ #0:TextScript cause="<text-script-event>" parents=(() . "System") text="a" direction=1 script-priority=200
+ #1:TextScript cause="<text-script-event>" parents=(() . "System") text="b" direction=-1 script-priority=201
+ #2:TextScript cause="<text-script-event>" parents=(() . "System") text="c" direction=-1 script-priority=202
+ #3:TextScript cause="<text-script-event>" parents=(() . "System") text="d" direction=-1 script-priority=7
+ #4:TextScript cause="<text-script-event>" parents=(() . "System") text="dd" direction=-1 script-priority=8
+ #5:TextScript cause="<text-script-event>" parents=(() . "System") text="e" direction=-1 script-priority=1/2
+ #6:TextScript cause="<text-script-event>" parents=(() . "System") text=("<procedure>" "f") direction=1 script-priority=3/2
+
+Text_spanner_engraver
+ step 0/0
+ step 1/4/0
+ step 1/2/0
+ grobs
+
+Tie_engraver
+  announce #0:NoteHead from #<Translator Note_heads_engraver >
+  announce #1:Tie from #<Translator Tie_engraver >
+  Voice.tieMelismaBusy = #t
+ step 0/0
+  announce #2:NoteHead from #<Translator Note_heads_engraver >
+  Voice.tieMelismaBusy = #t
+ step 1/4/0
+  announce #3:NoteHead from #<Translator Note_heads_engraver >
+  Voice.tieMelismaBusy = #f
+ step 1/2/0
+  announce #4:NoteHead from #<Translator Note_heads_engraver >
+  announce #5:NoteHead from #<Translator Note_heads_engraver >
+  announce #6:Tie from #<Translator Tie_engraver >
+  announce #7:Tie from #<Translator Tie_engraver >
+  Voice.tieMelismaBusy = #t
+ step 3/4/0
+  announce #8:NoteHead from #<Translator Note_heads_engraver >
+  Voice.tieMelismaBusy = #t
+ step 1/0
+  announce #9:NoteHead from #<Translator Note_heads_engraver >
+  announce #10:Tie from #<Translator Tie_engraver >
+  Voice.tieMelismaBusy = #t
+ step 5/4/0
+  announce #11:NoteHead from #<Translator Note_heads_engraver >
+  Voice.tieMelismaBusy = #t
+ step 3/2/0
+  announce #12:NoteHead from #<Translator Note_heads_engraver >
+  announce #13:NoteHead from #<Translator Note_heads_engraver >
+  announce #14:Tie from #<Translator Tie_engraver >
+  Voice.tieMelismaBusy = #t
+ step 7/4/0
+  announce #15:NoteHead from #<Translator Note_heads_engraver >
+  Voice.tieMelismaBusy = #t
+ step 2/0
+  Voice.tieMelismaBusy = #t
+ step 9/4/0
+  Voice.tieMelismaBusy = #t
+ step 5/2/0
+ grobs
+ #0:NoteHead cause="<note-event>" parents=(() . "System")
+ #1:Tie (dead)
+ #2:NoteHead cause="<note-event>" parents=(() . "System")
+ #3:NoteHead cause="<note-event>" parents=(() . "System")
+ #4:NoteHead cause="<note-event>" parents=(() . "System")
+ #5:NoteHead cause="<note-event>" parents=(() . "System")
+ #6:Tie (dead)
+ #7:Tie (dead)
+ #8:NoteHead cause="<note-event>" parents=(() . "System")
+ #9:NoteHead cause="<note-event>" parents=(() . "System")
+ #10:Tie cause="<tie-event>" bounds=(()) parents=(() . "System")
+ #11:NoteHead cause="<note-event>" parents=(() . "System")
+ #12:NoteHead cause="<note-event>" parents=(() . "System")
+ #13:NoteHead cause="<note-event>" parents=(() . "System")
+ #14:Tie cause="<tie-event>" bounds=(()) parents=(() . "System")
+ #15:NoteHead cause="<note-event>" parents=(() . "System")
+
+Time_signature_engraver
+  announce #0:TimeSignature from #<Translator Time_signature_engraver >
+ step 0/0
+  announce #1:TimeSignature from #<Translator Time_signature_engraver >
+ step 1/0
+  announce #2:TimeSignature from #<Translator Time_signature_engraver >
+ step 7/4/0
+  announce #3:TimeSignature from #<Translator Time_signature_engraver >
+ step 2/0
+ step 9/4/0
+  announce #4:TimeSignature from #<Translator Time_signature_engraver >
+ step 5/2/0
+ step 21/8/0
+ step 11/4/0
+  announce #5:TimeSignature from #<Translator Time_signature_engraver >
+ step 23/8/0
+ step 3/0
+  announce #6:TimeSignature from #<Translator Time_signature_engraver >
+ step 13/4/0
+ step 27/8/0
+  announce #7:TimeSignature from #<Translator Time_signature_engraver >
+ step 29/8/0
+ step 15/4/0
+ step 4/0
+ grobs
+ #0:TimeSignature cause=() parents=(() . "System") time-signature=(4 . 4) break-visibility=#(#f #t #t)
+ #1:TimeSignature cause="<reference-time-signature-event>" parents=(() . "System") time-signature=(3 . 4) break-visibility=#(#t #t #t)
+ #2:TimeSignature cause="<reference-time-signature-event>" parents=(() . "System") time-signature=(4 . 4) break-visibility=#(#t #t #t)
+ #3:TimeSignature cause="<reference-time-signature-event>" parents=(() . "System") time-signature=(2 . 4) break-visibility=#(#t #t #t)
+ #4:TimeSignature cause="<reference-time-signature-event>" parents=(() . "System") time-signature=(7 . 8) break-visibility=#(#t #t #t)
+ #5:TimeSignature cause="<reference-time-signature-event>" parents=(() . "System") time-signature=(7 . 8) break-visibility=#(#t #t #t)
+ #6:TimeSignature cause=() parents=(() . "System") time-signature=(7 . 8) break-visibility=#(#t #t #t)
+ #7:TimeSignature cause=() parents=(() . "System") time-signature=(7 . 8) break-visibility=#(#t #t #t)
+
+Time_signature_engraver, polymetric
+  announce #0:TimeSignature from #<Translator Time_signature_engraver >
+ step 0/0
+  announce #1:TimeSignature from #<Translator Time_signature_engraver >
+ step 1/0
+ step 2/0
+ step 3/0
+ grobs
+ #0:TimeSignature cause=() parents=(() . "System") time-signature=(4 . 4)
+ #1:TimeSignature cause="<polymetric-time-signature-event>" parents=(() . "System") time-signature=(5 . 8)
+
+Tweak_engraver
+  announce #0:NoteHead from #<Translator Note_heads_engraver >
+  announce #1:Stem from #<Translator Scheme_engraver >
+ step 0/0
+  announce #2:NoteHead from #<Translator Note_heads_engraver >
+  announce #3:Stem from #<Translator Scheme_engraver >
+ step 1/4/0
+  announce #4:NoteHead from #<Translator Note_heads_engraver >
+  announce #5:Stem from #<Translator Scheme_engraver >
+ step 1/2/0
+  announce #6:NoteHead from #<Translator Note_heads_engraver >
+  announce #7:NoteHead from #<Translator Note_heads_engraver >
+  announce #8:Stem from #<Translator Scheme_engraver >
+  announce #9:Stem from #<Translator Scheme_engraver >
+ step 3/4/0
+  announce #10:NoteHead from #<Translator Note_heads_engraver >
+  announce #11:Stem from #<Translator Scheme_engraver >
+ step 1/0
+ step 5/4/0
+ grobs
+ #0:NoteHead cause="<note-event>" parents=(() . "System") color=(1.0 0.0 0.0)
+ #1:Stem cause="<note-event>" parents=(() . "System") color=(1.0 0.0 0.0) details=((beamed-extreme-minimum-free-lengths 2.0 1.25) (beamed-lengths 3.26 3.5 3.6) (beamed-minimum-free-lengths 1.83 1.5 1.25) (lengths 3.5 3.5 3.5 4.25 5.0 6.0 7.0 8.0 9.0) (stem-shorten 1.0 0.5 0.25)) thickness=1.3
+ #2:NoteHead cause="<note-event>" parents=(() . "System") style=cross
+ #3:Stem cause="<note-event>" parents=(() . "System") details=((beamed-extreme-minimum-free-lengths 2.0 1.25) (beamed-lengths 3.26 3.5 3.6) (beamed-minimum-free-lengths 1.83 1.5 1.25) (lengths 3.5 3.5 3.5 4.25 5.0 6.0 7.0 8.0 9.0) (stem-shorten 1.0 0.5 0.25)) thickness=1.3
+ #4:NoteHead cause="<note-event>" parents=(() . "System")
+ #5:Stem cause="<note-event>" parents=(() . "System") details=((beamed-extreme-minimum-free-lengths 2.0 1.25) (beamed-lengths 3.26 3.5 3.6) (beamed-minimum-free-lengths 1.83 1.5 1.25) (lengths 3.5 3.5 3.5 4.25 5.0 6.0 7.0 8.0 9.0) (stem-shorten 1.0 0.5 0.25)) thickness=3
+ #6:NoteHead cause="<note-event>" parents=(() . "System") details=((foo . 1))
+ #7:NoteHead cause="<note-event>" parents=(() . "System") details=((bar . 2))
+ #8:Stem cause="<note-event>" parents=(() . "System") details=((foo . 1) (beamed-extreme-minimum-free-lengths 2.0 1.25) (beamed-lengths 3.26 3.5 3.6) (beamed-minimum-free-lengths 1.83 1.5 1.25) (lengths 3.5 3.5 3.5 4.25 5.0 6.0 7.0 8.0 9.0) (stem-shorten 1.0 0.5 0.25)) thickness=1.3
+ #9:Stem cause="<note-event>" parents=(() . "System") details=((baz . 3) (beamed-extreme-minimum-free-lengths 2.0 1.25) (beamed-lengths 3.26 3.5 3.6) (beamed-minimum-free-lengths 1.83 1.5 1.25) (lengths 3.5 3.5 3.5 4.25 5.0 6.0 7.0 8.0 9.0) (stem-shorten 1.0 0.5 0.25)) thickness=1.3
+ #10:NoteHead cause="<note-event>" parents=(() . "System") font-size=3
+ #11:Stem cause="<note-event>" parents=(() . "System") color=(0.0 0.0 1.0) font-size=3 details=((beamed-extreme-minimum-free-lengths 2.0 1.25) (beamed-lengths 3.26 3.5 3.6) (beamed-minimum-free-lengths 1.83 1.5 1.25) (lengths 3.5 3.5 3.5 4.25 5.0 6.0 7.0 8.0 9.0) (stem-shorten 1.0 0.5 0.25)) thickness=1.3
+
+Vertical_align_engraver
+  announce #0:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+  announce #1:VerticalAxisGroup from #<Translator Scheme_engraver >
+  announce #2:TextScript from #<Translator Scheme_engraver >
+  announce #3:VerticalAxisGroup from #<Translator Scheme_engraver >
+  announce #4:TextScript from #<Translator Scheme_engraver >
+  announce #5:StaffGrouper from #<Translator Vertical_align_engraver >
+  announce #6:MetronomeMark from #<Translator Scheme_engraver >
+ step 0/0
+  announce #7:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+ step 1/4/0
+  announce #8:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+ step 1/2/0
+ grobs
+ #0:NonMusicalPaperColumn cause=() parents=(() . "System")
+ #1:VerticalAxisGroup cause=() bounds=(()) parents=(() . "System") staff-grouper=>"#5:StaffGrouper"
+ #2:TextScript cause=() parents=(() . "System")
+ #3:VerticalAxisGroup cause=() bounds=(()) parents=(() . "System") staff-grouper=>"#5:StaffGrouper"
+ #4:TextScript cause=() parents=(() . "System")
+ #5:StaffGrouper cause=() bounds=("#0:NonMusicalPaperColumn" . "#8:NonMusicalPaperColumn") parents=("#0:NonMusicalPaperColumn" . "System") elements=>("#1:VerticalAxisGroup" "#3:VerticalAxisGroup")
+ #6:MetronomeMark cause=() parents=(() . "#5:StaffGrouper")
+ #7:NonMusicalPaperColumn cause=() parents=(() . "System")
+ #8:NonMusicalPaperColumn cause=() parents=(() . "System")
+
+Vertical_align_engraver in an axis group
+  announce #0:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+  announce #1:VerticalAxisGroup from #<Translator Scheme_engraver >
+  announce #2:MetronomeMark from #<Translator Scheme_engraver >
+ step 0/0
+  announce #3:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+ step 1/4/0
+  announce #4:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+ step 1/2/0
+ grobs
+ #0:NonMusicalPaperColumn cause=() parents=(() . "System")
+ #1:VerticalAxisGroup cause=() bounds=(()) parents=(() . "System")
+ #2:MetronomeMark cause=() parents=(() . "System")
+ #3:NonMusicalPaperColumn cause=() parents=(() . "System")
+ #4:NonMusicalPaperColumn cause=() parents=(() . "System")
+
+Volta_engraver
+  announce #0:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+ step 0/0
+  announce #1:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+ step 1/4/0
+  announce #2:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+ step 1/2/0
+  announce #3:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+ step 3/4/0
+  announce #4:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+ step 1/0
+  announce #5:NonMusicalPaperColumn from #<Translator Scheme_engraver >
+ step 5/4/0
+ grobs
+ #0:NonMusicalPaperColumn cause=() parents=(() . "System")
+ #1:NonMusicalPaperColumn cause=() parents=(() . "System")
+ #2:NonMusicalPaperColumn cause=() parents=(() . "System")
+ #3:NonMusicalPaperColumn cause=() parents=(() . "System")
+ #4:NonMusicalPaperColumn cause=() parents=(() . "System")
+ #5:NonMusicalPaperColumn cause=() parents=(() . "System")
+
+Span_bar_stub_engraver
+  announce #0:VerticalAxisGroup from #<Translator Scheme_engraver >
+  announce #1:VerticalAxisGroup from #<Translator Scheme_engraver >
+  announce #2:VerticalAxisGroup from #<Translator Scheme_engraver >
+  announce #3:VerticalAxisGroup from #<Translator Scheme_engraver >
+  announce #4:VerticalAxisGroup from #<Translator Scheme_engraver >
+  announce #5:VerticalAxisGroup from #<Translator Scheme_engraver >
+  announce #6:VerticalAlignment from #<Translator Scheme_engraver >
+ step 0/0
+  announce #7:BarLine from #<Translator Scheme_engraver >
+  announce #8:BarLine from #<Translator Scheme_engraver >
+  announce #9:BarLine from #<Translator Scheme_engraver >
+  announce #10:SpanBar from #<Translator Span_bar_engraver >
+  announce #11:SpanBarStub from #<Translator Span_bar_stub_engraver >
+  announce #12:SpanBarStub from #<Translator Span_bar_stub_engraver >
+  announce #13:SpanBarStub from #<Translator Span_bar_stub_engraver >
+ step 1/0
+  announce #14:BarLine from #<Translator Scheme_engraver >
+  announce #15:BarLine from #<Translator Scheme_engraver >
+  announce #16:BarLine from #<Translator Scheme_engraver >
+  announce #17:SpanBar from #<Translator Span_bar_engraver >
+  announce #18:SpanBarStub from #<Translator Span_bar_stub_engraver >
+  announce #19:SpanBarStub from #<Translator Span_bar_stub_engraver >
+  announce #20:SpanBarStub from #<Translator Span_bar_stub_engraver >
+ step 2/0
+ step 3/0
+ grobs
+ #0:VerticalAxisGroup cause=() bounds=(()) parents=(() . "#6:VerticalAlignment")
+ #1:VerticalAxisGroup cause=() bounds=(()) parents=(() . "#6:VerticalAlignment")
+ #2:VerticalAxisGroup cause=() bounds=(()) parents=(() . "#6:VerticalAlignment")
+ #3:VerticalAxisGroup cause=() bounds=(()) parents=(() . "#6:VerticalAlignment")
+ #4:VerticalAxisGroup cause=() bounds=(()) parents=(() . "#6:VerticalAlignment")
+ #5:VerticalAxisGroup cause=() bounds=(()) parents=(() . "#6:VerticalAlignment")
+ #6:VerticalAlignment cause=() bounds=(()) parents=(() . "System") elements=>("#0:VerticalAxisGroup" "#1:VerticalAxisGroup" "#2:VerticalAxisGroup" "#3:VerticalAxisGroup" "#4:VerticalAxisGroup" "#5:VerticalAxisGroup")
+ #7:BarLine cause="<bar-event>" parents=(() . "#0:VerticalAxisGroup") allow-span-bar=#t has-span-bar=>("#10:SpanBar" . #f)
+ #8:BarLine cause="<bar-event>" parents=(() . "#2:VerticalAxisGroup") allow-span-bar=#t has-span-bar=>("#10:SpanBar" . "#10:SpanBar")
+ #9:BarLine cause="<bar-event>" parents=(() . "#5:VerticalAxisGroup") allow-span-bar=#t has-span-bar=>(#f . "#10:SpanBar")
+ #10:SpanBar cause=() parents=(() . "System") allow-span-bar=#t elements=>("#7:BarLine" "#8:BarLine" "#9:BarLine")
+ #11:SpanBarStub cause="#10:SpanBar" parents=("#10:SpanBar" . "System") allow-span-bar=#t
+ #12:SpanBarStub cause="#10:SpanBar" parents=("#10:SpanBar" . "System") allow-span-bar=#t
+ #13:SpanBarStub cause="#10:SpanBar" parents=("#10:SpanBar" . "System") allow-span-bar=#t
+ #14:BarLine cause="<bar-event>" parents=(() . "#0:VerticalAxisGroup") allow-span-bar=#t has-span-bar=>("#17:SpanBar" . #f)
+ #15:BarLine cause="<bar-event>" parents=(() . "#2:VerticalAxisGroup") allow-span-bar=#t has-span-bar=>("#17:SpanBar" . "#17:SpanBar")
+ #16:BarLine cause="<bar-event>" parents=(() . "#5:VerticalAxisGroup") allow-span-bar=#t has-span-bar=>(#f . "#17:SpanBar")
+ #17:SpanBar cause=() parents=(() . "System") allow-span-bar=#t elements=>("#14:BarLine" "#15:BarLine" "#16:BarLine")
+ #18:SpanBarStub cause="#17:SpanBar" parents=("#17:SpanBar" . "System") allow-span-bar=#t
+ #19:SpanBarStub cause="#17:SpanBar" parents=("#17:SpanBar" . "System") allow-span-bar=#t
+ #20:SpanBarStub cause="#17:SpanBar" parents=("#17:SpanBar" . "System") allow-span-bar=#t
+
+--- diagnostics ---
+exit status: 0

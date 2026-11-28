@@ -1,0 +1,195 @@
+scenario "repeat commands" 
+context Score ((repeatCommands (start-repeat 2) (end-repeat 1)) (middleCPosition . -6)) 
+context Staff ((repeatCommands (start-repeat 2) (end-repeat 1)) (middleCPosition . -6)) 
+context Voice ((repeatCommands (start-repeat 2) (end-repeat 1)) (middleCPosition . -6)) 
+scenario "repeat commands: trivial" 
+context Score ((middleCPosition . -6)) 
+context Staff ((middleCPosition . -6)) 
+context Voice ((middleCPosition . -6)) 
+scenario "rest" 
+Rest item #<Translator Rest_engraver > (event rest-event) #f #f 
+-- ((staff-position . -2)) () 
+NoteSpacing item #<Translator Note_spacing_engraver > (grob Rest) #f #f 
+-- () ((left-items array (grob Rest))) 
+context Score ((middleCPosition . -6)) 
+context Staff ((middleCPosition . -6)) 
+context Voice ((middleCPosition . -6)) 
+scenario "rest: no pitch" 
+Rest item #<Translator Rest_engraver > (event rest-event) #f #f 
+-- () () 
+context Score ((middleCPosition . -6)) 
+context Staff ((middleCPosition . -6)) 
+context Voice ((middleCPosition . -6)) 
+scenario "squashed pitch" 
+NoteHead item #<Translator Note_heads_engraver > (event note-event) #f #f 
+-- ((staff-position . 0) (direction . procedure)) () 
+context Score ((middleCPosition . -6)) 
+context Staff ((middleCPosition . -6)) 
+context Voice ((middleCPosition . -6)) 
+scenario "pitch not squashed" 
+NoteHead item #<Translator Note_heads_engraver > (event note-event) #f #f 
+-- ((staff-position . -3) (direction . procedure)) () 
+context Score ((middleCPosition . -6)) 
+context Staff ((middleCPosition . -6)) 
+context Voice ((middleCPosition . -6)) 
+scenario "note names" 
+NoteName item #<Translator Note_name_engraver > (event note-event) #f #f 
+-- ((text markup "c/e/g")) () 
+context Score ((middleCPosition . -6)) 
+context Staff ((middleCPosition . -6)) 
+context Voice ((middleCPosition . -6)) 
+scenario "note names: separator" 
+NoteName item #<Translator Note_name_engraver > (event note-event) #f #f 
+-- ((text markup "c/e")) () 
+context Score ((middleCPosition . -6)) 
+context Staff ((middleCPosition . -6)) 
+context Voice ((middleCPosition . -6)) 
+scenario "scripts" 
+Script item #<Translator Script_engraver > (event articulation-event) #f #f 
+-- ((direction . procedure) (script-priority . 0) (avoid-slur . around) (side-relative-direction . -1) (script-stencil feta "sforzato" . "sforzato") (padding . 0.2)) () 
+Script item #<Translator Script_engraver > (event articulation-event) #f #f 
+-- ((direction . -1) (script-priority . -99) (avoid-slur . inside) (side-relative-direction . -1) (script-stencil feta "staccato" . "staccato") (padding . 0.2) (quantize-position . #t) (toward-stem-shift . 1.0) (toward-stem-shift-in-column . 0.0) (skyline-horizontal-padding . 0.1)) () 
+Script item #<Translator Script_engraver > (event articulation-event) #f #f 
+-- ((direction . 1) (script-priority . 177) (avoid-slur . around) (script-stencil feta "dfermata" . "ufermata") (padding . 0.4)) () 
+context Score ((middleCPosition . -6)) 
+context Staff ((middleCPosition . -6)) 
+context Voice ((middleCPosition . -6)) 
+scenario "harmonic" 
+NoteHead item #<Translator Note_heads_engraver > (event note-event) #f #f 
+-- ((staff-position . -5) (direction . procedure) (style . harmonic)) () 
+context Score ((middleCPosition . -6)) 
+context Staff ((middleCPosition . -6)) 
+context Voice ((middleCPosition . -6)) 
+scenario "parentheses" 
+NoteHead item #<Translator Note_heads_engraver > (event note-event) #f #f 
+-- ((staff-position . -5) (direction . procedure) (font-size . 2) (parenthesized . #t)) () 
+Parentheses item #<Translator Note_heads_engraver > (grob NoteHead) (grob NoteHead) (grob NoteHead) 
+-- ((font-size . -4.0) (padding . 0.2)) ((elements array (grob NoteHead)) (sticky-host grob NoteHead)) 
+context Score ((middleCPosition . -6)) 
+context Staff ((middleCPosition . -6)) 
+context Voice ((middleCPosition . -6)) 
+scenario "parentheses: group" 
+NoteHead item #<Translator Note_heads_engraver > (event note-event) #f #f 
+-- ((staff-position . -5) (direction . procedure) (font-size . 1) (parenthesized . #t) (parenthesis-id . group)) () 
+NoteHead item #<Translator Note_heads_engraver > (event note-event) #f #f 
+-- ((staff-position . -3) (direction . procedure) (font-size . 1) (parenthesized . #t) (parenthesis-id . group)) () 
+Parentheses item #<Translator Note_heads_engraver > (grob NoteHead) (grob NoteHead) (grob NoteHead) 
+-- ((font-size . -4.0) (padding . 0.2)) ((elements array (grob NoteHead) (grob NoteHead)) (sticky-host grob NoteHead)) 
+context Score ((middleCPosition . -6)) 
+context Staff ((middleCPosition . -6)) 
+context Voice ((middleCPosition . -6)) 
+scenario "repeat tie: one note of a chord" 
+NoteHead item #<Translator Note_heads_engraver > (event note-event) #f #f 
+-- ((staff-position . -5) (direction . procedure)) () 
+NoteHead item #<Translator Note_heads_engraver > (event note-event) #f #f 
+-- ((staff-position . -3) (direction . procedure)) () 
+RepeatTie item #<Translator Repeat_tie_engraver > (event repeat-tie-event) #f (grob RepeatTieColumn) 
+-- ((direction . 1)) ((note-head grob NoteHead)) 
+RepeatTieColumn item #<Translator Repeat_tie_engraver > (grob RepeatTie) #f #f 
+-- () ((ties array (grob RepeatTie))) 
+context Score ((middleCPosition . -6)) 
+context Staff ((middleCPosition . -6)) 
+context Voice ((middleCPosition . -6)) 
+scenario "repeat tie: chord" 
+NoteHead item #<Translator Note_heads_engraver > (event note-event) #f #f 
+-- ((staff-position . -5) (direction . procedure)) () 
+NoteHead item #<Translator Note_heads_engraver > (event note-event) #f #f 
+-- ((staff-position . -3) (direction . procedure)) () 
+RepeatTie item #<Translator Repeat_tie_engraver > (event repeat-tie-event) #f (grob RepeatTieColumn) 
+-- ((direction . procedure)) ((note-head grob NoteHead)) 
+RepeatTieColumn item #<Translator Repeat_tie_engraver > (grob RepeatTie) #f #f 
+-- () ((ties array (grob RepeatTie) (grob RepeatTie))) 
+RepeatTie item #<Translator Repeat_tie_engraver > (event repeat-tie-event) #f (grob RepeatTieColumn) 
+-- ((direction . procedure)) ((note-head grob NoteHead)) 
+context Score ((middleCPosition . -6)) 
+context Staff ((middleCPosition . -6)) 
+context Voice ((middleCPosition . -6)) 
+scenario "metronome mark" 
+MetronomeMark item #<Translator Metronome_mark_engraver > (event tempo-change-event) #f #f 
+-- ((text markup " = 60") (direction . 1) (padding . 0.8)) ((side-support-elements array)) 
+context Score ((middleCPosition . -6)) 
+context Staff ((middleCPosition . -6)) 
+context Voice ((middleCPosition . -6)) 
+scenario "ottava" 
+BarLine item #<Translator Scheme_engraver > () #f #f 
+-- ((non-musical . #t)) () 
+NoteColumn item #<Translator Scheme_engraver > () #f #f 
+-- () () 
+OttavaBracket spanner #<Translator Ottava_spanner_engraver > (event ottava-event) (grob NoteColumn) #f 
+-- ((text . "8") (direction . 1) (style . dashed-line) (padding . 0.5)) () 
+-- bounds (grob NoteColumn) #f 
+context Score ((currentCommandColumn grob BarLine) (currentMusicalColumn grob NoteColumn) (middleCPosition . -6)) 
+context Staff ((currentCommandColumn grob BarLine) (currentMusicalColumn grob NoteColumn) (middleCOffset . -7) (middleCPosition . -13) (ottavaStartNow . #t)) 
+context Voice ((currentCommandColumn grob BarLine) (currentMusicalColumn grob NoteColumn) (middleCOffset . -7) (middleCPosition . -13) (ottavaStartNow . #t)) 
+scenario "ottava: down, given text" 
+BarLine item #<Translator Scheme_engraver > () #f #f 
+-- ((non-musical . #t)) () 
+NoteColumn item #<Translator Scheme_engraver > () #f #f 
+-- () () 
+OttavaBracket spanner #<Translator Ottava_spanner_engraver > (event ottava-event) (grob NoteColumn) #f 
+-- ((text . "bassa") (direction . -1) (style . dashed-line) (padding . 0.5)) () 
+-- bounds (grob NoteColumn) #f 
+context Score ((currentCommandColumn grob BarLine) (currentMusicalColumn grob NoteColumn) (middleCPosition . -6)) 
+context Staff ((currentCommandColumn grob BarLine) (currentMusicalColumn grob NoteColumn) (middleCOffset . 14) (middleCPosition . 8) (ottavaStartNow . #t)) 
+context Voice ((currentCommandColumn grob BarLine) (currentMusicalColumn grob NoteColumn) (middleCOffset . 14) (middleCPosition . 8) (ottavaStartNow . #t)) 
+scenario "percent repeat" 
+BarLine item #<Translator Scheme_engraver > () #f #f 
+-- ((non-musical . #t)) () 
+NoteColumn item #<Translator Scheme_engraver > () #f #f 
+-- () () 
+PercentRepeat spanner #<Translator Percent_repeat_engraver > (event percent-event) (grob BarLine) #f 
+-- () () 
+-- bounds (grob BarLine) #f 
+context Score ((currentCommandColumn grob BarLine) (currentMusicalColumn grob NoteColumn) (middleCPosition . -6)) 
+context Staff ((currentCommandColumn grob BarLine) (currentMusicalColumn grob NoteColumn) (middleCPosition . -6)) 
+context Voice ((currentCommandColumn grob BarLine) (currentMusicalColumn grob NoteColumn) (middleCPosition . -6)) 
+scenario "pedal: text" 
+SustainPedal item #<Translator Piano_pedal_engraver > (event sustain-event) #f #f 
+-- ((text . "Ped.") (padding . 0.0)) () 
+context Score ((middleCPosition . -6)) 
+context Staff ((middleCPosition . -6)) 
+context Voice ((middleCPosition . -6)) 
+scenario "pedal: bracket" 
+BarLine item #<Translator Scheme_engraver > () #f #f 
+-- ((non-musical . #t)) () 
+NoteColumn item #<Translator Scheme_engraver > () #f #f 
+-- () () 
+PianoPedalBracket spanner #<Translator Piano_pedal_engraver > (event sostenuto-event) (grob NoteColumn) #f 
+-- ((direction . -1) (style . line) (bracket-flare 0 . 0.5)) () 
+-- bounds (grob NoteColumn) #f 
+context Score ((currentCommandColumn grob BarLine) (currentMusicalColumn grob NoteColumn) (middleCPosition . -6)) 
+context Staff ((currentCommandColumn grob BarLine) (currentMusicalColumn grob NoteColumn) (middleCPosition . -6)) 
+context Voice ((currentCommandColumn grob BarLine) (currentMusicalColumn grob NoteColumn) (middleCPosition . -6)) 
+scenario "pedal: mixed" 
+BarLine item #<Translator Scheme_engraver > () #f #f 
+-- ((non-musical . #t)) () 
+NoteColumn item #<Translator Scheme_engraver > () #f #f 
+-- () () 
+SustainPedal item #<Translator Piano_pedal_engraver > (event sustain-event) #f #f 
+-- ((text . "Ped.") (padding . 0.0)) () 
+PianoPedalBracket spanner #<Translator Piano_pedal_engraver > (event sustain-event) (grob NoteColumn) #f 
+-- ((direction . -1) (style . line) (bracket-flare 0 . 0.5)) ((pedal-text grob SustainPedal)) 
+-- bounds (grob NoteColumn) #f 
+context Score ((currentCommandColumn grob BarLine) (currentMusicalColumn grob NoteColumn) (middleCPosition . -6)) 
+context Staff ((currentCommandColumn grob BarLine) (currentMusicalColumn grob NoteColumn) (middleCPosition . -6)) 
+context Voice ((currentCommandColumn grob BarLine) (currentMusicalColumn grob NoteColumn) (middleCPosition . -6)) 
+scenario "phrasing slur" 
+PhrasingSlur spanner #<Translator Phrasing_slur_engraver > (event phrasing-slur-event) #f #f 
+-- ((direction . 1) (spanner-id . "b")) () 
+-- bounds #f #f 
+PhrasingSlur spanner #<Translator Phrasing_slur_engraver > (event phrasing-slur-event) #f #f 
+-- ((direction . -1) (spanner-id . "a")) () 
+-- bounds #f #f 
+context Score ((middleCPosition . -6)) 
+context Staff ((middleCPosition . -6)) 
+context Voice ((middleCPosition . -6)) 
+scenario "part combine text" 
+CombineTextScript item #<Translator Part_combine_engraver > (event part-combine-event) #f #f 
+-- ((text . "Solo II") (direction . 1) (script-priority . 200) (avoid-slur . outside) (padding . 0.5)) () 
+context Score ((middleCPosition . -6)) 
+context Staff ((middleCPosition . -6)) 
+context Voice ((middleCPosition . -6)) 
+scenario "part combine text: waiting for a note" 
+context Score ((middleCPosition . -6)) 
+context Staff ((middleCPosition . -6)) 
+context Voice ((middleCPosition . -6)) 

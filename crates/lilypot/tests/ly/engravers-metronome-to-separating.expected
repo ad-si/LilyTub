@@ -1,0 +1,56 @@
+Metronome_mark_engraver 1 
+#t ((properties-written) (properties-read currentCommandColumn currentMusicalColumn metronomeMarkFormatter stavesFound tempoHideNote) (events-accepted tempo-change-event) (description . "\nEngrave metronome marking.  This delegates the formatting work to the function\nin the @code{metronomeMarkFormatter} property.  The mark is put over all\nstaves.  The staves are taken from the @code{stavesFound} property, which is\nmaintained by @iref{Staff_collecting_engraver}.\n                ") (grobs-created MetronomeMark)) 
+Multi_measure_rest_engraver 1 
+#t ((properties-written) (properties-read internalBarNumber restNumberThreshold currentCommandColumn measureStartNow) (events-accepted multi-measure-rest-event multi-measure-text-event multi-measure-articulation-event) (description . "\nEngrave multi-measure rests that are produced with @samp{R}.  It reads\n@code{measureStartNow} and @code{internalBarNumber} to determine what number to\nprint over the @iref{MultiMeasureRest}.\n                ") (grobs-created MultiMeasureRest MultiMeasureRestNumber MultiMeasureRestText MultiMeasureRestScript)) 
+New_fingering_engraver 1 
+#t ((properties-written) (properties-read fingeringOrientations harmonicDots strokeFingerOrientations stringNumberOrientations) (events-accepted) (description . "\nCreate fingering scripts for notes in a new chord.  This engraver is ill-named,\nsince it also takes care of articulations and harmonic note heads.\n                ") (grobs-created Fingering StringNumber StrokeFinger Script)) 
+Non_musical_script_column_engraver 1 
+#t ((properties-written) (properties-read) (events-accepted) (description . "\nFind potentially colliding non-musical scripts and put them into a\n@code{ScriptColumn} object; that will fix the collisions.\n                ") (grobs-created ScriptColumn)) 
+Note_head_line_engraver 1 
+#t ((properties-written) (properties-read followVoice) (events-accepted) (description . "\nEngrave a line between two note heads in a staff switch if @code{followVoice}\nis set.\n                ") (grobs-created VoiceFollower)) 
+Note_name_engraver 1 
+#t ((properties-written) (properties-read noteNameFunction noteNameSeparator printAccidentalNames printNotesLanguage printOctaveNames) (events-accepted note-event) (description . "\nPrint pitches as words.\n                ") (grobs-created NoteName)) 
+Note_spacing_engraver 1 
+#t ((properties-written) (properties-read) (events-accepted) (description . "\nGenerate @code{NoteSpacing}, an object linking horizontal lines for use in\nspacing.\n                ") (grobs-created NoteSpacing)) 
+Ottava_spanner_engraver 1 
+#t ((properties-written) (properties-read middleCOffset ottavation currentMusicalColumn) (events-accepted ottava-event) (description . "\nCreate a text spanner when the ottavation property changes.\n                ") (grobs-created OttavaBracket)) 
+Page_turn_engraver 1 
+#t ((properties-written) (properties-read currentBarLine pageTurnMinimumRestLength pageTurnMinimumRepeatLength) (events-accepted break-event) (description . "\nDecide where page turns are allowed to go.\n                ") (grobs-created)) 
+Paper_column_engraver 1 
+#t ((properties-written forbidBreak forceBreak currentCommandColumn currentMusicalColumn) (properties-read forbidBreak) (events-accepted break-event label-event) (description . "\nTake care of generating columns.\n\nThis engraver decides whether a column is breakable.  The default is that a\ncolumn is always breakable.  However, every @code{Bar_engraver} that does not\nhave a barline at a certain point will set @code{forbidBreaks} in the score\ncontext to stop line breaks.  In practice, this means that you can make a break\npoint by creating a bar line (assuming that there are no beams or notes that\nprevent a break point).\n                ") (grobs-created PaperColumn NonMusicalPaperColumn)) 
+Parenthesis_engraver 1 
+#t ((properties-written) (properties-read) (events-accepted) (description . "\nParenthesize objects whose @code{parenthesize} property is @code{#t}.\n                ") (grobs-created Parentheses)) 
+Part_combine_engraver 1 
+#t ((properties-written) (properties-read printPartCombineTexts partCombineTextsOnNote soloText soloIIText aDueText) (events-accepted part-combine-event note-event) (description . "\nPart combine engraver for orchestral scores: Print markings @q{a2}, @q{Solo},\n@q{Solo II}, and @q{unisono}.\n                ") (grobs-created CombineTextScript)) 
+Percent_repeat_engraver 1 
+#t ((properties-written) (properties-read countPercentRepeats currentCommandColumn repeatCountVisibility) (events-accepted percent-event) (description . "\nMake whole measure repeats.\n                ") (grobs-created PercentRepeat PercentRepeatCounter)) 
+Phrasing_slur_engraver 1 
+#t ((properties-written) (properties-read) (events-accepted phrasing-slur-event note-event) (description . "\nPrint phrasing slurs.  Similar to @iref{Slur_engraver}.\n                ") (grobs-created PhrasingSlur)) 
+Piano_pedal_align_engraver 1 
+#t ((properties-written) (properties-read currentCommandColumn) (events-accepted) (description . "\nAlign piano pedal symbols and brackets.\n                ") (grobs-created SostenutoPedalLineSpanner SustainPedalLineSpanner UnaCordaPedalLineSpanner)) 
+Piano_pedal_engraver 1 
+#t ((properties-written) (properties-read currentCommandColumn pedalSostenutoStrings pedalSostenutoStyle pedalSustainStrings pedalSustainStyle pedalUnaCordaStrings pedalUnaCordaStyle) (events-accepted sostenuto-event sustain-event una-corda-event) (description . "\nEngrave piano pedal symbols and brackets.\n                ") (grobs-created PianoPedalBracket SostenutoPedal SustainPedal UnaCordaPedal)) 
+Pitch_squash_engraver 1 
+#t ((properties-written) (properties-read squashedPosition) (events-accepted) (description . "\nSet the vertical position of note heads to @code{squashedPosition}, if that\nproperty is set.  This can be used to make a single-line staff demonstrating\nthe rhythm of a melody.\n                ") (grobs-created)) 
+Pitched_trill_engraver 1 
+#t ((properties-written) (properties-read) (events-accepted) (description . "\nPrint the bracketed note head after a note head with trill.\n                ") (grobs-created TrillPitchHead TrillPitchAccidental TrillPitchGroup TrillPitchParentheses)) 
+Pure_from_neighbor_engraver 1 
+#t ((properties-written) (properties-read) (events-accepted) (description . "\nCoordinates items that get their pure heights from their neighbors.\n                ") (grobs-created)) 
+Repeat_acknowledge_engraver 1 
+#t ((properties-written repeatCommands) (properties-read) (events-accepted volta-repeat-end-event volta-repeat-start-event) (description . "\nThis engraver augments @code{repeatCommands} with @code{start-repeat} and\n@code{end-repeat} entries based on received events.  This is internal behavior\nthat allows simplifying other engravers that must support both @code{\\repeat\nvolta} and manual repeats.\n\nThis engraver also resets @code{repeatCommands} at the beginning of each time\nstep.  This is user-facing behavior: it allows setting a value for the current\ntime step simply with @code{\\set} rather than requiring @code{\\once \\set}.\n                ") (grobs-created)) 
+Repeat_tie_engraver 1 
+#t ((properties-written) (properties-read) (events-accepted repeat-tie-event) (description . "\nCreate repeat ties.\n                ") (grobs-created RepeatTie RepeatTieColumn)) 
+Rest_collision_engraver 1 
+#t ((properties-written) (properties-read busyGrobs) (events-accepted) (description . "\nHandle collisions of rests.\n                ") (grobs-created RestCollision)) 
+Rest_engraver 1 
+#t ((properties-written) (properties-read middleCPosition) (events-accepted rest-event) (description . "\nEngrave rests.\n                ") (grobs-created Rest)) 
+Rhythmic_column_engraver 1 
+#t ((properties-written) (properties-read) (events-accepted) (description . "\nGenerate @code{NoteColumn}, an object that groups stems, note heads, and rests.\n                ") (grobs-created NoteColumn)) 
+Script_column_engraver 1 
+#t ((properties-written) (properties-read) (events-accepted) (description . "\nFind potentially colliding scripts and put them into a @code{ScriptColumn}\nobject; that will fix the collisions.\n                ") (grobs-created ScriptColumn)) 
+Script_engraver 1 
+#t ((properties-written) (properties-read scriptDefinitions) (events-accepted articulation-event) (description . "\nHandle note scripted articulations.\n                ") (grobs-created Script)) 
+Script_row_engraver 1 
+#t ((properties-written) (properties-read) (events-accepted) (description . "\nDetermine order in horizontal side position elements.\n                ") (grobs-created ScriptRow)) 
+Separating_line_group_engraver 1 
+#t ((properties-written hasStaffSpacing) (properties-read createSpacing) (events-accepted) (description . "\nGenerate objects for computing spacing parameters.\n                ") (grobs-created StaffSpacing)) 

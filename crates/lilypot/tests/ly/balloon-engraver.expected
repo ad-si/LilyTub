@@ -1,0 +1,46 @@
+(Balloon_engraver "\nCreate balloon texts.\n                " (grobs-created BalloonText) (events-accepted annotate-output-event) (properties-read) (properties-written)) 
+new NoteHead "#<Translator Note_heads_engraver >" (event note-event) #f #f #f () 
+step NoteHead #f (event note-event) #f #f #f () 
+new NoteHead "#<Translator Note_heads_engraver >" (event note-event) #f #f #f () 
+step NoteHead #f (event note-event) #f #f #f () 
+
+new NoteHead "#<Translator Note_heads_engraver >" (event note-event) #f #f #f () 
+new BalloonText "#<Translator Note_heads_engraver >" (event annotate-output-event) (grob NoteHead) (grob NoteHead) (grob NoteHead) "first" 
+step NoteHead #f (event note-event) #f #f #f () 
+step BalloonText #f (event annotate-output-event) (grob NoteHead) (grob NoteHead) (grob NoteHead) "first" 
+new NoteHead "#<Translator Note_heads_engraver >" (event note-event) #f #f #f () 
+step NoteHead #f (event note-event) #f #f #f () 
+
+new NoteHead "#<Translator Note_heads_engraver >" (event note-event) #f #f #f () 
+new NoteHead "#<Translator Note_heads_engraver >" (event note-event) #f #f #f () 
+new BalloonText "#<Translator Note_heads_engraver >" (event annotate-output-event) (grob NoteHead) (grob NoteHead) (grob NoteHead) "first" 
+new BalloonText "#<Translator Note_heads_engraver >" (event annotate-output-event) (grob NoteHead) (grob NoteHead) (grob NoteHead) "first" 
+step NoteHead #f (event note-event) #f #f #f () 
+step NoteHead #f (event note-event) #f #f #f () 
+step BalloonText #f (event annotate-output-event) (grob NoteHead) (grob NoteHead) (grob NoteHead) "first" 
+step BalloonText #f (event annotate-output-event) (grob NoteHead) (grob NoteHead) (grob NoteHead) "first" 
+new NoteHead "#<Translator Note_heads_engraver >" (event note-event) #f #f #f () 
+step NoteHead #f (event note-event) #f #f #f () 
+
+new NoteHead "#<Translator Note_heads_engraver >" (event note-event) #f #f #f () 
+new BalloonText "#<Translator Note_heads_engraver >" (event annotate-output-event) (grob NoteHead) (grob NoteHead) (grob NoteHead) "a" 
+new BalloonText "#<Translator Note_heads_engraver >" (event annotate-output-event) (grob NoteHead) (grob NoteHead) (grob NoteHead) "b" 
+step NoteHead #f (event note-event) #f #f #f () 
+step BalloonText #f (event annotate-output-event) (grob NoteHead) (grob NoteHead) (grob NoteHead) "a" 
+step BalloonText #f (event annotate-output-event) (grob NoteHead) (grob NoteHead) (grob NoteHead) "b" 
+
+new NoteHead "#<Translator Note_heads_engraver >" (event note-event) #f #f #f () 
+step NoteHead #f (event note-event) #f #f #f () 
+
+new NoteHead "#<Translator Note_heads_engraver >" (event note-event) #f #f #f () 
+step NoteHead #f (event note-event) #f #f #f () 
+new NoteHead "#<Translator Note_heads_engraver >" (event note-event) #f #f #f () 
+step NoteHead #f (event note-event) #f #f #f () 
+
+new NoteHead "#<Translator Note_heads_engraver >" (event note-event) #f #f #f () 
+new BalloonText "#<Translator Note_heads_engraver >" (event annotate-output-event) (grob NoteHead) (grob NoteHead) (grob NoteHead) "art" 
+new BalloonText "#<Translator Note_heads_engraver >" (event annotate-output-event) (grob NoteHead) (grob NoteHead) (grob NoteHead) "both" 
+step NoteHead #f (event note-event) #f #f #f () 
+step BalloonText #f (event annotate-output-event) (grob NoteHead) (grob NoteHead) (grob NoteHead) "art" 
+step BalloonText #f (event annotate-output-event) (grob NoteHead) (grob NoteHead) (grob NoteHead) "both" 
+

@@ -1,0 +1,57 @@
+(Arpeggio_engraver "\nCreate arpeggiato and non-arpeggiato symbols.\n                " (grobs-created Arpeggio ChordBracket ChordSlur) (events-accepted arpeggio-event chord-slur-event non-arpeggiato-event) (properties-read) (properties-written)) 
+
+new Arpeggio "#<Translator Arpeggio_engraver >" (event arpeggio-event) #f #f #f 
+step Arpeggio #f (event arpeggio-event) #f #f #f 
+new ChordSlur "#<Translator Arpeggio_engraver >" (event chord-slur-event) #f #f #f 
+step ChordSlur #f (event chord-slur-event) #f #f #f 
+new ChordBracket "#<Translator Arpeggio_engraver >" (event non-arpeggiato-event) #f #f #f 
+step ChordBracket #f (event non-arpeggiato-event) #f #f #f 
+
+new Stem "#<Translator Scheme_engraver >" () #f #f #f 
+new Arpeggio "#<Translator Arpeggio_engraver >" (event arpeggio-event) #f (grob Stem) (grobs Stem) 
+step Stem #f () #f #f #f 
+step Arpeggio #f (event arpeggio-event) #f (grob Stem) (grobs Stem) 
+new Stem "#<Translator Scheme_engraver >" () #f #f #f 
+step Stem #f () #f #f #f 
+new Stem "#<Translator Scheme_engraver >" () #f #f #f 
+step Stem #f () #f #f #f 
+
+new Stem "#<Translator Scheme_engraver >" () #f #f #f 
+new Stem "#<Translator Scheme_engraver >" () #f #f #f 
+new Stem "#<Translator Scheme_engraver >" () #f #f #f 
+new ChordSlur "#<Translator Arpeggio_engraver >" (event chord-slur-event) #f (grob Stem) (grobs Stem Stem Stem) 
+step Stem #f () #f #f #f 
+step Stem #f () #f #f #f 
+step Stem #f () #f #f #f 
+step ChordSlur #f (event chord-slur-event) #f (grob Stem) (grobs Stem Stem Stem) 
+new Stem "#<Translator Scheme_engraver >" () #f #f #f 
+new Stem "#<Translator Scheme_engraver >" () #f #f #f 
+new Stem "#<Translator Scheme_engraver >" () #f #f #f 
+new ChordBracket "#<Translator Arpeggio_engraver >" (event non-arpeggiato-event) #f (grob Stem) (grobs Stem Stem Stem) 
+step Stem #f () #f #f #f 
+step Stem #f () #f #f #f 
+step Stem #f () #f #f #f 
+step ChordBracket #f (event non-arpeggiato-event) #f (grob Stem) (grobs Stem Stem Stem) 
+new Stem "#<Translator Scheme_engraver >" () #f #f #f 
+new Stem "#<Translator Scheme_engraver >" () #f #f #f 
+new Stem "#<Translator Scheme_engraver >" () #f #f #f 
+step Stem #f () #f #f #f 
+step Stem #f () #f #f #f 
+step Stem #f () #f #f #f 
+
+new Arpeggio "#<Translator Arpeggio_engraver >" (event arpeggio-event) #f #f #f 
+step Arpeggio #f (event arpeggio-event) #f #f #f 
+
+new Arpeggio "#<Translator Arpeggio_engraver >" (event arpeggio-event) #f #f #f 
+step Arpeggio #f (event arpeggio-event) #f #f #f 
+
+new Stem "#<Translator Scheme_engraver >" () #f #f #f 
+new ChordSlur "#<Translator Arpeggio_engraver >" (event chord-slur-event) #f (grob Stem) (grobs Stem) 
+step Stem #f () #f #f #f 
+step ChordSlur #f (event chord-slur-event) #f (grob Stem) (grobs Stem) 
+new Stem "#<Translator Scheme_engraver >" () #f #f #f 
+step Stem #f () #f #f #f 
+
+new Arpeggio "#<Translator Arpeggio_engraver >" (event arpeggio-event) #f #f #f 
+step Arpeggio #f (event arpeggio-event) #f #f #f 
+

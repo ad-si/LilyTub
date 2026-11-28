@@ -1,0 +1,741 @@
+# The LilyPond grammar, extracted from lily/parser.yy of GNU LilyPond
+# by scripts/extract-grammar.py.  Do not edit by hand.
+
+%token END_OF_FILE "end of input"
+%token ACCEPTS "\\accepts"
+%token ADDLYRICS "\\addlyrics"
+%token ALIAS "\\alias"
+%token ALTERNATIVE "\\alternative"
+%token BOOK "\\book"
+%token BOOKPART "\\bookpart"
+%token CHANGE "\\change"
+%token CHORDMODE "\\chordmode"
+%token CHORDS "\\chords"
+%token CONSISTS "\\consists"
+%token CONTEXT "\\context"
+%token DEFAULT "\\default"
+%token DEFAULTCHILD "\\defaultchild"
+%token DENIES "\\denies"
+%token DESCRIPTION "\\description"
+%token DRUMMODE "\\drummode"
+%token DRUMS "\\drums"
+%token ETC "\\etc"
+%token FIGUREMODE "\\figuremode"
+%token FIGURES "\\figures"
+%token HEADER "\\header"
+%token INVALID "\\version-error"
+%token LAYOUT "\\layout"
+%token LYRICMODE "\\lyricmode"
+%token LYRICS "\\lyrics"
+%token LYRICSTO "\\lyricsto"
+%token MARKUP "\\markup"
+%token MARKUPLIST "\\markuplist"
+%token MIDI "\\midi"
+%token NAME "\\name"
+%token NOTEMODE "\\notemode"
+%token OVERRIDE "\\override"
+%token PAPER "\\paper"
+%token REMOVE "\\remove"
+%token REPEAT "\\repeat"
+%token REST "\\rest"
+%token REVERT "\\revert"
+%token SCORE "\\score"
+%token SCORELINES "\\score-lines"
+%token SEQUENTIAL "\\sequential"
+%token SET "\\set"
+%token SIMULTANEOUS "\\simultaneous"
+%token TEMPO "\\tempo"
+%token TYPE "\\type"
+%token UNSET "\\unset"
+%token WITH "\\with"
+%token NEWCONTEXT "\\new"
+%token CHORD_BASS "/+"
+%token CHORD_CARET "^"
+%token CHORD_COLON ":"
+%token CHORD_MINUS "-"
+%token CHORD_SLASH "/"
+%token ANGLE_OPEN "<"
+%token ANGLE_CLOSE ">"
+%token DOUBLE_ANGLE_OPEN "<<"
+%token DOUBLE_ANGLE_CLOSE ">>"
+%token E_BACKSLASH "\\\\"
+%token E_EXCLAMATION "\\!"
+%token E_PLUS "\\+"
+%token EXTENDER "__"
+%token FIGURE_CLOSE
+%token FIGURE_OPEN
+%token FIGURE_SPACE "_"
+%token FIGURE_ALTERATION_EXPR
+%token HYPHEN "--"
+%token MULTI_MEASURE_REST
+%token E_UNSIGNED
+%token UNSIGNED
+%token EXPECT_MARKUP "markup?"
+%token EXPECT_SCM "scheme?"
+%token BACKUP "(backed-up?)"
+%token REPARSE "(reparsed?)"
+%token EXPECT_MARKUP_LIST "markup-list?"
+%token EXPECT_OPTIONAL "optional?"
+%token EXPECT_NO_MORE_ARGS;
+%token EMBEDDED_LILY "#{"
+%token BOOK_IDENTIFIER
+%token CHORD_MODIFIER
+%token CHORD_REPETITION
+%token DRUM_PITCH
+%token DURATION_ARG
+%token DURATION_IDENTIFIER
+%token EVENT_IDENTIFIER
+%token EVENT_FUNCTION
+%token FRACTION
+%token LOOKUP_IDENTIFIER
+%token LYRIC_ELEMENT
+%token MARKUP_FUNCTION
+%token MARKUP_LIST_FUNCTION
+%token MARKUP_IDENTIFIER
+%token MARKUPLIST_IDENTIFIER
+%token MODULE_IDENTIFIER
+%token MUSIC_FUNCTION
+%token MUSIC_IDENTIFIER
+%token NOTENAME_PITCH
+%token NUMBER_IDENTIFIER
+%token PITCH_IDENTIFIER
+%token REAL
+%token RESTNAME
+%token SCM_ARG
+%token SCM_FUNCTION
+%token SCM_IDENTIFIER
+%token SCM_TOKEN
+%token STRING
+%token SYMBOL_LIST
+%token TONICNAME_PITCH
+%token SYMBOL
+
+%left PREC_BOT
+%nonassoc REPEAT
+%nonassoc ALTERNATIVE
+%nonassoc COMPOSITE
+%left ADDLYRICS
+%right ':' UNSIGNED REAL E_UNSIGNED EVENT_IDENTIFIER EVENT_FUNCTION '^' '_' HYPHEN EXTENDER DURATION_IDENTIFIER '!' '\'' ','
+%nonassoc NUMBER_IDENTIFIER
+%left PREC_TOP
+%left '-' '+'
+%left UNARY_MINUS
+
+%start start_symbol
+
+1 start_symbol: lilypond
+2 $@1:
+3 start_symbol: EMBEDDED_LILY $@1 embedded_lilypond
+4 lilypond:
+5 lilypond: lilypond toplevel_expression
+6 lilypond: lilypond assignment
+7 lilypond: lilypond error
+8 lilypond: lilypond INVALID
+9 toplevel_expression: header_block
+10 toplevel_expression: book_block
+11 toplevel_expression: bookpart_block
+12 toplevel_expression: BOOK_IDENTIFIER
+13 toplevel_expression: score_block
+14 toplevel_expression: composite_music
+15 toplevel_expression: full_markup
+16 toplevel_expression: full_markup_list
+17 toplevel_expression: SCM_TOKEN
+18 toplevel_expression: embedded_scm_active
+19 toplevel_expression: output_def
+20 lookup: LOOKUP_IDENTIFIER
+21 lookup: LOOKUP_IDENTIFIER '.' symbol_list_rev
+22 lookup: MODULE_IDENTIFIER
+23 lookup: MODULE_IDENTIFIER '.' symbol_list_rev
+24 embedded_scm_bare: SCM_TOKEN
+25 embedded_scm_bare: SCM_IDENTIFIER
+26 embedded_scm_active: SCM_IDENTIFIER
+27 embedded_scm_active: scm_function_call
+28 embedded_scm_active: lookup
+29 embedded_scm_bare_arg: SCM_ARG
+30 embedded_scm_bare_arg: SCM_TOKEN
+31 embedded_scm_bare_arg: FRACTION
+32 embedded_scm_bare_arg: partial_markup
+33 embedded_scm_bare_arg: full_markup_list
+34 embedded_scm_bare_arg: context_modification
+35 embedded_scm_bare_arg: header_modification
+36 embedded_scm_bare_arg: score_block
+37 embedded_scm_bare_arg: context_def_spec_block
+38 embedded_scm_bare_arg: book_block
+39 embedded_scm_bare_arg: bookpart_block
+40 embedded_scm_bare_arg: output_def
+41 embedded_scm_bare_arg: lookup
+42 embedded_scm: embedded_scm_bare
+43 embedded_scm: scm_function_call
+44 embedded_scm: lookup
+45 embedded_scm_arg: embedded_scm_bare_arg
+46 embedded_scm_arg: scm_function_call
+47 embedded_scm_arg: music_assign
+48 scm_function_call: SCM_FUNCTION function_arglist
+49 embedded_lilypond_number: '-' embedded_lilypond_number
+50 embedded_lilypond_number: bare_number_common
+51 embedded_lilypond_number: UNSIGNED NUMBER_IDENTIFIER
+52 embedded_lilypond:
+53 embedded_lilypond: identifier_init_nonumber
+54 embedded_lilypond: embedded_lilypond_number
+55 embedded_lilypond: post_event
+56 embedded_lilypond: duration post_events %prec ':'
+57 embedded_lilypond: music_embedded music_embedded music_list
+58 embedded_lilypond: error
+59 embedded_lilypond: INVALID embedded_lilypond
+60 lilypond_header_body:
+61 lilypond_header_body: lilypond_header_body assignment
+62 lilypond_header_body: lilypond_header_body SCM_TOKEN
+63 lilypond_header_body: lilypond_header_body embedded_scm_active
+64 lilypond_header: HEADER '{' lilypond_header_body '}'
+65 $@2:
+66 header_block: $@2 lilypond_header
+67 $@3:
+68 header_modification: $@3 lilypond_header
+69 assignment_id: STRING
+70 assignment_id: SYMBOL
+71 assignment: assignment_id '=' identifier_init
+72 assignment: assignment_id '.' property_path '=' identifier_init
+73 assignment: markup_mode_word '=' identifier_init
+74 identifier_init: identifier_init_nonumber
+75 identifier_init: number_expression
+76 identifier_init: symbol_list_part_bare '.' property_path
+77 identifier_init: symbol_list_part_bare ',' property_path
+78 identifier_init: post_event_nofinger post_events
+79 identifier_init_nonumber: header_modification
+80 identifier_init_nonumber: score_block
+81 identifier_init_nonumber: book_block
+82 identifier_init_nonumber: bookpart_block
+83 identifier_init_nonumber: output_def
+84 identifier_init_nonumber: context_def_spec_block
+85 identifier_init_nonumber: music_assign
+86 identifier_init_nonumber: pitch_or_music
+87 identifier_init_nonumber: FRACTION
+88 identifier_init_nonumber: string
+89 identifier_init_nonumber: embedded_scm
+90 identifier_init_nonumber: partial_markup
+91 identifier_init_nonumber: full_markup_list
+92 identifier_init_nonumber: context_modification
+93 identifier_init_nonumber: partial_function ETC
+94 partial_function_scriptable: MUSIC_FUNCTION function_arglist_partial
+95 partial_function_scriptable: EVENT_FUNCTION function_arglist_partial
+96 partial_function_scriptable: SCM_FUNCTION function_arglist_partial
+97 partial_function_scriptable: MUSIC_FUNCTION EXPECT_SCM function_arglist_optional partial_function
+98 partial_function_scriptable: EVENT_FUNCTION EXPECT_SCM function_arglist_optional partial_function
+99 partial_function_scriptable: SCM_FUNCTION EXPECT_SCM function_arglist_optional partial_function
+100 partial_function_scriptable: MUSIC_FUNCTION EXPECT_OPTIONAL EXPECT_SCM function_arglist_nonbackup partial_function
+101 partial_function_scriptable: EVENT_FUNCTION EXPECT_OPTIONAL EXPECT_SCM function_arglist_nonbackup partial_function
+102 partial_function_scriptable: SCM_FUNCTION EXPECT_OPTIONAL EXPECT_SCM function_arglist_nonbackup partial_function
+103 partial_function: partial_function_scriptable
+104 partial_function: OVERRIDE grob_prop_path '='
+105 partial_function: SET context_prop_spec '='
+106 partial_function: OVERRIDE grob_prop_path '=' partial_function
+107 partial_function: SET context_prop_spec '=' partial_function
+108 partial_function: REPEAT simple_string unsigned_integer
+109 partial_function: REPEAT simple_string unsigned_integer partial_function
+110 partial_function: REPEAT simple_string
+111 partial_function: REPEAT simple_string partial_function
+112 partial_function: script_dir markup_mode markup_partial_function
+113 partial_function: script_dir partial_function_scriptable
+114 partial_function: script_dir
+115 context_def_spec_block: CONTEXT '{' context_def_spec_body '}'
+116 context_mod_arg: embedded_scm
+117 $@4:
+118 context_mod_arg: $@4 composite_music
+119 context_def_spec_body:
+120 context_def_spec_body: context_def_spec_body context_mod
+121 context_def_spec_body: context_def_spec_body context_modification
+122 context_def_spec_body: context_def_spec_body context_mod_arg
+123 book_block: BOOK '{' book_body '}'
+124 book_body:
+125 book_body: BOOK_IDENTIFIER
+126 book_body: book_body paper_block
+127 book_body: book_body bookpart_block
+128 book_body: book_body score_block
+129 book_body: book_body composite_music
+130 book_body: book_body full_markup
+131 book_body: book_body full_markup_list
+132 book_body: book_body SCM_TOKEN
+133 book_body: book_body embedded_scm_active
+134 $@5:
+135 book_body: book_body $@5 lilypond_header
+136 book_body: book_body error
+137 bookpart_block: BOOKPART '{' bookpart_body '}'
+138 bookpart_body:
+139 bookpart_body: BOOK_IDENTIFIER
+140 bookpart_body: bookpart_body paper_block
+141 bookpart_body: bookpart_body score_block
+142 bookpart_body: bookpart_body composite_music
+143 bookpart_body: bookpart_body full_markup
+144 bookpart_body: bookpart_body full_markup_list
+145 bookpart_body: bookpart_body SCM_TOKEN
+146 bookpart_body: bookpart_body embedded_scm_active
+147 $@6:
+148 bookpart_body: bookpart_body $@6 lilypond_header
+149 bookpart_body: bookpart_body error
+150 score_block: SCORE '{' score_body '}'
+151 score_body: score_items
+152 score_body: score_body error
+153 score_item: embedded_scm
+154 score_item: music
+155 score_item: output_def
+156 score_items:
+157 score_items: score_items score_item
+158 $@7:
+159 score_items: score_items $@7 lilypond_header
+160 paper_block: output_def
+161 output_def: output_def_body '}'
+162 output_def_head: PAPER
+163 output_def_head: MIDI
+164 output_def_head: LAYOUT
+165 output_def_head_with_mode_switch: output_def_head
+166 music_or_context_def: music_assign
+167 music_or_context_def: context_def_spec_block
+168 output_def_body: output_def_head_with_mode_switch '{'
+169 output_def_body: output_def_body assignment
+170 output_def_body: output_def_body embedded_scm_active
+171 output_def_body: output_def_body SCM_TOKEN
+172 $@8:
+173 output_def_body: output_def_body $@8 music_or_context_def
+174 output_def_body: output_def_body error
+175 tempo_event: TEMPO steno_duration '=' tempo_range
+176 tempo_event: TEMPO text steno_duration '=' tempo_range
+177 tempo_event: TEMPO text %prec ':'
+178 music_list:
+179 music_list: music_list music_embedded
+180 music_list: music_list error
+181 braced_music_list: '{' music_list '}'
+182 music: music_assign
+183 music: lyric_element_music
+184 music: pitch_as_music
+185 pitch_as_music: pitch_or_music
+186 music_embedded: music
+187 music_embedded: post_event
+188 music_embedded: music_embedded_backup
+189 music_embedded: music_embedded_backup BACKUP lyric_element_music
+190 music_embedded: duration post_events %prec ':'
+191 music_embedded_backup: embedded_scm
+192 music_assign: simple_music
+193 music_assign: composite_music %prec COMPOSITE
+194 repeated_music: REPEAT simple_string unsigned_integer music
+195 repeated_music: REPEAT simple_string unsigned_integer music alternative_music
+196 alternative_music: ALTERNATIVE basic_music
+197 sequential_music: SEQUENTIAL braced_music_list
+198 sequential_music: braced_music_list
+199 simultaneous_music: SIMULTANEOUS braced_music_list
+200 simultaneous_music: DOUBLE_ANGLE_OPEN music_list DOUBLE_ANGLE_CLOSE
+201 simple_music: event_chord
+202 simple_music: music_property_def
+203 simple_music: context_change
+204 $@9:
+205 context_modification: WITH $@9 '{' context_mod_list '}'
+206 context_modification: WITH context_modification_arg
+207 context_modification_arg: embedded_scm
+208 context_modification_arg: MUSIC_IDENTIFIER
+209 optional_context_mods: context_modification_mods_list
+210 context_modification_mods_list:
+211 context_modification_mods_list: context_modification_mods_list context_modification
+212 context_mod_list:
+213 context_mod_list: context_mod_list context_mod
+214 context_mod_list: context_mod_list context_mod_arg
+215 context_prefix: CONTEXT symbol optional_id optional_context_mods
+216 context_prefix: NEWCONTEXT symbol optional_id optional_context_mods
+217 new_lyrics: ADDLYRICS optional_context_mods lyric_mode_music
+218 new_lyrics: new_lyrics ADDLYRICS optional_context_mods lyric_mode_music
+219 basic_music: music_function_call
+220 basic_music: repeated_music
+221 basic_music: alternative_music
+222 basic_music: music_bare
+223 basic_music: LYRICSTO simple_string lyric_mode_music
+224 basic_music: LYRICSTO symbol '=' simple_string lyric_mode_music
+225 contextable_music: basic_music
+226 contextable_music: pitch_as_music
+227 contextable_music: event_chord
+228 contexted_basic_music: context_prefix contextable_music new_lyrics %prec COMPOSITE
+229 contexted_basic_music: context_prefix contextable_music %prec COMPOSITE
+230 contexted_basic_music: context_prefix contexted_basic_music
+231 composite_music: basic_music %prec COMPOSITE
+232 composite_music: contexted_basic_music
+233 composite_music: basic_music new_lyrics %prec COMPOSITE
+234 music_bare: mode_changed_music
+235 music_bare: MUSIC_IDENTIFIER
+236 music_bare: grouped_music_list
+237 grouped_music_list: simultaneous_music
+238 grouped_music_list: sequential_music
+239 symbol_list_arg: SYMBOL_LIST
+240 symbol_list_arg: SYMBOL_LIST '.' symbol_list_rev
+241 symbol_list_arg: SYMBOL_LIST ',' symbol_list_rev
+242 symbol_list_rev: symbol_list_part
+243 symbol_list_rev: symbol_list_rev '.' symbol_list_part
+244 symbol_list_rev: symbol_list_rev ',' symbol_list_part
+245 symbol_list_part: symbol_list_part_bare
+246 symbol_list_part: embedded_scm_bare
+247 symbol_list_element: STRING
+248 symbol_list_element: UNSIGNED
+249 symbol_list_part_bare: SYMBOL
+250 symbol_list_part_bare: symbol_list_element
+251 function_arglist_nonbackup: function_arglist_common
+252 function_arglist_nonbackup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_nonbackup post_event_nofinger
+253 function_arglist_nonbackup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_nonbackup '-' UNSIGNED
+254 function_arglist_nonbackup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_nonbackup '-' REAL
+255 function_arglist_nonbackup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_nonbackup '-' NUMBER_IDENTIFIER
+256 function_arglist_nonbackup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_nonbackup embedded_scm_arg
+257 function_arglist_nonbackup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_nonbackup bare_number_common
+258 function_arglist_nonbackup: function_arglist_nonbackup_reparse REPARSE pitch_or_music
+259 function_arglist_nonbackup: function_arglist_nonbackup_reparse REPARSE duration
+260 function_arglist_nonbackup: function_arglist_nonbackup_reparse REPARSE reparsed_rhythm
+261 function_arglist_nonbackup: function_arglist_nonbackup_reparse REPARSE bare_number_common
+262 function_arglist_nonbackup: function_arglist_nonbackup_reparse REPARSE SCM_ARG
+263 function_arglist_nonbackup: function_arglist_nonbackup_reparse REPARSE lyric_element_music
+264 function_arglist_nonbackup: function_arglist_nonbackup_reparse REPARSE symbol_list_arg
+265 reparsed_rhythm: DURATION_ARG dots multipliers post_events %prec ':'
+266 function_arglist_nonbackup_reparse: EXPECT_OPTIONAL EXPECT_SCM function_arglist_nonbackup SCM_IDENTIFIER
+267 function_arglist_nonbackup_reparse: EXPECT_OPTIONAL EXPECT_SCM function_arglist_nonbackup pitch
+268 function_arglist_nonbackup_reparse: EXPECT_OPTIONAL EXPECT_SCM function_arglist_nonbackup steno_tonic_pitch
+269 function_arglist_nonbackup_reparse: EXPECT_OPTIONAL EXPECT_SCM function_arglist_nonbackup STRING
+270 function_arglist_nonbackup_reparse: EXPECT_OPTIONAL EXPECT_SCM function_arglist_nonbackup SYMBOL
+271 function_arglist_nonbackup_reparse: EXPECT_OPTIONAL EXPECT_SCM function_arglist_nonbackup full_markup
+272 function_arglist_nonbackup_reparse: EXPECT_OPTIONAL EXPECT_SCM function_arglist_nonbackup UNSIGNED
+273 function_arglist_nonbackup_reparse: EXPECT_OPTIONAL EXPECT_SCM function_arglist_nonbackup DURATION_IDENTIFIER
+274 function_arglist_backup: function_arglist_common
+275 function_arglist_backup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_backup embedded_scm_arg
+276 function_arglist_backup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_backup post_event_nofinger
+277 function_arglist_backup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_backup pitch
+278 function_arglist_backup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_backup steno_tonic_pitch
+279 function_arglist_backup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_backup full_markup
+280 function_arglist_backup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_backup UNSIGNED
+281 function_arglist_backup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_backup REAL
+282 function_arglist_backup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_backup NUMBER_IDENTIFIER
+283 function_arglist_backup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_backup '-' UNSIGNED
+284 function_arglist_backup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_backup '-' REAL
+285 function_arglist_backup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_backup '-' NUMBER_IDENTIFIER
+286 function_arglist_backup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_backup DURATION_IDENTIFIER
+287 function_arglist_backup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_backup SCM_IDENTIFIER
+288 function_arglist_backup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_backup STRING
+289 function_arglist_backup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_backup SYMBOL
+290 function_arglist_backup: function_arglist_backup REPARSE pitch_or_music
+291 function_arglist_backup: function_arglist_backup REPARSE bare_number_common
+292 function_arglist_backup: function_arglist_backup REPARSE duration
+293 function_arglist_backup: function_arglist_backup REPARSE reparsed_rhythm
+294 function_arglist_backup: function_arglist_backup REPARSE symbol_list_arg
+295 function_arglist: function_arglist_nonbackup
+296 function_arglist: EXPECT_OPTIONAL EXPECT_SCM function_arglist_skip_nonbackup DEFAULT
+297 function_arglist_skip_nonbackup: function_arglist_nonbackup
+298 function_arglist_skip_nonbackup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_skip_nonbackup
+299 function_arglist_partial: EXPECT_SCM function_arglist_optional
+300 function_arglist_partial: EXPECT_SCM function_arglist_partial_optional
+301 function_arglist_partial: EXPECT_OPTIONAL EXPECT_SCM function_arglist_nonbackup
+302 function_arglist_partial: EXPECT_OPTIONAL EXPECT_SCM function_arglist_partial
+303 function_arglist_partial_optional: EXPECT_SCM function_arglist_optional
+304 function_arglist_partial_optional: EXPECT_SCM function_arglist_partial_optional
+305 function_arglist_partial_optional: EXPECT_OPTIONAL EXPECT_SCM function_arglist_backup
+306 function_arglist_partial_optional: EXPECT_OPTIONAL EXPECT_SCM function_arglist_partial_optional
+307 function_arglist_common: EXPECT_NO_MORE_ARGS
+308 function_arglist_common: EXPECT_SCM function_arglist_optional embedded_scm_arg
+309 function_arglist_common: EXPECT_SCM function_arglist_optional bare_number_common
+310 function_arglist_common: EXPECT_SCM function_arglist_optional post_event_nofinger
+311 function_arglist_common: EXPECT_SCM function_arglist_optional '-' NUMBER_IDENTIFIER
+312 function_arglist_common: function_arglist_common_reparse REPARSE SCM_ARG
+313 function_arglist_common: function_arglist_common_reparse REPARSE lyric_element_music
+314 function_arglist_common: function_arglist_common_reparse REPARSE pitch_or_music
+315 function_arglist_common: function_arglist_common_reparse REPARSE bare_number_common
+316 function_arglist_common: function_arglist_common_reparse REPARSE duration
+317 function_arglist_common: function_arglist_common_reparse REPARSE reparsed_rhythm
+318 function_arglist_common: function_arglist_common_reparse REPARSE symbol_list_arg
+319 function_arglist_common_reparse: EXPECT_SCM function_arglist_optional SCM_IDENTIFIER
+320 function_arglist_common_reparse: EXPECT_SCM function_arglist_optional pitch
+321 function_arglist_common_reparse: EXPECT_SCM function_arglist_optional steno_tonic_pitch
+322 function_arglist_common_reparse: EXPECT_SCM function_arglist_optional STRING
+323 function_arglist_common_reparse: EXPECT_SCM function_arglist_optional SYMBOL
+324 function_arglist_common_reparse: EXPECT_SCM function_arglist_optional full_markup
+325 function_arglist_common_reparse: EXPECT_SCM function_arglist_optional UNSIGNED
+326 function_arglist_common_reparse: EXPECT_SCM function_arglist_optional DURATION_IDENTIFIER
+327 function_arglist_common_reparse: EXPECT_SCM function_arglist_optional '-' UNSIGNED
+328 function_arglist_common_reparse: EXPECT_SCM function_arglist_optional '-' REAL
+329 function_arglist_optional: function_arglist_backup
+330 function_arglist_optional: EXPECT_OPTIONAL EXPECT_SCM function_arglist_skip_backup DEFAULT
+331 function_arglist_optional: function_arglist_skip_backup BACKUP
+332 function_arglist_skip_backup: function_arglist_backup
+333 function_arglist_skip_backup: EXPECT_OPTIONAL EXPECT_SCM function_arglist_skip_backup
+334 music_function_call: MUSIC_FUNCTION function_arglist
+335 optional_id:
+336 optional_id: '=' simple_string
+337 $@10:
+338 lyric_mode_music: $@10 grouped_music_list
+339 lyric_mode_music: MUSIC_IDENTIFIER
+340 mode_changed_music: mode_changing_head grouped_music_list
+341 mode_changed_music: mode_changing_head_with_context optional_context_mods grouped_music_list
+342 mode_changing_head: NOTEMODE
+343 mode_changing_head: DRUMMODE
+344 mode_changing_head: FIGUREMODE
+345 mode_changing_head: CHORDMODE
+346 mode_changing_head: LYRICMODE
+347 mode_changing_head_with_context: DRUMS
+348 mode_changing_head_with_context: FIGURES
+349 mode_changing_head_with_context: CHORDS
+350 mode_changing_head_with_context: LYRICS
+351 context_change: CHANGE symbol '=' simple_string
+352 property_path: symbol_list_rev
+353 property_operation: symbol '=' scalar
+354 property_operation: UNSET symbol
+355 property_operation: OVERRIDE revert_arg '=' scalar
+356 property_operation: REVERT revert_arg
+357 revert_arg: revert_arg_backup BACKUP symbol_list_arg
+358 revert_arg_backup: revert_arg_part
+359 revert_arg_part: symbol_list_part
+360 revert_arg_part: revert_arg_backup BACKUP SCM_ARG '.' symbol_list_part
+361 revert_arg_part: revert_arg_backup BACKUP SCM_ARG ',' symbol_list_part
+362 revert_arg_part: revert_arg_backup BACKUP SCM_ARG symbol_list_part
+363 context_def_mod: CONSISTS
+364 context_def_mod: REMOVE
+365 context_def_mod: ACCEPTS
+366 context_def_mod: DEFAULTCHILD
+367 context_def_mod: DENIES
+368 context_def_mod: ALIAS
+369 context_def_mod: TYPE
+370 context_def_mod: DESCRIPTION
+371 context_def_mod: NAME
+372 context_mod: property_operation
+373 context_mod: context_def_mod STRING
+374 context_mod: context_def_mod SYMBOL
+375 context_mod: context_def_mod embedded_scm
+376 grob_prop_spec: symbol_list_rev
+377 grob_prop_path: grob_prop_spec
+378 grob_prop_path: grob_prop_spec property_path
+379 context_prop_spec: symbol_list_rev
+380 simple_revert_context: symbol_list_part
+381 music_property_def: OVERRIDE grob_prop_path '=' scalar
+382 music_property_def: REVERT simple_revert_context revert_arg
+383 music_property_def: SET context_prop_spec '=' scalar
+384 music_property_def: UNSET context_prop_spec
+385 string: STRING
+386 string: SYMBOL
+387 string: full_markup
+388 text: STRING
+389 text: SYMBOL
+390 text: full_markup
+391 text: embedded_scm_bare
+392 simple_string: STRING
+393 simple_string: SYMBOL
+394 simple_string: embedded_scm_bare
+395 symbol: STRING
+396 symbol: SYMBOL
+397 symbol: embedded_scm_bare
+398 scalar: embedded_scm_arg
+399 scalar: pitch_or_music
+400 scalar: SCM_IDENTIFIER
+401 scalar: bare_number
+402 scalar: '-' bare_number
+403 scalar: string
+404 scalar: symbol_list_part_bare '.' property_path
+405 scalar: symbol_list_part_bare ',' property_path
+406 event_chord: simple_element post_events %prec ':'
+407 event_chord: CHORD_REPETITION optional_notemode_duration post_events %prec ':'
+408 event_chord: MULTI_MEASURE_REST optional_notemode_duration post_events %prec ':'
+409 event_chord: tempo_event
+410 event_chord: note_chord_element
+411 note_chord_element: chord_body optional_notemode_duration post_events %prec ':'
+412 chord_body: ANGLE_OPEN chord_body_elements ANGLE_CLOSE
+413 chord_body: FIGURE_OPEN figure_list FIGURE_CLOSE
+414 chord_body_elements:
+415 chord_body_elements: chord_body_elements chord_body_element
+416 chord_body_element: pitch_or_tonic_pitch exclamations questions octave_check post_events %prec ':'
+417 chord_body_element: DRUM_PITCH post_events %prec ':'
+418 chord_body_element: music_function_chord_body
+419 chord_body_element: post_event
+420 music_function_chord_body: music_function_call
+421 music_function_chord_body: MUSIC_IDENTIFIER
+422 music_function_chord_body: embedded_scm
+423 event_function_event: EVENT_FUNCTION function_arglist
+424 post_events:
+425 post_events: post_events post_event
+426 post_event_nofinger: direction_less_event
+427 post_event_nofinger: script_dir music_function_call
+428 post_event_nofinger: HYPHEN
+429 post_event_nofinger: EXTENDER
+430 post_event_nofinger: script_dir direction_reqd_event
+431 post_event_nofinger: script_dir direction_less_event
+432 post_event_nofinger: '^' fingering
+433 post_event_nofinger: '_' fingering
+434 post_event: post_event_nofinger
+435 post_event: '-' fingering
+436 string_number_event: E_UNSIGNED
+437 direction_less_event: string_number_event
+438 direction_less_event: EVENT_IDENTIFIER
+439 direction_less_event: tremolo_type
+440 direction_less_event: event_function_event
+441 direction_reqd_event: gen_text_def
+442 direction_reqd_event: script_abbreviation
+443 octave_check:
+444 octave_check: '=' quotes
+445 quotes:  %prec ':'
+446 quotes: sub_quotes %prec ':'
+447 quotes: sup_quotes %prec ':'
+448 erroneous_quotes: quotes
+449 sup_quotes: '\''
+450 sup_quotes: sup_quotes '\''
+451 sub_quotes: ','
+452 sub_quotes: sub_quotes ','
+453 steno_pitch: NOTENAME_PITCH quotes
+454 steno_tonic_pitch: TONICNAME_PITCH quotes
+455 pitch: steno_pitch
+456 pitch: PITCH_IDENTIFIER quotes
+457 pitch_or_tonic_pitch: pitch
+458 pitch_or_tonic_pitch: steno_tonic_pitch
+459 gen_text_def: full_markup
+460 gen_text_def: STRING
+461 gen_text_def: SYMBOL
+462 gen_text_def: embedded_scm
+463 fingering: UNSIGNED
+464 script_abbreviation: '^'
+465 script_abbreviation: '+'
+466 script_abbreviation: '-'
+467 script_abbreviation: '!'
+468 script_abbreviation: ANGLE_CLOSE
+469 script_abbreviation: '.'
+470 script_abbreviation: '_'
+471 script_dir: '_'
+472 script_dir: '^'
+473 script_dir: '-'
+474 maybe_notemode_duration:  %prec ':'
+475 maybe_notemode_duration: duration
+476 optional_notemode_duration: maybe_notemode_duration
+477 steno_duration: UNSIGNED dots
+478 steno_duration: DURATION_IDENTIFIER dots
+479 duration: steno_duration multipliers
+480 dots:
+481 dots: dots '.'
+482 multiplier_scm: NUMBER_IDENTIFIER
+483 multiplier_scm: embedded_scm_bare
+484 multipliers:
+485 multipliers: multipliers '*' UNSIGNED
+486 multipliers: multipliers '*' FRACTION
+487 multipliers: multipliers '*' multiplier_scm
+488 tremolo_type: ':'
+489 tremolo_type: ':' UNSIGNED
+490 bass_number: UNSIGNED
+491 bass_number: STRING
+492 bass_number: SYMBOL
+493 bass_number: full_markup
+494 bass_number: embedded_scm_bare
+495 bass_figure: FIGURE_SPACE
+496 bass_figure: bass_number
+497 bass_figure: bass_figure ']'
+498 bass_figure: bass_figure FIGURE_ALTERATION_EXPR
+499 bass_figure: bass_figure figured_bass_modification
+500 figured_bass_modification: E_PLUS
+501 figured_bass_modification: E_EXCLAMATION
+502 figured_bass_modification: '/'
+503 figured_bass_modification: E_BACKSLASH
+504 br_bass_figure: bass_figure
+505 br_bass_figure: '[' bass_figure
+506 figure_list:
+507 figure_list: figure_list br_bass_figure
+508 optional_rest:
+509 optional_rest: REST
+510 pitch_or_music: pitch exclamations questions octave_check maybe_notemode_duration erroneous_quotes optional_rest post_events %prec ':'
+511 pitch_or_music: new_chord post_events %prec ':'
+512 simple_element: DRUM_PITCH optional_notemode_duration
+513 simple_element: RESTNAME optional_notemode_duration
+514 lyric_element: full_markup
+515 lyric_element: SYMBOL
+516 lyric_element: STRING
+517 lyric_element: LYRIC_ELEMENT
+518 lyric_element_music: lyric_element optional_notemode_duration post_events %prec ':'
+519 new_chord: steno_tonic_pitch maybe_notemode_duration
+520 new_chord: steno_tonic_pitch optional_notemode_duration chord_separator chord_items %prec ':'
+521 chord_items:
+522 chord_items: chord_items chord_item
+523 chord_separator: CHORD_COLON
+524 chord_separator: CHORD_CARET
+525 chord_separator: CHORD_SLASH steno_tonic_pitch
+526 chord_separator: CHORD_BASS steno_tonic_pitch
+527 chord_item: chord_separator
+528 chord_item: step_numbers
+529 chord_item: CHORD_MODIFIER
+530 step_numbers: step_number
+531 step_numbers: step_numbers '.' step_number
+532 step_number: UNSIGNED
+533 step_number: UNSIGNED '+'
+534 step_number: UNSIGNED CHORD_MINUS
+535 tempo_range: exact_unsigned_number %prec ':'
+536 tempo_range: exact_unsigned_number '-' exact_unsigned_number
+537 number_expression: number_expression '+' number_term
+538 number_expression: number_expression '-' number_term
+539 number_expression: number_term
+540 number_term: number_factor
+541 number_term: number_factor '*' number_factor
+542 number_term: number_factor '/' number_factor
+543 number_factor: '-' number_factor
+544 number_factor: bare_number
+545 bare_number_common: REAL
+546 bare_number_common: NUMBER_IDENTIFIER
+547 bare_number_common: REAL NUMBER_IDENTIFIER
+548 bare_number: bare_number_common
+549 bare_number: UNSIGNED
+550 bare_number: UNSIGNED NUMBER_IDENTIFIER
+551 exact_unsigned_number: UNSIGNED
+552 exact_unsigned_number: NUMBER_IDENTIFIER
+553 exact_unsigned_number: embedded_scm
+554 unsigned_integer: UNSIGNED
+555 unsigned_integer: NUMBER_IDENTIFIER
+556 unsigned_integer: embedded_scm
+557 exclamations:
+558 exclamations: exclamations '!'
+559 questions:  %prec ':'
+560 questions: questions '?'
+561 $@11:
+562 full_markup_list: MARKUPLIST $@11 markup_list
+563 markup_mode: MARKUP
+564 markup_mode_word: markup_mode markup_word
+565 full_markup: markup_mode markup_top
+566 full_markup: markup_mode_word
+567 partial_markup: markup_mode markup_partial_function ETC
+568 markup_top: markup_list
+569 markup_top: markup_head_1_list simple_markup
+570 markup_top: simple_markup_noword
+571 $@12:
+572 markup_scm: embedded_scm $@12 BACKUP
+573 markup_list: markup_composed_list
+574 markup_list: markup_uncomposed_list
+575 markup_uncomposed_list: markup_braced_list
+576 markup_uncomposed_list: markup_command_list
+577 markup_uncomposed_list: markup_scm MARKUPLIST_IDENTIFIER
+578 $@13:
+579 markup_uncomposed_list: SCORELINES $@13 '{' score_body '}'
+580 markup_composed_list: markup_head_1_list markup_uncomposed_list
+581 markup_braced_list: '{' markup_braced_list_body '}'
+582 markup_braced_list_body:
+583 markup_braced_list_body: markup_braced_list_body markup
+584 markup_braced_list_body: markup_braced_list_body markup_list
+585 markup_command_list: MARKUP_LIST_FUNCTION markup_command_list_arguments
+586 markup_command_basic_arguments: EXPECT_MARKUP_LIST markup_command_list_arguments markup_list
+587 markup_command_basic_arguments: EXPECT_SCM markup_command_list_arguments embedded_scm
+588 $@14:
+589 markup_command_basic_arguments: EXPECT_SCM markup_command_list_arguments '{' $@14 embedded_lilypond '}'
+590 markup_command_basic_arguments: EXPECT_SCM markup_command_list_arguments mode_changed_music
+591 markup_command_basic_arguments: EXPECT_SCM markup_command_list_arguments MUSIC_IDENTIFIER
+592 markup_command_basic_arguments: EXPECT_SCM markup_command_list_arguments STRING
+593 markup_command_basic_arguments: EXPECT_NO_MORE_ARGS
+594 markup_command_list_arguments: markup_command_basic_arguments
+595 markup_command_list_arguments: EXPECT_MARKUP markup_command_list_arguments markup
+596 markup_partial_function: MARKUP_FUNCTION markup_arglist_partial
+597 markup_partial_function: markup_head_1_list MARKUP_FUNCTION markup_arglist_partial
+598 markup_arglist_partial: EXPECT_MARKUP markup_arglist_partial
+599 markup_arglist_partial: EXPECT_MARKUP_LIST markup_arglist_partial
+600 markup_arglist_partial: EXPECT_SCM markup_arglist_partial
+601 markup_arglist_partial: EXPECT_MARKUP markup_command_list_arguments
+602 markup_arglist_partial: EXPECT_MARKUP_LIST markup_command_list_arguments
+603 markup_arglist_partial: EXPECT_SCM markup_command_list_arguments
+604 markup_head_1_item: MARKUP_FUNCTION EXPECT_MARKUP markup_command_list_arguments
+605 markup_head_1_list: markup_head_1_item
+606 markup_head_1_list: markup_head_1_list markup_head_1_item
+607 markup_word: STRING
+608 markup_word: SYMBOL
+609 simple_markup: markup_word
+610 simple_markup: simple_markup_noword
+611 $@15:
+612 simple_markup_noword: SCORE $@15 '{' score_body '}'
+613 simple_markup_noword: MARKUP_FUNCTION markup_command_basic_arguments
+614 simple_markup_noword: markup_scm MARKUP_IDENTIFIER
+615 markup: markup_head_1_list simple_markup
+616 markup: simple_markup

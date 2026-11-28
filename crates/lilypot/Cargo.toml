@@ -1,0 +1,22 @@
+[package]
+name = "lilypot"
+description = "A Rust implementation of the LilyPond music engraver"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+fontdb.workspace = true
+lilypot-scheme = { path = "../scheme" }
+miniz_oxide.workspace = true
+png.workspace = true
+regex.workspace = true
+rustybuzz.workspace = true
+ttf-parser.workspace = true
+unicode-bidi.workspace = true
+unicode-properties.workspace = true
+unicode-script.workspace = true
+
+[build-dependencies]
+lilypot-lalr = { path = "../lalr" }

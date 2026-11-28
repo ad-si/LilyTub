@@ -1,0 +1,405 @@
+#t
+(make-music
+ 'ContextSpeccedMusic
+ 'length
+ (ly:make-moment 1/2)
+ 'create-new
+ #t
+ 'property-operations
+ '()
+ 'context-type
+ 'Staff
+ 'element
+ (make-music
+  'SimultaneousMusic
+  'length
+  (ly:make-moment 1/2)
+  'elements
+  (list (make-music
+         'ContextSpeccedMusic
+         'length
+         (ly:make-moment 1/2)
+         'create-new
+         #t
+         'property-operations
+         '()
+         'context-type
+         'Voice
+         'element
+         (make-music
+          'SequentialMusic
+          'length
+          (ly:make-moment 1/2)
+          'elements
+          (list (make-music
+                 'NoteEvent
+                 'length
+                 (ly:make-moment 1/4)
+                 'duration
+                 (ly:make-duration 2)
+                 'pitch
+                 (ly:make-pitch 0 0))
+                (make-music
+                 'NoteEvent
+                 'length
+                 (ly:make-moment 1/4)
+                 'pitch
+                 (ly:make-pitch 0 1)
+                 'duration
+                 (ly:make-duration 2)))))
+        (make-music
+         'ContextSpeccedMusic
+         'length
+         (ly:make-moment 1/2)
+         'create-new
+         #t
+         'property-operations
+         '()
+         'context-type
+         'Lyrics
+         'element
+         (make-music
+          'SequentialMusic
+          'length
+          (ly:make-moment 1/2)
+          'elements
+          (list (make-music
+                 'LyricEvent
+                 'length
+                 (ly:make-moment 1/4)
+                 'text
+                 "a"
+                 'duration
+                 (ly:make-duration 2))
+                (make-music
+                 'LyricEvent
+                 'length
+                 (ly:make-moment 1/4)
+                 'text
+                 "b"
+                 'duration
+                 (ly:make-duration 2))))))))
+
+(layout midi)
+"P"
+20.0
+#f
+#t
+3
+(score marker marker)
+2
+"Book"
+10.0
+(2 2)
+(#<procedure line-markup (layout props args)> ("a" (#<procedure bold-markup (layout props arg)> "b") (#<procedure italic-markup (layout props arg)> "c") (#<procedure italic-markup (layout props arg)> "d")))
+(#<procedure column-markup (layout props args)> ((#<procedure line-markup (layout props args)> ("a" "b")) (#<procedure center-align-markup (layout props arg)> "c") (#<procedure right-align-markup (layout props arg)> "d")))
+(#<procedure override-markup (layout props new-prop arg)> (font-size . 3) (#<procedure with-color-markup (layout props col arg)> (1.0 0.0 0.0) "big"))
+(#<procedure line-markup (layout props args)> ((#<procedure musicglyph-markup (layout props glyph-name)> "clefs.G") (#<procedure raise-markup (layout props amount arg)> 1.5 "x") (#<procedure hspace-markup (layout props amount)> 2) (#<procedure fontsize-markup (layout props increment arg)> -2 "y")))
+(#<procedure score-markup (layout props score)> #<Score>)
+#t
+(#<procedure concat-markup (layout props args)> ("1" (#<procedure super-markup (layout props arg)> "st")))
+((#<procedure bold-markup (layout props arg)> "a") (#<procedure column-lines-markup-list (layout props args)> ("b" "c")))
+"string with #hash and \\backslash"
+(#<procedure wordwrap-string-markup (layout props arg)> "some long text")
+(#<procedure line-markup (layout props args)> ((#<procedure fraction-markup (layout props arg1 arg2)> "3" "4") (#<procedure note-markup (layout props duration dir)> #<Duration 4. > 1) (#<procedure char-markup (layout props num)> 9837)))
+#f
+("loud")
+(#<procedure line-markup (layout props args)> ((#<procedure line-markup (layout props args)> ("a" (#<procedure italic-markup (layout props arg)> "b") (#<procedure hspace-markup (layout props amount)> 1)))))
+MyStaff
+(Staff)
+(Voice)
+Voice
+()
+"A custom staff."
+(Clef_engraver)
+(MyStaff VaticanaStaff VaticanaLyrics TabStaff StaffGroup RhythmicStaff PianoStaff PetrucciStaff OneStaff NoteNames MensuralStaff Lyrics KievanStaff GregorianTranscriptionStaff GregorianTranscriptionLyrics GrandStaff FretBoards FiguredBass Dynamics DrumStaff Devnull ChordNames ChoirStaff)
+((push Clef (0.0 0.0 1.0) color) (assign clefGlyph "clefs.C"))
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music
+        'ContextSpeccedMusic
+        'context-type
+        'Staff
+        'element
+        (make-music
+         'OverrideProperty
+         'pop-first
+         #t
+         'grob-value
+         4
+         'grob-property-path
+         (list 'line-count)
+         'symbol
+         'StaffSymbol))
+       (make-music
+        'ContextSpeccedMusic
+        'context-type
+        'Staff
+        'element
+        (make-music
+         'RevertProperty
+         'grob-property-path
+         (list 'line-count)
+         'symbol
+         'StaffSymbol))
+       (make-music
+        'ContextSpeccedMusic
+        'context-type
+        'Timing
+        'element
+        (make-music
+         'PropertySet
+         'value
+         (ly:make-moment 3/4)
+         'symbol
+         'measureLength))
+       (make-music
+        'ContextSpeccedMusic
+        'context-type
+        'Score
+        'element
+        (make-music 'PropertyUnset 'symbol 'currentBarNumber))))
+
+(make-music
+ 'NoteEvent
+ 'tweaks
+ (list (list (cons 'Accidental 'color) 1.0 0.0 0.0))
+ 'articulations
+ (list (make-music
+        'TextScriptEvent
+        'tweaks
+        (list (cons 'font-size 2))
+        'text
+        "x"))
+ 'duration
+ (ly:make-duration 2)
+ 'pitch
+ (ly:make-pitch 0 0 1/2))
+
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music
+        'ContextSpeccedMusic
+        'context-type
+        'Bottom
+        'element
+        (make-music
+         'OverrideProperty
+         'pop-first
+         #t
+         'grob-value
+         (cons 1 2)
+         'grob-property-path
+         (list 'extra-offset)
+         'symbol
+         'NoteHead))
+       (make-music
+        'ContextSpeccedMusic
+        'context-type
+        'Score
+        'element
+        (make-music
+         'OverrideProperty
+         'pop-first
+         #t
+         'grob-value
+         #(#t #t #t)
+         'grob-property-path
+         (list 'break-visibility)
+         'symbol
+         'BarNumber))
+       (make-music
+        'ContextSpeccedMusic
+        'context-type
+        'Bottom
+        'element
+        (make-music
+         'OverrideProperty
+         'pop-first
+         '()
+         'grob-value
+         8
+         'grob-property-path
+         (list 'length)
+         'symbol
+         'Stem))))
+
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music
+        'ContextSpeccedMusic
+        'context-type
+        'Staff
+        'element
+        (make-music 'PropertySet 'value "x" 'symbol 'instrumentName))
+       (make-music
+        'ContextSpeccedMusic
+        'context-type
+        'Voice
+        'element
+        (make-music
+         'OverrideProperty
+         'pop-first
+         #t
+         'grob-property-path
+         (list 'thickness)
+         'grob-value
+         3
+         'symbol
+         'Slur))
+       (make-music 'ApplyContext 'procedure ly:context?)))
+
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music
+        'NoteEvent
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 0))
+       (make-music
+        'NoteEvent
+        'pitch
+        (ly:make-pitch 0 1)
+        'duration
+        (ly:make-duration 2))
+       (make-music
+        'LyricEvent
+        'text
+        "nosuchcommand"
+        'duration
+        (ly:make-duration 2))
+       (make-music
+        'NoteEvent
+        'pitch
+        (ly:make-pitch 0 2)
+        'duration
+        (ly:make-duration 2))))
+
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music
+        'NoteEvent
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 0))
+       (make-music
+        'NoteEvent
+        'duration
+        (ly:make-duration 0)
+        'pitch
+        (ly:make-pitch 0 1))
+       (make-music
+        'NoteEvent
+        'pitch
+        (ly:make-pitch 0 2)
+        'duration
+        (ly:make-duration 0))))
+
+(make-music
+ 'RelativeOctaveMusic
+ 'element
+ (make-music
+  'SequentialMusic
+  'elements
+  (list (make-music
+         'NoteEvent
+         'pitch
+         (ly:make-pitch 0 0)
+         'duration
+         (ly:make-duration 0))
+        (make-music
+         'NoteEvent
+         'articulations
+         (list (make-music 'SlurEvent 'span-direction 1))
+         'duration
+         (ly:make-duration 0)
+         'pitch
+         (ly:make-pitch 0 2))
+        (make-music
+         'NoteEvent
+         'articulations
+         (list (make-music 'BeamEvent 'span-direction 1))
+         'duration
+         (ly:make-duration 0)
+         'pitch
+         (ly:make-pitch 0 4)))))
+
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music
+        'NoteEvent
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 0))
+       (make-music 'Music 'error-found #t)
+       (make-music 'Music 'error-found #t)
+       (make-music 'NoteEvent 'duration (ly:make-duration 0))
+       (make-music
+        'NoteEvent
+        'pitch
+        (ly:make-pitch 0 1)
+        'duration
+        (ly:make-duration 0))))
+
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music
+        'NoteEvent
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 3))))
+
+("first" "2")
+(3)
+(make-music
+ 'SequentialMusic
+ 'length
+ (ly:make-moment 1/4)
+ 'elements
+ (list (make-music
+        'NoteEvent
+        'length
+        (ly:make-moment 1/4)
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 0))))
+
+7
+#t
+#t
+--- diagnostics ---
+/Volumes/VERBATIM_SSD_1TB/Projects/LilyPot/crates/lilypot/tests/parse/blocks.ly:86:16: error: unknown command: `\nosuchcommand'
+bad = { c'4 d' 
+               \nosuchcommand e' }
+/Volumes/VERBATIM_SSD_1TB/Projects/LilyPot/crates/lilypot/tests/parse/blocks.ly:86:16: error: string outside of text script or \lyricmode
+bad = { c'4 d' 
+               \nosuchcommand e' }
+/Volumes/VERBATIM_SSD_1TB/Projects/LilyPot/crates/lilypot/tests/parse/blocks.ly:88:18: error: not a duration
+badtwo = { c'4 d'
+                 5 e' }
+/Volumes/VERBATIM_SSD_1TB/Projects/LilyPot/crates/lilypot/tests/parse/blocks.ly:92:21: error: unknown command: `\nosuchmarkup'
+badfour = \markup { 
+                    \nosuchmarkup x }
+/Volumes/VERBATIM_SSD_1TB/Projects/LilyPot/crates/lilypot/tests/parse/blocks.ly:93:27: error: syntax error, unexpected '='
+badfive = { c'4 \override 
+                          = 3 d' }
+/Volumes/VERBATIM_SSD_1TB/Projects/LilyPot/crates/lilypot/tests/parse/blocks.ly:93:29: error: not a duration
+badfive = { c'4 \override = 
+                            3 d' }
+/Volumes/VERBATIM_SSD_1TB/Projects/LilyPot/crates/lilypot/tests/parse/blocks.ly:105:74: error: bad grob property path
+\layout { \context { \Voice \remove Stem_engraver } indent = 7 \override 
+                                                                         3 = 4 ragged-last = ##t }
+fatal error: failed files: "/Volumes/VERBATIM_SSD_1TB/Projects/LilyPot/crates/lilypot/tests/parse/blocks.ly"
+exit status: 1

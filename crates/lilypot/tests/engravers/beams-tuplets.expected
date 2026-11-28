@@ -1,0 +1,611 @@
+0: melisma () tuplet #t
+1/12: melisma () tuplet #t
+1/6: melisma () tuplet #t
+1/4: melisma () tuplet #f
+1/2: melisma () tuplet #f
+beam: bounds ("s0@0" "s4@1/6") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/12 ((0) 0) direction callback
+  s4@1/6 ((0) . #f) direction callback
+bracket: bounds ("c1@0" "c5@1/6") columns ("c1@0" "c3@1/12" "c5@1/6") scripts () inner () number-bounds ("c1@0" "c5@1/6") parents (#t #t #t)
+numbers: (live)
+
+0: melisma () tuplet #t
+1/6: melisma () tuplet #t
+1/3: melisma () tuplet #t
+1/2: melisma () tuplet #t
+2/3: melisma () tuplet #t
+3/4: melisma () tuplet #f
+1: melisma () tuplet #f
+bracket: bounds ("c1@0" "c5@1/3") columns ("c1@0" "c3@1/6" "c5@1/3") scripts () inner () number-bounds ("c1@0" "c5@1/3") parents (#t #t #t)
+bracket: bounds ("c7@1/2" "c9@2/3") columns ("c7@1/2" "c9@2/3") scripts () inner () number-bounds ("c7@1/2" "c9@2/3") parents (#t #t #t)
+numbers: (live live)
+
+0: melisma () tuplet #t
+1/12: melisma () tuplet #t
+1/6: melisma () tuplet #t
+1/4: melisma () tuplet #t
+1/3: melisma () tuplet #t
+5/12: melisma () tuplet #t
+1/2: melisma () tuplet #t
+11/20: melisma () tuplet #t
+3/5: melisma () tuplet #t
+13/20: melisma () tuplet #t
+7/10: melisma () tuplet #t
+3/4: melisma () tuplet #t
+19/24: melisma () tuplet #t
+5/6: melisma () tuplet #t
+7/8: melisma () tuplet #t
+11/12: melisma () tuplet #t
+23/24: melisma () tuplet #t
+1: melisma () tuplet #f
+beam: bounds ("s0@0" "s4@1/6") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/12 ((0) 0) direction callback
+  s4@1/6 ((0) . #f) direction callback
+beam: bounds ("s6@1/4" "s10@5/12") gap-count ()
+  s6@1/4 (#f 0) direction callback
+  s8@1/3 ((0) 0) direction callback
+  s10@5/12 ((0) . #f) direction callback
+beam: bounds ("s12@1/2" "s20@7/10") gap-count ()
+  s12@1/2 (#f 1 0) direction callback
+  s14@11/20 ((1 0) 1 0) direction callback
+  s16@3/5 ((1 0) 1 0) direction callback
+  s18@13/20 ((1 0) 1 0) direction callback
+  s20@7/10 ((1 0) . #f) direction callback
+beam: bounds ("s22@3/4" "s32@23/24") gap-count ()
+  s22@3/4 (#f 1 0) direction callback
+  s24@19/24 ((1 0) 1 0) direction callback
+  s26@5/6 ((1 0) 1 0) direction callback
+  s28@7/8 ((1 0) 1 0) direction callback
+  s30@11/12 ((1 0) 1 0) direction callback
+  s32@23/24 ((1 0) . #f) direction callback
+bracket: bounds ("c1@0" "c5@1/6") columns ("c1@0" "c3@1/12" "c5@1/6") scripts () inner () number-bounds ("c1@0" "c5@1/6") parents (#t #t #t)
+bracket: bounds ("c7@1/4" "c11@5/12") columns ("c7@1/4" "c9@1/3" "c11@5/12") scripts () inner () number-bounds ("c7@1/4" "c11@5/12") parents (#t #t #t)
+bracket: bounds ("c13@1/2" "c21@7/10") columns ("c13@1/2" "c15@11/20" "c17@3/5" "c19@13/20" "c21@7/10") scripts () inner () number-bounds ("c13@1/2" "c21@7/10") parents (#t #t #t)
+bracket: bounds ("c23@3/4" "c33@23/24") columns ("c23@3/4" "c25@19/24" "c27@5/6" "c29@7/8" "c31@11/12" "c33@23/24") scripts () inner () number-bounds ("c23@3/4" "c33@23/24") parents (#t #t #t)
+numbers: (live live live live)
+
+0: melisma () tuplet #t
+1/12: melisma () tuplet #t
+1/9: melisma () tuplet #t
+5/36: melisma () tuplet #t
+1/6: melisma () tuplet #t
+1/4: melisma () tuplet #t
+17/60: melisma () tuplet #t
+19/60: melisma () tuplet #t
+7/20: melisma () tuplet #t
+23/60: melisma () tuplet #t
+5/12: melisma () tuplet #t
+1/2: melisma () tuplet #f
+1: melisma () tuplet #f
+beam: bounds ("s0@0" "s8@1/6") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/12 ((0) 1 0) direction callback
+  s4@1/9 ((1 0) 1 0) direction callback
+  s6@5/36 ((1 0) 0) direction callback
+  s8@1/6 ((0) . #f) direction callback
+beam: bounds ("s10@1/4" "s20@5/12") gap-count ()
+  s10@1/4 (#f 1 0) direction callback
+  s12@17/60 ((1 0) 1 0) direction callback
+  s14@19/60 ((1 0) 1 0) direction callback
+  s16@7/20 ((1 0) 1 0) direction callback
+  s18@23/60 ((1 0) 0) direction callback
+  s20@5/12 ((0) . #f) direction callback
+bracket: bounds ("c1@0" "c9@1/6") columns ("c1@0" "c3@1/12" "c5@1/9" "c7@5/36" "c9@1/6") scripts () inner (1) number-bounds ("c1@0" "c9@1/6") parents (#t #t #t)
+bracket: bounds ("c3@1/12" "c7@5/36") columns ("c3@1/12" "c5@1/9" "c7@5/36") scripts () inner () number-bounds ("c3@1/12" "c7@5/36") parents (#t #t #t)
+bracket: bounds ("c11@1/4" "c19@23/60") columns ("c11@1/4" "c13@17/60" "c15@19/60" "c17@7/20" "c19@23/60") scripts () inner () number-bounds ("c11@1/4" "c19@23/60") parents (#t #t #t)
+bracket: bounds ("c11@1/4" "c21@5/12") columns ("c11@1/4" "c13@17/60" "c15@19/60" "c17@7/20" "c19@23/60" "c21@5/12") scripts () inner (2) number-bounds ("c11@1/4" "c21@5/12") parents (#t #t #t)
+numbers: (live live live live)
+
+0: melisma () tuplet #t
+1/54: melisma () tuplet #t
+1/27: melisma () tuplet #t
+1/18: melisma () tuplet #t
+1/9: melisma () tuplet #t
+5/18: melisma () tuplet #f
+7/9: melisma () tuplet #f
+1: melisma () tuplet #f
+37/36: melisma () tuplet #f
+beam: bounds ("s0@0" "s6@1/18") gap-count ()
+  s0@0 (#f 1 0) direction callback
+  s2@1/54 ((1 0) 1 0) direction callback
+  s4@1/27 ((1 0) 0) direction callback
+  s6@1/18 ((0) . #f) direction callback
+bracket: bounds ("c1@0" "c5@1/27") columns ("c1@0" "c3@1/54" "c5@1/27") scripts () inner () number-bounds ("c1@0" "c5@1/27") parents (#t #t #t)
+bracket: bounds ("c1@0" "c7@1/18") columns ("c1@0" "c3@1/54" "c5@1/27" "c7@1/18") scripts () inner (0) number-bounds ("c1@0" "c7@1/18") parents (#t #t #t)
+bracket: bounds ("c1@0" "c9@1/9") columns ("c1@0" "c3@1/54" "c5@1/27" "c7@1/18" "c9@1/9") scripts () inner (1) number-bounds ("c1@0" "c9@1/9") parents (#t #t #t)
+numbers: (live live live)
+
+0: melisma () tuplet #t
+1/12: melisma () tuplet #t
+1/6: melisma () tuplet #t
+1/4: melisma () tuplet #t
+1/3: melisma () tuplet #t
+5/12: melisma () tuplet #t
+1/2: melisma () tuplet #t
+7/12: melisma () tuplet #t
+2/3: melisma () tuplet #t
+3/4: melisma () tuplet #t
+5/6: melisma () tuplet #t
+11/12: melisma () tuplet #t
+1: melisma () tuplet #f
+bracket: bounds ("c1@1/12" "c1@1/12") columns ("c1@1/12") scripts () inner () number-bounds ("c1@1/12" "c1@1/12") parents (#t #t #t)
+bracket: dead
+bracket: dead
+bracket: bounds ("c3@3/4" "c5@11/12") columns ("c3@3/4" "c5@11/12") scripts () inner () number-bounds ("c3@3/4" "c5@11/12") parents (#t #t #t)
+numbers: (live dead dead live)
+
+0: melisma () tuplet #t
+1/12: melisma () tuplet #t
+1/6: melisma () tuplet #t
+1/4: melisma () tuplet #t
+1/3: melisma () tuplet #t
+5/12: melisma () tuplet #t
+1/2: melisma () tuplet #t
+7/12: melisma () tuplet #t
+2/3: melisma () tuplet #t
+3/4: melisma () tuplet #f
+1: melisma () tuplet #f
+beam: bounds ("s4@1/3" "s6@5/12") gap-count ()
+  s4@1/3 (#f 0) direction callback
+  s6@5/12 ((0) . #f) direction callback
+beam: bounds ("s8@1/2" "s10@7/12") gap-count ()
+  s8@1/2 (#f 0) direction callback
+  s10@7/12 ((0) . #f) direction callback
+bracket: bounds ("c1@0" "c3@1/6") columns ("c1@0" "c3@1/6") scripts () inner () number-bounds ("c1@0" "c3@1/6") parents (#t #t #t)
+bracket: bounds ("c5@1/3" "c7@5/12") columns ("c5@1/3" "c7@5/12") scripts () inner () number-bounds ("c5@1/3" "c7@5/12") parents (#t #t #t)
+bracket: bounds ("c9@1/2" "c11@7/12") columns ("c9@1/2" "c11@7/12") scripts () inner () number-bounds ("c9@1/2" "c11@7/12") parents (#t #t #t)
+numbers: (live live live)
+
+0: melisma () tuplet #t
+1/12: melisma () tuplet #t
+1/6: melisma () tuplet #t
+1/4: melisma () tuplet #t
+1/3: melisma () tuplet #t
+5/12: melisma () tuplet #t
+1/2: melisma () tuplet #t
+13/24: melisma () tuplet #t
+7/12: melisma () tuplet #t
+5/8: melisma () tuplet #t
+2/3: melisma () tuplet #t
+17/24: melisma () tuplet #t
+3/4: melisma () tuplet #f
+1: melisma () tuplet #f
+beam: bounds ("s0@0" "s4@1/6") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/12 ((0) 0) direction callback
+  s4@1/6 ((0) . #f) direction callback
+beam: bounds ("s6@1/4" "s10@5/12") gap-count ()
+  s6@1/4 (#f 0) direction callback
+  s8@1/3 ((0) 0) direction callback
+  s10@5/12 ((0) . #f) direction callback
+beam: bounds ("s12@1/2" "s22@17/24") gap-count ()
+  s12@1/2 (#f 1 0) direction callback
+  s14@13/24 ((1 0) 1 0) direction callback
+  s16@7/12 ((1 0) 1 0) direction callback
+  s18@5/8 ((1 0) 1 0) direction callback
+  s20@2/3 ((1 0) 1 0) direction callback
+  s22@17/24 ((1 0) . #f) direction callback
+bracket: bounds ("c1@0" "c5@1/6") columns ("c1@0" "c3@1/12" "c5@1/6") scripts () inner () number-bounds ("c1@0" "c5@1/6") parents (#t #t #t)
+bracket: bounds ("c7@1/4" "c11@5/12") columns ("c7@1/4" "c9@1/3" "c11@5/12") scripts () inner () number-bounds ("c7@1/4" "c11@5/12") parents (#t #t #t)
+bracket: bounds ("c13@1/2" "c17@7/12") columns ("c13@1/2" "c15@13/24" "c17@7/12") scripts () inner () number-bounds ("c13@1/2" "c17@7/12") parents (#t #t #t)
+bracket: bounds ("c19@5/8" "c23@17/24") columns ("c19@5/8" "c21@2/3" "c23@17/24") scripts () inner () number-bounds ("c19@5/8" "c23@17/24") parents (#t #t #t)
+numbers: (live live live live)
+
+0: melisma () tuplet #t
+1/28: melisma () tuplet #t
+1/14: melisma () tuplet #t
+3/28: melisma () tuplet #t
+1/7: melisma () tuplet #t
+5/28: melisma () tuplet #t
+3/14: melisma () tuplet #t
+1/4: melisma () tuplet #t
+7/16: melisma () tuplet #t
+5/8: melisma () tuplet #f
+1: melisma () tuplet #f
+beam: bounds ("s0@0" "s12@3/14") gap-count ()
+  s0@0 (#f 1 0) direction callback
+  s2@1/28 ((1 0) 1 0) direction callback
+  s4@1/14 ((1 0) 1 0) direction callback
+  s6@3/28 ((1 0) 1 0) direction callback
+  s8@1/7 ((1 0) 1 0) direction callback
+  s10@5/28 ((1 0) 1 0) direction callback
+  s12@3/14 ((1 0) . #f) direction callback
+beam: bounds ("s14@1/4" "s16@7/16") gap-count ()
+  s14@1/4 (#f 0) direction callback
+  s16@7/16 ((0) . #f) direction callback
+bracket: bounds ("c1@0" "c13@3/14") columns ("c1@0" "c3@1/28" "c5@1/14" "c7@3/28" "c9@1/7" "c11@5/28" "c13@3/14") scripts () inner () number-bounds ("c1@0" "c13@3/14") parents (#t #t #t)
+bracket: bounds ("c15@1/4" "c17@7/16") columns ("c15@1/4" "c17@7/16") scripts () inner () number-bounds ("c15@1/4" "c17@7/16") parents (#t #t #t)
+numbers: (live live)
+
+0: melisma () tuplet #t
+3/16: melisma () tuplet #t
+3/8: melisma () tuplet #t
+15/32: melisma () tuplet #t
+9/16: melisma () tuplet #t
+21/32: melisma () tuplet #t
+3/4: melisma () tuplet #t
+27/32: melisma () tuplet #t
+15/16: melisma () tuplet #t
+33/32: melisma () tuplet #t
+9/8: melisma () tuplet #t
+39/32: melisma () tuplet #t
+21/16: melisma () tuplet #t
+45/32: melisma () tuplet #t
+3/2: melisma () tuplet #f
+beam: bounds ("s0@0" "s2@3/16") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@3/16 ((0) . #f) direction callback
+beam: bounds ("s4@3/8" "s10@21/32") gap-count ()
+  s4@3/8 (#f 0) direction callback
+  s6@15/32 ((0) 0) direction callback
+  s8@9/16 ((0) 0) direction callback
+  s10@21/32 ((0) . #f) direction callback
+beam: bounds ("s12@3/4" "s18@33/32") gap-count ()
+  s12@3/4 (#f 1 0) direction callback
+  s14@27/32 ((1 0) 1 0) direction callback
+  s16@15/16 ((1 0) 1 0) direction callback
+  s18@33/32 ((1 0) . #f) direction callback
+beam: bounds ("s20@9/8" "s26@45/32") gap-count ()
+  s20@9/8 (#f 1 0) direction callback
+  s22@39/32 ((1 0) 1 0) direction callback
+  s24@21/16 ((1 0) 1 0) direction callback
+  s26@45/32 ((1 0) . #f) direction callback
+bracket: bounds ("c1@0" "c3@3/16") columns ("c1@0" "c3@3/16") scripts () inner () number-bounds ("c1@0" "c3@3/16") parents (#t #t #t)
+bracket: bounds ("c5@3/8" "c11@21/32") columns ("c5@3/8" "c7@15/32" "c9@9/16" "c11@21/32") scripts () inner () number-bounds ("c5@3/8" "c11@21/32") parents (#t #t #t)
+bracket: bounds ("c13@3/4" "c19@33/32") columns ("c13@3/4" "c15@27/32" "c17@15/16" "c19@33/32") scripts () inner () number-bounds ("c13@3/4" "c19@33/32") parents (#t #t #t)
+bracket: bounds ("c21@9/8" "c27@45/32") columns ("c21@9/8" "c23@39/32" "c25@21/16" "c27@45/32") scripts () inner () number-bounds ("c21@9/8" "c27@45/32") parents (#t #t #t)
+numbers: (live live live live)
+
+0: melisma () tuplet #t
+1/12: melisma () tuplet #t
+1/6: melisma () tuplet #t
+1/4: melisma () tuplet #t
+1/3: melisma () tuplet #t
+3/8: melisma () tuplet #t
+5/12: melisma () tuplet #t
+1/2: melisma () tuplet #t
+13/24: melisma () tuplet #t
+7/12: melisma () tuplet #t
+5/8: melisma () tuplet #t
+2/3: melisma () tuplet #t
+17/24: melisma () tuplet #t
+3/4: melisma () tuplet #f
+1: melisma () tuplet #f
+beam: bounds ("s0@0" "s4@1/6") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/12 ((0) 0) direction callback
+  s4@1/6 ((0) . #f) direction callback
+beam: bounds ("s6@1/4" "s12@5/12") gap-count ()
+  s6@1/4 (#f 0) direction callback
+  s8@1/3 ((0) 1 0) direction callback
+  s10@3/8 ((1 0) 0) direction callback
+  s12@5/12 ((0) . #f) direction callback
+beam: bounds ("s14@1/2" "s24@17/24") gap-count ()
+  s14@1/2 (#f 1 0) direction callback
+  s16@13/24 ((1 0) 1 0) direction callback
+  s18@7/12 ((1 0) 1 0) direction callback
+  s20@5/8 ((1 0) 1 0) direction callback
+  s22@2/3 ((1 0) 1 0) direction callback
+  s24@17/24 ((1 0) . #f) direction callback
+bracket: bounds ("c1@0" "c5@1/6") columns ("c1@0" "c3@1/12" "c5@1/6") scripts () inner () number-bounds ("c1@0" "c5@1/6") parents (#t #t #t)
+bracket: bounds ("c7@1/4" "c13@5/12") columns ("c7@1/4" "c9@1/3" "c11@3/8" "c13@5/12") scripts () inner () number-bounds ("c7@1/4" "c13@5/12") parents (#t #t #t)
+bracket: bounds ("c15@1/2" "c19@7/12") columns ("c15@1/2" "c17@13/24" "c19@7/12") scripts () inner () number-bounds ("c15@1/2" "c19@7/12") parents (#t #t #t)
+bracket: bounds ("c21@5/8" "c25@17/24") columns ("c21@5/8" "c23@2/3" "c25@17/24") scripts () inner () number-bounds ("c21@5/8" "c25@17/24") parents (#t #t #t)
+numbers: (live live live live)
+
+0: melisma () tuplet #t
+1/24: melisma () tuplet #t
+1/12: melisma () tuplet #t
+1/8: melisma () tuplet #t
+1/6: melisma () tuplet #t
+5/24: melisma () tuplet #t
+1/4: melisma () tuplet #t
+13/48: melisma () tuplet #t
+7/24: melisma () tuplet #t
+5/16: melisma () tuplet #t
+1/3: melisma () tuplet #t
+17/48: melisma () tuplet #t
+3/8: melisma () tuplet #t
+19/48: melisma () tuplet #t
+5/12: melisma () tuplet #t
+7/16: melisma () tuplet #t
+11/24: melisma () tuplet #t
+23/48: melisma () tuplet #t
+1/2: melisma () tuplet #f
+1: melisma () tuplet #f
+beam: bounds ("s0@0" "s10@5/24") gap-count ()
+  s0@0 (#f 1 0) direction callback
+  s2@1/24 ((1 0) 1 0) direction callback
+  s4@1/12 ((1 0) 0) direction callback
+  s6@1/8 ((0) 1 0) direction callback
+  s8@1/6 ((1 0) 1 0) direction callback
+  s10@5/24 ((1 0) . #f) direction callback
+beam: bounds ("s12@1/4" "s34@23/48") gap-count ()
+  s12@1/4 (#f 2 1 0) direction callback
+  s14@13/48 ((2 1 0) 1 0) direction callback
+  s16@7/24 ((1 0) 2 1 0) direction callback
+  s18@5/16 ((2 1 0) 1 0) direction callback
+  s20@1/3 ((1 0) 2 1 0) direction callback
+  s22@17/48 ((2 1 0) 0) direction callback
+  s24@3/8 ((0) 2 1 0) direction callback
+  s26@19/48 ((2 1 0) 2 1 0) direction callback
+  s28@5/12 ((2 1 0) 1 0) direction callback
+  s30@7/16 ((1 0) 2 1 0) direction callback
+  s32@11/24 ((2 1 0) 2 1 0) direction callback
+  s34@23/48 ((2 1 0) . #f) direction callback
+bracket: bounds ("c1@0" "c5@1/12") columns ("c1@0" "c3@1/24" "c5@1/12") scripts () inner () number-bounds ("c1@0" "c5@1/12") parents (#t #t #t)
+bracket: bounds ("c7@1/8" "c11@5/24") columns ("c7@1/8" "c9@1/6" "c11@5/24") scripts () inner () number-bounds ("c7@1/8" "c11@5/24") parents (#t #t #t)
+bracket: bounds ("c13@1/4" "c23@17/48") columns ("c13@1/4" "c15@13/48" "c17@7/24" "c19@5/16" "c21@1/3" "c23@17/48") scripts () inner () number-bounds ("c13@1/4" "c23@17/48") parents (#t #t #t)
+bracket: bounds ("c25@3/8" "c35@23/48") columns ("c25@3/8" "c27@19/48" "c29@5/12" "c31@7/16" "c33@11/24" "c35@23/48") scripts () inner () number-bounds ("c25@3/8" "c35@23/48") parents (#t #t #t)
+numbers: (live live live live)
+
+0: melisma () tuplet #t
+1/24: melisma () tuplet #t
+1/12: melisma () tuplet #t
+1/8: melisma () tuplet #f
+3/16: melisma () tuplet #f
+1/4: melisma () tuplet #t
+11/40: melisma () tuplet #t
+3/10: melisma () tuplet #t
+13/40: melisma () tuplet #t
+7/20: melisma () tuplet #t
+3/8: melisma () tuplet #f
+1/2: melisma () tuplet #f
+1: melisma () tuplet #f
+beam: bounds ("s0@0" "s18@7/20") gap-count ()
+  s0@0 (#f 1 0) direction callback
+  s2@1/24 ((1 0) 1 0) direction callback
+  s4@1/12 ((1 0) 0) direction callback
+  s6@1/8 ((0) 1 0) direction callback
+  s8@3/16 ((1 0) 0) direction callback
+  s10@1/4 ((0) 2 1 0) direction callback
+  s12@11/40 ((2 1 0) 2 1 0) direction callback
+  s14@3/10 ((2 1 0) 2 1 0) direction callback
+  s16@13/40 ((2 1 0) 2 1 0) direction callback
+  s18@7/20 ((2 1 0) . #f) direction callback
+bracket: bounds ("c1@0" "c5@1/12") columns ("c1@0" "c3@1/24" "c5@1/12") scripts () inner () number-bounds ("c1@0" "c5@1/12") parents (#t #t #t)
+bracket: bounds ("c11@1/4" "c19@7/20") columns ("c11@1/4" "c13@11/40" "c15@3/10" "c17@13/40" "c19@7/20") scripts () inner () number-bounds ("c11@1/4" "c19@7/20") parents (#t #t #t)
+numbers: (live live)
+
+0: melisma () tuplet #t
+1/24: melisma () tuplet #t
+1/12: melisma () tuplet #t
+1/8: melisma () tuplet #t
+1/6: melisma () tuplet #t
+5/24: melisma () tuplet #t
+1/4: melisma () tuplet #t
+7/24: melisma () tuplet #t
+1/3: melisma () tuplet #t
+3/8: melisma () tuplet #t
+5/12: melisma () tuplet #t
+11/24: melisma () tuplet #t
+1/2: melisma () tuplet #t
+13/24: melisma () tuplet #t
+5/8: melisma () tuplet #t
+2/3: melisma () tuplet #t
+3/4: melisma () tuplet #f
+1: melisma () tuplet #f
+beam: bounds ("s0@0" "s10@5/24") gap-count ()
+  s0@0 (#f 1 0) direction callback
+  s2@1/24 ((1 0) 1 0) direction callback
+  s4@1/12 ((1 0) 1 0) direction callback
+  s6@1/8 ((1 0) 1 0) direction callback
+  s8@1/6 ((1 0) 1 0) direction callback
+  s10@5/24 ((1 0) . #f) direction callback
+beam: bounds ("s12@1/4" "s22@11/24") gap-count ()
+  s12@1/4 (#f 1 0) direction callback
+  s14@7/24 ((1 0) 1 0) direction callback
+  s16@1/3 ((1 0) 1 0) direction callback
+  s18@3/8 ((1 0) 1 0) direction callback
+  s20@5/12 ((1 0) 1 0) direction callback
+  s22@11/24 ((1 0) . #f) direction callback
+beam: bounds ("s24@1/2" "s30@2/3") gap-count ()
+  s24@1/2 (#f 1 0) direction callback
+  s26@13/24 ((0) 0) direction callback
+  s28@5/8 ((1 0) 0) direction callback
+  s30@2/3 ((0) . #f) direction callback
+bracket: bounds ("c1@0" "c23@11/24") columns ("c1@0" "c3@1/24" "c5@1/12" "c7@1/8" "c9@1/6" "c11@5/24" "c13@1/4" "c15@7/24" "c17@1/3" "c19@3/8" "c21@5/12" "c23@11/24") scripts () inner () number-bounds ("c1@0" "c23@11/24") parents (#t #t #t)
+bracket: bounds ("c25@1/2" "c31@2/3") columns ("c25@1/2" "c27@13/24" "c29@5/8" "c31@2/3") scripts () inner () number-bounds ("c25@1/2" "c31@2/3") parents (#t #t #t)
+numbers: (live live)
+
+0: melisma () tuplet #f
+1/8: melisma () tuplet #t
+1/6: melisma () tuplet #t
+5/24: melisma () tuplet #t
+1/4: melisma () tuplet #f
+3/8: melisma () tuplet #t
+5/12: melisma () tuplet #t
+11/24: melisma () tuplet #t
+1/2: melisma () tuplet #t
+7/12: melisma () tuplet #t
+5/8: melisma () tuplet #t
+2/3: melisma () tuplet #t
+3/4: melisma () tuplet #f
+1: melisma () tuplet #f
+beam: bounds ("s0@0" "s6@5/24") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/8 ((0) 1 0) direction callback
+  s4@1/6 ((1 0) 1 0) direction callback
+  s6@5/24 ((1 0) . #f) direction callback
+beam: bounds ("s8@1/4" "s14@11/24") gap-count ()
+  s8@1/4 (#f 0) direction callback
+  s10@3/8 ((0) 1 0) direction callback
+  s12@5/12 ((1 0) 1 0) direction callback
+  s14@11/24 ((1 0) . #f) direction callback
+beam: bounds ("s16@1/2" "s22@2/3") gap-count ()
+  s16@1/2 (#f 0) direction callback
+  s18@7/12 ((1 0) 1 0) direction callback
+  s20@5/8 ((1 0) 1 0) direction callback
+  s22@2/3 ((0) . #f) direction callback
+bracket: bounds ("c3@1/8" "c7@5/24") columns ("c3@1/8" "c5@1/6" "c7@5/24") scripts () inner () number-bounds ("c3@1/8" "c7@5/24") parents (#t #t #t)
+bracket: bounds ("c11@3/8" "c15@11/24") columns ("c11@3/8" "c13@5/12" "c15@11/24") scripts () inner () number-bounds ("c11@3/8" "c15@11/24") parents (#t #t #t)
+bracket: bounds ("c17@1/2" "c19@7/12") columns ("c17@1/2" "c19@7/12") scripts () inner () number-bounds ("c17@1/2" "c19@7/12") parents (#t #t #t)
+bracket: bounds ("c21@5/8" "c23@2/3") columns ("c21@5/8" "c23@2/3") scripts () inner () number-bounds ("c21@5/8" "c23@2/3") parents (#t #t #t)
+numbers: (live live live live)
+
+0: melisma () tuplet #t
+1/6: melisma () tuplet #t
+1/3: melisma () tuplet #t
+1/2: melisma () tuplet #t
+7/12: melisma () tuplet #t
+2/3: melisma () tuplet #t
+3/4: melisma () tuplet #f
+1: melisma () tuplet #f
+beam: bounds ("s6@1/2" "s10@2/3") gap-count ()
+  s6@1/2 (#f 0) direction callback
+  s8@7/12 ((0) 0) direction callback
+  s10@2/3 ((0) . #f) direction callback
+bracket: bounds ("c1@0" "command6@1/2") columns ("c1@0" "c3@1/6" "c5@1/3") scripts () inner () number-bounds ("c1@0" "command6@1/2") parents (#t #t #t)
+bracket: bounds ("c7@1/2" "command12@3/4") columns ("c7@1/2" "c9@7/12" "c11@2/3") scripts () inner () number-bounds ("c7@1/2" "command12@3/4") parents (#t #t #t)
+numbers: (live live)
+
+0: melisma () tuplet #t
+1/6: melisma () tuplet #t
+1/3: melisma () tuplet #t
+1/2: melisma () tuplet #t
+2/3: melisma () tuplet #t
+5/6: melisma () tuplet #t
+1: melisma () tuplet #f
+bracket: bounds ("c1@0" "musical6@1/2") columns ("c1@0" "c3@1/6" "c5@1/3") scripts () inner () number-bounds ("c1@0" "musical6@1/2") parents (#t #t #t)
+bracket: bounds ("c7@1/2" "command12@1") columns ("c7@1/2" "c9@2/3" "c11@5/6") scripts () inner () number-bounds ("c7@1/2" "command12@1") parents (#t #t #t)
+numbers: (live live)
+
+0: melisma () tuplet #t
+1/6: melisma () tuplet #t
+1/3: melisma () tuplet #t
+1/2: melisma () tuplet #t
+2/3: melisma () tuplet #t
+5/6: melisma () tuplet #t
+1: melisma () tuplet #f
+bracket: bounds ("c1@0" "c5@1/3") columns ("c1@0" "c3@1/6" "c5@1/3") scripts () inner () number-bounds ("c1@0" "c5@1/3") parents (#t #t #t)
+bracket: bounds ("c7@1/2" "command12@1") columns ("c7@1/2" "c9@2/3" "c11@5/6") scripts () inner () number-bounds ("c7@1/2" "command12@1") parents (#t #t #t)
+numbers: (live live)
+
+0: melisma () tuplet #t
+1/12: melisma () tuplet #t
+1/6: melisma () tuplet #t
+1/4: melisma () tuplet #t
+1/3: melisma () tuplet #t
+13/36: melisma () tuplet #t
+7/18: melisma () tuplet #t
+5/12: melisma () tuplet #t
+1/2: melisma () tuplet #f
+3/4: melisma () tuplet #f
+1: melisma () tuplet #f
+beam: bounds ("s0@0" "s6@1/6") gap-count ()
+  s0@0 (#f 0) direction callback
+  s3@1/12 ((0) 0) direction callback
+  s6@1/6 ((0) . #f) direction callback
+beam: bounds ("s9@1/4" "s21@5/12") gap-count ()
+  s9@1/4 (#f 0) direction callback
+  s12@1/3 ((0) 1 0) direction callback
+  s15@13/36 ((1 0) 1 0) direction callback
+  s18@7/18 ((1 0) 0) direction callback
+  s21@5/12 ((0) . #f) direction callback
+bracket: bounds ("c1@0" "c7@1/6") columns ("c1@0" "c4@1/12" "c7@1/6") scripts ("Script2@0" "Fingering5@1/12" "StringNumber8@1/6") inner () number-bounds ("c1@0" "c7@1/6") parents (#t #t #t)
+bracket: bounds ("c10@1/4" "c22@5/12") columns ("c10@1/4" "c13@1/3" "c16@13/36" "c19@7/18" "c22@5/12") scripts ("Script11@1/4" "Fingering14@1/3" "Script20@7/18" "Script23@5/12") inner (2) number-bounds ("c10@1/4" "c22@5/12") parents (#t #t #t)
+bracket: bounds ("c13@1/3" "c19@7/18") columns ("c13@1/3" "c16@13/36" "c19@7/18") scripts ("Fingering14@1/3" "Script20@7/18") inner () number-bounds ("c13@1/3" "c19@7/18") parents (#t #t #t)
+numbers: (live live live)
+
+0: melisma () tuplet #t
+1/12: melisma () tuplet #t
+1/6: melisma () tuplet #t
+1/4: melisma () tuplet #f
+1/2: melisma () tuplet #f
+1: melisma () tuplet #f
+beam: bounds ("s0@0" "s8@1/6") gap-count ()
+  s0@0 (#f 0) direction callback
+  s5@1/12 ((0) 0) direction callback
+  s8@1/6 ((0) . #f) direction callback
+bracket: bounds ("c1@0" "c9@1/6") columns ("c1@0" "c6@1/12" "c9@1/6") scripts ("Fingering2@0" "Script3@0" "StringNumber4@0") inner () number-bounds ("c1@0" "c9@1/6") parents (#t #t #t)
+numbers: (live)
+
+0: melisma () tuplet #t
+0: melisma () tuplet #t
+1/20: melisma () tuplet #t
+1/20: melisma () tuplet #t
+1/12: melisma () tuplet #t
+1/12: melisma () tuplet #t
+1/10: melisma () tuplet #t
+1/10: melisma () tuplet #t
+3/20: melisma () tuplet #t
+3/20: melisma () tuplet #t
+1/6: melisma () tuplet #t
+1/6: melisma () tuplet #t
+1/5: melisma () tuplet #t
+1/5: melisma () tuplet #t
+1/4: melisma () tuplet #f
+1/4: melisma () tuplet #f
+1/2: melisma () tuplet #f
+1/2: melisma () tuplet #f
+1/2: melisma () tuplet #f
+1: melisma () tuplet #f
+beam: bounds ("s0@0" "s12@1/6") gap-count ()
+  s0@0 (#f 0) direction 1
+  s6@1/12 ((0) 0) direction 1
+  s12@1/6 ((0) . #f) direction 1
+beam: bounds ("s2@0" "s14@1/5") gap-count ()
+  s2@0 (#f 1 0) direction -1
+  s4@1/20 ((1 0) 1 0) direction -1
+  s8@1/10 ((1 0) 1 0) direction -1
+  s10@3/20 ((1 0) 1 0) direction -1
+  s14@1/5 ((1 0) . #f) direction -1
+bracket: bounds ("c1@0" "c13@1/6") columns ("c1@0" "c7@1/12" "c13@1/6") scripts () inner () number-bounds ("c1@0" "c13@1/6") parents (#t #t #t)
+bracket: bounds ("c3@0" "c15@1/5") columns ("c3@0" "c5@1/20" "c9@1/10" "c11@3/20" "c15@1/5") scripts () inner () number-bounds ("c3@0" "c15@1/5") parents (#t #t #t)
+numbers: (live live)
+
+0: melisma () tuplet #t
+1/12: melisma () tuplet #t
+1/6: melisma () tuplet #t
+1/4: melisma () tuplet #f
+1/2: melisma () tuplet #f
+1: melisma () tuplet #f
+beam: bounds ("s0@0" "s4@1/6") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/12 ((0) 0) direction callback
+  s4@1/6 ((0) . #f) direction callback
+bracket: bounds ("c1@0" "c5@1/6") columns ("c1@0" "c3@1/12" "c5@1/6") scripts () inner () number-bounds ("c1@0" "c5@1/6") parents (#t #t #t)
+numbers: (live)
+
+0: melisma () tuplet #f
+1/12: melisma () tuplet #f
+1/6: melisma () tuplet #f
+1/4: melisma () tuplet #f
+1/3: melisma () tuplet #f
+5/12: melisma () tuplet #f
+1/2: melisma () tuplet #f
+1: melisma () tuplet #f
+beam: bounds ("s0@0" "s4@1/6") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/12 ((0) 0) direction callback
+  s4@1/6 ((0) . #f) direction callback
+beam: bounds ("s6@1/4" "s10@5/12") gap-count ()
+  s6@1/4 (#f 0) direction callback
+  s8@1/3 ((0) 0) direction callback
+  s10@5/12 ((0) . #f) direction callback
+numbers: ()
+
+0: melisma () tuplet #t
+1/12: melisma () tuplet #t
+1/6: melisma () tuplet #t
+1/4: melisma () tuplet #t
+1/3: melisma () tuplet #t
+5/12: melisma () tuplet #t
+1/2: melisma () tuplet #f
+1: melisma () tuplet #f
+beam: bounds ("s0@0" "s4@1/6") gap-count ()
+  s0@0 (#f 0) direction callback
+  s2@1/12 ((0) 0) direction callback
+  s4@1/6 ((0) . #f) direction callback
+beam: bounds ("s6@1/4" "s10@5/12") gap-count ()
+  s6@1/4 (#f 0) direction callback
+  s8@1/3 ((0) 0) direction callback
+  s10@5/12 ((0) . #f) direction callback
+bracket: bounds ("c1@0" "c5@1/6") columns ("c1@0" "c3@1/12" "c5@1/6") scripts () inner () number-bounds ("c1@0" "c5@1/6") parents (#t #t #t)
+bracket: bounds ("c7@1/4" "c11@5/12") columns ("c7@1/4" "c9@1/3" "c11@5/12") scripts () inner () number-bounds ("c7@1/4" "c11@5/12") parents (#t #t #t)
+numbers: (live live)
+
+--- diagnostics ---
+exit status: 0

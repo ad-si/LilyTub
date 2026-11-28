@@ -1,0 +1,158 @@
+== one short page
+  1 page(s)
+  page 1: 2 line(s), last #t/#t, head empty, foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (4.0 6.154417)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 1, footnote table of 0
+== boxes over three pages
+  3 page(s)
+  page 1: 15 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (11.0 21.0 31.0 41.0 51.0 61.0 71.0 81.0 91.0 101.0 111.0 121.0 131.0 141.0 151.0)
+  page 2: 15 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (11.548852 21.548852 31.548852 41.548852 51.548852 61.548852 71.548852 81.548852 91.548852 101.548852 111.548852 121.548852 131.548852 141.548852 151.548852)
+  page 3: 10 line(s), last #t/#t, head (-0.032976 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (11.581829 21.581829 31.581829 41.581829 51.581829 61.581829 71.581829 81.581829 91.581829 101.581829)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 3, footnote table of 0
+== boxes of different heights
+  4 page(s)
+  page 1: 3 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (31.0 81.5 102.0)
+  page 2: 3 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (72.548852 83.048852 123.548852)
+  page 3: 4 line(s), last #f/#t, head (-0.032976 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (62.581829 68.081829 93.581829 139.081829)
+  page 4: 2 line(s), last #t/#t, head (0.0 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (37.548852 53.048852)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 4, footnote table of 0
+== ragged-bottom
+  3 page(s)
+  page 1: 15 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (11.0 21.0 31.0 41.0 51.0 61.0 71.0 81.0 91.0 101.0 111.0 121.0 131.0 141.0 151.0)
+  page 2: 15 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (11.548852 21.548852 31.548852 41.548852 51.548852 61.548852 71.548852 81.548852 91.548852 101.548852 111.548852 121.548852 131.548852 141.548852 151.548852)
+  page 3: 10 line(s), last #t/#t, head (-0.032976 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (11.581829 21.581829 31.581829 41.581829 51.581829 61.581829 71.581829 81.581829 91.581829 101.581829)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 3, footnote table of 0
+== ragged-last-bottom off
+  3 page(s)
+  page 1: 15 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (11.0 21.0 31.0 41.0 51.0 61.0 71.0 81.0 91.0 101.0 111.0 121.0 131.0 141.0 151.0)
+  page 2: 15 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (11.548852 21.548852 31.548852 41.548852 51.548852 61.548852 71.548852 81.548852 91.548852 101.548852 111.548852 121.548852 131.548852 141.548852 151.548852)
+  page 3: 10 line(s), last #t/#t, head (-0.032976 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (11.581829 21.581829 31.581829 41.581829 51.581829 61.581829 71.581829 81.581829 91.581829 101.581829)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 3, footnote table of 0
+== forced page breaks
+  4 page(s)
+  page 1: 3 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (19.603326 29.603326 39.603326)
+  page 2: 15 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (12.548852 22.548852 32.548852 42.548852 52.548852 62.548852 72.548852 82.548852 92.548852 102.548852 112.548852 122.548852 132.548852 142.548852 152.548852)
+  page 3: 5 line(s), last #f/#t, head (-0.032976 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (11.581829 21.581829 31.581829 41.581829 51.581829)
+  page 4: 1 line(s), last #t/#t, head (0.0 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (18.006192)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 4, footnote table of 0
+== forbidden page breaks
+  3 page(s)
+  page 1: 13 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (11.0 21.0 31.0 41.0 51.0 61.0 71.0 81.0 91.0 101.0 111.0 121.0 131.0)
+  page 2: 15 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (11.548852 22.048852 32.548852 43.048852 53.548852 63.548852 73.548852 83.548852 93.548852 103.548852 113.548852 123.548852 133.548852 143.548852 153.548852)
+  page 3: 9 line(s), last #t/#t, head (-0.032976 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (11.581829 21.581829 31.581829 41.581829 51.581829 61.581829 71.581829 81.581829 91.581829)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 3, footnote table of 0
+== a box that is higher than the page
+  3 page(s)
+  page 1: 1 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (21.956267)
+  page 2: 1 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (202.548852)
+  page 3: 1 line(s), last #t/#t, head (-0.032976 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (22.581829)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 3, footnote table of 0
+== the last line does not fit under the tagline
+  2 page(s)
+  page 1: 14 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (11.0 21.0 31.0 41.0 51.0 61.0 71.0 81.0 91.0 101.0 111.0 121.0 131.0 141.0)
+  page 2: 1 line(s), last #t/#t, head (0.0 . 1.548852), foot (0.0 . 30.0), height 169.00937, bottom-edge 163.318819
+   configuration (11.548852)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 2, footnote table of 0
+== the last line of several does not fit under the tagline
+  3 page(s)
+  page 1: 15 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (11.0 21.0 31.0 41.0 51.0 61.0 71.0 81.0 91.0 101.0 111.0 121.0 131.0 141.0 151.0)
+  page 2: 14 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (11.548852 21.548852 31.548852 41.548852 51.548852 61.548852 71.548852 81.548852 91.548852 101.548852 111.548852 121.548852 131.548852 141.548852)
+  page 3: 1 line(s), last #t/#t, head (-0.032976 . 1.548852), foot (0.0 . 30.0), height 169.00937, bottom-edge 163.318819
+   configuration (11.581829)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 3, footnote table of 0
+== first-page-number and high headers
+  3 page(s)
+  page 4: 15 line(s), last #f/#t, head (0.0 . 5.0), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (16.0 26.0 36.0 46.0 56.0 66.0 76.0 86.0 96.0 106.0 116.0 126.0 136.0 146.0 156.0)
+  page 5: 13 line(s), last #f/#t, head (0.0 . 20.0), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (30.0 40.0 50.0 60.0 70.0 80.0 90.0 100.0 110.0 120.0 130.0 140.0 150.0)
+  page 6: 12 line(s), last #t/#t, head (0.0 . 5.0), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (15.0 25.0 35.0 45.0 55.0 65.0 75.0 85.0 95.0 105.0 115.0 125.0)
+  paper: height 169.00937 width 119.501575 first-page-number 4
+  labels ()
+  absolute ()
+  strings ()
+  counter 3, footnote table of 0
+== text
+  3 page(s)
+  page 1: 51 line(s), last #f/#t, head empty, foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (4.309208 7.309208 10.309208 13.309208 16.309208 19.309208 22.309208 25.309208 28.309208 31.309208 34.309208 37.309208 40.309208 43.309208 46.309208 49.309208 52.309208 55.309208 58.309208 61.309208 64.309208 67.309208 70.309208 73.309208 76.309208 79.309208 82.309208 85.309208 88.309208 91.309208 94.309208 97.309208 100.309208 103.309208 106.309208 109.309208 112.309208 115.309208 118.309208 121.309208 124.309208 127.309208 130.309208 133.309208 136.309208 139.309208 142.309208 145.309208 148.309208 151.309208 154.309208)
+  page 2: 51 line(s), last #f/#t, head (0.0 . 1.548852), foot empty, height 169.00937, bottom-edge 163.318819
+   configuration (3.548852 6.548852 9.548852 12.548852 15.548852 18.548852 21.548852 24.548852 27.548852 30.548852 33.548852 36.548852 39.548852 42.548852 45.548852 48.548852 51.548852 54.548852 57.548852 60.548852 63.548852 66.548852 69.548852 72.548852 75.548852 78.548852 81.548852 84.548852 87.548852 90.548852 93.548852 96.548852 99.548852 102.548852 105.548852 108.548852 111.548852 114.548852 117.548852 120.548852 123.548852 126.548852 129.548852 132.548852 135.548852 138.548852 141.548852 144.548852 147.548852 150.548852 153.548852)
+  page 3: 18 line(s), last #t/#t, head (-0.032976 . 1.548852), foot (-0.453199 . 3.0), height 169.00937, bottom-edge 163.318819
+   configuration (3.581829 6.581829 9.581829 12.581829 15.581829 18.581829 21.581829 24.581829 27.581829 30.581829 33.581829 36.581829 39.581829 42.581829 45.581829 48.581829 51.581829 54.581829)
+  paper: height 169.00937 width 119.501575 first-page-number 1
+  labels ()
+  absolute ()
+  strings ()
+  counter 3, footnote table of 0
+--- diagnostics ---
+warning: compressing over-full page by 45.9 staff-spaces
+warning: page 2 has been compressed
+exit status: 0

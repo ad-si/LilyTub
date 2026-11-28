@@ -1,0 +1,70 @@
+#<charset {}> #<charset {#\a}> #<charset {#\newline #\space #\a..#\c #\x}> #<charset {#\a}> #<charset {#\a..#\b #\y..#\z}> 
+#<charset {#\" #\\ #\delete #\é #\ï #\λ..#\ν}> #<charset {#\0..#\1 #\8..#\9 #\A}> 
+#<charset {#\space #\" #\a..#\b}>
+#t #t #f #f #f wrong-type-arg wrong-type-arg 
+#<charset {}> #<charset {#\a..#\b}> #<charset {#\a..#\b}> #<charset {#\a..#\b #\z}> wrong-type-arg wrong-type-arg 
+#<charset {}> #<charset {#\e #\h #\l #\o}> #<charset {#\e #\h #\l #\o #\z}> #<charset {#\space #\a #\e #\n #\v #\ï #\λ}> wrong-type-arg wrong-type-arg 
+#<charset {#\a..#\c}> #<charset {#\a}> #<charset {#\a..#\c}> #t wrong-type-arg 
+#<charset {#\A..#\E}> #<charset {#\A}> #<charset {#\A..#\E}> #<charset {#\A..#\E #\z}> #<charset {#\λ..#\ο}> 
+out-of-range out-of-range out-of-range out-of-range wrong-type-arg 
+257 1112064 16 0 
+#<charset {#\a..#\c}> #f #t #f #t #t 
+#<charset {#\d #\f #\h #\j #\l #\n #\p #\r #\t #\v #\x #\z #\| #\~ #\200 #\202 #\204 #\206 #\210 #\212 #\214 #\216 #\220 #\222 #\224 #\226 #\230 #\232 #\234 #\236 #\240 #\¢ #\¤ #\¦ #\¨ #\ª #\¬ #\® #\° #\² #\´ #\¶ #\¸ #\º #\¼ #\¾ #\À #\Â #\Ä #\Æ}> #<charset {#\d #\f #\h #\j #\l #\n #\p #\r #\t #\v #\x #\z #\| #\~ #\200 #\202 #\204 #\206 #\210 #\212 #\214 #\216 #\220 #\222 #\224 #\226 #\230 #\232 #\234 #\236 #\240 #\¢ #\¤ #\¦ #\¨ #\ª #\¬ #\® #\° #\² #\´ #\¶ #\¸ #\º #\¼ #\¾ #\À #\Â #\Ä #\Æ #\È ...}> 
+#<charset {#\a..#\b}> #<charset {#\a #\z}> #<charset {#\A #\C #\E}> misc-error 
+#t #f #f #t #f 
+wrong-type-arg wrong-type-arg wrong-type-arg 
+0 3 1 7 wrong-type-arg 
+() (#\a #\b #\c) (#\0 #\Z #\a #\λ) wrong-type-arg 
+"" "abc" " aenvïλ" wrong-type-arg 
+2 0 0 wrong-type-arg 
+0 97 7 683 4 278 683 
+354 290 717 #t 
+(#\c #\b #\a) init 660 
+#<unspecified> (#\c #\b #\a) 
+#<charset {#\A..#\C}> #<charset {#\x}> #<charset {}> misc-error wrong-type-arg 
+#<charset {#\a #\c}> #<charset {#\9 #\a #\c}> #<charset {}> wrong-type-arg 
+42 #f #t wrong-type-arg 
+#t #f #t wrong-type-arg 
+(#\a #\b #\x #\λ) #<charset-cursor (empty)> 
+#<charset-cursor 0:98> #\a #t #<charset-cursor 0:98> #\b 
+#<charset-cursor 1:120> #f 
+#<charset-cursor (empty)> #t misc-error misc-error 
+#t misc-error wrong-type-arg wrong-type-arg wrong-type-arg 
+#t #t #t #f #t wrong-type-arg 
+#t #t #t #f #t #t #t wrong-type-arg 
+#<charset {#\a..#\c #\y..#\z}> #<charset {#\a..#\c}> #<charset {#\a..#\c}> #<charset {#\λ}> #<charset {#\a..#\c}> wrong-type-arg wrong-type-arg 
+#<charset {#\a #\c}> #<charset {}> #<charset {#\a..#\c}> #<charset {}> #<charset {#\a..#\c}> wrong-type-arg 
+#<charset {}> #<charset {#\a..#\c}> #<charset {#\a..#\d}> #<charset {#\a..#\c #\x #\λ}> #<charset {}> wrong-type-arg 
+#<charset {}> #<charset {#\a..#\c}> #<charset {#\b}> #<charset {#\c}> #<charset {}> #<charset {#\a..#\c}> 
+#<charset {#\a..#\c}> #<charset {#\a #\c}> #<charset {#\a}> #<charset {}> #<charset {#\a..#\c}> wrong-number-of-args 
+#<charset {}> #<charset {#\a..#\c}> #<charset {#\a #\c..#\d}> #<charset {#\b..#\d}> #<charset {}> 
+1112061 1112064 1112040 980308 
+#f #t #t #f 
+#<charset {#\!..#\/ #\:..#\@ #\[..#\` #\{..#\~}> 
+#<charset {#\nul..#\backspace #\so..#\us #\!..#\'}> 
+#<charset {#\space #\$ #\+ #\<..#\> #\^ #\` #\| #\~}> 
+#<charset {#\0..#\9 #\A..#\G #\a..#\g}> #<charset {#\A..#\F #\a..#\f #\٠..#\٩ #\۰..#\۹ #\߀..#\߉ #\०..#\९ #\০..#\৯ #\੦..#\੯ #\૦..#\૯ #\୦..#\୯ #\௦..#\௯ #\౦..#\౯ #\೦..#\೯ #\൦..#\൯ #\෦..#\෯ #\๐..#\๙ #\໐..#\໙ #\༠..#\༩ #\၀..#\၉ #\႐..#\႙ #\០..#\៩ #\᠐..#\᠙ #\᥆..#\᥏ #\᧐..#\᧙ #\᪀..#\᪉ #\᪐..#\᪙ #\᭐..#\᭙ #\᮰..#\᮹ #\᱀..#\᱉ #\᱐..#\᱙ #\꘠..#\꘩ #\꣐..#\꣙ #\꤀..#\꤉ #\꧐..#\꧙ #\꧰..#\꧹ #\꩐..#\꩙ #\꯰..#\꯹ #\０..#\９ #\𐒠..#\𐒩 #\𐴰..#\𐴹 #\𑁦..#\𑁯 #\𑃰..#\𑃹 #\𑄶..#\𑄿 #\𑇐..#\𑇙 #\𑋰..#\𑋹 #\𑑐..#\𑑙 #\𑓐..#\𑓙 #\𑙐..#\𑙙 #\𑛀..#\𑛉 #\𑜰..#\𑜹 #\𑣠..#\𑣩 ...}> #<charset {#\0..#\9}> 
+1112061 1111936 131756 
+#t #t 132416 
+#<charset {#\a..#\b #\y..#\z}> #<charset {#\a..#\b #\y..#\z}> #t #<charset {#\a..#\b #\y..#\z}> 
+#<charset {#\b #\z}> #<charset {#\b #\z}> #t 
+#t #f 2 
+#<charset {#\a..#\b #\z}> #<charset {#\a}> #<charset {#\b}> #<charset {#\b #\z}> 1112062 #<charset {#\a..#\b}> 
+#<charset {#\a..#\b #\x}> #<charset {#\a..#\b #\x}> 
+#<charset {#\a..#\b #\x..#\z}> #<charset {#\a..#\b #\x..#\z}> 
+#<charset {#\A..#\B #\a..#\b #\x..#\z}> #<charset {#\A..#\B #\a..#\b #\x..#\z}> 
+#<charset {#\1 #\A..#\B #\a..#\b #\x..#\z}> #<charset {#\1 #\A..#\B #\a..#\b #\x..#\z}> 
+#<charset {#\1..#\2 #\A..#\B #\a..#\b #\x..#\z}> #<charset {#\1..#\2 #\A..#\B #\a..#\b #\x..#\z}> 
+wrong-type-arg wrong-type-arg wrong-type-arg wrong-type-arg 
+#<charset {#\0..#\9 #\A..#\F #\a..#\f #\z}> #<charset {#\0..#\9 #\A..#\F #\a..#\f #\z}> #<charset {#\0..#\9 #\B..#\F #\b..#\f}> 
+#<charset {#\0..#\9 #\A..#\F #\a..#\f}> #<charset {#\nul..#\delete}> #<charset {}> #<charset {#\ǅ #\ǈ #\ǋ #\ǲ #\ᾈ..#\ᾏ #\ᾘ..#\ᾟ #\ᾨ..#\ᾯ #\ᾼ #\ῌ #\ῼ}> 
+#<charset {#\0..#\9 #\٠..#\٩ #\۰..#\۹ #\߀..#\߉ #\०..#\९ #\০..#\৯ #\੦..#\੯ #\૦..#\૯ #\୦..#\୯ #\௦..#\௯ #\౦..#\౯ #\೦..#\೯ #\൦..#\൯ #\෦..#\෯ #\๐..#\๙ #\໐..#\໙ #\༠..#\༩ #\၀..#\၉ #\႐..#\႙ #\០..#\៩ #\᠐..#\᠙ #\᥆..#\᥏ #\᧐..#\᧙ #\᪀..#\᪉ #\᪐..#\᪙ #\᭐..#\᭙ #\᮰..#\᮹ #\᱀..#\᱉ #\᱐..#\᱙ #\꘠..#\꘩ #\꣐..#\꣙ #\꤀..#\꤉ #\꧐..#\꧙ #\꧰..#\꧹ #\꩐..#\꩙ #\꯰..#\꯹ #\０..#\９ #\𐒠..#\𐒩 #\𐴰..#\𐴹 #\𑁦..#\𑁯 #\𑃰..#\𑃹 #\𑄶..#\𑄿 #\𑇐..#\𑇙 #\𑋰..#\𑋹 #\𑑐..#\𑑙 #\𑓐..#\𑓙 #\𑙐..#\𑙙 #\𑛀..#\𑛉 #\𑜰..#\𑜹 #\𑣠..#\𑣩 #\𑥐..#\𑥙 ...}> 
+(1593 1403 31 131756 660 132416 144515 144539 24 18 65 819 7741 22 128 0 282230 1112064) 
+(64625454 68227237 220514 13903637152 30806570 13934443722) 
+(14867683152 14867824605 141453 124942 5215 26304217) 
+(529053739 1527 8128 0 152781630438) 
+((#t #f #f #f #f #f #f #f #f #t #f #f #f #f #f) (#f #t #f #f #f #f #f #f #f #f #t #f #f #f #f) (#f #f #f #f #f #f #f #f #f #f #f #t #f #f #f) (#t #t #f #f #f #f #f #f #f #t #t #t #f #f #f) (#f #f #t #f #f #f #f #f #f #f #f #f #f #t #f) (#t #t #t #f #f #f #f #f #f #t #t #t #f #t #f) (#t #t #t #f #t #t #t #t #t #t #t #t #t #t #t) (#t #t #t #t #t #t #t #t #t #t #t #t #t #t #t) (#f #f #f #t #f #f #f #f #f #f #f #f #f #f #f) (#f #f #f #t #f #f #f #f #f #f #f #f #f #f #f) (#f #f #f #f #f #f #f #f #f #f #f #f #f #f #f) (#f #f #f #f #t #f #t #t #t #f #f #f #f #f #f) (#f #f #f #f #f #t #f #f #f #f #f #f #f #f #t) (#t #f #t #f #f #f #f #f #f #f #f #f #f #f #f) (#t #t #t #t #t #t #t #t #t #f #f #f #f #f #f) (#f #f #f #f #f #f #f #f #f #f #f #f #f #f #f) (#t #t #t #t #t #t #t #t #t #t #t #t #t #t #t) (#t #t #t #t #t #t #t #t #t #t #t #t #t #t #t)) 
+((#f #f #f #f #f #f #f #f #f #f #f #f) (#f #f #f #f #f #f #f #f #f #f #f #f) (#f #f #f #f #f #f #f #f #f #f #f #f) (#f #f #f #f #f #f #f #f #f #f #f #f) (#f #f #f #f #f #f #f #f #f #f #f #f) (#f #f #f #f #f #f #f #f #f #f #f #f) (#f #f #f #f #f #f #f #f #f #f #t #f) (#f #t #t #f #f #t #f #t #t #f #t #f) (#f #t #t #f #f #t #f #t #t #f #f #f) (#f #t #f #f #f #t #f #f #t #f #f #f) (#t #t #t #t #t #f #f #f #f #f #f #f) (#f #f #f #f #f #f #f #f #f #f #f #f) (#f #f #f #f #f #f #f #f #f #f #t #f) (#f #f #f #f #f #f #f #f #f #f #f #f) (#t #t #t #t #f #f #f #f #f #f #f #f) (#f #f #f #f #f #f #f #f #f #f #f #f) (#t #t #t #t #t #t #t #t #t #t #t #f) (#t #t #t #t #t #t #t #t #t #t #t #t)) 
+#t #t #f #t 
+("hello" "wörld" "λx" "y") 4 "hi" ".,!" "ac" 
+4 4 #t #t ("a" "b" "c d") 

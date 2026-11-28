@@ -1,0 +1,1153 @@
+""
+  #<eof> at (0 0 0)
+"   "
+  #<eof> at (0 3 3)
+" \t\n\r\f x"
+  x at (1 3 7)
+  #<eof> at (1 3 7)
+"a b\tc\nd\re\ff"
+  a at (0 1 1)
+  b at (0 3 3)
+  c at (0 9 5)
+  d at (1 1 7)
+  e at (1 1 9)
+  f at (1 3 11)
+  #<eof> at (1 3 11)
+"a\vb"
+  #{a\xb;b}# at (0 3 3)
+  #<eof> at (0 3 3)
+"a\xa0b"
+  #{a b}# at (0 3 4)
+  #<eof> at (0 3 4)
+"; comment\nx ; trailing"
+  x at (1 1 11)
+  #<eof> at (1 12 22)
+";; no newline"
+  #<eof> at (0 13 13)
+"x;comment"
+  x at (0 1 1)
+  #<eof> at (0 9 9)
+"#| block |# x"
+  x at (0 13 13)
+  #<eof> at (0 13 13)
+"#| outer #| inner |# still |# x"
+  x at (0 31 31)
+  #<eof> at (0 31 31)
+"#| unterminated"
+  error (read-error #f "#<unknown port>:1:16: unterminated `#| ... |#' comment" () #f) at (0 15 15)
+"#| nested #| unterminated |#"
+  error (read-error #f "#<unknown port>:1:29: unterminated `#| ... |#' comment" () #f) at (0 28 28)
+"#||# x"
+  x at (0 6 6)
+  #<eof> at (0 6 6)
+"#|#|#||#|#|# y"
+  y at (0 14 14)
+  #<eof> at (0 14 14)
+"#; (a b) c"
+  c at (0 10 10)
+  #<eof> at (0 10 10)
+"#;a"
+  #<eof> at (0 3 3)
+"#;"
+  error (read-error #f "#<unknown port>:1:3: unexpected end of input while reading #; comment" () #f) at (0 2 2)
+"#; #; a b c"
+  c at (0 11 11)
+  #<eof> at (0 11 11)
+"(a #;b c)"
+  (a c) @(#f 0 0) at (0 9 9)
+  #<eof> at (0 9 9)
+"(a #;b)"
+  (a) @(#f 0 0) at (0 7 7)
+  #<eof> at (0 7 7)
+"(a #| x |# b ; c\n d)"
+  (a b d) @(#f 0 0) at (1 3 20)
+  #<eof> at (1 3 20)
+"#!/bin/sh\nexec guile\n!# x"
+  x at (2 4 25)
+  #<eof> at (2 4 25)
+"#! comment !#x"
+  x at (0 14 14)
+  #<eof> at (0 14 14)
+"#!!# y"
+  y at (0 6 6)
+  #<eof> at (0 6 6)
+"#! unterminated"
+  error (read-error #f "#<unknown port>:1:16: unterminated `#! ... !#' comment" () #f) at (0 15 15)
+"#!foo !# z"
+  z at (0 10 10)
+  #<eof> at (0 10 10)
+"a(b)c"
+  a at (0 1 1)
+  (b) @(#f 0 1) at (0 4 4)
+  c at (0 5 5)
+  #<eof> at (0 5 5)
+"a\"b\"c"
+  a at (0 1 1)
+  "b" @(#f 0 1) at (0 4 4)
+  c at (0 5 5)
+  #<eof> at (0 5 5)
+"a;b\nc"
+  a at (0 1 1)
+  c at (1 1 5)
+  #<eof> at (1 1 5)
+"a'b"
+  a'b at (0 3 3)
+  #<eof> at (0 3 3)
+"a`b,c"
+  a`b,c at (0 5 5)
+  #<eof> at (0 5 5)
+"a#b"
+  #{a#b}# at (0 3 3)
+  #<eof> at (0 3 3)
+"a|b|c"
+  a|b|c at (0 5 5)
+  #<eof> at (0 5 5)
+"a{b}c"
+  #{a\x7b;b\x7d;c}# at (0 5 5)
+  #<eof> at (0 5 5)
+"a[b]c"
+  a at (0 1 1)
+  (b) @(#f 0 1) at (0 4 4)
+  c at (0 5 5)
+  #<eof> at (0 5 5)
+"()"
+  () at (0 2 2)
+  #<eof> at (0 2 2)
+"( )"
+  () at (0 3 3)
+  #<eof> at (0 3 3)
+"(a b c)"
+  (a b c) @(#f 0 0) at (0 7 7)
+  #<eof> at (0 7 7)
+"(a (b (c)) d)"
+  (a (b (c)) d) @(#f 0 0) at (0 13 13)
+  #<eof> at (0 13 13)
+"(a . b)"
+  (a . b) @(#f 0 0) at (0 7 7)
+  #<eof> at (0 7 7)
+"(a . (b c))"
+  (a b c) @(#f 0 0) at (0 11 11)
+  #<eof> at (0 11 11)
+"(a .b)"
+  (a .b) @(#f 0 0) at (0 6 6)
+  #<eof> at (0 6 6)
+"(a. b)"
+  (a. b) @(#f 0 0) at (0 6 6)
+  #<eof> at (0 6 6)
+"(. a)"
+  a at (0 5 5)
+  #<eof> at (0 5 5)
+"( . a)"
+  a at (0 6 6)
+  #<eof> at (0 6 6)
+"(.)"
+  error (read-error #f "#<unknown port>:1:4: unexpected \")\"" () #f) at (0 3 3)
+"(a .)"
+  error (read-error #f "#<unknown port>:1:6: unexpected \")\"" () #f) at (0 5 5)
+"(a . b c)"
+  error (read-error #f "#<unknown port>:1:9: missing close paren: ~A" (#\c) #f) at (0 8 8)
+"(a . b . c)"
+  error (read-error #f "#<unknown port>:1:9: missing close paren: ~A" (#\.) #f) at (0 8 8)
+"(a . #;x b)"
+  (a . b) @(#f 0 0) at (0 11 11)
+  #<eof> at (0 11 11)
+"(a . b #;x)"
+  (a . b) @(#f 0 0) at (0 11 11)
+  #<eof> at (0 11 11)
+"(a . ; comment\n b)"
+  (a . b) @(#f 0 0) at (1 3 18)
+  #<eof> at (1 3 18)
+"."
+  #{.}# at (0 1 1)
+  #<eof> at (0 1 1)
+".."
+  .. at (0 2 2)
+  #<eof> at (0 2 2)
+"..."
+  ... at (0 3 3)
+  #<eof> at (0 3 3)
+". a"
+  #{.}# at (0 1 1)
+  a at (0 3 3)
+  #<eof> at (0 3 3)
+"(a #{.}# b)"
+  (a #{.}# b) @(#f 0 0) at (0 11 11)
+  #<eof> at (0 11 11)
+"[a b]"
+  (a b) @(#f 0 0) at (0 5 5)
+  #<eof> at (0 5 5)
+"[a . b]"
+  (a . b) @(#f 0 0) at (0 7 7)
+  #<eof> at (0 7 7)
+"(a b]"
+  error (read-error #f "#<unknown port>:1:6: mismatched close paren: ~A" (#\]) #f) at (0 5 5)
+"[a b)"
+  error (read-error #f "#<unknown port>:1:6: mismatched close paren: ~A" (#\)) #f) at (0 5 5)
+"(a"
+  error (read-error #f "#<unknown port>:1:3: unexpected end of input while searching for: ~A" (#\)) #f) at (0 2 2)
+"(a (b"
+  error (read-error #f "#<unknown port>:1:6: unexpected end of input while searching for: ~A" (#\)) #f) at (0 5 5)
+")"
+  error (read-error #f "#<unknown port>:1:2: unexpected \")\"" () #f) at (0 1 1)
+"]"
+  error (read-error #f "#<unknown port>:1:2: unexpected \"]\"" () #f) at (0 1 1)
+"}"
+  #{\x7d;}# at (0 1 1)
+  #<eof> at (0 1 1)
+"{a b}"
+  #{\x7b;a}# at (0 2 2)
+  #{b\x7d;}# at (0 5 5)
+  #<eof> at (0 5 5)
+"(a }"
+  error (read-error #f "#<unknown port>:1:5: unexpected end of input while searching for: ~A" (#\)) #f) at (0 4 4)
+"#(1 2 3)"
+  #(1 2 3) @(#f 0 0) at (0 8 8)
+  #<eof> at (0 8 8)
+"#()"
+  #() @(#f 0 0) at (0 3 3)
+  #<eof> at (0 3 3)
+"#(a #(b) (c))"
+  #(a #(b) (c)) @(#f 0 0) at (0 13 13)
+  #<eof> at (0 13 13)
+"#(a . b)"
+  error (wrong-type-arg "map" "Not a list: ~S" ((a . b)) #f) at (0 8 8)
+"#(1 2"
+  error (read-error #f "#<unknown port>:1:6: unexpected end of input while searching for: ~A" (#\)) #f) at (0 5 5)
+"#[1 2]"
+  error (read-error #f "#<unknown port>:1:3: Unknown # object: ~S" ("#[") #f) at (0 2 2)
+"'a"
+  (quote a) @(#f 0 0) at (0 2 2)
+  #<eof> at (0 2 2)
+"' a"
+  (quote a) @(#f 0 0) at (0 3 3)
+  #<eof> at (0 3 3)
+"'(a b)"
+  (quote (a b)) @(#f 0 0) at (0 6 6)
+  #<eof> at (0 6 6)
+"`(a ,b ,@c)"
+  (quasiquote (a (unquote b) (unquote-splicing c))) @(#f 0 0) at (0 11 11)
+  #<eof> at (0 11 11)
+",@x"
+  (unquote-splicing x) @(#f 0 0) at (0 3 3)
+  #<eof> at (0 3 3)
+", @x"
+  (unquote @x) @(#f 0 0) at (0 4 4)
+  #<eof> at (0 4 4)
+"'"
+  error (read-error #f "#<unknown port>:1:2: unexpected end of input while reading quoted expression" () #f) at (0 1 1)
+"' "
+  error (read-error #f "#<unknown port>:1:3: unexpected end of input while reading quoted expression" () #f) at (0 2 2)
+"`"
+  error (read-error #f "#<unknown port>:1:2: unexpected end of input while reading quasiquoted expression" () #f) at (0 1 1)
+","
+  error (read-error #f "#<unknown port>:1:2: unexpected end of input while reading unquoted expression" () #f) at (0 1 1)
+",@"
+  error (read-error #f "#<unknown port>:1:3: unexpected end of input while reading subexpression of ,@" () #f) at (0 2 2)
+"'#;a b"
+  (quote b) @(#f 0 0) at (0 6 6)
+  #<eof> at (0 6 6)
+"')"
+  error (read-error #f "#<unknown port>:1:3: unexpected \")\"" () #f) at (0 2 2)
+"#'a"
+  (syntax a) @(#f 0 0) at (0 3 3)
+  #<eof> at (0 3 3)
+"#`(a #,b #,@c)"
+  (quasisyntax (a (unsyntax b) (unsyntax-splicing c))) @(#f 0 0) at (0 14 14)
+  #<eof> at (0 14 14)
+"#'"
+  error (read-error #f "#<unknown port>:1:3: unexpected end of input while reading syntax expression" () #f) at (0 2 2)
+"#,"
+  error (read-error #f "#<unknown port>:1:3: unexpected end of input while reading unsyntax expression" () #f) at (0 2 2)
+"#,@"
+  error (read-error #f "#<unknown port>:1:4: unexpected end of input while reading unsyntax-splicing expression" () #f) at (0 3 3)
+"''a"
+  (quote (quote a)) @(#f 0 0) at (0 3 3)
+  #<eof> at (0 3 3)
+"#t #f"
+  #t at (0 2 2)
+  #f at (0 5 5)
+  #<eof> at (0 5 5)
+"#true #false"
+  #t at (0 5 5)
+  #f at (0 12 12)
+  #<eof> at (0 12 12)
+"#T #F"
+  #t at (0 2 2)
+  #f at (0 5 5)
+  #<eof> at (0 5 5)
+"#TRUE #False"
+  #t at (0 5 5)
+  #f at (0 12 12)
+  #<eof> at (0 12 12)
+"#t}"
+  #t at (0 2 2)
+  #{\x7d;}# at (0 3 3)
+  #<eof> at (0 3 3)
+"#tx"
+  #t at (0 2 2)
+  x at (0 3 3)
+  #<eof> at (0 3 3)
+"#tru"
+  #t at (0 2 2)
+  ru at (0 4 4)
+  #<eof> at (0 4 4)
+"#tru1"
+  #t at (0 2 2)
+  ru1 at (0 5 5)
+  #<eof> at (0 5 5)
+"#true1"
+  #t at (0 5 5)
+  1 at (0 6 6)
+  #<eof> at (0 6 6)
+"#fAlse"
+  #f at (0 6 6)
+  #<eof> at (0 6 6)
+"#fals"
+  #f at (0 2 2)
+  als at (0 5 5)
+  #<eof> at (0 5 5)
+"(#t)"
+  (#t) @(#f 0 0) at (0 4 4)
+  #<eof> at (0 4 4)
+"#f)"
+  #f at (0 2 2)
+  error (read-error #f "#<unknown port>:1:4: unexpected \")\"" () #f) at (0 3 3)
+"#f32(1 2)"
+  #f32(1.0 2.0) @(#f 0 0) at (0 9 9)
+  #<eof> at (0 9 9)
+"#f64(1.5)"
+  #f64(1.5) @(#f 0 0) at (0 9 9)
+  #<eof> at (0 9 9)
+"#f3"
+  error (read-error #f "#<unknown port>:1:4: unexpected end of input while reading array" () #f) at (0 3 3)
+"(#f1 #f2)"
+  (#f 1 #f 2) @(#f 0 0) at (0 9 9)
+  #<eof> at (0 9 9)
+"#\\a"
+  #\a at (0 3 3)
+  #<eof> at (0 3 3)
+"#\\A #\\z"
+  #\A at (0 3 3)
+  #\z at (0 7 7)
+  #<eof> at (0 7 7)
+"#\\ "
+  #\space at (0 3 3)
+  #<eof> at (0 3 3)
+"#\\("
+  #\( at (0 3 3)
+  #<eof> at (0 3 3)
+"#\\)"
+  #\) at (0 3 3)
+  #<eof> at (0 3 3)
+"#\\;"
+  #\; at (0 3 3)
+  #<eof> at (0 3 3)
+"#\\\""
+  #\" at (0 3 3)
+  #<eof> at (0 3 3)
+"#\\\n"
+  #\newline at (1 0 3)
+  #<eof> at (1 0 3)
+"#\\"
+  error (read-error #f "#<unknown port>:1:3: unexpected end of input after #\\" () #f) at (0 2 2)
+"#\\ab"
+  error (read-error #f "#<unknown port>:1:5: unknown character name ~a" ("ab") #f) at (0 4 4)
+"#\\a)"
+  #\a at (0 3 3)
+  error (read-error #f "#<unknown port>:1:5: unexpected \")\"" () #f) at (0 4 4)
+"#\\space #\\newline #\\tab #\\nul #\\null"
+  #\space at (0 7 7)
+  #\newline at (0 17 17)
+  #\tab at (0 23 23)
+  #\nul at (0 29 29)
+  #\nul at (0 36 36)
+  #<eof> at (0 36 36)
+"#\\SPACE #\\Newline #\\TaB"
+  #\space at (0 7 7)
+  #\newline at (0 17 17)
+  #\tab at (0 23 23)
+  #<eof> at (0 23 23)
+"#\\alarm #\\backspace #\\linefeed #\\vtab #\\page #\\return #\\esc #\\delete #\\escape"
+  #\alarm at (0 7 7)
+  #\backspace at (0 19 19)
+  #\newline at (0 30 30)
+  #\vtab at (0 37 37)
+  #\page at (0 44 44)
+  #\return at (0 53 53)
+  #\esc at (0 59 59)
+  #\delete at (0 68 68)
+  #\esc at (0 77 77)
+  #<eof> at (0 77 77)
+"#\\soh #\\stx #\\etx #\\eot #\\enq #\\ack #\\bel #\\bs #\\ht #\\lf #\\vt"
+  #\soh at (0 5 5)
+  #\stx at (0 11 11)
+  #\etx at (0 17 17)
+  #\eot at (0 23 23)
+  #\enq at (0 29 29)
+  #\ack at (0 35 35)
+  #\alarm at (0 41 41)
+  #\backspace at (0 46 46)
+  #\tab at (0 51 51)
+  #\newline at (0 56 56)
+  #\vtab at (0 61 61)
+  #<eof> at (0 61 61)
+"#\\ff #\\cr #\\so #\\si #\\dle #\\dc1 #\\dc2 #\\dc3 #\\dc4 #\\nak #\\syn"
+  #\page at (0 4 4)
+  #\return at (0 9 9)
+  #\so at (0 14 14)
+  #\si at (0 19 19)
+  #\dle at (0 25 25)
+  #\dc1 at (0 31 31)
+  #\dc2 at (0 37 37)
+  #\dc3 at (0 43 43)
+  #\dc4 at (0 49 49)
+  #\nak at (0 55 55)
+  #\syn at (0 61 61)
+  #<eof> at (0 61 61)
+"#\\etb #\\can #\\em #\\sub #\\fs #\\gs #\\rs #\\us #\\sp #\\del"
+  #\etb at (0 5 5)
+  #\can at (0 11 11)
+  #\em at (0 16 16)
+  #\sub at (0 22 22)
+  #\fs at (0 27 27)
+  #\gs at (0 32 32)
+  #\rs at (0 37 37)
+  #\us at (0 42 42)
+  #\space at (0 47 47)
+  #\delete at (0 53 53)
+  #<eof> at (0 53 53)
+"#\\nl #\\np #\\altmode #\\rubout"
+  #\newline at (0 4 4)
+  #\page at (0 9 9)
+  error (read-error #f "#<unknown port>:1:20: unknown character name ~a" ("altmode") #f) at (0 19 19)
+"#\\x #\\x41 #\\X41 #\\x3bb #\\x10FFFF"
+  #\x at (0 3 3)
+  #\A at (0 9 9)
+  error (read-error #f "#<unknown port>:1:16: unknown character name ~a" ("X41") #f) at (0 15 15)
+"#\\x110000"
+  error (out-of-range "integer->char" "Argument 1 out of range: ~S" (1114112) (1114112)) at (0 9 9)
+"#\\xD800"
+  error (out-of-range "integer->char" "Argument 1 out of range: ~S" (55296) (55296)) at (0 7 7)
+"#\\x-1"
+  error (out-of-range "integer->char" "Argument 1 out of range: ~S" (-1) (-1)) at (0 5 5)
+"#\\x+41"
+  #\A at (0 6 6)
+  #<eof> at (0 6 6)
+"#\\xyz"
+  error (read-error #f "#<unknown port>:1:6: unknown character name ~a" ("xyz") #f) at (0 5 5)
+"#\\x1.5"
+  error (read-error #f "#<unknown port>:1:7: unknown character name ~a" ("x1.5") #f) at (0 6 6)
+"#\\0 #\\7 #\\8 #\\9"
+  #\0 at (0 3 3)
+  #\7 at (0 7 7)
+  #\8 at (0 11 11)
+  #\9 at (0 15 15)
+  #<eof> at (0 15 15)
+"#\\10 #\\101 #\\177 #\\377 #\\0101"
+  #\backspace at (0 4 4)
+  #\A at (0 10 10)
+  #\delete at (0 16 16)
+  #\ÿ at (0 22 22)
+  #\A at (0 29 29)
+  #<eof> at (0 29 29)
+"#\\18"
+  error (read-error #f "#<unknown port>:1:5: unknown character name ~a" ("18") #f) at (0 4 4)
+"#\\7777777"
+  error (out-of-range "integer->char" "Argument 1 out of range: ~S" (2097151) (2097151)) at (0 9 9)
+"#\\1/2"
+  error (wrong-type-arg "integer->char" "Wrong type argument in position 1 (expecting small integer): ~S" (1/2) (1/2)) at (0 5 5)
+"#\\λ #\\é"
+  #\λ at (0 3 4)
+  #\é at (0 7 9)
+  #<eof> at (0 7 9)
+"#\\a◌"
+  #\a at (0 4 6)
+  #<eof> at (0 4 6)
+"#\\b◌c"
+  error (read-error #f "#<unknown port>:1:6: unknown character name ~a" ("b◌c") #f) at (0 5 7)
+"#\\abc("
+  error (read-error #f "#<unknown port>:1:6: unknown character name ~a" ("abc") #f) at (0 5 5)
+"#\\a["
+  #\a at (0 3 3)
+  error (read-error #f "#<unknown port>:1:5: unexpected end of input while searching for: ~A" (#\]) #f) at (0 4 4)
+"#\\["
+  #\[ at (0 3 3)
+  #<eof> at (0 3 3)
+"#\\{"
+  #\{ at (0 3 3)
+  #<eof> at (0 3 3)
+"#\\a{"
+  error (read-error #f "#<unknown port>:1:5: unknown character name ~a" ("a{") #f) at (0 4 4)
+"#\\a'b"
+  error (read-error #f "#<unknown port>:1:6: unknown character name ~a" ("a'b") #f) at (0 5 5)
+"\"\""
+  "" @(#f 0 0) at (0 2 2)
+  #<eof> at (0 2 2)
+"\"abc\""
+  "abc" @(#f 0 0) at (0 5 5)
+  #<eof> at (0 5 5)
+"\"a\\\"b\""
+  "a\"b" @(#f 0 0) at (0 6 6)
+  #<eof> at (0 6 6)
+"\"a\\\\b\""
+  "a\\b" @(#f 0 0) at (0 6 6)
+  #<eof> at (0 6 6)
+"\"\\n\\t\\r\\a\\b\\f\\v\\0\""
+  "\n\t\r\a\b\f\v\x00" @(#f 0 0) at (0 18 18)
+  #<eof> at (0 18 18)
+"\"\\|\\(\""
+  "|(" @(#f 0 0) at (0 6 6)
+  #<eof> at (0 6 6)
+"\"\\e\""
+  error (read-error #f "#<unknown port>:1:4: invalid character in escape sequence: ~S" (#\e) #f) at (0 3 3)
+"\"\\q\""
+  error (read-error #f "#<unknown port>:1:4: invalid character in escape sequence: ~S" (#\q) #f) at (0 3 3)
+"\"\\x41\""
+  "A" @(#f 0 0) at (0 6 6)
+  #<eof> at (0 6 6)
+"\"\\x41;\""
+  "A;" @(#f 0 0) at (0 7 7)
+  #<eof> at (0 7 7)
+"\"\\x4\""
+  error (read-error #f "#<unknown port>:1:6: invalid character in escape sequence: ~S" (#\") #f) at (0 5 5)
+"\"\\xg1\""
+  error (read-error #f "#<unknown port>:1:5: invalid character in escape sequence: ~S" (#\g) #f) at (0 4 4)
+"\"\\u03bb\\U01F600\""
+  "λ😀" @(#f 0 0) at (0 16 16)
+  #<eof> at (0 16 16)
+"\"\\u03b\""
+  error (read-error #f "#<unknown port>:1:8: invalid character in escape sequence: ~S" (#\") #f) at (0 7 7)
+"\"\\U110000\""
+  error (out-of-range "integer->char" "Argument 1 out of range: ~S" (1114112) (1114112)) at (0 9 9)
+"\"\\uD800\""
+  error (out-of-range "integer->char" "Argument 1 out of range: ~S" (55296) (55296)) at (0 7 7)
+"\"a\\\n   b\""
+  "a   b" @(#f 0 0) at (1 5 9)
+  #<eof> at (1 5 9)
+"\"a\\\n\t b\""
+  "a\t b" @(#f 0 0) at (1 11 8)
+  #<eof> at (1 11 8)
+"\"a\\\nb\""
+  "ab" @(#f 0 0) at (1 2 6)
+  #<eof> at (1 2 6)
+"\"a\\ \nb\""
+  error (read-error #f "#<unknown port>:1:5: invalid character in escape sequence: ~S" (#\space) #f) at (0 4 4)
+"\"line1\nline2\" x"
+  "line1\nline2" @(#f 0 0) at (1 6 13)
+  x at (1 8 15)
+  #<eof> at (1 8 15)
+"\"unterminated"
+  error (read-error #f "#<unknown port>:1:14: unexpected end of input while reading string" () #f) at (0 13 13)
+"\"esc\\"
+  error (read-error #f "#<unknown port>:1:6: unexpected end of input while reading string" () #f) at (0 5 5)
+"\"\\x4"
+  error (read-error #f "#<unknown port>:1:5: unexpected end of input in character escape sequence" () #f) at (0 4 4)
+"\"λé\""
+  "λé" @(#f 0 0) at (0 4 6)
+  #<eof> at (0 4 6)
+"\"a\"b"
+  "a" @(#f 0 0) at (0 3 3)
+  b at (0 4 4)
+  #<eof> at (0 4 4)
+"\"\\x7f\\x80\\xa0\\xff\\u0100\\u3000\\U01F600\\x01\\x1b\""
+  "\x7f\x80\xa0ÿĀ\u3000😀\x01\x1b" @(#f 0 0) at (0 46 46)
+  #<eof> at (0 46 46)
+with (r6rs-hex-escapes square-brackets positions): "\"\\x7f;\\xa0;\\x3000;\\x1;\""
+  "\x7f;\xa0;\x3000;\x1;" @(#f 0 0) at (0 23 23)
+  #<eof> at (0 23 23)
+"abc ABC aBc"
+  abc at (0 3 3)
+  ABC at (0 7 7)
+  aBc at (0 11 11)
+  #<eof> at (0 11 11)
+"+ - ... -> <=? !$%&*/:<=>?^_~"
+  + at (0 1 1)
+  - at (0 3 3)
+  ... at (0 7 7)
+  -> at (0 10 10)
+  <=? at (0 14 14)
+  !$%&*/:<=>?^_~ at (0 29 29)
+  #<eof> at (0 29 29)
+"1 -1 +1 1.5 .5 -.5 1e3 1/2 -3/4 #x10"
+  1 at (0 1 1)
+  -1 at (0 4 4)
+  1 at (0 7 7)
+  1.5 @(#f 0 8) at (0 11 11)
+  0.5 @(#f 0 12) at (0 14 14)
+  -0.5 @(#f 0 15) at (0 18 18)
+  1000.0 @(#f 0 19) at (0 22 22)
+  1/2 @(#f 0 23) at (0 26 26)
+  -3/4 @(#f 0 27) at (0 31 31)
+  16 at (0 36 36)
+  #<eof> at (0 36 36)
+"1+ 1- -a +a .a 1a 1.2.3 +."
+  #{1+}# at (0 2 2)
+  #{1-}# at (0 5 5)
+  -a at (0 8 8)
+  +a at (0 11 11)
+  .a at (0 14 14)
+  #{1a}# at (0 17 17)
+  #{1.2.3}# at (0 23 23)
+  +. at (0 26 26)
+  #<eof> at (0 26 26)
+"+i -i 1+2i 1@0 +inf.0 -inf.0 +nan.0"
+  0.0+1.0i @(#f 0 0) at (0 2 2)
+  0.0-1.0i @(#f 0 3) at (0 5 5)
+  1.0+2.0i @(#f 0 6) at (0 10 10)
+  1 at (0 14 14)
+  +inf.0 @(#f 0 15) at (0 21 21)
+  -inf.0 @(#f 0 22) at (0 28 28)
+  +nan.0 @(#f 0 29) at (0 35 35)
+  #<eof> at (0 35 35)
+"1/0 1e1000 -0.0"
+  #{1/0}# at (0 3 3)
+  error (out-of-range "string->number" "Value out of range: ~S" (1000) (1000)) at (0 10 10)
+"123456789012345678901234567890"
+  123456789012345678901234567890 @(#f 0 0) at (0 30 30)
+  #<eof> at (0 30 30)
+"#x1F #X1f #b101 #B101 #o17 #O17 #d10 #D10"
+  31 at (0 4 4)
+  31 at (0 9 9)
+  5 at (0 15 15)
+  5 at (0 21 21)
+  15 at (0 26 26)
+  15 at (0 31 31)
+  10 at (0 36 36)
+  10 at (0 41 41)
+  #<eof> at (0 41 41)
+"#e1.5 #i3/4 #E1 #I1"
+  3/2 @(#f 0 0) at (0 5 5)
+  0.75 @(#f 0 6) at (0 11 11)
+  1 at (0 15 15)
+  1.0 @(#f 0 16) at (0 19 19)
+  #<eof> at (0 19 19)
+"#x#e1.8 #e#x10"
+  error (read-error #f "#<unknown port>:1:8: unknown # object: ~S" ("#x#e1.8") #f) at (0 7 7)
+"#xyz"
+  error (read-error #f "#<unknown port>:1:5: unknown # object: ~S" ("#xyz") #f) at (0 4 4)
+"#b2"
+  error (read-error #f "#<unknown port>:1:4: unknown # object: ~S" ("#b2") #f) at (0 3 3)
+"#e"
+  error (read-error #f "#<unknown port>:1:3: unknown # object: ~S" ("#e") #f) at (0 2 2)
+"#x"
+  error (read-error #f "#<unknown port>:1:3: unknown # object: ~S" ("#x") #f) at (0 2 2)
+"#d1.5"
+  1.5 @(#f 0 0) at (0 5 5)
+  #<eof> at (0 5 5)
+"#i"
+  error (read-error #f "#<unknown port>:1:3: unknown # object: ~S" ("#i") #f) at (0 2 2)
+"#x1)"
+  1 at (0 3 3)
+  error (read-error #f "#<unknown port>:1:5: unexpected \")\"" () #f) at (0 4 4)
+"|foo bar|"
+  |foo at (0 4 4)
+  bar| at (0 9 9)
+  #<eof> at (0 9 9)
+"|a|b"
+  |a|b at (0 4 4)
+  #<eof> at (0 4 4)
+"a|b c|d"
+  a|b at (0 3 3)
+  c|d at (0 7 7)
+  #<eof> at (0 7 7)
+"λ é"
+  λ at (0 1 2)
+  é at (0 3 5)
+  #<eof> at (0 3 5)
+"foo:"
+  foo: at (0 4 4)
+  #<eof> at (0 4 4)
+":foo"
+  :foo at (0 4 4)
+  #<eof> at (0 4 4)
+"#{foo bar}#"
+  #{foo bar}# at (0 11 11)
+  #<eof> at (0 11 11)
+"#{}#"
+  #{}# at (0 4 4)
+  #<eof> at (0 4 4)
+"#{a}b}#"
+  #{a\x7d;b}# at (0 7 7)
+  #<eof> at (0 7 7)
+"#{a}}#"
+  #{a\x7d;}# at (0 6 6)
+  #<eof> at (0 6 6)
+"#{a}}}#"
+  #{a\x7d;\x7d;}# at (0 7 7)
+  #<eof> at (0 7 7)
+"#{a\\x41;b}#"
+  aAb at (0 11 11)
+  #<eof> at (0 11 11)
+"#{a\\bc}#"
+  abc at (0 8 8)
+  #<eof> at (0 8 8)
+"#{(x)}#"
+  #{\x28;x\x29;}# at (0 7 7)
+  #<eof> at (0 7 7)
+"#{abc"
+  error (read-error #f "#<unknown port>:1:6: end of input while reading symbol" () #f) at (0 5 5)
+"#{a\\x4"
+  error (read-error #f "#<unknown port>:1:7: unexpected end of input in character escape sequence" () #f) at (0 6 6)
+"#{a\\xg;}#"
+  error (read-error #f "#<unknown port>:1:7: invalid character in escape sequence: ~S" (#\g) #f) at (0 6 6)
+"#{.}#"
+  #{.}# at (0 5 5)
+  #<eof> at (0 5 5)
+"#:foo"
+  #:foo at (0 5 5)
+  #<eof> at (0 5 5)
+"#:foo:bar"
+  #:foo:bar at (0 9 9)
+  #<eof> at (0 9 9)
+"#:  foo"
+  #:foo at (0 7 7)
+  #<eof> at (0 7 7)
+"#:#|c|#foo"
+  #:foo at (0 10 10)
+  #<eof> at (0 10 10)
+"#:\"s\""
+  error (read-error #f "#<unknown port>:1:6: keyword prefix #: not followed by a symbol: ~a" ("s") #f) at (0 5 5)
+"#:1"
+  error (read-error #f "#<unknown port>:1:4: keyword prefix #: not followed by a symbol: ~a" (1) #f) at (0 3 3)
+"#:(a)"
+  error (read-error #f "#<unknown port>:1:6: keyword prefix #: not followed by a symbol: ~a" ((a)) #f) at (0 5 5)
+"#:"
+  error (read-error #f "#<unknown port>:1:3: unexpected end of input while reading keyword" () #f) at (0 2 2)
+"#: "
+  error (read-error #f "#<unknown port>:1:4: unexpected end of input while reading keyword" () #f) at (0 3 3)
+"#:|a b|"
+  #:|a at (0 4 4)
+  b| at (0 7 7)
+  #<eof> at (0 7 7)
+"#:#{a b}#"
+  #:#{a b}# at (0 9 9)
+  #<eof> at (0 9 9)
+"#nilx"
+  error (read-error #f "#<unknown port>:1:6: unexpected input while reading #nil: ~a" (nilx) #f) at (0 5 5)
+"#n"
+  error (read-error #f "#<unknown port>:1:3: unexpected input while reading #nil: ~a" (n) #f) at (0 2 2)
+"#NIL"
+  error (read-error #f "#<unknown port>:1:3: Unknown # object: ~S" ("#N") #f) at (0 2 2)
+"#q"
+  error (read-error #f "#<unknown port>:1:3: Unknown # object: ~S" ("#q") #f) at (0 2 2)
+"#"
+  error (read-error #f "#<unknown port>:1:2: unexpected end of input after #" () #f) at (0 1 1)
+"#  "
+  error (read-error #f "#<unknown port>:1:3: Unknown # object: ~S" ("# ") #f) at (0 2 2)
+"#)"
+  error (read-error #f "#<unknown port>:1:3: Unknown # object: ~S" ("#)") #f) at (0 2 2)
+"#&x"
+  error (read-error #f "#<unknown port>:1:3: Unknown # object: ~S" ("#&") #f) at (0 2 2)
+"#<foo>"
+  error (read-error #f "#<unknown port>:1:3: Unknown # object: ~S" ("#<") #f) at (0 2 2)
+"#~"
+  error (read-error #f "#<unknown port>:1:3: Unknown # object: ~S" ("#~") #f) at (0 2 2)
+"#vu8(1 2 255)"
+  #vu8(1 2 255) @(#f 0 0) at (0 13 13)
+  #<eof> at (0 13 13)
+"#vu8()"
+  #vu8() @(#f 0 0) at (0 6 6)
+  #<eof> at (0 6 6)
+"#vu8(256)"
+  error (out-of-range "bytevector-u8-set!" "Value out of range: ~S" (256) (256)) at (0 9 9)
+"#vu8(a)"
+  error (wrong-type-arg "bytevector-u8-set!" "Wrong type argument in position ~A: ~S" (3 a) (a)) at (0 7 7)
+"#vu8(1 . 2)"
+  error (wrong-type-arg "map" "Not a list: ~S" ((1 . 2)) #f) at (0 11 11)
+"#v"
+  error (read-error #f "#<unknown port>:1:3: invalid bytevector prefix" (#\u) #f) at (0 2 2)
+"#vu"
+  error (read-error #f "#<unknown port>:1:4: invalid bytevector prefix" (#\8) #f) at (0 3 3)
+"#vu9(1)"
+  error (read-error #f "#<unknown port>:1:5: invalid bytevector prefix" (#\8) #f) at (0 4 4)
+"#vx8(1)"
+  error (read-error #f "#<unknown port>:1:4: invalid bytevector prefix" (#\u) #f) at (0 3 3)
+"#vu8 (1)"
+  error (read-error #f "#<unknown port>:1:6: invalid bytevector prefix" (#\() #f) at (0 5 5)
+"#u8(1 2)"
+  #u8(1 2) @(#f 0 0) at (0 8 8)
+  #<eof> at (0 8 8)
+"#u8()"
+  #u8() @(#f 0 0) at (0 5 5)
+  #<eof> at (0 5 5)
+"#u8(256)"
+  error (out-of-range "bytevector-u8-set!" "Value out of range: ~S" (256) (256)) at (0 8 8)
+"#s8(-1 1) #u16(1) #s16(-1) #u32(1) #s32(-1) #u64(1) #s64(-1)"
+  #s8(-1 1) @(#f 0 0) at (0 9 9)
+  #u16(1) @(#f 0 10) at (0 17 17)
+  #s16(-1) @(#f 0 18) at (0 26 26)
+  #u32(1) @(#f 0 27) at (0 34 34)
+  #s32(-1) @(#f 0 35) at (0 43 43)
+  #u64(1) @(#f 0 44) at (0 51 51)
+  #s64(-1) @(#f 0 52) at (0 60 60)
+  #<eof> at (0 60 60)
+"#f32(1 2.5) #f64(-1)"
+  #f32(1.0 2.5) @(#f 0 0) at (0 11 11)
+  #f64(-1.0) @(#f 0 12) at (0 20 20)
+  #<eof> at (0 20 20)
+"#s8"
+  error (read-error #f "#<unknown port>:1:4: unexpected end of input while reading array" () #f) at (0 3 3)
+"#u3(1)"
+  error (wrong-type-arg "make-generalized-vector" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "array type" u3) (u3)) at (0 6 6)
+"#s8 (1)"
+  error (wrong-type-arg "make-generalized-vector" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "array type" #{s8 }#) (#{s8 }#)) at (0 7 7)
+"#*"
+  #* @(#f 0 0) at (0 2 2)
+  #<eof> at (0 2 2)
+"#*0110"
+  #*0110 @(#f 0 0) at (0 6 6)
+  #<eof> at (0 6 6)
+"#*101x"
+  #*101 @(#f 0 0) at (0 5 5)
+  x at (0 6 6)
+  #<eof> at (0 6 6)
+"#*1012"
+  #*101 @(#f 0 0) at (0 5 5)
+  2 at (0 6 6)
+  #<eof> at (0 6 6)
+"(#*10)"
+  (#*10) @(#f 0 0) at (0 6 6)
+  #<eof> at (0 6 6)
+"#*10101010102"
+  #*1010101010 @(#f 0 0) at (0 12 12)
+  2 at (0 13 13)
+  #<eof> at (0 13 13)
+"#1(a b)"
+  #(a b) @(#f 0 0) at (0 7 7)
+  #<eof> at (0 7 7)
+"#2((1 2) (3 4))"
+  #2((1 2) (3 4)) @(#f 0 0) at (0 15 15)
+  #<eof> at (0 15 15)
+"#2()"
+  #2() @(#f 0 0) at (0 4 4)
+  #<eof> at (0 4 4)
+"#0(5)"
+  #0(5) @(#f 0 0) at (0 5 5)
+  #<eof> at (0 5 5)
+"#0()"
+  error (read-error #f "#<unknown port>:1:5: too few elements in array literal, need 1" () #f) at (0 4 4)
+"#0(1 2)"
+  error (read-error #f "#<unknown port>:1:8: too many elements in array literal, need 1" () #f) at (0 7 7)
+"#1@1(a b)"
+  #1@1(a b) @(#f 0 0) at (0 9 9)
+  #<eof> at (0 9 9)
+"#@1(a b)"
+  #1@1(a b) @(#f 0 0) at (0 8 8)
+  #<eof> at (0 8 8)
+"#@-(1 2 3)"
+  #(1 2 3) @(#f 0 0) at (0 10 10)
+  #<eof> at (0 10 10)
+"#1@-1(a b)"
+  #1@-1(a b) @(#f 0 0) at (0 10 10)
+  #<eof> at (0 10 10)
+"#2@1@1((1 2) (3 4))"
+  #2@1@1((1 2) (3 4)) @(#f 0 0) at (0 19 19)
+  #<eof> at (0 19 19)
+"#2@1:2@1:2((1 2) (3 4))"
+  #2@1@1((1 2) (3 4)) @(#f 0 0) at (0 23 23)
+  #<eof> at (0 23 23)
+"#1:2(a b)"
+  #(a b) @(#f 0 0) at (0 9 9)
+  #<eof> at (0 9 9)
+"#1:3(a b)"
+  error (misc-error #f "too few elements for array dimension ~a, need ~a" (0 3) #f) at (0 9 9)
+"#2@1((1 2))"
+  error (read-error #f "#<unknown port>:1:12: the number of shape specifications must match the array rank" () #f) at (0 11 11)
+"#2u8((1 2) (3 4))"
+  #2u8((1 2) (3 4)) @(#f 0 0) at (0 17 17)
+  #<eof> at (0 17 17)
+"#2f64@1((1.0))"
+  error (read-error #f "#<unknown port>:1:15: the number of shape specifications must match the array rank" () #f) at (0 14 14)
+"#1a(#\\a #\\b)"
+  "ab" @(#f 0 0) at (0 12 12)
+  #<eof> at (0 12 12)
+"#1b(#t #f)"
+  #*10 @(#f 0 0) at (0 10 10)
+  #<eof> at (0 10 10)
+"#2a"
+  error (read-error #f "#<unknown port>:1:4: unexpected end of input while reading array" () #f) at (0 3 3)
+"#1x(1)"
+  error (wrong-type-arg "make-generalized-vector" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "array type" x) (x)) at (0 6 6)
+"#1"
+  error (read-error #f "#<unknown port>:1:3: unexpected end of input while reading array" () #f) at (0 2 2)
+"#12"
+  error (read-error #f "#<unknown port>:1:4: unexpected end of input while reading array" () #f) at (0 3 3)
+"#-1(a)"
+  error (read-error #f "#<unknown port>:1:3: Unknown # object: ~S" ("#-") #f) at (0 2 2)
+"#1:-1(a)"
+  error (read-error #f "#<unknown port>:1:7: array length must be non-negative" () #f) at (0 6 6)
+"#1@1"
+  error (read-error #f "#<unknown port>:1:5: unexpected end of input while reading array" () #f) at (0 4 4)
+"#1u8 (1)"
+  error (wrong-type-arg "make-generalized-vector" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "array type" #{u8 }#) (#{u8 }#)) at (0 8 8)
+"#2(1 2)"
+  error (wrong-type-arg "length" "Wrong type argument in position ~A: ~S" (1 1) (1)) at (0 7 7)
+"#3@1:2(((1)))"
+  error (read-error #f "#<unknown port>:1:14: the number of shape specifications must match the array rank" () #f) at (0 13 13)
+"(a\n (b\n  c))\n(d)"
+  (a (b c)) @(#f 0 0) at (2 5 12)
+  (d) @(#f 3 0) at (3 3 16)
+  #<eof> at (3 3 16)
+"\n\n  (x)"
+  (x) @(#f 2 2) at (2 5 7)
+  #<eof> at (2 5 7)
+"\t(x) \t(y)"
+  (x) @(#f 0 8) at (0 11 4)
+  (y) @(#f 0 16) at (0 19 9)
+  #<eof> at (0 19 9)
+"'(a) `(b) #(c) \"s\" 1.5 sym #:kw"
+  (quote (a)) @(#f 0 0) at (0 4 4)
+  (quasiquote (b)) @(#f 0 5) at (0 9 9)
+  #(c) @(#f 0 10) at (0 14 14)
+  "s" @(#f 0 15) at (0 18 18)
+  1.5 @(#f 0 19) at (0 22 22)
+  sym at (0 26 26)
+  #:kw at (0 31 31)
+  #<eof> at (0 31 31)
+"((a) (b c) ((d)))"
+  ((a) (b c) ((d))) @(#f 0 0) at (0 17 17)
+  #<eof> at (0 17 17)
+"(a . (b))"
+  (a b) @(#f 0 0) at (0 9 9)
+  #<eof> at (0 9 9)
+"(. (a))"
+  (a) @(#f 0 0) at (0 7 7)
+  #<eof> at (0 7 7)
+"λ(a)"
+  λ at (0 1 2)
+  (a) @(#f 0 1) at (0 4 5)
+  #<eof> at (0 4 5)
+"\"λ\"(a)"
+  "λ" @(#f 0 0) at (0 3 4)
+  (a) @(#f 0 3) at (0 6 7)
+  #<eof> at (0 6 7)
+  (a b) @("file.scm" 0 0) at (1 3 6)
+  (c) @("file.scm" 1 4) at (1 7 10)
+  #<eof> at (1 7 10)
+  error (read-error #f "file.scm:2:3: unexpected end of input while searching for: ~A" (#\)) #f) at (1 2 5)
+  (a) @(#f 10 4) at (10 7 3)
+  (b) @(#f 10 8) at (10 11 7)
+  #<eof> at (10 11 7)
+  error (read-error #f "#<unknown port>:11:7: unexpected end of input while searching for: ~A" (#\)) #f) at (10 6 2)
+((a b) #(c) "s" (d . e)) @(#f 0 0)
+  (a b) @(#f 0 1)
+  #(c) @(#f 0 7)
+  "s" @(#f 0 12)
+  (d . e) @(#f 0 16)
+(quote (a (b))) @(#f 0 0) (a (b)) @(#f 0 1) (b) @(#f 0 4)
+"#!fold-case ABC #!no-fold-case ABC"
+  abc at (0 15 15)
+  ABC at (0 34 34)
+  #<eof> at (0 34 34)
+"#!fold-case (Foo #\\A \"Str\" #:Kw BAR:)"
+  (foo #\A "Str" #:kw bar:) @(#f 0 12) at (0 37 37)
+  #<eof> at (0 37 37)
+"#!fold-case #T #\\SPACE #X1F"
+  #t at (0 14 14)
+  #\space at (0 22 22)
+  31 at (0 27 27)
+  #<eof> at (0 27 27)
+"#!fold-case #NIL"
+  error (read-error #f "#<unknown port>:1:15: Unknown # object: ~S" ("#N") #f) at (0 14 14)
+"#!fold-case|AbC|"
+  |abc| at (0 16 16)
+  #<eof> at (0 16 16)
+"#!fold-case"
+  #<eof> at (0 11 11)
+"#!fold-case(A)"
+  (a) @(#f 0 11) at (0 14 14)
+  #<eof> at (0 14 14)
+"#!fold-casex A"
+  error (read-error #f "#<unknown port>:1:15: unterminated `#! ... !#' comment" () #f) at (0 14 14)
+"#!r6rs (A [b] \"\\x41;\")"
+  (A (b) "A") @(#f 0 7) at (0 22 22)
+  #<eof> at (0 22 22)
+"#!curly-infix {a + b}"
+  (+ a b) @(#f 0 14) at (0 21 21)
+  #<eof> at (0 21 21)
+"#!curly-infix-and-bracket-lists [a b]"
+  ($bracket-list$ a b) @(#f 0 32) at (0 37 37)
+  #<eof> at (0 37 37)
+"#!no-fold-case x"
+  x at (0 16 16)
+  #<eof> at (0 16 16)
+"#!-! y"
+  error (read-error #f "#<unknown port>:1:7: unterminated `#! ... !#' comment" () #f) at (0 6 6)
+aB
+ab
+(square-brackets keywords #f positions)
+with (positions case-insensitive keywords #f square-brackets): "ABC (A . B) #\\X |Foo| #{Bar}#"
+  abc at (0 3 3)
+  (a . b) @(#f 0 4) at (0 11 11)
+  #\X at (0 15 15)
+  |foo| at (0 21 21)
+  Bar at (0 29 29)
+  #<eof> at (0 29 29)
+with (keywords prefix square-brackets positions): ":foo : foo :1 :\"s\" a:b foo: #:bar"
+  #:foo at (0 4 4)
+  #:foo at (0 10 10)
+  error (wrong-type-arg "symbol->keyword" "Wrong type argument in position 1 (expecting symbol): ~S" (1) (1)) at (0 13 13)
+with (keywords prefix square-brackets positions): ":"
+  error (read-error #f "#<unknown port>:1:2: unexpected end of input while reading :keyword" () #f) at (0 1 1)
+with (keywords postfix square-brackets positions): "foo: : a:b :foo 1: \"s\":"
+  #:foo at (0 4 4)
+  #{:}# at (0 6 6)
+  a:b at (0 10 10)
+  #{:foo}# at (0 15 15)
+  #{1:}# at (0 18 18)
+  "s" @(#f 0 19) at (0 22 22)
+  #{:}# at (0 23 23)
+  #<eof> at (0 23 23)
+with (keywords postfix case-insensitive square-brackets positions): "FOO:"
+  #:foo at (0 4 4)
+  #<eof> at (0 4 4)
+with (positions): "[a b] a[b]c ]"
+  #{\x5b;a}# at (0 2 2)
+  #{b\x5d;}# at (0 5 5)
+  #{a\x5b;b\x5d;c}# at (0 11 11)
+  #{\x5d;}# at (0 13 13)
+  #<eof> at (0 13 13)
+with (positions): "(a b]"
+  error (read-error #f "#<unknown port>:1:6: unexpected end of input while searching for: ~A" (#\)) #f) at (0 5 5)
+with (r6rs-hex-escapes square-brackets positions): "\"\\x41;\\x3bb;\" \"\\x41\" #\\x41"
+  "Aλ" @(#f 0 0) at (0 13 13)
+  error (read-error #f "#<unknown port>:1:21: invalid character in escape sequence: ~S" (#\") #f) at (0 20 20)
+with (r6rs-hex-escapes square-brackets positions): "\"\\x;\""
+  error (read-error #f "#<unknown port>:1:5: invalid character in escape sequence: ~S" (#\;) #f) at (0 4 4)
+with (hungry-eol-escapes square-brackets positions): "\"a\\\n   \t b\""
+  "ab" @(#f 0 0) at (1 11 11)
+  #<eof> at (1 11 11)
+with (hungry-eol-escapes square-brackets positions): "\"a\\\n\u3000b\""
+  "ab" @(#f 0 0) at (1 3 9)
+  #<eof> at (1 3 9)
+with (r7rs-symbols square-brackets positions): "|foo bar| |a\\x41;b| |a\\|b| || |\\n|"
+  #{foo bar}# at (0 9 9)
+  aAb at (0 19 19)
+  a|b at (0 26 26)
+  #{}# at (0 29 29)
+  #{\xa;}# at (0 34 34)
+  #<eof> at (0 34 34)
+with (r7rs-symbols square-brackets positions): "|abc"
+  error (read-error #f "#<unknown port>:1:5: unexpected end of input while reading string" () #f) at (0 4 4)
+with (r7rs-symbols square-brackets positions): "|a\\x41b|"
+  error (read-error #f "#<unknown port>:1:9: invalid character in escape sequence: ~S" (#\|) #f) at (0 8 8)
+with (curly-infix square-brackets positions): "{a + b} {a + b + c} {a * b + c} {x} {} {a b} {a b c} {a . b}"
+  (+ a b) @(#f 0 0) at (0 7 7)
+  (+ a b c) @(#f 0 8) at (0 19 19)
+  ($nfx$ a * b + c) @(#f 0 20) at (0 31 31)
+  x at (0 35 35)
+  () at (0 38 38)
+  (a b) @(#f 0 39) at (0 44 44)
+  (b a c) @(#f 0 45) at (0 52 52)
+  ($nfx$ a . b) @(#f 0 53) at (0 60 60)
+  #<eof> at (0 60 60)
+with (curly-infix square-brackets positions): "{(f x) - 1} {a + {b * c}}"
+  (- (f x) 1) @(#f 0 0) at (0 11 11)
+  (+ a (* b c)) @(#f 0 12) at (0 25 25)
+  #<eof> at (0 25 25)
+with (curly-infix square-brackets positions): "f(x) f(x y) f[1] f{a + b} f{} f(x)(y) {f(x) + g[y]}"
+  f at (0 1 1)
+  (x) @(#f 0 1) at (0 4 4)
+  f at (0 6 6)
+  (x y) @(#f 0 6) at (0 11 11)
+  f at (0 13 13)
+  (1) @(#f 0 13) at (0 16 16)
+  f at (0 18 18)
+  (+ a b) @(#f 0 18) at (0 25 25)
+  f at (0 27 27)
+  () at (0 29 29)
+  f at (0 31 31)
+  (x) @(#f 0 31) at (0 34 34)
+  (y) @(#f 0 34) at (0 37 37)
+  (+ (f x) ($bracket-apply$ g y)) @(#f 0 38) at (0 51 51)
+  #<eof> at (0 51 51)
+with (curly-infix square-brackets positions): "{f(x)} (f (x)) a{b}c"
+  (f x) @(#f 0 0) at (0 6 6)
+  (f (x)) @(#f 0 7) at (0 14 14)
+  a at (0 16 16)
+  b at (0 19 19)
+  c at (0 20 20)
+  #<eof> at (0 20 20)
+with (curly-infix positions): "[a b] {a [b c]}"
+  ($bracket-list$ a b) @(#f 0 0) at (0 5 5)
+  (a ($bracket-list$ b c)) @(#f 0 6) at (0 15 15)
+  #<eof> at (0 15 15)
+with (curly-infix square-brackets positions): "}"
+  error (read-error #f "#<unknown port>:1:2: unexpected \"}\"" () #f) at (0 1 1)
+with (curly-infix square-brackets positions): "{a b"
+  error (read-error #f "#<unknown port>:1:5: unexpected end of input while searching for: ~A" (#\}) #f) at (0 4 4)
+with (curly-infix square-brackets positions): "(a }"
+  error (read-error #f "#<unknown port>:1:5: mismatched close paren: ~A" (#\}) #f) at (0 4 4)
+with (curly-infix square-brackets positions): "#\\{ #\\a{"
+  #\{ at (0 3 3)
+  #\a at (0 7 7)
+  error (read-error #f "#<unknown port>:1:9: unexpected end of input while searching for: ~A" (#\}) #f) at (0 8 8)
+with (square-brackets): "(a (b))"
+  (a (b)) at (0 7 7)
+  #<eof> at (0 7 7)
+with (bytestrings square-brackets positions): "#u8\"ab\\x41;\\x0;\\x00;\\n\\  \n  c\" #u8(1) #u8 (2)"
+  #vu8(97 98 65 0 0 10 99) @(#f 0 0) at (1 4 30)
+  #u8(1) @(#f 1 5) at (1 11 37)
+  error (wrong-type-arg "make-generalized-vector" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "array type" #{u8 }#) (#{u8 }#)) at (1 19 45)
+(square-brackets keywords #f positions)
+positions		yes	Record positions of source code expressions.
+case-insensitive	no	Convert symbols to lower case.
+keywords		#f	Style of keyword recognition: #f, 'prefix or 'postfix.
+r6rs-hex-escapes	no	Use R6RS variable-length character and string hex escapes.
+square-brackets		yes	Treat `[' and `]' as parentheses, for R6RS compatibility.
+hungry-eol-escapes	no	In strings, consume leading whitespace after an escaped end-of-line.
+curly-infix		no	Support SRFI-105 curly infix expressions.
+r7rs-symbols		no	Support R7RS |...| symbol notation.
+bytestrings		no	Read bytestrings (SRFI 207), e.g. #u8"\xe2;\x88;\x9e; Improbability".
+(misc-error "read-options-interface" "Unknown option name: ~S" (no-such-option) #f)
+(square-brackets keywords #f case-insensitive positions)(square-brackets keywords #f)(square-brackets keywords postfix)(square-brackets keywords #f positions)
+"#%a #% (b) (x #%y)"
+  (percent #\% a) @(#f 0 0) at (0 3 3)
+  (percent #\% (b)) @(#f 0 4) at (0 10 10)
+  (x (percent #\% y)) @(#f 0 11) at (0 18 18)
+  #<eof> at (0 18 18)
+"#%"
+  (percent #\% #<eof>) @(#f 0 0) at (0 2 2)
+  #<eof> at (0 2 2)
+"#% a"
+  #<unspecified> at (0 2 2)
+  a at (0 4 4)
+  #<eof> at (0 4 4)
+"#%abc"
+  #\b at (0 4 4)
+  c at (0 5 5)
+  #<eof> at (0 5 5)
+"#%a"
+  error (read-error #f "#<unknown port>:1:3: Unknown # object: ~S" ("#%") #f) at (0 2 2)
+"#t #true"
+  hashed-t at (0 2 2)
+  hashed-t at (0 5 5)
+  rue at (0 8 8)
+  #<eof> at (0 8 8)
+"#t"
+  #t at (0 2 2)
+  #<eof> at (0 2 2)
+"#|x |# y"
+  (bar x) @(#f 0 0) at (0 3 3)
+  #{|#}# at (0 6 6)
+  y at (0 8 8)
+  #<eof> at (0 8 8)
+"#|x |# y"
+  y at (0 8 8)
+  #<eof> at (0 8 8)
+"#{ c'4 d' #} x"
+  error (wrong-type-arg "char=?" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "character" #<eof>) (#<eof>)) at (0 14 14)
+"(a #{b#} c)"
+  error (wrong-type-arg "char=?" "Wrong type argument in position ~A (expecting ~A): ~S" (1 "character" #<eof>) (#<eof>)) at (0 11 11)
+"#{a b}#"
+  #{a b}# at (0 7 7)
+  #<eof> at (0 7 7)
+"#;a b"
+  b at (0 5 5)
+  #<eof> at (0 5 5)
+"#!fold-case A"
+  a at (0 13 13)
+  #<eof> at (0 13 13)
+abc#\( (def)#\" "g"#\# #t#\# #f#\space #{12'x}##<eof> #<eof>#<eof> 
+x#\space#<eof>(1 0)
+#<eof>(0 5)

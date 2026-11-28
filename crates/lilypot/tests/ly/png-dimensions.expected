@@ -1,0 +1,12 @@
+(400 . 400) 
+"missing.png" #f 
+"short.png" #f 
+"empty.png" #f 
+"sig-only.png" #f 
+"header-only.png" #f 
+"trunc.png" #f 
+"longtext.png" #f 
+"badcrc.png" #f 
+"badzlib.png" #f 
+"zerowidth.png" #f 
+(wrong-type-arg "Wrong type argument in position ~A (expecting ~A): ~S" (1 "string" x) (x)) 
