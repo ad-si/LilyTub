@@ -68,7 +68,7 @@ mod embedded {
         if super::is_data_dir(&dir) {
             return Some(dir);
         }
-        let tmp = parent.join(format!(".data-{HASH}-{}.tmp", std::process::id()));
+        let tmp = parent.join(format!(".data-{HASH}-{}.tmp", lilytub_scheme::process_id()));
         let written = write_all(&tmp);
         let renamed = written.and_then(|()| std::fs::rename(&tmp, &dir));
         if renamed.is_err() {

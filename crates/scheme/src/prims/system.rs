@@ -250,13 +250,15 @@ pub(crate) fn init() {
         let path = string_arg("chdir", 1, a[0])?;
         unit("chdir", &path, std::env::set_current_dir(&path))
     });
-    prim!("getpid", 0, 0, false, |_| Ok(Value::int(std::process::id() as i64)));
+    prim!("getpid", 0, 0, false, |_| Ok(Value::int(crate::process_id() as i64)));
     prim!("uname", 0, 0, false, |_| {
         let sysname = match std::env::consts::OS {
             "macos" => "Darwin",
             "linux" => "Linux",
             "windows" => "Windows",
             "freebsd" => "FreeBSD",
+            // `std::env::consts::OS` is empty on wasm32-wasip1.
+            _ if cfg!(target_os = "wasi") => "WASI",
             other => other,
         };
         Ok(Value::vector(vec![
@@ -572,7 +574,7 @@ pub(crate) fn init() {
     });
     prim!("random-state-from-platform", 0, 0, false, |_| {
         let nanos = SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |d| d.as_nanos() as u64);
-        Ok(Value::foreign(RandomState { state: Cell::new(nanos ^ ((std::process::id() as u64) << 32)) }))
+        Ok(Value::foreign(RandomState { state: Cell::new(nanos ^ ((crate::process_id() as u64) << 32)) }))
     });
     defvar("*random-state*", Value::foreign(RandomState { state: Cell::new(0x853c_49e6_748f_ea9b) }));
 

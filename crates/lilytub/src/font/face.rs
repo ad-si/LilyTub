@@ -76,15 +76,21 @@ fn file_data(file_name: &str) -> Option<&'static [u8]> {
     if let Some(data) = FILES.with(|f| f.borrow().get(file_name).copied()) {
         return Some(data);
     }
-    let file = std::fs::File::open(file_name).ok()?;
-    // SAFETY: the mapping is read-only and never unmapped.  Like every
-    // program that maps font files (FreeType, fontdb), this assumes the
-    // file is not truncated or rewritten while the run lasts.
-    let data: &'static [u8] = match unsafe { memmap2::Mmap::map(&file) } {
-        Ok(map) => std::boxed::Box::leak(std::boxed::Box::new(map)),
-        // Empty files and the like cannot be mapped.
-        Err(_) => std::boxed::Box::leak(std::fs::read(file_name).ok()?.into_boxed_slice()),
+    #[cfg(not(target_family = "wasm"))]
+    let data: &'static [u8] = {
+        let file = std::fs::File::open(file_name).ok()?;
+        // SAFETY: the mapping is read-only and never unmapped.  Like every
+        // program that maps font files (FreeType, fontdb), this assumes the
+        // file is not truncated or rewritten while the run lasts.
+        match unsafe { memmap2::Mmap::map(&file) } {
+            Ok(map) => std::boxed::Box::leak(std::boxed::Box::new(map)),
+            // Empty files and the like cannot be mapped.
+            Err(_) => std::boxed::Box::leak(std::fs::read(file_name).ok()?.into_boxed_slice()),
+        }
     };
+    // WebAssembly cannot map files.
+    #[cfg(target_family = "wasm")]
+    let data: &'static [u8] = std::boxed::Box::leak(std::fs::read(file_name).ok()?.into_boxed_slice());
     FILES.with(|f| f.borrow_mut().insert(file_name.to_owned(), data));
     Some(data)
 }

@@ -1,0 +1,6 @@
+# The Scheme interpreter recurses deeply; natively it runs on a thread
+# with a large stack, which WebAssembly (no threads) sets at link time.
+# In browsers the engine's own call stack runs out first, well before
+# 64 MiB of linear-memory stack are used.
+[target.wasm32-wasip1]
+rustflags = ["-C", "link-arg=-zstack-size=67108864"]

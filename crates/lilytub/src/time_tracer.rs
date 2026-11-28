@@ -171,7 +171,7 @@ pub fn log_first_begin_event(name: &str) {
         if !t.enabled {
             return;
         }
-        let pid = std::process::id();
+        let pid = lilytub_scheme::process_id();
         if t.pid == 0 {
             t.pid = pid;
         } else if t.pid != pid {

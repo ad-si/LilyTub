@@ -164,7 +164,7 @@ fn write_cache(path: &Path, files: &[(&PathBuf, &CachedFile)]) -> std::io::Resul
     let dir = path.parent().expect("cache directory");
     fs::create_dir_all(dir)?;
     // Concurrent runs each write a file of their own and rename it.
-    let temp = dir.join(format!(".fonts.cache.{}", std::process::id()));
+    let temp = dir.join(format!(".fonts.cache.{}", lilytub_scheme::process_id()));
     let mut file = fs::File::create(&temp)?;
     file.write_all(out.as_bytes())?;
     drop(file);

@@ -723,6 +723,14 @@ impl FontConfig {
         let need_system = with_system && !self.emmentaler && !self.system_loaded.get();
         if self.db.borrow().is_none() {
             let mut db = fontdb::Database::new();
+            // WebAssembly has no system fonts: the generic families stand
+            // for LilyPond's own text fonts, as the playground's CSS does.
+            #[cfg(target_family = "wasm")]
+            {
+                db.set_serif_family("C059");
+                db.set_sans_serif_family("Nimbus Sans");
+                db.set_monospace_family("Nimbus Mono PS");
+            }
             for dir in self.font_dirs.borrow().iter() {
                 db.load_fonts_dir(dir);
             }

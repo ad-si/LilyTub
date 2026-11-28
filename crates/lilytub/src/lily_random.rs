@@ -56,7 +56,7 @@ thread_local! {
 
 pub fn make_rand_seed() -> u32 {
     let ticks = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos());
-    (ticks as u64 ^ std::process::id() as u64) as u32
+    (ticks as u64 ^ lilytub_scheme::process_id() as u64) as u32
 }
 
 pub fn set_rand_seed(seed: u32) {

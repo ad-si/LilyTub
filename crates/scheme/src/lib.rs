@@ -70,11 +70,34 @@ pub fn init() {
     prims::init_scheme_prelude();
 }
 
+/// The process id, as `getpid` gives it.  WebAssembly has no processes;
+/// there it is 1.
+pub fn process_id() -> u32 {
+    #[cfg(target_family = "wasm")]
+    {
+        1
+    }
+    #[cfg(not(target_family = "wasm"))]
+    {
+        std::process::id()
+    }
+}
+
 /// Stack size of the interpreter thread.  Scheme code recurses deeply and
 /// each Scheme call consumes several native frames.
+#[cfg(not(target_family = "wasm"))]
 const STACK_SIZE: usize = 2 << 30;
 
+/// Runs `f` with an initialised interpreter.  WebAssembly has no threads:
+/// there `f` runs on the main stack, whose size is set at link time.
+#[cfg(target_family = "wasm")]
+pub fn run<T: Send + 'static>(f: impl FnOnce() -> T + Send + 'static) -> T {
+    init();
+    f()
+}
+
 /// Runs `f` on a dedicated thread with an initialised interpreter.
+#[cfg(not(target_family = "wasm"))]
 pub fn run<T: Send + 'static>(f: impl FnOnce() -> T + Send + 'static) -> T {
     let handle = std::thread::Builder::new()
         .name("scheme".to_owned())

@@ -19,7 +19,6 @@ embedded-data = []
 [dependencies]
 fontdb.workspace = true
 lilytub-scheme.workspace = true
-memmap2.workspace = true
 miniz_oxide.workspace = true
 png.workspace = true
 regex.workspace = true
@@ -28,6 +27,13 @@ ttf-parser.workspace = true
 unicode-bidi.workspace = true
 unicode-properties.workspace = true
 unicode-script.workspace = true
+
+# Font files are mapped into memory, and the system's font directories
+# come from Fontconfig's configuration, except on WebAssembly, which has
+# neither memory mapping nor system fonts.
+[target.'cfg(not(target_family = "wasm"))'.dependencies]
+fontdb = { workspace = true, features = ["memmap", "fontconfig"] }
+memmap2.workspace = true
 
 [build-dependencies]
 lilytub-lalr.workspace = true
