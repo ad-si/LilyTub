@@ -5,5 +5,7 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
+keywords = ["lalr", "parser", "bison", "parser-generator"]
+categories = ["parsing", "development-tools::build-utils"]
 
 [dependencies]

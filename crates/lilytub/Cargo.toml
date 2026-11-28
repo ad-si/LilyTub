@@ -5,10 +5,20 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
+readme = "../../README.md"
+keywords = ["lilypond", "music", "notation", "engraving", "sheet-music"]
+categories = ["multimedia::audio", "command-line-utilities", "rendering"]
+exclude = ["tests"]
+
+[features]
+default = ["embedded-data"]
+# Compiles the data tree into the binary and extracts it to the user's
+# cache directory when no installed copy is found.
+embedded-data = []
 
 [dependencies]
 fontdb.workspace = true
-lilytub-scheme = { path = "../scheme" }
+lilytub-scheme.workspace = true
 memmap2.workspace = true
 miniz_oxide.workspace = true
 png.workspace = true
@@ -20,4 +30,4 @@ unicode-properties.workspace = true
 unicode-script.workspace = true
 
 [build-dependencies]
-lilytub-lalr = { path = "../lalr" }
+lilytub-lalr.workspace = true

@@ -1070,7 +1070,7 @@ mod tests {
     use super::*;
 
     fn bundled(name: &str) -> &'static FontFace {
-        let file = format!("{}/../../share/lilytub/fonts/otf/{name}", env!("CARGO_MANIFEST_DIR"));
+        let file = format!("{}/data/fonts/otf/{name}", env!("CARGO_MANIFEST_DIR"));
         try_open_face(&file, 0).expect("bundled font")
     }
 

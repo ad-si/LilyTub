@@ -37,8 +37,8 @@ install: $(RELEASE_STAMP) ## Install the binaries and data files under PREFIX (d
 	install -d '$(BINDIR)'
 	install -m 755 $(RELEASE_BINARIES) '$(BINDIR)'
 	rm -rf '$(DATADIR)'
-	cd share/lilytub && find . -type d -exec install -d '$(DATADIR)/{}' \;
-	cd share/lilytub && find . -type f ! -name GNUmakefile -exec install -m 644 {} '$(DATADIR)/{}' \;
+	cd crates/lilytub/data && find . -type d -exec install -d '$(DATADIR)/{}' \;
+	cd crates/lilytub/data && find . -type f ! -name GNUmakefile -exec install -m 644 {} '$(DATADIR)/{}' \;
 
 .PHONY: uninstall
 uninstall: ## Remove what install put under PREFIX

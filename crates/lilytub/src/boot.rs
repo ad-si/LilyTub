@@ -4,13 +4,17 @@ use std::path::{Path, PathBuf};
 
 use lilytub_scheme::{R, Value, defvar, eval, module};
 
+fn is_data_dir(dir: &Path) -> bool {
+    dir.join("scm/lily/lily.scm").is_file()
+}
+
 /// Finds the directory holding `scm/`, `ly/`, `fonts/` and `ps/`.
 ///
 /// Order: `$LILYTUB_DATADIR`, `../share/lilytub` relative to the
-/// executable (after resolving symlinks), then the source tree this
-/// binary was built from.
+/// executable (after resolving symlinks), the source tree this binary was
+/// built from, then (with the `embedded-data` feature) the copy of the
+/// data compiled into the binary, extracted to the user's cache directory.
 pub fn data_dir() -> Option<PathBuf> {
-    let is_data_dir = |dir: &Path| dir.join("scm/lily/lily.scm").is_file();
     if let Some(dir) = std::env::var_os("LILYTUB_DATADIR").map(PathBuf::from) {
         return if is_data_dir(&dir) { Some(dir) } else { None };
     }
@@ -24,8 +28,66 @@ pub fn data_dir() -> Option<PathBuf> {
             return Some(dir);
         }
     }
-    let dev = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../share/lilytub");
-    if is_data_dir(&dev) { dev.canonicalize().ok() } else { None }
+    let dev = Path::new(env!("CARGO_MANIFEST_DIR")).join("data");
+    if is_data_dir(&dev) {
+        return dev.canonicalize().ok();
+    }
+    #[cfg(feature = "embedded-data")]
+    if let Some(dir) = embedded::extract() {
+        return Some(dir);
+    }
+    None
+}
+
+#[cfg(feature = "embedded-data")]
+mod embedded {
+    use std::path::{Path, PathBuf};
+
+    include!(concat!(env!("OUT_DIR"), "/embedded_data.rs"));
+
+    /// The per-user cache directory, following each platform's convention.
+    fn cache_root() -> Option<PathBuf> {
+        let env_dir = |name| std::env::var_os(name).map(PathBuf::from).filter(|dir| dir.is_absolute());
+        if cfg!(windows) {
+            env_dir("LOCALAPPDATA")
+        } else if cfg!(target_os = "macos") {
+            env_dir("HOME").map(|home| home.join("Library/Caches"))
+        } else {
+            env_dir("XDG_CACHE_HOME").or_else(|| env_dir("HOME").map(|home| home.join(".cache")))
+        }
+    }
+
+    /// Returns the extracted copy of the embedded data, writing it first
+    /// if this build's copy is not there yet.  The directory name includes
+    /// a hash of the contents, so builds with different data don't share
+    /// one; it is filled under a temporary name and renamed into place, so
+    /// concurrent runs never see a partial tree.
+    pub fn extract() -> Option<PathBuf> {
+        let parent = cache_root().unwrap_or_else(std::env::temp_dir).join("lilytub");
+        let dir = parent.join(format!("data-{}-{HASH}", env!("CARGO_PKG_VERSION")));
+        if super::is_data_dir(&dir) {
+            return Some(dir);
+        }
+        let tmp = parent.join(format!(".data-{HASH}-{}.tmp", std::process::id()));
+        let written = write_all(&tmp);
+        let renamed = written.and_then(|()| std::fs::rename(&tmp, &dir));
+        if renamed.is_err() {
+            // Another process may have won the race; its copy is as good.
+            let _ = std::fs::remove_dir_all(&tmp);
+        }
+        super::is_data_dir(&dir).then_some(dir)
+    }
+
+    fn write_all(root: &Path) -> std::io::Result<()> {
+        for (rel, contents) in FILES {
+            let path = root.join(rel);
+            if let Some(parent) = path.parent() {
+                std::fs::create_dir_all(parent)?;
+            }
+            std::fs::write(path, contents)?;
+        }
+        Ok(())
+    }
 }
 
 /// Sets up the engine (search paths and the `ly:` procedures) without

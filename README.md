@@ -23,6 +23,18 @@ rules.
 ## Installation
 
 ```sh
+cargo install lilytub
+```
+
+The binary carries its Scheme, `.ly`, font and PostScript files and, on
+first run, extracts them to the user's cache directory
+(`~/Library/Caches/lilytub` on macOS, `$XDG_CACHE_HOME/lilytub` or
+`~/.cache/lilytub` elsewhere). Build with `--no-default-features` to leave
+them out of the binary.
+
+From a checkout:
+
+```sh
 make install                    # into ~/.local
 make release && sudo make install PREFIX=/usr/local   # system-wide
                                 # DESTDIR is honoured for staging
@@ -31,7 +43,8 @@ make release && sudo make install PREFIX=/usr/local   # system-wide
 This installs `lilytub` and `lilytub-scheme` into `PREFIX/bin` and the
 Scheme, `.ly`, font and PostScript files into `PREFIX/share/lilytub`, where
 the binary finds them (relative to its resolved location; `LILYTUB_DATADIR`
-overrides it). `make uninstall` removes them.
+overrides it, and the embedded copy is the last resort). `make uninstall`
+removes them.
 
 ## Architecture
 
@@ -46,9 +59,9 @@ user scores embed Scheme. LilyTub therefore mirrors that split:
 | `crates/lalr` (`lilytub-lalr`) | A bison-compatible LALR(1) table generator, so the upstream grammar is used unchanged. |
 | `crates/lilytub` | The engine upstream implements in C++, exposed to Scheme as `ly:` procedures, and the `lilytub` binary. |
 
-`share/lilytub/scm` and `share/lilytub/ly` are LilyPond's own Scheme and
-initialisation files, loaded unmodified. `share/lilytub/fonts` and
-`share/lilytub/ps` are the fonts and PostScript resources of a LilyPond
+`crates/lilytub/data/scm` and `crates/lilytub/data/ly` are LilyPond's own
+Scheme and initialisation files, loaded unmodified. `crates/lilytub/data/fonts`
+and `crates/lilytub/data/ps` are the fonts and PostScript resources of a LilyPond
 2.26.0 installation (the Emmentaler music fonts are generated from
 MetaFont sources when LilyPond is built), as is
 `scm/lily/font-encodings.scm`.
@@ -193,4 +206,4 @@ regression tests, rendered one after the other:
 ## Licence
 
 GPL-3.0-or-later, like GNU LilyPond, from which the Scheme and `.ly` files in
-`share/` are taken and whose C++ sources this project ports.
+`crates/lilytub/data/` are taken and whose C++ sources this project ports.

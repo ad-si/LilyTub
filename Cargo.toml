@@ -9,6 +9,8 @@ license = "GPL-3.0-or-later"
 repository = "https://github.com/ad-si/LilyTub"
 
 [workspace.dependencies]
+lilytub-lalr = { path = "crates/lalr", version = "0.1.0" }
+lilytub-scheme = { path = "crates/scheme", version = "0.1.0" }
 fontdb = "0.23"
 memmap2 = "0.9"
 miniz_oxide = "0.8"

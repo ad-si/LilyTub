@@ -5,6 +5,8 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
+keywords = ["scheme", "guile", "interpreter", "lilypond"]
+categories = ["compilers"]
 
 [dependencies]
 num-bigint.workspace = true
