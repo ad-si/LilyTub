@@ -9,6 +9,7 @@ repository.workspace = true
 [dependencies]
 fontdb.workspace = true
 lilypot-scheme = { path = "../scheme" }
+memmap2.workspace = true
 miniz_oxide.workspace = true
 png.workspace = true
 regex.workspace = true

@@ -140,3 +140,5 @@ foo-bar (ly:music ly:pitch) #t wrong-type-arg
 92
 ((233 64257) (101 769 64257) (233 102 105) (101 769 102 105))
 ("LATIN SMALL LETTER A" "MUSIC FLAT SIGN" #f #\α #f #f)
+(2000 #\b #\a #\a #\a #\c #\a #f #f #\a #t)
+(#\a #\z #\y #\a 3100 #f "B")

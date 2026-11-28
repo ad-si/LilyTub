@@ -389,7 +389,7 @@ pub(crate) fn init() {
         let Some(template) = a[0].get::<crate::value::SString>() else { return error::wrong_type("mkstemp!", 1, a[0]) };
         let base = template.s.borrow().trim_end_matches('X').to_owned();
         let name = format!("{base}{:06x}", RANDOM_STATE.with(next_u64) & 0xff_ffff);
-        *template.s.borrow_mut() = name.clone();
+        *template.s.borrow_mut() = name.clone().into();
         crate::port::open_output_file(&name, false)
     });
     // Directory streams are materialised as lists of entries.

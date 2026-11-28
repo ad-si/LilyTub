@@ -69,12 +69,22 @@ fn be32(data: &[u8], at: usize) -> Option<u32> {
 }
 
 /// The contents of a font file.  Faces borrow from it for the rest of the
-/// run, like everything else on the engine's heap.
+/// run, like everything else on the engine's heap.  The file is mapped
+/// rather than read, so that only the parts used take memory (system
+/// fonts can be tens of megabytes); fontdb maps font files the same way.
 fn file_data(file_name: &str) -> Option<&'static [u8]> {
     if let Some(data) = FILES.with(|f| f.borrow().get(file_name).copied()) {
         return Some(data);
     }
-    let data: &'static [u8] = std::boxed::Box::leak(std::fs::read(file_name).ok()?.into_boxed_slice());
+    let file = std::fs::File::open(file_name).ok()?;
+    // SAFETY: the mapping is read-only and never unmapped.  Like every
+    // program that maps font files (FreeType, fontdb), this assumes the
+    // file is not truncated or rewritten while the run lasts.
+    let data: &'static [u8] = match unsafe { memmap2::Mmap::map(&file) } {
+        Ok(map) => std::boxed::Box::leak(std::boxed::Box::new(map)),
+        // Empty files and the like cannot be mapped.
+        Err(_) => std::boxed::Box::leak(std::fs::read(file_name).ok()?.into_boxed_slice()),
+    };
     FILES.with(|f| f.borrow_mut().insert(file_name.to_owned(), data));
     Some(data)
 }

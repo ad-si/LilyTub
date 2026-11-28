@@ -41,7 +41,12 @@ pub fn parse_embedded_scheme(start: Input, parser: &LilyParser) -> R<(Option<Val
         p.read_char();
     }
     let depth = eval::call_depth();
-    let form = match reader::read(p) {
+    let read = reader::read(p);
+    let consumed = p.position();
+    // The port only serves this one read; its buffer, a copy of the rest
+    // of the file, would otherwise stay allocated for the whole run.
+    p.input.borrow_mut().take();
+    let form = match read {
         Ok(form) => form,
         Err(_) => {
             report_error(&start);
@@ -51,7 +56,6 @@ pub fn parse_embedded_scheme(start: Input, parser: &LilyParser) -> R<(Option<Val
             return Ok((None, Input::new(file, byte_offset, byte_offset)));
         }
     };
-    let consumed = p.position();
     let parsed = Input::new(file, byte_offset, byte_offset + consumed);
     if form == Value::EOF {
         return Ok((None, parsed));

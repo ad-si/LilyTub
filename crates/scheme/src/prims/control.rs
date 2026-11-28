@@ -222,18 +222,38 @@ pub fn set_object_property(obj: Value, key: Value, value: Value) {
     });
 }
 
-fn procedure_props(v: Value) -> Option<&'static Cell<Value>> {
+thread_local! {
+    /// The procedure properties of closures, which are rarely set.
+    static CLOSURE_PROPERTIES: RefCell<FxHashMap<Value, Value>> = RefCell::new(FxHashMap::default());
+}
+
+/// The property alist of a procedure.
+fn procedure_props(v: Value) -> Option<Value> {
     match v.view() {
-        V::Closure(c) => Some(&c.props),
-        V::Prim(p) => Some(&p.props),
+        V::Closure(_) => Some(closure_props(v)),
+        V::Prim(p) => Some(p.props.get()),
         _ => None,
+    }
+}
+
+fn closure_props(v: Value) -> Value {
+    CLOSURE_PROPERTIES.with(|t| t.borrow().get(&v).copied().unwrap_or(Value::NIL))
+}
+
+fn set_procedure_props(v: Value, alist: Value) {
+    match v.view() {
+        V::Closure(_) => CLOSURE_PROPERTIES.with(|t| {
+            t.borrow_mut().insert(v, alist);
+        }),
+        V::Prim(p) => p.props.set(alist),
+        _ => {}
     }
 }
 
 pub fn procedure_name(v: Value) -> Value {
     match v.view() {
         V::Closure(c) => {
-            let explicit = alist_get(c.props.get(), sym!("name"));
+            let explicit = alist_get(closure_props(v), sym!("name"));
             if explicit.is_true() { explicit } else { c.code.name.get() }
         }
         V::Prim(p) => intern(p.name),
@@ -256,11 +276,11 @@ pub fn procedure_property(proc: Value, key: Value) -> Value {
     if key == sym!("documentation")
         && let Some(c) = proc.get::<Closure>()
     {
-        let explicit = alist_get(c.props.get(), key);
+        let explicit = alist_get(closure_props(proc), key);
         return if explicit.is_true() { explicit } else { c.code.doc.get() };
     }
     match procedure_props(proc) {
-        Some(props) => alist_get(props.get(), key),
+        Some(props) => alist_get(props, key),
         None => match proc.downcast::<ProcedureWithSetter>() {
             Some(pws) => procedure_property(pws.procedure, key),
             None => Value::FALSE,
@@ -276,9 +296,9 @@ pub fn set_procedure_property(proc: Value, key: Value, value: Value) -> R<()> {
     let Some(props) = procedure_props(target) else {
         return error::wrong_type("set-procedure-property!", 1, proc);
     };
-    match props.get().iter().find_map(|entry| entry.as_pair().filter(|p| p.car() == key)) {
+    match props.iter().find_map(|entry| entry.as_pair().filter(|p| p.car() == key)) {
         Some(p) => p.set_cdr(value),
-        None => props.set(Value::cons(Value::cons(key, value), props.get())),
+        None => set_procedure_props(target, Value::cons(Value::cons(key, value), props)),
     }
     Ok(())
 }
@@ -525,11 +545,9 @@ pub(crate) fn init() {
         set_procedure_property(a[0], a[1], a[2])?;
         Ok(Value::UNSPECIFIED)
     });
-    prim!("procedure-properties", 1, 0, false, |a| Ok(procedure_props(a[0]).map_or(Value::NIL, Cell::get)));
+    prim!("procedure-properties", 1, 0, false, |a| Ok(procedure_props(a[0]).unwrap_or(Value::NIL)));
     prim!("set-procedure-properties!", 2, 0, false, |a| {
-        if let Some(props) = procedure_props(a[0]) {
-            props.set(a[1]);
-        }
+        set_procedure_props(a[0], a[1]);
         Ok(Value::UNSPECIFIED)
     });
     prim!("procedure-documentation", 1, 0, false, |a| Ok(procedure_property(a[0], sym!("documentation"))));

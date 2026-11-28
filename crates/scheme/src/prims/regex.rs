@@ -865,7 +865,7 @@ impl Substitution<'_> {
             let mut vector = None;
             for (i, &item) in self.items.iter().enumerate() {
                 if let Some(s) = item.get::<SString>() {
-                    let s = s.s.borrow().clone();
+                    let s = s.s.borrow().to_owned();
                     self.sink.put(&s)?;
                 } else if item.as_fixnum().is_some() {
                     let m = *vector.get_or_insert_with(|| self.matches[index].to_vector(self.subject));
@@ -957,7 +957,7 @@ pub(crate) fn init() {
     prim!("fold-matches", 4, 1, false, |a| {
         let rx = regexp_or_pattern("make-regexp", 1, a[0])?;
         // The procedure may modify the string, so search a copy.
-        let text = string_arg("regexp-exec", 2, a[1])?.s.borrow().clone();
+        let text = string_arg("regexp-exec", 2, a[1])?.s.borrow().to_owned();
         let flags = match opt_arg(a, 4) {
             Some(v) => flags_arg(v)?,
             None => 0,
@@ -1023,7 +1023,7 @@ pub(crate) fn init() {
         let mut sink = Sink::new("regexp-substitute", a[0])?;
         for &item in &a[2..] {
             if let Some(s) = item.get::<SString>() {
-                let s = s.s.borrow().clone();
+                let s = s.s.borrow().to_owned();
                 sink.put(&s)?;
             } else if item.as_fixnum().is_some() {
                 sink.display(match_substring(a[1], Some(item))?)?;
@@ -1047,7 +1047,7 @@ pub(crate) fn init() {
         let sink = Sink::new("regexp-substitute/global", a[0])?;
         let rx = regexp_or_pattern("make-regexp", 1, a[1])?;
         // Item procedures may modify the string, so work on a copy.
-        let text = string_arg("regexp-exec", 2, a[2])?.s.borrow().clone();
+        let text = string_arg("regexp-exec", 2, a[2])?.s.borrow().to_owned();
         let mut matches = Vec::new();
         rx.for_each_match(&text, 0, |found| {
             matches.push(found);

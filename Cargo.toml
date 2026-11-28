@@ -10,6 +10,7 @@ repository = "https://github.com/ad-si/LilyPot"
 
 [workspace.dependencies]
 fontdb = "0.23"
+memmap2 = "0.9"
 miniz_oxide = "0.8"
 num-bigint = "0.4"
 num-integer = "0.1"

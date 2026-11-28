@@ -151,7 +151,7 @@ fn replace_chars(s: &SString, start: usize, end: usize, with: &str) {
     let ascii = text.is_ascii();
     let bstart = nth_offset(&text, start, ascii);
     let bend = bstart + nth_offset(&text[bstart..], end.saturating_sub(start), ascii);
-    text.replace_range(bstart..bend, with);
+    text.to_mut().replace_range(bstart..bend, with);
 }
 
 // ---- case mapping -----------------------------------------------------------
@@ -225,7 +225,7 @@ fn mapped_copy(subr: &str, a: &[Value], f: impl FnOnce(&str) -> String) -> R {
 fn map_in_place(subr: &str, a: &[Value], range: usize, f: impl FnOnce(&str) -> String) -> R<()> {
     let (s, sp) = text_arg(subr, a, 0, range)?;
     let mapped = f(&s.s.borrow()[sp.bstart..sp.bend]);
-    s.s.borrow_mut().replace_range(sp.bstart..sp.bend, &mapped);
+    s.s.borrow_mut().to_mut().replace_range(sp.bstart..sp.bend, &mapped);
     Ok(())
 }
 
@@ -536,8 +536,17 @@ fn map_chars(subr: &str, a: &[Value]) -> R<(&'static SString, Span, String)> {
     Ok((s, sp, out))
 }
 
+/// Substrings of at least this many bytes share the buffer of the string
+/// they are taken from (see [`Text`](crate::value::Text)).
+const SHARE_MIN_BYTES: usize = 1024;
+
 fn substring(subr: &str, a: &[Value]) -> R {
     let (s, sp) = text_arg(subr, a, 0, 1)?;
+    if sp.bend - sp.bstart >= SHARE_MIN_BYTES
+        && let Ok(mut text) = s.s.try_borrow_mut()
+    {
+        return Ok(Value::text(text.share(sp.bstart, sp.bend)));
+    }
     Ok(Value::string(copy_part(s, sp)))
 }
 
@@ -1032,14 +1041,14 @@ pub(crate) fn init() {
         let (s, sp) = text_arg("string-search-forward", a, 1, 2)?;
         let text = s.s.borrow();
         let part = &text[sp.bstart..];
-        Ok(part.find(&*pattern).map_or(Value::FALSE, |b| Value::int(sp.char_index(part, b) as i64)))
+        Ok(part.find(&**pattern).map_or(Value::FALSE, |b| Value::int(sp.char_index(part, b) as i64)))
     });
     prim!("string-search-backward", 3, 0, false, |a| {
         let pattern = sstring("string-search-backward", 1, a[0])?.s.borrow();
         let s = sstring("string-search-backward", 2, a[1])?.s.borrow();
         let end = bounded(a[2], 0, char_len(&s))?;
         let part = &s[..char_offset(&s, end)];
-        Ok(part.rfind(&*pattern).map_or(Value::FALSE, |b| Value::int(char_len(&part[..b + pattern.len()]) as i64)))
+        Ok(part.rfind(&**pattern).map_or(Value::FALSE, |b| Value::int(char_len(&part[..b + pattern.len()]) as i64)))
     });
     prim!("string-prefix?", 2, 4, false, |a| with_two_parts("string-prefix?", a, 2, |x, y, _, _| Value::bool(is_prefix(x, y, false))));
     prim!("string-prefix-ci?", 2, 4, false, |a| with_two_parts("string-prefix-ci?", a, 2, |x, y, _, _| Value::bool(is_prefix(x, y, true))));

@@ -15,6 +15,7 @@ use std::any::TypeId;
 use std::cell::{Cell, RefCell};
 use std::marker::PhantomData;
 use std::num::NonZeroU64;
+use std::rc::Rc;
 
 use num_bigint::BigInt;
 use num_rational::BigRational;
@@ -131,7 +132,76 @@ pub struct Keyword {
 heap_type!(Keyword, Keyword);
 
 pub struct SString {
-    pub s: RefCell<String>,
+    pub s: RefCell<Text>,
+}
+
+/// The characters of a string.  A large substring shares the buffer of
+/// the string it was taken from until either is modified: strings are
+/// never freed, so copying, say, a whole font file for each glyph that is
+/// looked up in it adds up (`svg-defs` in `output-svg.scm` does that).
+pub enum Text {
+    Owned(String),
+    Shared { buf: Rc<str>, start: usize, end: usize },
+}
+
+impl Text {
+    /// The text, for modifying it; a shared buffer is copied first.
+    pub fn to_mut(&mut self) -> &mut String {
+        if let Text::Shared { buf, start, end } = self {
+            *self = Text::Owned(buf[*start..*end].to_owned());
+        }
+        match self {
+            Text::Owned(s) => s,
+            Text::Shared { .. } => unreachable!("unshared above"),
+        }
+    }
+
+    /// The bytes `start..end` (on character boundaries) as a text that
+    /// shares this one's buffer.
+    pub fn share(&mut self, start: usize, end: usize) -> Text {
+        if let Text::Owned(s) = self {
+            let len = s.len();
+            *self = Text::Shared { buf: Rc::from(std::mem::take(s)), start: 0, end: len };
+        }
+        match self {
+            Text::Shared { buf, start: base, .. } => Text::Shared { buf: buf.clone(), start: *base + start, end: *base + end },
+            Text::Owned(_) => unreachable!("shared above"),
+        }
+    }
+}
+
+impl std::ops::Deref for Text {
+    type Target = str;
+    fn deref(&self) -> &str {
+        match self {
+            Text::Owned(s) => s,
+            Text::Shared { buf, start, end } => &buf[*start..*end],
+        }
+    }
+}
+
+impl PartialEq for Text {
+    fn eq(&self, other: &Text) -> bool {
+        **self == **other
+    }
+}
+
+impl From<String> for Text {
+    fn from(s: String) -> Text {
+        Text::Owned(s)
+    }
+}
+
+impl std::fmt::Display for Text {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self)
+    }
+}
+
+impl std::fmt::Debug for Text {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        std::fmt::Debug::fmt(&**self, f)
+    }
 }
 heap_type!(SString, Str);
 
@@ -199,10 +269,31 @@ pub struct Primitive {
 }
 heap_type!(Primitive, Primitive);
 
+/// A procedure made by `lambda`: its code and the values it captured.
+/// Closures are the most numerous objects in Scheme-heavy code and are
+/// never freed, so they are kept small: the number of captures is the
+/// code's, and procedure properties live in a side table
+/// (`prims::control`).
 pub struct Closure {
     pub code: &'static Lambda,
-    pub captures: &'static [Value],
-    pub props: Cell<Value>,
+    captures: std::ptr::NonNull<Value>,
+}
+
+impl Closure {
+    /// `captures` must hold one value for each capture of `code`.
+    pub fn new(code: &'static Lambda, captures: &'static [Value]) -> Closure {
+        assert_eq!(captures.len(), code.captures.get().len(), "captures of a closure");
+        let captures = if captures.is_empty() { std::ptr::NonNull::dangling() } else { std::ptr::NonNull::from(&captures[0]) };
+        Closure { code, captures }
+    }
+
+    pub fn captures(&self) -> &'static [Value] {
+        // SAFETY: `new` checked that the arena slice the pointer comes
+        // from has this length (the code's captures are fixed once it is
+        // compiled, which is before any closure of it exists); arena
+        // memory is never freed or moved.
+        unsafe { std::slice::from_raw_parts(self.captures.as_ptr(), self.code.captures.get().len()) }
+    }
 }
 heap_type!(Closure, Closure);
 
@@ -350,7 +441,11 @@ impl Value {
     }
 
     pub fn string(s: String) -> Value {
-        Value::alloc(SString { s: RefCell::new(s) })
+        Value::alloc(SString { s: RefCell::new(Text::Owned(s)) })
+    }
+
+    pub fn text(t: Text) -> Value {
+        Value::alloc(SString { s: RefCell::new(t) })
     }
 
     pub fn vector(items: Vec<Value>) -> Value {
@@ -561,7 +656,7 @@ impl Value {
 
     /// Copy of a string's contents.
     pub fn as_string(self) -> Option<String> {
-        self.get::<SString>().map(|s| s.s.borrow().clone())
+        self.get::<SString>().map(|s| s.s.borrow().to_owned())
     }
 
     /// Runs `f` on a string's contents without copying.

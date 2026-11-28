@@ -344,7 +344,7 @@ impl View {
             Store::Str(s) => {
                 let c = v.as_char().expect("coerced to a character");
                 let replaced: String = s.s.borrow().chars().enumerate().map(|(i, old)| if i == pos { c } else { old }).collect();
-                *s.s.borrow_mut() = replaced;
+                *s.s.borrow_mut() = replaced.into();
             }
             Store::Bytes(bv) => bv.bytes.borrow_mut()[pos] = v.as_fixnum().expect("coerced to a byte") as u8,
         }

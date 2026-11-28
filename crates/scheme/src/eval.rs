@@ -124,7 +124,7 @@ fn make_closure(l: &'static Lambda, f: &Frame) -> Value {
         CaptureSrc::Local(i) => f.slots[i as usize],
         CaptureSrc::Captured(i) => f.captures[i as usize],
     });
-    Value::alloc(Closure { code: l, captures, props: Cell::new(Value::NIL) })
+    Value::alloc(Closure::new(l, captures))
 }
 
 #[inline(always)]
@@ -451,7 +451,7 @@ fn apply_closure(mut closure: Value, mut c: &'static Closure, args: &[Value]) ->
     if depth > MAX_DEPTH {
         return stack_overflow();
     }
-    let mut frame = Frame { slots: SmallVec::new(), captures: c.captures, tail: None };
+    let mut frame = Frame { slots: SmallVec::new(), captures: c.captures(), tail: None };
     bind_args(&mut frame.slots, closure, c, args)?;
     loop {
         let body = c.code.body.get().expect("compiled body");
@@ -472,7 +472,7 @@ fn apply_closure(mut closure: Value, mut c: &'static Closure, args: &[Value]) ->
                 });
                 // The slots are reused: closures copy what they capture.
                 frame.slots.clear();
-                frame.captures = c.captures;
+                frame.captures = c.captures();
                 bind_args(&mut frame.slots, closure, c, &targs)?;
             }
             None => {
@@ -528,7 +528,7 @@ pub fn call3(f: Value, a: Value, b: Value, c: Value) -> R {
 }
 
 fn run_lambda(l: &'static Lambda) -> R {
-    let closure = Value::alloc(Closure { code: l, captures: &[], props: Cell::new(Value::NIL) });
+    let closure = Value::alloc(Closure::new(l, &[]));
     apply(closure, &[])
 }
 

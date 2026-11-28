@@ -132,6 +132,7 @@ dependencies = [
  "fontdb",
  "lilypot-lalr",
  "lilypot-scheme",
+ "memmap2",
  "miniz_oxide 0.8.9",
  "png",
  "regex",

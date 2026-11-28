@@ -142,24 +142,29 @@ that the outputs are identical):
 
 | Score | LilyPond | LilyPot | Speedup | Peak RSS (LilyPond / LilyPot) |
 | --- | ---: | ---: | ---: | ---: |
-| `{ c'4 }`, PDF | 0.22 s | 0.09 s | 2.6× | 80 / 64 MB |
-| `morgenlied.ly`, PDF | 0.45 s | 0.18 s | 2.5× | 96 / 84 MB |
-| `morgenlied.ly`, SVG | 2.86 s | 0.23 s | 12.2× | 120 / 241 MB |
-| 200 bars × 8 staves, PDF | 5.37 s | 2.23 s | 2.4× | 477 / 426 MB |
-| 200 bars × 8 staves, SVG | 72.2 s | 4.70 s | 15.4× | 534 / 4577 MB |
-| 800 bars × 8 staves, PDF | 23.0 s | 11.2 s | 2.0× | 1886 / 1677 MB |
+| `{ c'4 }`, PDF | 0.22 s | 0.09 s | 2.6× | 79 / 41 MB |
+| `morgenlied.ly`, PDF | 0.46 s | 0.18 s | 2.5× | 96 / 61 MB |
+| `morgenlied.ly`, SVG | 2.87 s | 0.22 s | 12.9× | 120 / 65 MB |
+| 200 bars × 8 staves, PDF | 5.54 s | 2.29 s | 2.4× | 477 / 394 MB |
+| 200 bars × 8 staves, SVG | 73.1 s | 4.42 s | 16.6× | 533 / 470 MB |
+| 800 bars × 8 staves, PDF | 23.0 s | 11.3 s | 2.0× | 1874 / 1618 MB |
 
-Rendering LilyPond's 2097 regression tests to SVG one after the other
-takes 159 s of CPU time with LilyPot and 844 s with LilyPond. LilyPot is
-faster on every one of them: by 4.1× for the median test, and by 1.35× for
-the slowest, `qr-code-version.ly`, which spends its time in Scheme code.
+LilyPot is faster than LilyPond on every one of LilyPond's 2097
+regression tests, rendered one after the other:
+
+| Output | LilyPond | LilyPot | Median speedup | Slowest test | Mean peak RSS |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| PDF (wall time) | 534 s | 203 s | 2.6× | 1.35× | 80 / 43 MB |
+| SVG (CPU time) | 845 s | 154 s | 4.3× | 1.36× | 85 / 45 MB |
 
 - PDF output is typically 2–2.5× faster. SVG speedups
   are larger mainly because LilyPond's SVG backend is slow (11× slower than
   its PDF output on the same score), not because LilyPot's engraving is.
-- SVG output of large scores uses much more memory than LilyPond, since
-  the Scheme heap is never collected (see [Scheme
-  interpreter](#scheme-interpreter)). PDF output uses slightly less.
+- LilyPot uses less memory than LilyPond on all but one test, even though
+  its Scheme heap is never collected (see [Scheme
+  interpreter](#scheme-interpreter)). The exception is
+  `qr-code-version.ly` (144 MB against 101 MB), which builds a QR code in
+  Scheme and so produces mostly garbage.
 - On macOS and Windows, LilyPot caches what the system's font files
   contain, as Fontconfig does (in `$XDG_CACHE_HOME/lilypot`, by default
   `~/.cache/lilypot`), so the first run that needs system fonts is slower
