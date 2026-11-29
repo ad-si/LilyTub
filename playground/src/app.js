@@ -46,6 +46,16 @@ select.addEventListener("change", () => {
   engrave()
 })
 
+const openFile = $("open-file")
+$("open").addEventListener("click", () => openFile.click())
+openFile.addEventListener("change", async () => {
+  const [file] = openFile.files
+  openFile.value = ""
+  if (!file) return
+  setSource(await file.text())
+  engrave()
+})
+
 // ---------------------------------------------------------------------
 // Sharing: the source travels in the URL fragment, deflated.
 
