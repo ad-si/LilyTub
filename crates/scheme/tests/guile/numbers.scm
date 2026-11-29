@@ -4,6 +4,20 @@
   (for-each (lambda (x) (write x) (display " ")) xs)
   (newline))
 
+;; `x' rounded to 10 significant digits if it is a nonzero finite flonum.
+;; The rounding is exact, so it adds no platform differences of its own.
+(define (approx x)
+  (if (and (real? x) (inexact? x) (not (zero? x)) (not (nan? x)) (not (inf? x)))
+      (let* ((q (inexact->exact x))
+             (a (abs q))
+             (k (let loop ((k 0))
+                  (cond ((>= a (expt 10 (+ k 1))) (loop (+ k 1)))
+                        ((< a (expt 10 k)) (loop (- k 1)))
+                        (else k))))
+             (unit (expt 10 (- k 9))))
+        (exact->inexact (* (round (/ q unit)) unit)))
+      x))
+
 ;; printing of flonums
 (t 1.0 0.5 100.0 1e6 1e7 1e10 1e20 1e21 1.5e21 12345678.9 123456789012345678901.0 12345678901234567890.0)
 (t 0.1 0.001 0.0001 0.00099 1e-7 1.5e-7 1.234e-5 -0.0 (/ 1. 3) 1e100 5e-324 1.7976931348623157e308)
@@ -37,7 +51,8 @@
 
 ;; transcendental functions
 (t (sqrt 16) (sqrt 15) (sqrt 1/4) (sqrt 2.25) (sqrt 0) (exp 0) (log 1) (sin 0) (cos 0) (atan 1 1) (atan 0 1) (exact->inexact (atan 1)))
-(t (exp 1) (log 2.718281828459045) (sin 1.0) (cos 1.0) (tan 1.0) (asin 0.5) (acos 0.5) (atan 0.5))
+;; Rounded, since their last digits differ between the platforms' math libraries
+(apply t (map approx (list (exp 1) (log 2.718281828459045) (sin 1.0) (cos 1.0) (tan 1.0) (asin 0.5) (acos 0.5) (atan 0.5))))
 (t (sqrt -4) (sqrt -2.0))
 
 ;; conversion

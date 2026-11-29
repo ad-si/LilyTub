@@ -9,6 +9,36 @@
 (define (try thunk)
   (catch #t (lambda () (call-with-values thunk list)) (lambda (key . args) (cons key args))))
 
+;; The results of the math library differ between platforms in their last
+;; digits (up to about 1e-13 relative where `expt' magnifies them), so
+;; `approx' rounds an inexact number to 10 significant digits (exactly,
+;; adding no differences of its own).  A complex number is rounded
+;; relative to its larger part, which turns rounding noise like 1e-17 next to
+;; 1.0 into zero.  The zero parts of a complex number lose their sign: unlike
+;; glibc, macOS's complex functions don't follow C99 Annex G for signed zeros.
+(define (approx z)
+  (define (finite-inexact? r) (and (inexact? r) (not (nan? r)) (not (inf? r))))
+  (define (unit-for parts)
+    (let ((a (apply max 0 (map (lambda (r) (if (finite-inexact? r) (abs (inexact->exact r)) 0)) parts))))
+      (and (positive? a)
+           (let loop ((k 0))
+             (cond ((>= a (expt 10 (+ k 1))) (loop (+ k 1)))
+                   ((< a (expt 10 k)) (loop (- k 1)))
+                   (else (expt 10 (- k 9))))))))
+  (define (round-to r unit)
+    (if (and unit (finite-inexact? r)) (exact->inexact (* (round (/ (inexact->exact r) unit)) unit)) r))
+  (define (unsigned-zero r) (if (and (finite-inexact? r) (zero? r)) 0.0 r))
+  (cond ((not (number? z)) z)
+        ((real? z) (if (zero? z) z (round-to z (unit-for (list z)))))
+        (else (let ((unit (unit-for (list (real-part z) (imag-part z)))))
+                (make-rectangular (unsigned-zero (round-to (real-part z) unit))
+                                  (unsigned-zero (round-to (imag-part z) unit)))))))
+
+;; `proc' with its results passed through `approx'.
+(define (rounded proc)
+  (lambda args
+    (call-with-values (lambda () (apply proc args)) (lambda results (apply values (map approx results))))))
+
 (define samples
   (list 0 1 -1 2 7 -8 4611686018427387903 2305843009213693951 2305843009213693953
         (expt 2 70) (- (expt 2 70)) (+ 1 (expt 2 53)) (expt 10 310) (- (expt 3 200))
@@ -25,11 +55,13 @@
             args))
 
 (for-each (lambda (entry) (unary (car entry) (cdr entry)))
-          (list (cons 'sqrt sqrt) (cons 'exp exp) (cons 'log log) (cons 'log10 log10)
-                (cons 'sin sin) (cons 'cos cos) (cons 'tan tan) (cons 'asin asin) (cons 'acos acos)
-                (cons 'atan atan) (cons 'sinh sinh) (cons 'cosh cosh) (cons 'tanh tanh)
-                (cons 'asinh asinh) (cons 'acosh acosh) (cons 'atanh atanh)
-                (cons 'magnitude magnitude) (cons 'angle angle) (cons 'real-part real-part)
+          (list (cons 'sqrt (rounded sqrt)) (cons 'exp (rounded exp)) (cons 'log (rounded log))
+                (cons 'log10 (rounded log10)) (cons 'sin (rounded sin)) (cons 'cos (rounded cos))
+                (cons 'tan (rounded tan)) (cons 'asin (rounded asin)) (cons 'acos (rounded acos))
+                (cons 'atan (rounded atan)) (cons 'sinh (rounded sinh)) (cons 'cosh (rounded cosh))
+                (cons 'tanh (rounded tanh)) (cons 'asinh (rounded asinh)) (cons 'acosh (rounded acosh))
+                (cons 'atanh (rounded atanh)) (cons 'magnitude (rounded magnitude))
+                (cons 'angle (rounded angle)) (cons 'real-part real-part)
                 (cons 'imag-part imag-part) (cons 'abs abs) (cons 'numerator numerator)
                 (cons 'denominator denominator) (cons 'exact->inexact exact->inexact)
                 (cons 'inexact->exact inexact->exact) (cons 'round round) (cons 'floor floor)
@@ -47,10 +79,10 @@
 (define small
   (list 0 1 -1 2 -3 (expt 2 70) 1/3 -7/2 0.0 -0.0 0.5 -2.5 3.0 1e300 +inf.0 +nan.0 1+2i -0.0-0.0i 'a))
 
-(binary 'expt expt small)
-(binary 'atan atan small)
+(binary 'expt (rounded expt) small)
+(binary 'atan (rounded atan) small)
 (binary 'make-rectangular make-rectangular small)
-(binary 'make-polar make-polar small)
+(binary 'make-polar (rounded make-polar) small)
 (binary 'max max small)
 (binary 'min min small)
 (binary '= = small)
@@ -104,7 +136,8 @@
   (* (- (/ seed 1073741824.0) 1.0) (expt 10.0 (- (modulo seed 9) 4))))
 (do ((i 0 (+ i 1))) ((= i 150))
   (let* ((x (random-real)) (z (make-rectangular x (random-real))))
-    (show (sin x) (cos z) (tan z) (asin x) (acos z) (atan z) (atan x (random-real))
-          (sinh z) (cosh x) (tanh z) (asinh z) (acosh x) (atanh z)
-          (exp z) (log x) (log z) (log10 z) (sqrt x) (sqrt z) (expt x 1/3) (expt z x) (expt x -7)
-          (make-polar x (random-real)) (magnitude z) (angle z))))
+    (apply show
+           (map approx (list (sin x) (cos z) (tan z) (asin x) (acos z) (atan z) (atan x (random-real))
+                             (sinh z) (cosh x) (tanh z) (asinh z) (acosh x) (atanh z)
+                             (exp z) (log x) (log z) (log10 z) (sqrt x) (sqrt z) (expt x 1/3) (expt z x) (expt x -7)
+                             (make-polar x (random-real)) (magnitude z) (angle z))))))
