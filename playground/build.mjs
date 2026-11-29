@@ -1,6 +1,6 @@
-// Assembles the playground site: the static files, the WASI shim, the
-// lilytub binary built for wasm32-wasip1 and LilyTub's data tree packed
-// into one gzipped bundle.
+// Assembles the playground site: the page and its scripts (bundled with
+// esbuild), the lilytub binary built for wasm32-wasip1 and LilyTub's data
+// tree packed into one gzipped bundle.
 //
 // Usage: node build.mjs [WASM] [OUT_DIR]
 
@@ -9,6 +9,7 @@ import path from "node:path"
 import zlib from "node:zlib"
 import crypto from "node:crypto"
 import { fileURLToPath } from "node:url"
+import * as esbuild from "esbuild"
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const root = path.dirname(here)
@@ -59,12 +60,22 @@ if (!fs.existsSync(wasmPath)) {
 
 fs.rmSync(outDir, { recursive: true, force: true })
 fs.mkdirSync(outDir, { recursive: true })
-fs.cpSync(path.join(here, "src"), outDir, { recursive: true })
-fs.cpSync(
-  path.join(here, "node_modules/@bjorn3/browser_wasi_shim/dist"),
-  path.join(outDir, "vendor/browser_wasi_shim"),
-  { recursive: true, filter: (src) => !src.endsWith(".tsbuildinfo") },
-)
+for (const name of ["index.html", "style.css"]) {
+  fs.copyFileSync(path.join(here, "src", name), path.join(outDir, name))
+}
+// The worker is loaded as `new URL("./worker.js", import.meta.url)`, so
+// both bundles keep their names.
+await esbuild.build({
+  entryPoints: [path.join(here, "src/app.js"), path.join(here, "src/worker.js")],
+  outdir: outDir,
+  bundle: true,
+  format: "esm",
+  target: "es2022",
+  minify: true,
+  sourcemap: true,
+  legalComments: "linked",
+  logLevel: "warning",
+})
 fs.copyFileSync(path.join(root, "icon.png"), path.join(outDir, "icon.png"))
 
 const version = JSON.parse(

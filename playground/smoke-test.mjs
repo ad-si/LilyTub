@@ -1,5 +1,6 @@
-// Typesets a score with the built playground, as the browser does, and
-// checks that it gives an SVG page and a MIDI file.
+// Typesets the examples and a test score as the browser does (the page's
+// lilytub.js with the built site's wasm and data bundle), and checks that
+// they give SVG pages and MIDI files.
 //
 // Usage: node smoke-test.mjs [SITE_DIR]
 
@@ -10,14 +11,26 @@ import { fileURLToPath, pathToFileURL } from "node:url"
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const site = path.resolve(process.argv[2] ?? path.join(here, "../target/playground"))
-const { LilyTub, unpackData } = await import(pathToFileURL(path.join(site, "lilytub.js")))
+const { LilyTub, unpackData } = await import(pathToFileURL(path.join(here, "src/lilytub.js")))
 const manifest = JSON.parse(fs.readFileSync(path.join(site, "manifest.json"), "utf8"))
 const module = await WebAssembly.compile(fs.readFileSync(path.join(site, manifest.wasm)))
 const data = unpackData(new Uint8Array(zlib.gunzipSync(fs.readFileSync(path.join(site, manifest.data)))))
 const lilytub = new LilyTub(module, data)
 
-const { examples } = await import(pathToFileURL(path.join(site, "examples.js")))
+const { examples } = await import(pathToFileURL(path.join(here, "src/examples.js")))
 let failed = false
+
+// The editor's tokenizer must get through any input; CodeMirror throws
+// when a stream parser stops advancing.
+const { lilypondLanguage } = await import(pathToFileURL(path.join(here, "src/lilypond-language.js")))
+const { EditorState } = await import("@codemirror/state")
+const { ensureSyntaxTree } = await import("@codemirror/language")
+for (const doc of [
+  ...examples.map((example) => example.source),
+  ...["#", "$", "#{ c #}", "#}", "#\n(", "%{ open", '"open', "#(define x", "#'(a . b)", "\\", "##t #-1 #1/2"],
+]) {
+  ensureSyntaxTree(EditorState.create({ doc, extensions: lilypondLanguage }), doc.length, 5000)
+}
 for (const example of examples) {
   const result = await lilytub.compile(example.source)
   const problems = result.log.filter(({ line }) => /error|warning|cannot find a font/.test(line))

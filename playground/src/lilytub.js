@@ -9,7 +9,7 @@ import {
   ConsoleStdout,
   PreopenDirectory,
   WASIProcExit,
-} from "./vendor/browser_wasi_shim/index.js"
+} from "@bjorn3/browser_wasi_shim"
 
 /** Decodes the data bundle written by build.mjs: a little-endian u32
  * giving the length of a JSON list of [path, size] pairs, the list, then

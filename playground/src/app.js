@@ -1,9 +1,8 @@
 import { examples } from "./examples.js"
 import { MidiPlayer, parseMidi } from "./midi.js"
+import { createEditor } from "./editor.js"
 
 const $ = (id) => document.getElementById(id)
-const source = $("source")
-const gutter = $("gutter")
 const log = $("log")
 const pages = $("pages")
 const status = $("status")
@@ -23,54 +22,19 @@ const saveSettings = () => localStorage.setItem(`${STORAGE_KEY}:settings`, JSON.
 // ---------------------------------------------------------------------
 // Editor
 
-let gutterLines = 0
-
-function updateGutter() {
-  const lines = source.value.split("\n").length
-  if (gutterLines !== lines) {
-    gutterLines = lines
-    gutter.textContent = Array.from({ length: lines }, (_, i) => i + 1).join("\n")
-  }
-  gutter.scrollTop = source.scrollTop
-}
-
-source.addEventListener("scroll", () => (gutter.scrollTop = source.scrollTop))
-
-source.addEventListener("input", () => {
-  updateGutter()
-  localStorage.setItem(`${STORAGE_KEY}:source`, source.value)
-  if (auto.checked) scheduleEngrave()
-})
-
-source.addEventListener("keydown", (event) => {
-  if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
-    event.preventDefault()
-    engrave()
-  } else if (event.key === "Tab" && !event.ctrlKey && !event.metaKey && !event.altKey) {
-    event.preventDefault()
-    // execCommand keeps the edit on the undo stack.
-    document.execCommand("insertText", false, "  ")
-  }
+const source = createEditor($("editor"), {
+  onChange: (text) => {
+    localStorage.setItem(`${STORAGE_KEY}:source`, text)
+    if (auto.checked) scheduleEngrave()
+  },
+  onRun: () => engrave(),
 })
 
 function setSource(text) {
   source.value = text
-  source.scrollTop = 0
-  updateGutter()
-  localStorage.setItem(`${STORAGE_KEY}:source`, text)
 }
 
-/** Selects line `line`, column `column` (both 1-based) in the editor. */
-function goTo(line, column) {
-  const lines = source.value.split("\n")
-  let offset = 0
-  for (let i = 0; i < line - 1 && i < lines.length; i++) offset += lines[i].length + 1
-  offset += Math.max(0, column - 1)
-  source.focus()
-  source.setSelectionRange(offset, offset + 1)
-  const lineHeight = parseFloat(getComputedStyle(source).lineHeight)
-  source.scrollTop = Math.max(0, (line - 4) * lineHeight)
-}
+const goTo = (line, column) => source.goTo(line, column)
 
 const select = $("examples")
 for (const [index, example] of examples.entries()) {
@@ -312,7 +276,7 @@ function appendLog(stream, line) {
     const a = document.createElement("a")
     a.textContent = match[0]
     const [lineNumber, column] = [Number(match[1]), Number(match[2])]
-    a.addEventListener("click", () => goTo(lineNumber, column + 1))
+    a.addEventListener("click", () => goTo(lineNumber, column))
     div.append(a)
     last = match.index + match[0].length
   }
