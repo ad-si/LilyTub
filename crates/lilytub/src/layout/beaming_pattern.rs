@@ -204,7 +204,7 @@ impl SpanPosition {
     fn for_tuplet(tuplet: &'static TupletDescription) -> SpanPosition {
         let den = tuplet.denominator;
         // The lowest set bit of the denominator.
-        let lowest_bit = den.isolate_lowest_one();
+        let lowest_bit = den & den.wrapping_neg();
         SpanPosition {
             beat_base: (tuplet.tuplet_stop() - tuplet.tuplet_start()) / Rational::from_int(i64::from(den)),
             // Division by zero (a denominator of 0) is undefined upstream;
@@ -239,7 +239,7 @@ impl SpanPosition {
             return 0;
         }
         let beat_num = self.moment_num.checked_div(self.beat_length as i32).unwrap_or(0);
-        (intlog2(i64::from(beat_num.isolate_lowest_one())) + 1) as u32
+        (intlog2(i64::from(beat_num & beat_num.wrapping_neg())) + 1) as u32
     }
 }
 
