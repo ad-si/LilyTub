@@ -67,6 +67,7 @@ onmessage = async ({ data: message }) => {
   const started = performance.now()
   const result = await lilytub.compile(message.source, {
     format: message.format,
+    crop: message.crop,
     onLog: (stream, line) => postMessage({ type: "log", id: message.id, stream, line }),
   })
   // Copies, so that each file has a buffer of its own to transfer.

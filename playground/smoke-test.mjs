@@ -1,7 +1,7 @@
 // Typesets the examples and a test score as the browser does (the page's
 // lilytub.js with the built site's wasm and data bundle), and checks that
 // they give SVG pages and MIDI files, and that the test score also gives a
-// PDF file.
+// PDF file, both full-page and cropped.
 //
 // Usage: node smoke-test.mjs [SITE_DIR]
 
@@ -85,6 +85,33 @@ failures.push(
     !pdfText.includes("/Subtype/CIDFontType0C") && "no font embedded in the PDF",
     !pdfText.includes("/Type/ObjStm") && "the PDF has no object streams",
     pdfProblems.length && "warnings or errors while writing the PDF",
+  ].filter(Boolean),
+)
+
+const croppedResult = await lilytub.compile(source, { format: "pdf", crop: true })
+const croppedBytes = croppedResult.files.get("score.cropped.pdf") ?? new Uint8Array()
+const cropped = new TextDecoder("latin1").decode(croppedBytes)
+const croppedProblems = croppedResult.log.filter(({ line }) => /error|warning|cannot find a font/.test(line))
+// The page of the cropped PDF is about as high as the one system.  Its
+// MediaBox is in a compressed object stream.
+const inflated = [...cropped.matchAll(/stream\r?\n/g)]
+  .map(({ index, 0: keyword }) => {
+    try {
+      return zlib.inflateSync(croppedBytes.subarray(index + keyword.length)).toString("latin1")
+    } catch {
+      return ""
+    }
+  })
+  .join("\n")
+const [, mediaHeight] = inflated.match(/\/MediaBox\s*\[\s*[\d.]+\s+[\d.]+\s+[\d.]+\s+([\d.]+)\s*\]/) ?? []
+console.log(`cropped PDF: exit ${croppedResult.exitCode}, ${cropped.length} bytes, height ${mediaHeight}`)
+for (const { line } of croppedProblems) console.error(`  ${line}`)
+failures.push(
+  ...[
+    croppedResult.exitCode !== 0 && `cropped PDF: exit code ${croppedResult.exitCode}`,
+    !cropped.startsWith("%PDF-") && "no cropped PDF file",
+    !(Number(mediaHeight) > 0 && Number(mediaHeight) < 200) && `the cropped PDF's page is ${mediaHeight} high`,
+    croppedProblems.length && "warnings or errors while writing the cropped PDF",
   ].filter(Boolean),
 )
 if (failed) failures.push("an example failed")

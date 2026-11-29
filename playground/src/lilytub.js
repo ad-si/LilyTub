@@ -73,14 +73,17 @@ export class LilyTub {
 
   /** Typesets `source` and returns the exit code, the log and the files
    * written: SVG pages and MIDI files, or with `format: "pdf"` a PDF file
-   * (and the MIDI files).  Every run gets a fresh instance: the
-   * interpreter's heap is never freed during a run. */
-  async compile(source, { onLog, format = "svg" } = {}) {
+   * (and the MIDI files), with `crop: true` also score.cropped.pdf.
+   * Every run gets a fresh instance: the interpreter's heap is never
+   * freed during a run. */
+  async compile(source, { onLog, format = "svg", crop = false } = {}) {
     const log = []
     const emit = (stream, line) => {
       // With -dcrop, upstream adds PNG to the formats of the cropped file
       // and then warns that the SVG backend cannot write it.
       if (line === "warning: ignoring unsupported formats (png)") return
+      // The same for the krilla backend.
+      if (crop && line.startsWith("warning: the krilla backend only writes PDF;")) return
       log.push({ stream, line })
       onLog?.(stream, line)
     }
@@ -104,8 +107,10 @@ export class LilyTub {
       // Also writes score.cropped.svg: all systems, without the page.
       svg: ["--svg", "-dcrop"],
       // Written by the krilla backend.  Point-and-click links would point
-      // into the in-memory file system.
-      pdf: ["--pdf"],
+      // into the in-memory file system.  -dcrop would select the PS
+      // backend (for its cropped PNG), which needs Ghostscript, so the
+      // backend is given explicitly.
+      pdf: crop ? ["--pdf", "-dbackend=krilla", "-dcrop"] : ["--pdf"],
     }[format]
     if (!formatArgs) throw new Error(`unknown output format: ${format}`)
     const args = [

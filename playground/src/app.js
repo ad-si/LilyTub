@@ -157,27 +157,31 @@ $("download-pdf").addEventListener("click", () => {
     setStatus(`Stopped: the PDF took longer than ${TIMEOUT_MS / 1000} s`, true)
     startWorker()
   }, TIMEOUT_MS)
-  pdfJob = { id, timer, stem: fileStem(source.value), errors: [] }
+  // Like the SVG download, the PDF follows the Crop setting.
+  const cropped = crop.checked
+  pdfJob = { id, timer, stem: fileStem(source.value), cropped, errors: [] }
   updatePdfButton()
   setStatus("Engraving the PDF…")
-  worker.postMessage({ type: "compile", id, source: source.value, format: "pdf" })
+  worker.postMessage({ type: "compile", id, source: source.value, format: "pdf", crop: cropped })
 })
 
 function finishPdf(message) {
   clearTimeout(pdfJob.timer)
-  const { stem, errors } = pdfJob
+  const { stem, cropped, errors } = pdfJob
   pdfJob = null
   updatePdfButton()
   // As with the SVG pages, a PDF written despite errors is still given.
-  const pdf = message.files["score.pdf"]
+  const suffix = cropped ? ".cropped.pdf" : ".pdf"
+  const pdf = message.files[`score${suffix}`]
   const firstError = errors.length ? `: ${errors[0]}` : ""
   if (!pdf) {
     setStatus(`Cannot write the PDF${firstError}`, true)
     return
   }
-  download(`${stem}.pdf`, pdf, "application/pdf")
-  if (message.exitCode === 0) setStatus(`Wrote ${stem}.pdf in ${Math.round(message.milliseconds)} ms`)
-  else setStatus(`Wrote ${stem}.pdf despite errors${firstError}`, true)
+  const name = `${stem}${suffix}`
+  download(name, pdf, "application/pdf")
+  if (message.exitCode === 0) setStatus(`Wrote ${name} in ${Math.round(message.milliseconds)} ms`)
+  else setStatus(`Wrote ${name} despite errors${firstError}`, true)
 }
 
 // ---------------------------------------------------------------------
