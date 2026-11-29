@@ -7,11 +7,20 @@ time, CPU time and peak RSS come from wait4(2). Reports the median over
 produced the same output files byte for byte.
 
     uv run --no-project python scripts/bench.py [--runs N] [--warmup N]
-        [--lilypond PATH] [--lilytub PATH] [--lilypond-arg ARG]... [CASE...]
+        [--lilypond PATH] [--lilytub PATH] [--lilypond-arg ARG]...
+        [--lilytub-arg ARG]... [CASE...]
 
 --lilypond-arg passes an extra argument to lilypond only, e.g.
---lilypond-arg=-dbackend=cairo. Outputs are then not compared, since the
-two programs no longer use the same backend.
+--lilypond-arg=-dbackend=cairo, and --lilytub-arg one to lilytub only, e.g.
+--lilytub-arg=-dbackend=ps. Outputs are then not compared, since the
+two programs no longer use the same backend. To compare LilyTub's default
+PDF output (krilla) with its PDF output through Ghostscript:
+
+    uv run --no-project python scripts/bench.py \
+        --lilypond "$PWD/target/release/lilytub" --lilypond-arg=-dbackend=ps
+
+LilyTub writes PDF with krilla by default and LilyPond with Ghostscript;
+their PDF files are not compared.
 """
 
 import argparse
@@ -130,12 +139,13 @@ def main():
     ap.add_argument("--lilypond", default=shutil.which("lilypond"))
     ap.add_argument("--lilytub", default=str(ROOT / "target/release/lilytub"))
     ap.add_argument("--lilypond-arg", action="append", default=[])
+    ap.add_argument("--lilytub-arg", action="append", default=[])
     ap.add_argument("case", nargs="*")
     a = ap.parse_args()
     all_cases = cases()
     selected = a.case or list(all_cases)
     progs = {"lilypond": a.lilypond, "lilytub": a.lilytub}
-    extra = {"lilypond": a.lilypond_arg, "lilytub": []}
+    extra = {"lilypond": a.lilypond_arg, "lilytub": a.lilytub_arg}
 
     hdr = f"{'case':28} {'lilypond':>9} {'lilytub':>9} {'speedup':>8} {'RSS lp':>8} {'RSS tub':>8} {'CPU lp':>7} {'CPU tub':>7}  same"
     print(hdr)
@@ -158,7 +168,7 @@ def main():
                         shutil.rmtree(last[side])
                     last[side] = d
                 res[side] = (statistics.median(walls), statistics.median(cpus), max(rsss))
-            if a.lilypond_arg:
+            if a.lilypond_arg or a.lilytub_arg:
                 same = "n/a"
             else:
                 same = "yes" if same_outputs(last["lilypond"], last["lilytub"]) else "NO"
