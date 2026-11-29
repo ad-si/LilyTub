@@ -13,6 +13,7 @@ use crate::geometry::{Direction, LEFT, RIGHT, START};
 use crate::grob::{Grob, Item};
 use crate::layout::{rhythmic_head, stem};
 use crate::prob::{Prob, assign_event_once};
+use crate::program_option::PROFILE_PROPERTY_ACCESSES;
 use crate::scm::scm_to_int;
 use crate::translator::{Translator, TranslatorImpl, add_translator};
 use crate::translator_listeners;
@@ -156,6 +157,13 @@ impl StemEngraver {
             if Grob::unsmob(parent.get_object(sym!("beam"))?).is_some() {
                 maybe_flag.suicide();
             }
+        }
+        // Not in upstream, which looks at every flag again at each bar
+        // line: a killed flag keeps its stem, and killing it again does
+        // nothing, so it can be forgotten.  Except when property accesses
+        // are counted, as the looks at the stems are counted too.
+        if !PROFILE_PROPERTY_ACCESSES.with(Cell::get) {
+            self.maybe_flags.borrow_mut().retain(|flag| flag.grob().is_live());
         }
         Ok(())
     }

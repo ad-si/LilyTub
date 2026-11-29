@@ -13,6 +13,7 @@ repository = "https://github.com/ad-si/LilyTub"
 lilytub-lalr = { path = "crates/lalr", version = "0.1.4" }
 lilytub-scheme = { path = "crates/scheme", version = "0.1.4" }
 fontdb = { version = "0.23", default-features = false, features = ["std", "fs"] }
+memchr = "2"
 memmap2 = "0.9"
 miniz_oxide = "0.8"
 num-bigint = "0.4"

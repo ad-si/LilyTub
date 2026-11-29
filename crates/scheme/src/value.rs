@@ -141,13 +141,29 @@ pub struct SString {
 /// looked up in it adds up (`svg-defs` in `output-svg.scm` does that).
 pub enum Text {
     Owned(String),
-    Shared { buf: Rc<str>, start: usize, end: usize },
+    /// `ascii`: whether all of `buf` is ASCII, so that character and byte
+    /// offsets coincide without scanning the text again.
+    Shared {
+        buf: Rc<str>,
+        start: usize,
+        end: usize,
+        ascii: bool,
+    },
 }
 
 impl Text {
+    /// Like `str::is_ascii`, but without scanning a text that shares an
+    /// ASCII buffer.
+    pub fn is_ascii(&self) -> bool {
+        match self {
+            Text::Shared { ascii: true, .. } => true,
+            _ => str::is_ascii(self),
+        }
+    }
+
     /// The text, for modifying it; a shared buffer is copied first.
     pub fn to_mut(&mut self) -> &mut String {
-        if let Text::Shared { buf, start, end } = self {
+        if let Text::Shared { buf, start, end, .. } = self {
             *self = Text::Owned(buf[*start..*end].to_owned());
         }
         match self {
@@ -161,10 +177,13 @@ impl Text {
     pub fn share(&mut self, start: usize, end: usize) -> Text {
         if let Text::Owned(s) = self {
             let len = s.len();
-            *self = Text::Shared { buf: Rc::from(std::mem::take(s)), start: 0, end: len };
+            let ascii = s.is_ascii();
+            *self = Text::Shared { buf: Rc::from(std::mem::take(s)), start: 0, end: len, ascii };
         }
         match self {
-            Text::Shared { buf, start: base, .. } => Text::Shared { buf: buf.clone(), start: *base + start, end: *base + end },
+            Text::Shared { buf, start: base, ascii, .. } => {
+                Text::Shared { buf: buf.clone(), start: *base + start, end: *base + end, ascii: *ascii }
+            }
             Text::Owned(_) => unreachable!("shared above"),
         }
     }
@@ -175,7 +194,7 @@ impl std::ops::Deref for Text {
     fn deref(&self) -> &str {
         match self {
             Text::Owned(s) => s,
-            Text::Shared { buf, start, end } => &buf[*start..*end],
+            Text::Shared { buf, start, end, .. } => &buf[*start..*end],
         }
     }
 }

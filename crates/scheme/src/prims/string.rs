@@ -37,7 +37,7 @@ pub fn char_len(s: &str) -> usize {
 }
 
 /// Byte offset of the `n`-th character of `s`, given whether `s` is ASCII.
-fn nth_offset(s: &str, n: usize, ascii: bool) -> usize {
+pub fn nth_offset(s: &str, n: usize, ascii: bool) -> usize {
     if ascii { n.min(s.len()) } else { s.char_indices().nth(n).map_or(s.len(), |(i, _)| i) }
 }
 
@@ -93,7 +93,11 @@ impl Span {
 
 /// Resolves the optional start/end character indices at `a[idx]` and `a[idx + 1]`.
 fn span(s: &str, a: &[Value], idx: usize) -> R<Span> {
-    let ascii = s.is_ascii();
+    span_of(s, s.is_ascii(), a, idx)
+}
+
+/// `span`, given whether `s` is ASCII.
+fn span_of(s: &str, ascii: bool, a: &[Value], idx: usize) -> R<Span> {
     let len = if ascii { s.len() } else { s.chars().count() };
     let start = match opt_arg(a, idx) {
         Some(v) => bounded(v, 0, len)?,
@@ -119,7 +123,8 @@ pub fn substring_range(_subr: &str, s: &str, a: &[Value], idx: usize) -> R<(usiz
 /// arguments at `a[range]` and `a[range + 1]`.
 fn text_arg(subr: &str, a: &[Value], idx: usize, range: usize) -> R<(&'static SString, Span)> {
     let s = sstring(subr, idx + 1, a[idx])?;
-    let sp = span(&s.s.borrow(), a, range)?;
+    let text = s.s.borrow();
+    let sp = span_of(&text, text.is_ascii(), a, range)?;
     Ok((s, sp))
 }
 
@@ -139,8 +144,8 @@ fn with_two_parts<T>(subr: &str, a: &[Value], idx: usize, f: impl FnOnce(&str, &
     let s1 = sstring(subr, 1, a[0])?;
     let s2 = sstring(subr, 2, a[1])?;
     let (t1, t2) = (s1.s.borrow(), s2.s.borrow());
-    let sp1 = span(&t1, a, idx)?;
-    let sp2 = span(&t2, a, idx + 2)?;
+    let sp1 = span_of(&t1, t1.is_ascii(), a, idx)?;
+    let sp2 = span_of(&t2, t2.is_ascii(), a, idx + 2)?;
     Ok(f(&t1[sp1.bstart..sp1.bend], &t2[sp2.bstart..sp2.bend], sp1, sp2))
 }
 
@@ -331,7 +336,7 @@ fn search(subr: &str, a: &[Value], ci: bool) -> R {
             let needle: String = y.chars().map(char_downcase).collect();
             folded.find(&needle).map(|b| folded[..b].chars().count())
         } else {
-            x.find(y).map(|b| if sp.ascii { b } else { x[..b].chars().count() })
+            memchr::memmem::find(x.as_bytes(), y.as_bytes()).map(|b| if sp.ascii { b } else { x[..b].chars().count() })
         };
         found.map_or(Value::FALSE, |i| Value::int((sp.start + i) as i64))
     })

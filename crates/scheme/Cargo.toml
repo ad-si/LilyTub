@@ -10,6 +10,7 @@ keywords = ["scheme", "guile", "interpreter", "lilypond"]
 categories = ["compilers"]
 
 [dependencies]
+memchr.workspace = true
 num-bigint.workspace = true
 num-integer.workspace = true
 num-rational.workspace = true

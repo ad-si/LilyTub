@@ -206,6 +206,25 @@ impl Port {
         Some(c)
     }
 
+    /// Reads the printable ASCII characters ahead up to the first for which
+    /// `stop` holds, appending them to `out`: what a loop of `peek_char` and
+    /// `read_char` would read, in one step.  Stops early, leaving the rest
+    /// to `read_char`, at any other character or on a soft port.
+    pub fn read_ascii_run(&self, mut out: Option<&mut String>, stop: impl Fn(u8) -> bool) {
+        if self.soft_read.get().is_some() {
+            return;
+        }
+        let mut input = self.input.borrow_mut();
+        let Some(input) = input.as_mut() else { return };
+        let rest = &input.bytes[input.pos..];
+        let n = rest.iter().position(|&b| !(b' '..=b'~').contains(&b) || stop(b)).unwrap_or(rest.len());
+        if let Some(out) = out.as_mut() {
+            out.push_str(std::str::from_utf8(&rest[..n]).expect("ASCII"));
+        }
+        input.pos += n;
+        self.column.set(self.column.get() + n as i64);
+    }
+
     pub fn unread_char(&self, c: char) {
         let mut input = self.input.borrow_mut();
         let Some(input) = input.as_mut() else { return };

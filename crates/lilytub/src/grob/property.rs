@@ -6,9 +6,10 @@
 //! `get_pure_property`, `get_maybe_pure_property`, `set_property`,
 //! `del_property`, `get_object` and `set_object`.
 
-use std::cell::Cell;
+use std::cell::{Cell, RefCell};
 
 use lilytub_scheme::{R, Value, apply, number, prim, sym, write_string};
+use rustc_hash::FxHashMap;
 
 use crate::general::assq;
 use crate::geometry::{Direction, Interval, Offset};
@@ -26,6 +27,46 @@ thread_local! {
     /// `(grob property callback)` for each callback that is running, with
     /// the innermost first; kept only under `-ddebug-property-callbacks`.
     static GROB_PROPERTY_CALLBACK_STACK: Cell<Value> = const { Cell::new(Value::NIL) };
+}
+
+/// Immutable property alists at least this long are looked up through an
+/// index.
+const INDEX_MIN_LENGTH: usize = 16;
+
+/// The handle of each key of an alist, as `assq` would find it.
+type AlistIndex = FxHashMap<Value, Value>;
+
+thread_local! {
+    /// Indexes of the immutable property alists, by the alist; `None` for
+    /// a short alist.  A grob's immutable properties are the grob
+    /// description of its context, shared by all grobs that the context
+    /// creates until the next `\override`, and no code modifies them in
+    /// place; the heap is never collected, so an alist is never replaced
+    /// by another at the same address.
+    static ALIST_INDEXES: RefCell<FxHashMap<Value, Option<&'static AlistIndex>>> = RefCell::new(FxHashMap::default());
+}
+
+/// `assq` on an immutable property alist.
+fn immutable_assq(sym: Value, alist: Value) -> Option<Value> {
+    if !alist.is_pair() {
+        return None;
+    }
+    let index = ALIST_INDEXES.with(|indexes| {
+        *indexes.borrow_mut().entry(alist).or_insert_with(|| {
+            alist.iter().nth(INDEX_MIN_LENGTH - 1)?;
+            let mut index = AlistIndex::default();
+            for entry in alist.iter() {
+                if let Some(p) = entry.as_pair() {
+                    index.entry(p.car()).or_insert(entry);
+                }
+            }
+            Some(Box::leak(Box::new(index)))
+        })
+    });
+    match index {
+        Some(index) => index.get(&sym).copied(),
+        None => assq(sym, alist),
+    }
 }
 
 fn print_property_callback_stack() {
@@ -149,7 +190,7 @@ impl Grob {
             return handle.cdr();
         }
 
-        let handle = assq(sym, self.immutable_property_alist.get()).and_then(|h| h.as_pair());
+        let handle = immutable_assq(sym, self.immutable_property_alist.get()).and_then(|h| h.as_pair());
 
         if DO_INTERNAL_TYPE_CHECKING.with(Cell::get)
             && let Some(handle) = handle

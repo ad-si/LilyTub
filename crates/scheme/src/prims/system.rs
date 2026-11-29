@@ -1,7 +1,7 @@
 //! Operating system interface: files, environment, time, processes,
 //! random numbers.
 
-use std::cell::Cell;
+use std::cell::{Cell, RefCell};
 use std::time::{Instant, SystemTime, UNIX_EPOCH};
 
 use crate::error::{self, R};
@@ -13,6 +13,8 @@ use crate::{number, prim, sym};
 thread_local! {
     static START: Instant = Instant::now();
     static RANDOM_STATE: Cell<u64> = const { Cell::new(0x853c_49e6_748f_ea9b) };
+    /// The working directory, as last returned by `getcwd`.
+    static CWD: RefCell<Option<String>> = const { RefCell::new(None) };
 }
 
 /// A `seed->random-state` object.
@@ -242,12 +244,25 @@ pub(crate) fn init() {
     prim!("environ", 0, 0, false, |_| {
         Ok(Value::list(&std::env::vars().map(|(k, v)| Value::string(format!("{k}={v}"))).collect::<Vec<_>>()))
     });
-    prim!("getcwd", 0, 0, false, |_| match std::env::current_dir() {
-        Ok(dir) => Ok(Value::str(&dir.to_string_lossy())),
-        Err(e) => io_error("getcwd", &e, "."),
+    // `getcwd` is slow on macOS (it opens the directory), and LilyPond's
+    // point-and-click links ask for it for every grob; only `chdir`
+    // changes it once Scheme runs.
+    prim!("getcwd", 0, 0, false, |_| {
+        if let Some(dir) = CWD.with(|c| c.borrow().clone()) {
+            return Ok(Value::str(&dir));
+        }
+        match std::env::current_dir() {
+            Ok(dir) => {
+                let dir = dir.to_string_lossy().into_owned();
+                CWD.with(|c| *c.borrow_mut() = Some(dir.clone()));
+                Ok(Value::str(&dir))
+            }
+            Err(e) => io_error("getcwd", &e, "."),
+        }
     });
     prim!("chdir", 1, 0, false, |a| {
         let path = string_arg("chdir", 1, a[0])?;
+        CWD.with(|c| *c.borrow_mut() = None);
         unit("chdir", &path, std::env::set_current_dir(&path))
     });
     prim!("getpid", 0, 0, false, |_| Ok(Value::int(crate::process_id() as i64)));

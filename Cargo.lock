@@ -136,7 +136,9 @@ dependencies = [
  "miniz_oxide 0.8.9",
  "png",
  "regex",
+ "rustc-hash",
  "rustybuzz",
+ "smallvec",
  "ttf-parser",
  "unicode-bidi",
  "unicode-properties",
@@ -151,6 +153,7 @@ version = "0.1.4"
 name = "lilytub-scheme"
 version = "0.1.4"
 dependencies = [
+ "memchr",
  "num-bigint",
  "num-integer",
  "num-rational",

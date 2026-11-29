@@ -517,7 +517,9 @@ impl<'a> Reader<'a> {
     /// delimiter, which is left unread.
     fn read_token(&self, first: char) -> String {
         let mut out = String::from(first);
-        while let Some(ch) = self.peek() {
+        loop {
+            self.port.read_ascii_run(Some(&mut out), |b| self.delimiter(b as char));
+            let Some(ch) = self.peek() else { break };
             if self.delimiter(ch) {
                 break;
             }
@@ -609,7 +611,9 @@ impl<'a> Reader<'a> {
 
     fn read_string(&self, rdelim: char) -> R<String> {
         let mut out = String::new();
+        let special = |b: u8| b == b'\\' || b as char == rdelim;
         loop {
+            self.port.read_ascii_run(Some(&mut out), special);
             let Some(ch) = self.next() else { return self.error("unexpected end of input while reading string", &[]) };
             if ch == rdelim {
                 return Ok(out);
@@ -1226,6 +1230,7 @@ impl<'a> Reader<'a> {
 
     fn skip_eol_comment(&self) -> Option<char> {
         loop {
+            self.port.read_ascii_run(None, |_| false);
             match self.next() {
                 None => return None,
                 Some('\n') => return self.next(),
@@ -1283,7 +1288,10 @@ impl<'a> Reader<'a> {
                     }
                     _ => return Ok(ch),
                 },
-                Some(' ' | '\r' | '\x0c' | '\n' | '\t') => ch = self.next(),
+                Some(' ' | '\r' | '\x0c' | '\n' | '\t') => {
+                    self.port.read_ascii_run(None, |b| b != b' ');
+                    ch = self.next();
+                }
                 _ => return Ok(ch),
             }
         }

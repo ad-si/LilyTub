@@ -25,9 +25,9 @@ use crate::error::{self, R};
 use crate::eval::apply;
 use crate::port::{Port, as_port};
 use crate::prims::opt_arg;
-use crate::prims::string::{char_len, char_offset};
+use crate::prims::string::{char_len, nth_offset};
 use crate::printer::display_string;
-use crate::value::{Object, SString, Value, Vector};
+use crate::value::{Object, SString, Text, Value, Vector};
 use crate::{number, prim, sym};
 
 // Flag values of the regex library Guile is built with.
@@ -519,9 +519,23 @@ struct Compiled {
     locations: RefCell<CaptureLocations>,
     /// The pattern translated for `regexp/noteol`, on first use.
     noteol: OnceCell<Option<Regex>>,
+    /// The last `regexp-exec` on a shared, hence unmodifiable, text.
+    last: RefCell<Option<LastSearch>>,
     uses_bol: bool,
     uses_eol: bool,
     looks_behind: bool,
+}
+
+/// A search remembered by `regexp-exec`.  `output-svg.scm` looks up each
+/// glyph by searching the whole font file with a pattern for its name, and
+/// does so again for every occurrence of the glyph; the font is a substring
+/// that shares the buffer of the file, so each search is the same.
+struct LastSearch {
+    buf: Rc<str>,
+    range: (usize, usize),
+    start: usize,
+    eflags: i64,
+    found: Option<Found>,
 }
 
 /// A compiled regular expression as a Scheme object.
@@ -563,6 +577,7 @@ fn compile(source: &str, cflags: i64) -> R<Rc<Compiled>> {
         locations: RefCell::new(translation.regex.capture_locations()),
         regex: translation.regex,
         noteol: OnceCell::new(),
+        last: RefCell::new(None),
         uses_bol: translation.uses_bol,
         uses_eol: translation.uses_eol,
         looks_behind: translation.looks_behind,
@@ -633,6 +648,7 @@ struct Pos {
 }
 
 /// A successful match: start and end of the whole match and of each group.
+#[derive(Clone)]
 struct Found {
     groups: SmallVec<[Option<(Pos, Pos)>; 4]>,
 }
@@ -787,8 +803,9 @@ fn match_group(m: Value, n: Option<Value>) -> R<Option<(usize, usize)>> {
 fn match_text(m: Value, start: usize, end: Option<usize>) -> R<String> {
     let subject = match_ref(match_arg(m)?, 0)?;
     let text = string_arg("substring", 1, subject)?.s.borrow();
-    let from = char_offset(&text, start);
-    let to = end.map_or(text.len(), |end| from + char_offset(&text[from..], end.saturating_sub(start)));
+    let ascii = text.is_ascii();
+    let from = nth_offset(&text, start, ascii);
+    let to = end.map_or(text.len(), |end| from + nth_offset(&text[from..], end.saturating_sub(start), ascii));
     Ok(text[from..to].to_owned())
 }
 
@@ -917,27 +934,45 @@ pub(crate) fn init() {
     prim!("regexp-exec", 2, 2, false, |a| {
         let Some(rx) = a[0].downcast::<Regexp>() else { return error::wrong_type_expecting("regexp-exec", 1, "regexp", a[0]) };
         let text = string_arg("regexp-exec", 2, a[1])?.s.borrow();
-        let ascii = text.is_ascii();
-        let start = match opt_arg(a, 2) {
-            Some(v) => start_arg(v, char_len(&text))?,
-            None => 0,
-        };
         let eflags = match opt_arg(a, 3) {
             Some(v) => flags_arg(v)?,
             None => 0,
         };
-        let at = Pos { chars: start, bytes: char_offset(&text, start) };
-        Ok(rx.0.exec(&text, ascii, at, eflags).map_or(Value::FALSE, |found| found.to_vector(a[1])))
+        let to_value = |found: Option<Found>| found.map_or(Value::FALSE, |found| found.to_vector(a[1]));
+        // Only valid start indices are remembered, so an invalid one never
+        // matches and is reported below.
+        let cache_start = opt_arg(a, 2).map_or(Some(0), |v| v.as_fixnum().and_then(|n| usize::try_from(n).ok()));
+        if let (Text::Shared { buf, start: b, end: e, .. }, Some(start)) = (&*text, cache_start)
+            && let Some(last) = &*rx.0.last.borrow()
+            && Rc::ptr_eq(&last.buf, buf)
+            && last.range == (*b, *e)
+            && last.start == start
+            && last.eflags == eflags
+        {
+            return Ok(to_value(last.found.clone()));
+        }
+        let ascii = text.is_ascii();
+        let start = match opt_arg(a, 2) {
+            Some(v) => start_arg(v, if ascii { text.len() } else { char_len(&text) })?,
+            None => 0,
+        };
+        let at = Pos { chars: start, bytes: nth_offset(&text, start, ascii) };
+        let found = rx.0.exec(&text, ascii, at, eflags);
+        if let Text::Shared { buf, start: b, end: e, .. } = &*text {
+            let range = (*b, *e);
+            *rx.0.last.borrow_mut() = Some(LastSearch { buf: buf.clone(), range, start, eflags, found: found.clone() });
+        }
+        Ok(to_value(found))
     });
     prim!("string-match", 2, 1, false, |a| {
         let rx = compile(&string_arg("make-regexp", 1, a[0])?.s.borrow(), EXTENDED)?;
         let text = string_arg("regexp-exec", 2, a[1])?.s.borrow();
         let ascii = text.is_ascii();
         let start = match opt_arg(a, 2) {
-            Some(v) => start_arg(v, char_len(&text))?,
+            Some(v) => start_arg(v, if ascii { text.len() } else { char_len(&text) })?,
             None => 0,
         };
-        let at = Pos { chars: start, bytes: char_offset(&text, start) };
+        let at = Pos { chars: start, bytes: nth_offset(&text, start, ascii) };
         Ok(rx.exec(&text, ascii, at, 0).map_or(Value::FALSE, |found| found.to_vector(a[1])))
     });
     prim!("list-matches", 2, 1, false, |a| {
