@@ -222,6 +222,15 @@ pub(crate) fn init() {
                     warn::programming_error("invalid #:type argument", "");
                     return Ok(Value::UNSPECIFIED);
                 }
+                // LilyTub extension: the krilla backend (`-dbackend=krilla`).
+                #[cfg(not(target_family = "wasm"))]
+                let t = if sym == sym!("backend") && t.is_list() {
+                    let mut values = t.list_to_vec().unwrap_or_default();
+                    values.push(sym!("krilla"));
+                    Value::list(&values)
+                } else {
+                    t
+                };
                 set_object_property(sym, type_key, t);
             }
         }

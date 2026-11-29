@@ -693,6 +693,11 @@ impl FontFace {
         self.face_index
     }
 
+    /// The contents of the font file.
+    pub fn data(&self) -> &'static [u8] {
+        self.data
+    }
+
     pub fn face(&self) -> &ttf_parser::Face<'static> {
         &self.shaper
     }

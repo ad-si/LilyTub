@@ -20,6 +20,38 @@ arm64 macOS), whose compiler fuses floating-point multiply-adds, and whose
 `cxx_sort.rs`), and uses the system's fonts through the same Fontconfig
 rules.
 
+## PDF output
+
+LilyTub writes PDF files with [krilla](https://github.com/LaurenzV/krilla),
+in a backend of its own (`-dbackend=krilla`), instead of having
+Ghostscript convert PostScript as LilyPond does, so `gs` need not be
+installed. The backend is a port of LilyPond's Cairo outputter
+(`lily/cairo.cc`) on top of krilla and supports the same features for
+PDF: point-and-click and URL links, page links, the outline (`\tocItem`),
+metadata from `\header` and PNG images. krilla writes no object streams,
+so LilyTub packs the objects that are not streams (mostly the
+point-and-click links) into compressed object streams afterwards
+(`pdf_object_streams.rs`).
+
+It is used when PDF is the only output format and no backend is chosen
+with `-dbackend`. Otherwise, and with `-dpreview`, `-dcrop`,
+`-dclip-systems` or the lilypond-book page formats, LilyTub uses LilyPond's
+PS backend and Ghostscript, whose output is byte-identical to LilyPond's
+up to Ghostscript:
+
+```sh
+lilytub score.ly                # score.pdf through krilla
+lilytub -dbackend=ps score.ly   # score.pdf through PostScript and Ghostscript
+```
+
+The pages look the same either way, but the files differ:
+
+- EPS images (`\epsfile`) and `\postscript` are left out with a warning;
+  use `-dbackend=ps` for them.
+- Landscape pages are landscape pages, not rotated portrait pages.
+- Point-and-click links cover the whole of rotated or scaled grobs.
+- The files are smaller: about half the size with point-and-click.
+
 ## Playground
 
 **[ad-si.github.io/LilyTub](https://ad-si.github.io/LilyTub/)** runs LilyTub
@@ -78,7 +110,9 @@ user scores embed Scheme. LilyTub therefore mirrors that split:
 | `crates/lilytub` | The engine upstream implements in C++, exposed to Scheme as `ly:` procedures, and the `lilytub` binary. |
 
 `crates/lilytub/data/scm` and `crates/lilytub/data/ly` are LilyPond's own
-Scheme and initialisation files, loaded unmodified. `crates/lilytub/data/fonts`
+Scheme and initialisation files, loaded unmodified, except for
+`scm/lily/framework-krilla.scm`, which belongs to the krilla backend.
+`crates/lilytub/data/fonts`
 and `crates/lilytub/data/ps` are the fonts and PostScript resources of a LilyPond
 2.26.0 installation (the Emmentaler music fonts are generated from
 MetaFont sources when LilyPond is built), as is
@@ -173,28 +207,31 @@ procedures (including grob callbacks) are implemented; with
 
 Measured against Homebrew LilyPond 2.26.0 on an Apple M4 Max (release
 build, median of 3 runs; `scripts/bench.py` reproduces the table and checks
-that the outputs are identical):
+that the outputs are identical, except PDF files, which LilyTub writes with
+krilla and LilyPond with Ghostscript, see [PDF output](#pdf-output)):
 
 | Score | LilyPond | LilyTub | Speedup | Peak RSS (LilyPond / LilyTub) |
 | --- | ---: | ---: | ---: | ---: |
-| `{ c'4 }`, PDF | 0.22 s | 0.09 s | 2.6× | 79 / 41 MB |
-| `morgenlied.ly`, PDF | 0.46 s | 0.18 s | 2.5× | 96 / 61 MB |
+| `{ c'4 }`, PDF | 0.23 s | 0.05 s | 4.4× | 79 / 42 MB |
+| `morgenlied.ly`, PDF | 0.49 s | 0.12 s | 4.0× | 96 / 58 MB |
 | `morgenlied.ly`, SVG | 2.87 s | 0.22 s | 12.9× | 120 / 65 MB |
-| 200 bars × 8 staves, PDF | 5.54 s | 2.29 s | 2.4× | 477 / 394 MB |
+| 200 bars × 8 staves, PDF | 5.85 s | 1.71 s | 3.4× | 478 / 374 MB |
 | 200 bars × 8 staves, SVG | 73.1 s | 4.42 s | 16.6× | 533 / 470 MB |
-| 800 bars × 8 staves, PDF | 23.0 s | 11.3 s | 2.0× | 1874 / 1618 MB |
+| 800 bars × 8 staves, PDF | 25.0 s | 8.04 s | 3.1× | 1889 / 1533 MB |
 
 LilyTub is faster than LilyPond on every one of LilyPond's 2097
 regression tests, rendered one after the other:
 
 | Output | LilyPond | LilyTub | Median speedup | Slowest test | Mean peak RSS |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| PDF (wall time) | 534 s | 203 s | 2.6× | 1.35× | 80 / 43 MB |
+| PDF (wall time) | 563 s | 127 s | 4.4× | 1.99× | 81 / 44 MB |
 | SVG (CPU time) | 845 s | 154 s | 4.3× | 1.36× | 85 / 45 MB |
 
-- PDF output is typically 2–2.5× faster. SVG speedups
-  are larger mainly because LilyPond's SVG backend is slow (11× slower than
-  its PDF output on the same score), not because LilyTub's engraving is.
+- PDF output is typically 3–4.5× faster. Writing PDF with krilla instead
+  of PostScript and Ghostscript contributes a factor of 1.3–1.7; with
+  `-dbackend=ps`, LilyTub is 2–2.5× faster than LilyPond. SVG speedups are
+  larger mainly because LilyPond's SVG backend is slow (11× slower than its
+  PDF output on the same score), not because LilyTub's engraving is.
 - LilyTub uses less memory than LilyPond on all but one test, even though
   its Scheme heap is never collected (see [Scheme
   interpreter](#scheme-interpreter)). The exception is
@@ -219,7 +256,8 @@ regression tests, rendered one after the other:
    size of every grob (`crates/lilytub/tests/layout`, `typeset`).
 5. **Output** (done except Cairo): PostScript, PDF (through Ghostscript) and
    SVG through LilyPond's Scheme backends, byte-identical to LilyPond's. The
-   Cairo backend is not ported.
+   Cairo backend is not ported. PDF is written with krilla by default (see
+   [PDF output](#pdf-output)).
 
 ## Licence
 

@@ -36,6 +36,8 @@ pub mod grob_interface_data;
 pub mod input;
 pub mod interval_set;
 pub mod iterators;
+#[cfg(not(target_family = "wasm"))]
+pub mod krilla_backend;
 pub mod layout;
 pub mod lily_random;
 pub mod listener;
@@ -56,6 +58,8 @@ pub mod paper_book;
 pub mod paper_outputter;
 pub mod paper_score;
 pub mod parser;
+#[cfg(not(target_family = "wasm"))]
+pub mod pdf_object_streams;
 pub mod performer;
 pub mod performers;
 pub mod pitch;

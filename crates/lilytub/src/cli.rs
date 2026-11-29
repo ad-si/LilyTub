@@ -219,10 +219,30 @@ fn parse_argv(args: &[String]) -> CommandLine {
     if cl.globals.output_formats == ["svg"] && !cl.scheme_variables.iter().any(|(key, _)| key == "backend") {
         define(&mut cl.scheme_variables, "backend", "svg");
     }
+    // LilyTub extension: PDF output goes through the krilla backend instead
+    // of PostScript and Ghostscript, unless the options ask for something
+    // only the PS backend writes (PostScript, PNG or EPS files).
+    #[cfg(not(target_family = "wasm"))]
+    if cl.globals.output_formats == ["pdf"] && !cl.scheme_variables.iter().any(|(key, val)| needs_ps_backend(key, val)) {
+        define(&mut cl.scheme_variables, "backend", "krilla");
+    }
     while let Some(arg) = getopt.get_next_arg() {
         cl.files.push(arg);
     }
     cl
+}
+
+/// Whether a `-d` option rules out the krilla backend as the default for
+/// PDF output: a backend chosen explicitly, or output of files that only
+/// the PS backend writes (the PNG images of `-dpreview` and `-dcrop`, the
+/// EPS files of `-dclip-systems` and of the lilypond-book page formats).
+#[cfg(not(target_family = "wasm"))]
+fn needs_ps_backend(key: &str, val: &str) -> bool {
+    match key {
+        "backend" => true,
+        "preview" | "crop" | "clip-systems" | "separate-page-formats" | "tall-page-formats" => val != "#f",
+        _ => false,
+    }
 }
 
 /// Reports an uncaught throw and returns the exit status for it.
