@@ -3,6 +3,7 @@ name = "lilytub-lalr"
 description = "A bison-compatible LALR(1) parser table generator"
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 keywords = ["lalr", "parser", "bison", "parser-generator"]

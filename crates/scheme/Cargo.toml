@@ -3,6 +3,7 @@ name = "lilytub-scheme"
 description = "Guile-compatible Scheme interpreter used as LilyTub's extension language"
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 keywords = ["scheme", "guile", "interpreter", "lilypond"]

@@ -5,6 +5,7 @@ members = ["crates/scheme", "crates/lalr", "crates/lilytub"]
 [workspace.package]
 version = "0.1.1"
 edition = "2024"
+rust-version = "1.91"
 license = "GPL-3.0-or-later"
 repository = "https://github.com/ad-si/LilyTub"
 
