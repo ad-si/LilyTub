@@ -145,8 +145,8 @@ The grammar is extracted from upstream's `parser.yy`
 the text of every C++ semantic action as a porting reference. The build
 script generates the parser tables and fails if the grammar has any conflict
 that precedence does not resolve (upstream has none). The lexer and the
-semantic actions are ports of upstream's, including error recovery, so that
-diagnostics come out the same.
+479 semantic actions are ports of upstream's, including error recovery, so
+that diagnostics come out the same.
 
 ### Engine
 
@@ -243,23 +243,6 @@ regression tests, rendered one after the other:
   contain, as Fontconfig does (in `$XDG_CACHE_HOME/lilytub`, by default
   `~/.cache/lilytub`), so the first run that needs system fonts is slower
   than later ones.
-
-## Roadmap
-
-1. **Scheme runtime boot** (done): `lily.scm` and all files it pulls in
-   load, in about 50 ms.
-2. **Parser** (done): lexer, LALR driver, and the 479 semantic actions;
-   verified by comparing `\displayMusic` output and diagnostics with LilyPond.
-3. **Interpretation** (done for MIDI): contexts, music iterators,
-   translators, performers; verified by comparing event traces and MIDI
-   output byte for byte.
-4. **Engraving** (done): grobs, fonts, engravers, the layout engine,
-   spacing, line and page breaking. Verified by comparing the position and
-   size of every grob (`crates/lilytub/tests/layout`, `typeset`).
-5. **Output** (done except Cairo): PostScript, PDF (through Ghostscript) and
-   SVG through LilyPond's Scheme backends, byte-identical to LilyPond's. The
-   Cairo backend is not ported. PDF is written with krilla by default (see
-   [PDF output](#pdf-output)).
 
 ## Licence
 
