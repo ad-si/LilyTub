@@ -1,15 +1,23 @@
-// The source editor: CodeMirror with LilyPond highlighting.
+// The source editor: CodeMirror with codemirror-lang-lilypond, which
+// gives highlighting, folding, indentation and command completion.
 
 import { basicSetup } from "codemirror"
 import { EditorView, keymap } from "@codemirror/view"
-import { EditorState, Prec } from "@codemirror/state"
+import { Compartment, EditorState, Prec } from "@codemirror/state"
 import { indentWithTab } from "@codemirror/commands"
-import { indentUnit } from "@codemirror/language"
-import { lilypond } from "./lilypond-language.js"
+import { indentUnit, syntaxHighlighting } from "@codemirror/language"
+import { oneDarkHighlightStyle } from "@codemirror/theme-one-dark"
+import { lilypond } from "codemirror-lang-lilypond"
+
+// basicSetup's default highlight style is made for light backgrounds;
+// in dark mode, CodeMirror's One Dark style takes over.
+const darkMode = matchMedia("(prefers-color-scheme: dark)")
+const darkHighlighting = () => (darkMode.matches ? syntaxHighlighting(oneDarkHighlightStyle) : [])
 
 /** Creates the editor in `parent`; `onChange` gets the text after each
  * edit, `onRun` is bound to Ctrl/Cmd+Enter. */
 export function createEditor(parent, { onChange, onRun }) {
+  const highlighting = new Compartment()
   const view = new EditorView({
     parent,
     state: EditorState.create({
@@ -21,12 +29,17 @@ export function createEditor(parent, { onChange, onRun }) {
         indentUnit.of("  "),
         EditorState.tabSize.of(2),
         lilypond(),
+        highlighting.of(darkHighlighting()),
         EditorView.contentAttributes.of({ "aria-label": "LilyPond source", spellcheck: "false" }),
         EditorView.updateListener.of((update) => {
           if (update.docChanged) onChange(update.state.doc.toString())
         }),
       ],
     }),
+  })
+
+  darkMode.addEventListener("change", () => {
+    view.dispatch({ effects: highlighting.reconfigure(darkHighlighting()) })
   })
 
   return {

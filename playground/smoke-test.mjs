@@ -20,17 +20,17 @@ const lilytub = new LilyTub(module, data)
 const { examples } = await import(pathToFileURL(path.join(here, "src/examples.js")))
 let failed = false
 
-// The editor's tokenizer must get through any input; CodeMirror throws
-// when a stream parser stops advancing.
-const { lilypondLanguage } = await import(pathToFileURL(path.join(here, "src/lilypond-language.js")))
-const { EditorState } = await import("@codemirror/state")
-const { ensureSyntaxTree } = await import("@codemirror/language")
-for (const doc of [
-  ...examples.map((example) => example.source),
-  ...["#", "$", "#{ c #}", "#}", "#\n(", "%{ open", '"open', "#(define x", "#'(a . b)", "\\", "##t #-1 #1/2"],
-]) {
-  ensureSyntaxTree(EditorState.create({ doc, extensions: lilypondLanguage }), doc.length, 5000)
+// The editor's grammar should parse the examples without errors.
+const { lilypondLanguage } = await import("codemirror-lang-lilypond")
+for (const example of examples) {
+  let errors = 0
+  lilypondLanguage.parser.parse(example.source).iterate({ enter: (node) => void (node.type.isError && errors++) })
+  if (errors) {
+    failed = true
+    console.error(`FAILED example "${example.name}": ${errors} syntax errors in the editor's grammar`)
+  }
 }
+
 for (const example of examples) {
   const result = await lilytub.compile(example.source)
   const problems = result.log.filter(({ line }) => /error|warning|cannot find a font/.test(line))
