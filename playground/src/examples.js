@@ -28,7 +28,7 @@ export const examples = [
     name: "Piano",
     source: String.raw`\version "2.26.0"
 
-\header { title = "Piano Sketch" }
+\header { title = \markup \column { "Piano Sketch" \vspace #0.5 } }
 
 upper = \relative c'' {
   \clef treble \key f \major \time 4/4
@@ -55,7 +55,7 @@ lower = \relative c {
     name: "Lead sheet",
     source: String.raw`\version "2.26.0"
 
-\header { title = "Lead Sheet" }
+\header { title = \markup \column { "Lead Sheet" \vspace #0.5 } }
 
 harmonies = \chordmode {
   c2 a:m | f g:7 | c1 |
