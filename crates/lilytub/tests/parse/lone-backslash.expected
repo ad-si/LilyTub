@@ -1,0 +1,127 @@
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music 'Music)
+       (make-music
+        'NoteEvent
+        'duration
+        (ly:make-duration 2)
+        'pitch
+        (ly:make-pitch 0 0))))
+
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music 'LyricEvent 'text "a" 'duration (ly:make-duration 2))
+       (make-music 'LyricEvent 'text "\\" 'duration (ly:make-duration 2))
+       (make-music 'LyricEvent 'text "b" 'duration (ly:make-duration 2))))
+
+(make-music
+ 'UnrelativableMusic
+ 'element
+ (make-music
+  'SequentialMusic
+  'elements
+  (list (make-music
+         'EventChord
+         'elements
+         (list (make-music
+                'NoteEvent
+                'pitch
+                (ly:make-pitch 0 0)
+                'duration
+                (ly:make-duration 2))
+               (make-music
+                'NoteEvent
+                'pitch
+                (ly:make-pitch 0 2)
+                'duration
+                (ly:make-duration 2))
+               (make-music
+                'NoteEvent
+                'pitch
+                (ly:make-pitch 0 4)
+                'duration
+                (ly:make-duration 2))))
+        (make-music 'LyricEvent 'text "\\" 'duration (ly:make-duration 2))
+        (make-music
+         'EventChord
+         'elements
+         (list (make-music
+                'NoteEvent
+                'pitch
+                (ly:make-pitch 0 1)
+                'duration
+                (ly:make-duration 2))
+               (make-music
+                'NoteEvent
+                'pitch
+                (ly:make-pitch 0 3 1/2)
+                'duration
+                (ly:make-duration 2))
+               (make-music
+                'NoteEvent
+                'pitch
+                (ly:make-pitch 0 5)
+                'duration
+                (ly:make-duration 2)))))))
+
+(make-music
+ 'SequentialMusic
+ 'elements
+ (list (make-music
+        'EventChord
+        'elements
+        (list (make-music
+               'BassFigureEvent
+               'duration
+               (ly:make-duration 2)
+               'figure
+               6)))
+       (make-music 'LyricEvent 'text "\\" 'duration (ly:make-duration 2))
+       (make-music
+        'EventChord
+        'elements
+        (list (make-music
+               'BassFigureEvent
+               'duration
+               (ly:make-duration 2)
+               'figure
+               5)))))
+
+--- diagnostics ---
+<root>/crates/lilytub/tests/parse/lone-backslash.ly:7:20: error: undefined character or shorthand: \
+notes = { \key cis 
+                   \
+<root>/crates/lilytub/tests/parse/lone-backslash.ly:7:20: error: wrong type for argument 2.  Expecting list of number pairs, found "\\"
+notes = { \key cis 
+                   \
+<root>/crates/lilytub/tests/parse/lone-backslash.ly:8:3: warning: Ignoring non-music expression
+  
+  \major c'4 }
+<root>/crates/lilytub/tests/parse/lone-backslash.ly:10:24: error: undefined character or shorthand: \
+words = \lyricmode { a 
+                       \
+<root>/crates/lilytub/tests/parse/lone-backslash.ly:13:26: error: undefined character or shorthand: \
+harmony = \chordmode { c 
+                         \
+<root>/crates/lilytub/tests/parse/lone-backslash.ly:13:26: error: string outside of text script or \lyricmode
+harmony = \chordmode { c 
+                         \
+<root>/crates/lilytub/tests/parse/lone-backslash.ly:16:26: error: undefined character or shorthand: \
+figs = \figuremode { <6> 
+                         \
+<root>/crates/lilytub/tests/parse/lone-backslash.ly:16:26: error: string outside of text script or \lyricmode
+figs = \figuremode { <6> 
+                         \
+<root>/crates/lilytub/tests/parse/lone-backslash.ly:21:13: error: invalid character: `\'
+\markup { a 
+            \
+<root>/crates/lilytub/tests/parse/lone-backslash.ly:21:13: error: syntax error, unexpected invalid token
+\markup { a 
+            \
+<root>/crates/lilytub/tests/parse/lone-backslash.ly:22:6: error: Unfinished main input
+  b }
+     
+fatal error: failed files: "<root>/crates/lilytub/tests/parse/lone-backslash.ly"
+exit status: 1

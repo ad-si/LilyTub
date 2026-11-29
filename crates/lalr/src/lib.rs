@@ -46,6 +46,9 @@ pub struct Rule {
 
 pub const T_END: u16 = 0;
 pub const T_ERROR: u16 = 1;
+/// bison's `$undefined` (YYUNDEFTOK): what characters that are no
+/// terminal of the grammar translate to.
+pub const T_UNDEF: u16 = 2;
 
 pub struct Grammar {
     /// `$end`, `error`, then declared tokens and character literals.
@@ -79,8 +82,8 @@ fn unquote(alias: &str) -> String {
 
 impl Grammar {
     pub fn parse(text: &str) -> Result<Grammar, String> {
-        let mut terminals = vec!["$end".to_owned(), "error".to_owned()];
-        let mut display = vec!["end of input".to_owned(), "error".to_owned()];
+        let mut terminals = vec!["$end".to_owned(), "error".to_owned(), "$undefined".to_owned()];
+        let mut display = vec!["end of input".to_owned(), "error".to_owned(), "invalid token".to_owned()];
         let mut term_index: HashMap<String, u16> = HashMap::new();
         term_index.insert("error".to_owned(), T_ERROR);
         let mut prec_decls: Vec<(Assoc, Vec<String>)> = Vec::new();
@@ -681,9 +684,9 @@ pub fn generate_rust(grammar: &Grammar, tables: &Tables) -> String {
     out.push_str("];\n\n");
     // Named constants for tokens, and a lookup table for character tokens.
     out.push_str("/// Token numbers of the named terminals.\n#[allow(dead_code)]\npub mod tok {\n");
-    out.push_str("    pub const END_OF_FILE: u16 = 0;\n    pub const ERROR: u16 = 1;\n");
-    let mut chars = vec![u16::MAX; 128];
-    for (i, name) in grammar.terminals.iter().enumerate().skip(2) {
+    out.push_str("    pub const END_OF_FILE: u16 = 0;\n    pub const ERROR: u16 = 1;\n    pub const UNDEFINED: u16 = 2;\n");
+    let mut chars = vec![T_UNDEF; 128];
+    for (i, name) in grammar.terminals.iter().enumerate().skip(3) {
         if name.starts_with('\'') {
             let inner = unquote(name);
             let mut cs = inner.chars();
@@ -697,7 +700,7 @@ pub fn generate_rust(grammar: &Grammar, tables: &Tables) -> String {
         }
     }
     out.push_str("}\n\n");
-    out.push_str("/// Token number of each ASCII character that is a terminal; `u16::MAX` otherwise.\n");
+    out.push_str("/// Token number of each ASCII character: its terminal, or `tok::UNDEFINED`.\n");
     let _ = writeln!(out, "pub static CHAR_TOKENS: [u16; 128] = {chars:?};");
     out
 }

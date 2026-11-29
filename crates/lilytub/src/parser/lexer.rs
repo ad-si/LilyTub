@@ -1397,14 +1397,13 @@ impl LilyLexer {
                 let (token, value) = self.scan_escaped_word(&name);
                 return Ok(Step::Token(token, value));
             }
-            // \\.
-            if s.len() > 1 && s[1] != b'\n' {
-                let (start, end) = self.advance(2);
-                let text = self.text_utf8(start, end);
-                let (token, value) = self.scan_shorthand(&text);
-                return Ok(Step::Token(token, value));
-            }
-            return Ok(self.invalid_character(s));
+            // {SHORTHAND}: `\\.`, or `.` matching the backslash alone
+            // before a newline or the end of the input.
+            let len = if s.len() > 1 && s[1] != b'\n' { 2 } else { 1 };
+            let (start, end) = self.advance(len);
+            let text = self.text_utf8(start, end);
+            let (token, value) = self.scan_shorthand(&text);
+            return Ok(Step::Token(token, value));
         }
         if c == b'|' {
             self.advance(1);
@@ -1546,14 +1545,13 @@ impl LilyLexer {
                     return Ok(Step::Token(tok::E_UNSIGNED, read_number(&text[1..])));
                 }
             }
-            // {SHORTHAND}: \\.
-            if s.len() > 1 && s[1] != b'\n' {
-                let (start, end) = self.advance(2);
-                let text = self.text_utf8(start, end);
-                let (token, value) = self.scan_shorthand(&text);
-                return Ok(Step::Token(token, value));
-            }
-            return Ok(self.invalid_character(s));
+            // {SHORTHAND}: `\\.`, or `.` matching the backslash alone
+            // before a newline or the end of the input.
+            let len = if s.len() > 1 && s[1] != b'\n' { 2 } else { 1 };
+            let (start, end) = self.advance(len);
+            let text = self.text_utf8(start, end);
+            let (token, value) = self.scan_shorthand(&text);
+            return Ok(Step::Token(token, value));
         }
 
         // Numbers.
