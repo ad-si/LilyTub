@@ -456,34 +456,41 @@ pub fn open_output_file(path: &str, append: bool) -> R {
     }
 }
 
+/// The values of the `open` flags bound in Scheme (`O_CREAT`, ...).
+/// These are the macOS values, but they are never passed to `open(2)`
+/// directly: the numeric values differ between platforms (on Linux,
+/// 0x200 is `O_TRUNC` and 0x800 is `O_NONBLOCK`), so `open_with_flags`
+/// translates them to `OpenOptions`.
+pub const O_RDONLY: i64 = 0;
+pub const O_WRONLY: i64 = 1;
+pub const O_RDWR: i64 = 2;
+pub const O_APPEND: i64 = 0x8;
+pub const O_CREAT: i64 = 0x200;
+pub const O_TRUNC: i64 = 0x400;
+pub const O_EXCL: i64 = 0x800;
+
 /// Guile's `open`: opens `path` with the `open(2)` flags and, for a new
 /// file, the permissions `mode`.  A file opened for writing (or for
 /// reading and writing) gives an output port, otherwise an input port.
 pub fn open_with_flags(path: &str, flags: i64, mode: u32) -> R {
     const O_ACCMODE: i64 = 3;
     let access = flags & O_ACCMODE;
+    let has = |flag: i64| flags & flag != 0;
     let mut options = File::options();
-    options.read(access != 1).write(access != 0);
+    options.read(access != O_WRONLY).write(access != O_RDONLY);
+    if has(O_CREAT) && has(O_EXCL) {
+        options.create_new(true);
+    } else if has(O_CREAT) {
+        options.create(true);
+    }
+    options.truncate(has(O_TRUNC)).append(has(O_APPEND));
     #[cfg(unix)]
     {
         use std::os::unix::fs::OpenOptionsExt;
-        // The access mode is given by read/write; the remaining flags
-        // (O_CREAT, O_EXCL, O_TRUNC, O_APPEND, ...) are passed on as they are.
-        options.mode(mode).custom_flags((flags & !O_ACCMODE) as i32);
+        options.mode(mode);
     }
     #[cfg(not(unix))]
-    {
-        // Without `open(2)`, the flags `O_CREAT` and friends (bound to
-        // their macOS values in `prims::system`) map to `OpenOptions`.
-        let _ = mode;
-        let has = |flag: i64| flags & flag != 0;
-        if has(0x800) {
-            options.create_new(true);
-        } else if has(0x200) {
-            options.create(true);
-        }
-        options.truncate(has(0x400)).append(has(8));
-    }
+    let _ = mode;
     let system_error = |e: std::io::Error| {
         error::scm_error(
             crate::sym!("system-error"),

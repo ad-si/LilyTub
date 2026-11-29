@@ -542,13 +542,13 @@ pub(crate) fn init() {
     defvar("EACCES", Value::fixnum(13));
     defvar("ENOTDIR", Value::fixnum(20));
     defvar("EISDIR", Value::fixnum(21));
-    defvar("O_RDONLY", Value::fixnum(0));
-    defvar("O_WRONLY", Value::fixnum(1));
-    defvar("O_RDWR", Value::fixnum(2));
-    defvar("O_CREAT", Value::fixnum(0x200));
-    defvar("O_EXCL", Value::fixnum(0x800));
-    defvar("O_TRUNC", Value::fixnum(0x400));
-    defvar("O_APPEND", Value::fixnum(8));
+    defvar("O_RDONLY", Value::fixnum(crate::port::O_RDONLY));
+    defvar("O_WRONLY", Value::fixnum(crate::port::O_WRONLY));
+    defvar("O_RDWR", Value::fixnum(crate::port::O_RDWR));
+    defvar("O_CREAT", Value::fixnum(crate::port::O_CREAT));
+    defvar("O_EXCL", Value::fixnum(crate::port::O_EXCL));
+    defvar("O_TRUNC", Value::fixnum(crate::port::O_TRUNC));
+    defvar("O_APPEND", Value::fixnum(crate::port::O_APPEND));
 
     prim!("random", 1, 1, false, |a| {
         if let Some(f) = a[0].as_f64_exact() {
