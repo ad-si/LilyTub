@@ -1,0 +1,6 @@
+("%!PS-Adobe-3.0 EPSF-3.0" "%%BoundingBox: 0 0 400 400" "%%LanguageLevel: 3" "%%EOF") 
+("%!PS-Adobe-3.0 EPSF-3.0" "%%BoundingBox: 0 0 4 3" "%%LanguageLevel: 3" "%%EOF") 
+(wrong-type-arg "Wrong type argument in position ~A (expecting ~A): ~S" (1 "string" x) (x)) 
+(wrong-type-arg "Wrong type argument in position ~A (expecting ~A): ~S" (2 "port" port) (port)) 
+(wrong-type-arg "Wrong type argument in position ~A (expecting ~A): ~S" (2 "unknown type" g) (g)) 
+(wrong-type-arg "Wrong type argument in position ~A (expecting ~A): ~S" (4 "unknown type" a) (a)) 
