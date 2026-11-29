@@ -117,7 +117,21 @@ function download(name, bytes, type) {
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
-$("download-ly").addEventListener("click", () => download("score.ly", source.value, "text/plain"))
+/** The stem of the downloaded files' names: the score's title (from a
+ * plain string, or the first string of a markup), or else "score". */
+function fileStem(text) {
+  const code = text.replace(/%\{[\s\S]*?%\}/g, "").replace(/%.*$/gm, "")
+  const match = code.match(/(?<![\w-])title\s*=\s*(?:#|\\markup\b[^"]*?)?"((?:[^"\\]|\\.)*)"/)
+  const title = (match?.[1] ?? "")
+    .replace(/\\(.)/g, "$1")
+    .replace(/[\x00-\x1f/\\:*?"<>|]+/g, " ")
+    .replace(/\s+/g, " ")
+    .replace(/^[\s.]+|[\s.]+$/g, "")
+    .slice(0, 100)
+  return title || "score"
+}
+
+$("download-ly").addEventListener("click", () => download(`${fileStem(source.value)}.ly`, source.value, "text/plain"))
 $("download-midi").addEventListener("click", () => {
   for (const { name, bytes } of output.midi) download(name, bytes, "audio/midi")
 })
@@ -372,7 +386,7 @@ function engrave() {
     setStatus("Stopped: the score took too long", true)
     startWorker()
   }, TIMEOUT_MS)
-  running = { id, timer }
+  running = { id, timer, stem: fileStem(source.value) }
   log.replaceChildren()
   pages.classList.add("stale")
   setStatus("Engraving…")
@@ -383,8 +397,10 @@ const byNumber = (a, b) => a.name.localeCompare(b.name, undefined, { numeric: tr
 
 function finish(message) {
   clearTimeout(running.timer)
+  const { stem } = running
   running = null
-  const files = Object.entries(message.files).map(([name, bytes]) => ({ name, bytes }))
+  // LilyTub writes score.svg, score-2.midi, …; downloads use the title.
+  const files = Object.entries(message.files).map(([name, bytes]) => ({ name: name.replace(/^score/, stem), bytes }))
   output = {
     pages: files.filter((f) => f.name.endsWith(".svg") && !f.name.endsWith(".cropped.svg")).sort(byNumber),
     cropped: files.filter((f) => f.name.endsWith(".cropped.svg")).sort(byNumber),
