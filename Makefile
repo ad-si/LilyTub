@@ -114,8 +114,9 @@ regression-diff: build ## Render LilyPond's regression tests with LilyTub and co
 	scripts/regression.sh compare numeric numeric-big different ours-failed
 
 .PHONY: generate
-generate: ## Regenerate the tables extracted from the upstream sources (needs upstream/lilypond)
+generate: ## Regenerate the tables extracted from the upstream sources (needs upstream/lilypond and upstream/fontconfig)
 	uv run --no-project python scripts/extract-grammar.py upstream/lilypond/lily/parser.yy crates/lilytub/grammar
 	uv run --no-project python scripts/extract-defines.py upstream/lilypond crates/lilytub/src/ly/defines.rs
 	uv run --no-project python scripts/extract-interfaces.py upstream/lilypond crates/lilytub/src/grob_interface_data.rs
 	uv run --no-project python scripts/extract-translators.py upstream/lilypond crates/lilytub/src/translator_data.rs
+	uv run --no-project python scripts/extract-orth.py upstream/fontconfig crates/lilytub/src/font/fc_lang_data.rs

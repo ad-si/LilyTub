@@ -41,7 +41,7 @@ use lilytub_scheme::{R, Value, apply, prim, sym};
 use unicode_properties::{GeneralCategory, UnicodeGeneralCategory};
 
 use super::face::{FontFace, OutlineSegment};
-use super::font_config::FontConfig;
+use super::font_config::{DEFAULT_LANGUAGE, FontConfig, FontSet};
 use super::pango_description::{
     PANGO_SCALE, PANGO_STYLE_ITALIC, PANGO_STYLE_NORMAL, PANGO_STYLE_OBLIQUE, PANGO_VARIANT_SMALL_CAPS, PangoFontDescription,
 };
@@ -480,9 +480,10 @@ impl PangoFont {
         }))
     }
 
-    /// `pango_context_load_font`: the best font for the description.
+    /// `pango_context_load_font`: the best font for the description, in
+    /// the language of the context.
     fn base_font(&self) -> Option<SizedFont> {
-        let face = self.config.base_font(&self.config.font_set(&self.pango_description))?;
+        let face = self.config.base_font(&self.config.font_set(&self.pango_description, DEFAULT_LANGUAGE))?;
         Some(SizedFont::new(face, self.pango_description.size).for_style(&self.config, self.pango_description.style))
     }
 
@@ -786,18 +787,28 @@ impl PangoFont {
     ) -> Vec<GlyphItem> {
         let small_caps = description.variant == PANGO_VARIANT_SMALL_CAPS;
         let levels = pango_itemize::embedding_levels(text);
-        let font_set = self.config.font_set(description);
-        let get_font = |wc: char| -> (Option<SizedFont>, usize) {
+        // The itemiser loads a font set for the language of each run.
+        let mut font_sets: Vec<(&'static str, Rc<FontSet>, Option<&'static FontFace>)> = Vec::new();
+        let get_font = |wc: char, language: &'static str| -> (Option<SizedFont>, usize) {
             if !fallback {
                 return (Some(base), 0);
             }
-            let found = self
-                .config
-                .font_for_char(&font_set, wc)
-                .map_or(base, |face| SizedFont { face, ..base }.for_style(&self.config, description.style));
+            let at = font_sets.iter().position(|(l, ..)| *l == language).unwrap_or_else(|| {
+                let set = self.config.font_set(description, language);
+                let first = self.config.base_font(&set);
+                font_sets.push((language, set, first));
+                font_sets.len() - 1
+            });
+            let (_, set, first) = &font_sets[at];
+            let face = self.config.font_for_char(set, wc);
+            let found = face.map_or(base, |face| SizedFont { face, ..base }.for_style(&self.config, description.style));
             // Positions in the font set are only told apart as "the
-            // main font" and "a fallback font".
-            let position = if found == base { 0 } else { 1 };
+            // first font" and "a fallback font".
+            let is_first = match (face, first) {
+                (Some(face), Some(first)) => std::ptr::eq(face, *first),
+                (face, _) => face.is_none(),
+            };
+            let position = if is_first { 0 } else { 1 };
             (Some(found), position)
         };
         let items = pango_itemize::itemize(text, &levels, get_font);

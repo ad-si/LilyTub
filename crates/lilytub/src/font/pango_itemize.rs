@@ -316,8 +316,13 @@ impl<F: Clone + PartialEq> ItemizeState<'_, F> {
 }
 
 /// `pango_itemize_with_font`.  `get_font` returns the font for a
-/// character and its position in the font set (0 for the main font).
-pub fn itemize<F: Clone + PartialEq>(text: &str, levels: &[u8], mut get_font: impl FnMut(char) -> (Option<F>, usize)) -> Vec<Item<F>> {
+/// character in text of a language (from the font set for it) and its
+/// position in the font set (0 for the first font).
+pub fn itemize<F: Clone + PartialEq>(
+    text: &str,
+    levels: &[u8],
+    mut get_font: impl FnMut(char, &'static str) -> (Option<F>, usize),
+) -> Vec<Item<F>> {
     const LINE_SEPARATOR: char = '\u{2028}';
     let scripts = script_runs(text);
     let mut state =
@@ -333,6 +338,7 @@ pub fn itemize<F: Clone + PartialEq>(text: &str, levels: &[u8], mut get_font: im
         let run_end = embedding_end.min(scripts[script_index].1);
         state.level = level;
         state.script = scripts[script_index].2;
+        let language = derived_language(state.script);
 
         // itemize_state_process_run
         let mut last_was_forced_break = false;
@@ -340,14 +346,14 @@ pub fn itemize<F: Clone + PartialEq>(text: &str, levels: &[u8], mut get_font: im
             let p = run_start + at;
             let is_forced_break = wc == '\t' || wc == LINE_SEPARATOR;
             let is_space = consider_as_space(wc);
-            let (font, font_position) = if is_space { (None, 0xffff) } else { get_font(wc) };
+            let (font, font_position) = if is_space { (None, 0xffff) } else { get_font(wc, language) };
             state.add_character(font, font_position, is_forced_break || last_was_forced_break, p, is_space);
             last_was_forced_break = is_forced_break;
         }
         if let Some(current) = state.item {
             state.result[current].length = run_end - state.result[current].offset;
             if state.result[current].font.is_none() {
-                let (font, _) = get_font(' ');
+                let (font, _) = get_font(' ', language);
                 state.fill_font(&font);
             }
         }
@@ -400,7 +406,7 @@ mod tests {
     #[test]
     fn items() {
         // Fonts: 0 for Latin letters, 1 for everything else.
-        let font = |c: char| if c.is_ascii() { (Some(0), 0) } else { (Some(1), 1) };
+        let font = |c: char, _: &str| if c.is_ascii() { (Some(0), 0) } else { (Some(1), 1) };
         let text = "ab ж cd";
         let pieces: Vec<(&str, Option<i32>)> =
             itemize(text, &vec![0; text.len()], font).into_iter().map(|i| (&text[i.offset..i.offset + i.length], i.font)).collect();
@@ -408,7 +414,7 @@ mod tests {
         assert_eq!(pieces, [("ab ", Some(0)), ("ж ", Some(1)), ("cd", Some(0))]);
         // Within one script, spaces after a fallback font move to the
         // main font that follows.
-        let font = |c: char| if c == 'x' { (Some(1), 1) } else { (Some(0), 0) };
+        let font = |c: char, _: &str| if c == 'x' { (Some(1), 1) } else { (Some(0), 0) };
         let text = "ax b";
         let pieces: Vec<(&str, Option<i32>)> =
             itemize(text, &vec![0; text.len()], font).into_iter().map(|i| (&text[i.offset..i.offset + i.length], i.font)).collect();

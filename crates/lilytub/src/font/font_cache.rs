@@ -5,8 +5,9 @@
 //! The font directories are walked as `fontdb::Database::load_system_fonts`
 //! walks them, so the faces end up in the same order; a file is only
 //! parsed when its size or modification time differ from the cached
-//! ones.  The cache also keeps each face's legacy family names, which
-//! `FontConfig` otherwise reads from the files.
+//! ones.  The cache also keeps each face's legacy family names and the
+//! languages it covers, which `FontConfig` otherwise reads from the
+//! files.
 //!
 //! The walk is reproduced for macOS and Windows, where fontdb scans fixed
 //! directories; elsewhere fontdb asks Fontconfig's configuration for
@@ -18,7 +19,7 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::time::UNIX_EPOCH;
 
-const MAGIC: &str = "lilytub-font-cache 1";
+const MAGIC: &str = "lilytub-font-cache 2";
 /// Separates the names in a list; no font name contains it.
 const SEP: char = '\u{1f}';
 
@@ -31,6 +32,8 @@ struct CachedFace {
     stretch: fontdb::Stretch,
     monospaced: bool,
     legacy_names: Vec<String>,
+    /// The orthographies the face covers (`face_languages`).
+    languages: Vec<String>,
 }
 
 struct CachedFile {
@@ -40,10 +43,11 @@ struct CachedFile {
 }
 
 /// The cached contents of the system font files, and the legacy family
-/// names of the faces loaded through it.
+/// names and languages of the faces loaded through it.
 #[derive(Default)]
 pub struct FontCache {
     legacy_names: HashMap<(PathBuf, u32), Vec<String>>,
+    languages: HashMap<(PathBuf, u32), Vec<String>>,
 }
 
 fn cache_file() -> Option<PathBuf> {
@@ -113,7 +117,7 @@ fn read_cache(path: &Path) -> Option<HashMap<PathBuf, CachedFile>> {
                 }
                 current = Some((PathBuf::from(file), CachedFile { len: len.parse().ok()?, mtime: mtime.parse().ok()?, faces: Vec::new() }));
             }
-            ["X", index, style, weight, stretch, mono, ps, families, legacy] => {
+            ["X", index, style, weight, stretch, mono, ps, families, legacy, languages] => {
                 current.as_mut()?.1.faces.push(CachedFace {
                     index: index.parse().ok()?,
                     families: names(families),
@@ -123,6 +127,7 @@ fn read_cache(path: &Path) -> Option<HashMap<PathBuf, CachedFile>> {
                     stretch: stretch_of(stretch)?,
                     monospaced: *mono == "1",
                     legacy_names: names(legacy),
+                    languages: names(languages),
                 });
             }
             _ => return None,
@@ -149,7 +154,7 @@ fn write_cache(path: &Path, files: &[(&PathBuf, &CachedFile)]) -> std::io::Resul
         for face in &record.faces {
             let join = |list: &[String]| list.join(&SEP.to_string());
             out.push_str(&format!(
-                "X\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\n",
+                "X\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\n",
                 face.index,
                 style_code(face.style),
                 face.weight,
@@ -158,6 +163,7 @@ fn write_cache(path: &Path, files: &[(&PathBuf, &CachedFile)]) -> std::io::Resul
                 face.post_script_name,
                 join(&face.families),
                 join(&face.legacy_names),
+                join(&face.languages),
             ));
         }
     }
@@ -182,6 +188,7 @@ struct Walk<'a> {
     cached: HashMap<PathBuf, CachedFile>,
     found: Vec<(PathBuf, CachedFile)>,
     legacy_names: HashMap<(PathBuf, u32), Vec<String>>,
+    languages: HashMap<(PathBuf, u32), Vec<String>>,
     changed: bool,
     seen: HashSet<PathBuf>,
 }
@@ -260,6 +267,7 @@ impl Walk<'_> {
                 monospaced: face.monospaced,
             });
             self.legacy_names.insert((path.clone(), face.index), face.legacy_names.clone());
+            self.languages.insert((path.clone(), face.index), face.languages.clone());
         }
         self.found.push((path, record));
     }
@@ -280,6 +288,7 @@ impl Walk<'_> {
                     stretch: info.stretch,
                     monospaced: info.monospaced,
                     legacy_names: scratch.with_face_data(id, super::font_config::legacy_family_names).unwrap_or_default(),
+                    languages: scratch.with_face_data(id, super::font_config::face_languages).unwrap_or_default(),
                 })
             })
             .collect();
@@ -334,6 +343,7 @@ impl FontCache {
             cached: cached.unwrap_or_default(),
             found: Vec::new(),
             legacy_names: HashMap::new(),
+            languages: HashMap::new(),
             seen: HashSet::new(),
         };
         // fontdb shares one set of seen paths between the directories.
@@ -347,10 +357,16 @@ impl FontCache {
             let _ = write_cache(&cache_path, &files);
         }
         self.legacy_names.extend(walk.legacy_names);
+        self.languages.extend(walk.languages);
     }
 
     /// The legacy family names of a face loaded through the cache.
     pub fn legacy_names(&self, path: &Path, index: u32) -> Option<&[String]> {
         self.legacy_names.get(&(path.to_path_buf(), index)).map(Vec::as_slice)
+    }
+
+    /// The languages a face loaded through the cache covers.
+    pub fn languages(&self, path: &Path, index: u32) -> Option<&[String]> {
+        self.languages.get(&(path.to_path_buf(), index)).map(Vec::as_slice)
     }
 }
