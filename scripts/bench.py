@@ -7,7 +7,11 @@ time, CPU time and peak RSS come from wait4(2). Reports the median over
 produced the same output files byte for byte.
 
     uv run --no-project python scripts/bench.py [--runs N] [--warmup N]
-        [--lilypond PATH] [--lilytub PATH] [CASE...]
+        [--lilypond PATH] [--lilytub PATH] [--lilypond-arg ARG]... [CASE...]
+
+--lilypond-arg passes an extra argument to lilypond only, e.g.
+--lilypond-arg=-dbackend=cairo. Outputs are then not compared, since the
+two programs no longer use the same backend.
 """
 
 import argparse
@@ -125,11 +129,13 @@ def main():
     ap.add_argument("--warmup", type=int, default=1)
     ap.add_argument("--lilypond", default=shutil.which("lilypond"))
     ap.add_argument("--lilytub", default=str(ROOT / "target/release/lilytub"))
+    ap.add_argument("--lilypond-arg", action="append", default=[])
     ap.add_argument("case", nargs="*")
     a = ap.parse_args()
     all_cases = cases()
     selected = a.case or list(all_cases)
     progs = {"lilypond": a.lilypond, "lilytub": a.lilytub}
+    extra = {"lilypond": a.lilypond_arg, "lilytub": []}
 
     hdr = f"{'case':28} {'lilypond':>9} {'lilytub':>9} {'speedup':>8} {'RSS lp':>8} {'RSS tub':>8} {'CPU lp':>7} {'CPU tub':>7}  same"
     print(hdr)
@@ -139,11 +145,12 @@ def main():
             src, args = all_cases[name]
             res, last = {}, {}
             for side, prog in progs.items():
+                side_args = [*extra[side], *args]
                 for _ in range(a.warmup):
-                    shutil.rmtree(run_once(prog, args, src, work)[0])
+                    shutil.rmtree(run_once(prog, side_args, src, work)[0])
                 walls, cpus, rsss = [], [], []
                 for _ in range(a.runs):
-                    d, w, c, r = run_once(prog, args, src, work)
+                    d, w, c, r = run_once(prog, side_args, src, work)
                     walls.append(w)
                     cpus.append(c)
                     rsss.append(r)
@@ -151,7 +158,10 @@ def main():
                         shutil.rmtree(last[side])
                     last[side] = d
                 res[side] = (statistics.median(walls), statistics.median(cpus), max(rsss))
-            same = "yes" if same_outputs(last["lilypond"], last["lilytub"]) else "NO"
+            if a.lilypond_arg:
+                same = "n/a"
+            else:
+                same = "yes" if same_outputs(last["lilypond"], last["lilytub"]) else "NO"
             (wd, cd, rd), (wt, ct, rt) = res["lilypond"], res["lilytub"]
             print(
                 f"{name:28} {wd:8.3f}s {wt:8.3f}s {wd / wt:7.1f}x {rd / 2**20:6.0f}MB {rt / 2**20:6.0f}MB"
