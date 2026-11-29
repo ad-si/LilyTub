@@ -135,6 +135,22 @@ button, select {
   cursor: pointer;
 }
 
+button:has(.icon) {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.icon {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 button:hover:not(:disabled), select:hover { border-color: var(--muted); }
 
 button:disabled { opacity: 0.45; cursor: default; }
