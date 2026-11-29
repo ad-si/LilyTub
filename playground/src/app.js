@@ -139,6 +139,47 @@ $("download-svg").addEventListener("click", () => {
   for (const { name, bytes } of shownPages()) download(name, bytes, "image/svg+xml")
 })
 
+// The PDF is engraved only when asked for: a run writes either SVG or PDF.
+let pdfJob = null // { id, timer, stem, errors }
+
+function updatePdfButton() {
+  $("download-pdf").disabled = !workerReady || !!pdfJob || !output.pages.length
+}
+
+$("download-pdf").addEventListener("click", () => {
+  if (!workerReady || pdfJob) return
+  const id = nextId++
+  const timer = setTimeout(() => {
+    worker.terminate()
+    if (running) clearTimeout(running.timer)
+    running = null
+    pdfJob = null
+    setStatus(`Stopped: the PDF took longer than ${TIMEOUT_MS / 1000} s`, true)
+    startWorker()
+  }, TIMEOUT_MS)
+  pdfJob = { id, timer, stem: fileStem(source.value), errors: [] }
+  updatePdfButton()
+  setStatus("Engraving the PDF…")
+  worker.postMessage({ type: "compile", id, source: source.value, format: "pdf" })
+})
+
+function finishPdf(message) {
+  clearTimeout(pdfJob.timer)
+  const { stem, errors } = pdfJob
+  pdfJob = null
+  updatePdfButton()
+  // As with the SVG pages, a PDF written despite errors is still given.
+  const pdf = message.files["score.pdf"]
+  const firstError = errors.length ? `: ${errors[0]}` : ""
+  if (!pdf) {
+    setStatus(`Cannot write the PDF${firstError}`, true)
+    return
+  }
+  download(`${stem}.pdf`, pdf, "application/pdf")
+  if (message.exitCode === 0) setStatus(`Wrote ${stem}.pdf in ${Math.round(message.milliseconds)} ms`)
+  else setStatus(`Wrote ${stem}.pdf despite errors${firstError}`, true)
+}
+
 // ---------------------------------------------------------------------
 // MIDI playback
 
@@ -327,12 +368,14 @@ let autoTimer = null
 function startWorker() {
   workerReady = false
   engraveButton.disabled = true
+  updatePdfButton()
   worker = new Worker(new URL("./worker.js", import.meta.url), { type: "module" })
   worker.onmessage = ({ data: message }) => {
     switch (message.type) {
       case "ready":
         workerReady = true
         engraveButton.disabled = false
+        updatePdfButton()
         $("version").textContent = `v${message.version}`
         registerFonts(message.fonts)
         setStatus("Ready")
@@ -343,9 +386,11 @@ function startWorker() {
         break
       case "log":
         if (running?.id === message.id) appendLog(message.stream, message.line)
+        else if (pdfJob?.id === message.id && /error/.test(message.line)) pdfJob.errors.push(message.line)
         break
       case "result":
         if (running?.id === message.id) finish(message)
+        else if (pdfJob?.id === message.id) finishPdf(message)
         break
     }
   }
@@ -382,6 +427,10 @@ function engrave() {
   const timer = setTimeout(() => {
     worker.terminate()
     running = null
+    if (pdfJob) {
+      clearTimeout(pdfJob.timer)
+      pdfJob = null
+    }
     appendLog("stderr", `fatal error: no result after ${TIMEOUT_MS / 1000} s; stopped`)
     setStatus("Stopped: the score took too long", true)
     startWorker()
@@ -419,6 +468,7 @@ function finish(message) {
   log.querySelector(".line.error")?.scrollIntoView({ block: "nearest" })
   if (output.pages.length || message.exitCode === 0) renderPages()
   $("download-svg").disabled = !output.pages.length
+  updatePdfButton()
   $("download-midi").disabled = !output.midi.length
   playButton.disabled = !output.midi.length
   if (player.playing) {

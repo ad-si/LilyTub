@@ -1,6 +1,7 @@
 // Typesets the examples and a test score as the browser does (the page's
 // lilytub.js with the built site's wasm and data bundle), and checks that
-// they give SVG pages and MIDI files.
+// they give SVG pages and MIDI files, and that the test score also gives a
+// PDF file.
 //
 // Usage: node smoke-test.mjs [SITE_DIR]
 
@@ -67,6 +68,25 @@ const failures = [
   !result.files.has("score.midi") && "no MIDI file",
   result.log.some(({ line }) => line.includes("cannot find a font")) && "a font is missing",
 ].filter(Boolean)
+
+const pdfStarted = performance.now()
+const pdfResult = await lilytub.compile(source, { format: "pdf" })
+const pdfElapsed = Math.round(performance.now() - pdfStarted)
+const pdf = pdfResult.files.get("score.pdf") ?? new Uint8Array()
+const pdfText = new TextDecoder("latin1").decode(pdf)
+const pdfProblems = pdfResult.log.filter(({ line }) => /error|warning|cannot find a font/.test(line))
+console.log(`PDF: exit ${pdfResult.exitCode} in ${pdfElapsed} ms, ${pdf.length} bytes`)
+for (const { line } of pdfProblems) console.error(`  ${line}`)
+failures.push(
+  ...[
+    pdfResult.exitCode !== 0 && `PDF: exit code ${pdfResult.exitCode}`,
+    !pdfText.startsWith("%PDF-") && "no PDF file",
+    // The font descriptors are in object streams; the font files are not.
+    !pdfText.includes("/Subtype/CIDFontType0C") && "no font embedded in the PDF",
+    !pdfText.includes("/Type/ObjStm") && "the PDF has no object streams",
+    pdfProblems.length && "warnings or errors while writing the PDF",
+  ].filter(Boolean),
+)
 if (failed) failures.push("an example failed")
 if (failures.length) {
   console.error(`FAILED: ${failures.join("; ")}`)

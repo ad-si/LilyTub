@@ -72,9 +72,10 @@ export class LilyTub {
   }
 
   /** Typesets `source` and returns the exit code, the log and the files
-   * written (SVG pages, MIDI files).  Every run gets a fresh instance:
-   * the interpreter's heap is never freed during a run. */
-  async compile(source, { onLog } = {}) {
+   * written: SVG pages and MIDI files, or with `format: "pdf"` a PDF file
+   * (and the MIDI files).  Every run gets a fresh instance: the
+   * interpreter's heap is never freed during a run. */
+  async compile(source, { onLog, format = "svg" } = {}) {
     const log = []
     const emit = (stream, line) => {
       // With -dcrop, upstream adds PNG to the formats of the cropped file
@@ -99,11 +100,17 @@ export class LilyTub {
     // The data tree is rebuilt per run, since directories keep a link
     // to their parent.
     const data = new PreopenDirectory("/data", directoryTree(this.dataFiles))
+    const formatArgs = {
+      // Also writes score.cropped.svg: all systems, without the page.
+      svg: ["--svg", "-dcrop"],
+      // Written by the krilla backend.  Point-and-click links would point
+      // into the in-memory file system.
+      pdf: ["--pdf"],
+    }[format]
+    if (!formatArgs) throw new Error(`unknown output format: ${format}`)
     const args = [
       "lilytub",
-      "--svg",
-      // Also writes score.cropped.svg: all systems, without the page.
-      "-dcrop",
+      ...formatArgs,
       "-dno-point-and-click",
       "-o",
       "/work/score",

@@ -19,6 +19,7 @@ embedded-data = []
 
 [dependencies]
 fontdb.workspace = true
+krilla.workspace = true
 lilytub-scheme.workspace = true
 miniz_oxide.workspace = true
 png.workspace = true
@@ -33,11 +34,9 @@ unicode-script.workspace = true
 
 # Font files are mapped into memory, and the system's font directories
 # come from Fontconfig's configuration, except on WebAssembly, which has
-# neither memory mapping nor system fonts.  The krilla backend
-# (`-dbackend=krilla`) is left out there too, as is all PDF output.
+# neither memory mapping nor system fonts.
 [target.'cfg(not(target_family = "wasm"))'.dependencies]
 fontdb = { workspace = true, features = ["memmap", "fontconfig"] }
-krilla.workspace = true
 memmap2.workspace = true
 
 [build-dependencies]

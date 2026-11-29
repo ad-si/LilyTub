@@ -57,14 +57,16 @@ The pages look the same either way, but the files differ:
 **[ad-si.github.io/LilyTub](https://ad-si.github.io/LilyTub/)** runs LilyTub
 in the browser: the `lilytub` binary built for `wasm32-wasip1`, executed in a
 Web Worker on an in-memory file system. It shows SVG output, can play and
-download the MIDI files, and puts a score into a share link.
+download the MIDI files, engraves the score as PDF for download (with the
+krilla backend, see [PDF output](#pdf-output)), and puts a score into a
+share link.
 
 ```sh
 make playground-serve   # build it and serve it on http://localhost:8000/
 make playground-test    # typeset the examples with the WebAssembly build
 ```
 
-Differences from the native binary: no PDF, PostScript or PNG output, no
+Differences from the native binary: no PostScript or PNG output, no
 system fonts (the generic families `serif`, `sans-serif` and `monospace`
 are LilyPond's own C059, Nimbus Sans and Nimbus Mono PS), and Scheme code
 that recurses (without tail calls) more than about 1500 calls deep

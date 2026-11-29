@@ -223,7 +223,6 @@ pub(crate) fn init() {
                     return Ok(Value::UNSPECIFIED);
                 }
                 // LilyTub extension: the krilla backend (`-dbackend=krilla`).
-                #[cfg(not(target_family = "wasm"))]
                 let t = if sym == sym!("backend") && t.is_list() {
                     let mut values = t.list_to_vec().unwrap_or_default();
                     values.push(sym!("krilla"));

@@ -110,7 +110,6 @@ pub(crate) fn init() {
     crate::stencil_integral::init();
     crate::profile::init();
     crate::cairo::init();
-    #[cfg(not(target_family = "wasm"))]
     crate::krilla_backend::init();
     crate::spring::init();
     crate::simple_spacer::init();
