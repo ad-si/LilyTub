@@ -62,3 +62,11 @@
             (show-markup "No Such Font" size (make-fontsize-markup size (make-number-markup "1i+inf.0"))))
           '(0 3 -3))
 (ly:set-option 'warning-as-error #f)
+
+;; Fontconfig 2.18 ranks fonts that have the generic family of the request
+;; (48-guessfamily.conf) above those that cover the language: ℣ comes from
+;; STIX Two Text, a serif font by Fontconfig's lists, not from STIX Two
+;; Math, a math font.  The default instance of a variable font (STIX Two
+;; Text is one) is not rejected with the font.
+(for-each (lambda (family) (show family "℣. a"))
+          '("No Such Font, serif" "No Such Font, sans-serif"))

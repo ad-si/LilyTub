@@ -18,6 +18,7 @@ use crate::{dimensions, smob_predicate, warn};
 
 pub mod all_font_metrics;
 pub mod face;
+pub mod fc_generic_data;
 pub mod fc_lang_data;
 pub mod font_cache;
 pub mod font_config;

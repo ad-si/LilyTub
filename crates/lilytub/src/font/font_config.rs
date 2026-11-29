@@ -3,21 +3,26 @@
 //!
 //! What is kept of Fontconfig's behaviour:
 //!
-//! * LilyPond's own configuration files are read (the `<alias>`,
-//!   `<rejectfont>` and `<dir>` elements); the system's default
-//!   configuration, which upstream loads between them, is replaced by
-//!   `fontdb`'s knowledge of the system font directories and by the
-//!   rules of Fontconfig's stock configuration that pick generic
-//!   families (`45-latin.conf`, `48-guessfamily.conf`,
-//!   `49-sansserif.conf`) and the lists those stand for (`60-latin.conf`,
-//!   `65-nonlatin.conf`), as installed with the reference Fontconfig.
-//!   The configuration for the Emmentaler fonts has none of these.
+//! * LilyPond's own configuration files are read (the `<alias>` and
+//!   `<dir>` elements); the system's default configuration, which
+//!   upstream loads between them, is replaced by `fontdb`'s knowledge of
+//!   the system font directories and by the rules of Fontconfig's stock
+//!   configuration that pick generic families (`45-latin.conf`,
+//!   `48-guessfamily.conf`, `49-sansserif.conf`) and the lists those
+//!   stand for (`60-generic.conf`, `60-latin.conf`,
+//!   `65-fonts-persian.conf`, `65-nonlatin.conf`, `69-unifont.conf`), as
+//!   installed with the reference Fontconfig.  The configuration for the
+//!   Emmentaler fonts has none of these.
+//! * Faces have the generic families Fontconfig gives them: by the lists
+//!   compiled into it (`fc_generic_data`), the words in their names, and
+//!   the lists of the generic families' aliases.
 //! * Family names compare without regard to case and blanks.
 //! * Among the faces of a family the closest slant wins, then the
 //!   closest weight, then the closest width, then the newest font
 //!   version, as in `FcFontMatch`.
 //! * Faces are sorted as by `FcFontSort`: by the strongly bound
-//!   families, then by whether they cover the language of the text (as
+//!   families, then by whether they have the generic family of the
+//!   request, then by whether they cover the language of the text (as
 //!   Fontconfig works it out from its orthographies, `fc_lang_data`),
 //!   then by the weakly bound families, slant, weight, width and font
 //!   version.  Fonts of families that were not asked for and tie on all
@@ -33,6 +38,7 @@ use std::collections::HashMap;
 use std::rc::Rc;
 
 use super::face::{self, FontFace};
+use super::fc_generic_data::GENERIC_FAMILY_CLASSES;
 use super::fc_lang_data::{EXCLUSIVE_LANGUAGES, ORTHOGRAPHIES};
 use super::font_cache::FontCache;
 use super::pango_description::{
@@ -62,13 +68,14 @@ struct FaceEntry {
     slant: f64,
     weight: f64,
     width: f64,
-    /// Whether the face is a variable font; found out when first needed.
-    variable: Cell<Option<bool>>,
     /// Fontconfig's `fontversion` (the 'head' table's font revision);
     /// found out when first needed.
     font_version: Cell<Option<u32>>,
     /// The orthographies the face covers; found out when first needed.
     languages: OnceCell<Vec<String>>,
+    /// The face's generic families (`FC_GENERIC_FAMILY`), bit `v` for
+    /// the value `v`; found out when first needed.
+    generic_families: OnceCell<u16>,
 }
 
 /// The fonts matching a request, best first (a `PangoFontset`); the
@@ -77,6 +84,8 @@ pub struct FontSet {
     families: Vec<String>,
     /// Whether each family is bound strongly.
     strong: Vec<bool>,
+    /// The generic family of the request (`FC_GENERIC_FAMILY`), if any.
+    generic: Option<u8>,
     /// The language of the text (Pango's `FC_LANG`).
     language: &'static str,
     slant: f64,
@@ -108,7 +117,6 @@ pub struct FontConfig {
     emmentaler: bool,
     conf_files: Vec<String>,
     aliases: Vec<Alias>,
-    reject_variable: bool,
     font_dirs: RefCell<Vec<String>>,
     font_files: RefCell<Vec<String>>,
     db: RefCell<Option<fontdb::Database>>,
@@ -117,6 +125,10 @@ pub struct FontConfig {
     faces: RefCell<Rc<Vec<FaceEntry>>>,
     cache: RefCell<FontCache>,
     fontsets: RefCell<HashMap<String, Rc<FontSet>>>,
+    /// The generic families the scan rules give the faces of a family
+    /// (normalised), bit `v` for the value `v`; worked out when first
+    /// needed.
+    alias_generic_families: OnceCell<HashMap<String, u16>>,
 }
 
 // ---- configuration files ----------------------------------------------------------
@@ -200,8 +212,11 @@ fn parse_xml(text: &str) -> Option<Element> {
 }
 
 /// The lists Fontconfig's stock configuration prefers for the generic
-/// families: those of `60-latin.conf` followed by those of
-/// `65-nonlatin.conf` (as installed with the reference Fontconfig).
+/// families, as installed with the reference Fontconfig: those of
+/// `60-latin.conf`, `65-nonlatin.conf` and `69-unifont.conf` (each put
+/// before the generic family), then those `65-fonts-persian.conf`
+/// accepts (put after it); and those of `60-generic.conf` for emoji and
+/// math.
 fn generic_family_preferences(generic: &str) -> &'static [&'static str] {
     match generic {
         "serif" => &[
@@ -278,6 +293,15 @@ fn generic_family_preferences(generic: &str) -> &'static [&'static str] {
             "Lohit Telugu",
             "Lohit Oriya",
             "LKLUG",
+            "FreeSerif",
+            "Code2000",
+            "Code2001",
+            "Nazli",
+            "Lotoos",
+            "Mitra",
+            "Ferdosi",
+            "Badr",
+            "Zar",
         ],
         "sans-serif" | "sansserif" | "sans" => &[
             "Noto Sans",
@@ -368,6 +392,14 @@ fn generic_family_preferences(generic: &str) -> &'static [&'static str] {
             "Lohit Telugu",
             "Lohit Oriya",
             "LKLUG",
+            "FreeSans",
+            "Arial Unicode MS",
+            "Arial Unicode",
+            "Code2000",
+            "Code2001",
+            "Roya",
+            "Koodak",
+            "Terafik",
         ],
         "monospace" | "mono" => &[
             "Noto Sans Mono",
@@ -427,9 +459,26 @@ fn generic_family_preferences(generic: &str) -> &'static [&'static str] {
             "Lohit Telugu",
             "Lohit Oriya",
             "LKLUG",
+            "FreeMono",
+            "Terafik",
         ],
-        "fantasy" => &["Impact", "Copperplate Gothic Std", "Cooper Std", "Bauhaus Std"],
-        "cursive" => &["ITC Zapf Chancery Std", "Zapfino", "Comic Sans MS"],
+        "fantasy" => &["Impact", "Copperplate Gothic Std", "Cooper Std", "Bauhaus Std", "Homa", "Kamran", "Fantezi", "Tabassom"],
+        "cursive" => &["ITC Zapf Chancery Std", "Zapfino", "Comic Sans MS", "IranNastaliq", "Nafees Nastaleeq"],
+        "emoji" => &[
+            "Noto Color Emoji",
+            "Apple Color Emoji",
+            "Segoe UI Emoji",
+            "Twitter Color Emoji",
+            "EmojiOne Mozilla",
+            "Emoji Two",
+            "JoyPixels",
+            "Emoji One",
+            "OpenMoji Color",
+            "Noto Emoji",
+            "Android Emoji",
+            "OpenMoji Black",
+        ],
+        "math" => &["XITS Math", "STIX Two Math", "Cambria Math", "Latin Modern Math", "Minion Math", "Lucida Math", "Asana Math"],
         _ => &[],
     }
 }
@@ -518,6 +567,68 @@ fn is_generic(normalized: &str) -> bool {
     matches!(normalized, "serif" | "sans-serif" | "sansserif" | "sans" | "monospace" | "mono" | "cursive" | "fantasy")
 }
 
+/// Fontconfig's generic families (the constants of `FC_GENERIC_FAMILY`)
+/// by their `FC_FAMILY_*` value; 0 is `FC_FAMILY_UNKNOWN`.
+const GENERIC_FAMILIES: [&str; 14] = [
+    "",
+    "serif",
+    "sans-serif",
+    "monospace",
+    "cursive",
+    "fantasy",
+    "system-ui",
+    "ui-serif",
+    "ui-sans-serif",
+    "ui-monospace",
+    "ui-rounded",
+    "emoji",
+    "math",
+    "fangsong",
+];
+
+/// `FcNameGetConstantFor (name, FC_GENERIC_FAMILY)`: the value of a
+/// generic family's name.
+fn generic_value(name: &str) -> Option<u8> {
+    GENERIC_FAMILIES.iter().skip(1).position(|generic| generic.eq_ignore_ascii_case(name)).map(|i| i as u8 + 1)
+}
+
+/// The generic families `FcFreeTypeQueryFaceInternal` gives a face, as
+/// a bit field: those of the first of its family names that
+/// Fontconfig's lists know (`FcGenericAliasGetClassification`), or else
+/// one guessed from the first name with a telling word, or else
+/// `FC_FAMILY_UNKNOWN`.
+fn classify_generic(names: &[String]) -> u16 {
+    for name in names {
+        let lower = name.to_lowercase();
+        if let Ok(i) = GENERIC_FAMILY_CLASSES.binary_search_by(|(known, _)| (*known).cmp(lower.as_str())) {
+            return GENERIC_FAMILY_CLASSES[i].1;
+        }
+        let guessed = [("mono", "monospace"), ("sans", "sans-serif"), ("serif", "serif"), ("emoji", "emoji"), ("math", "math")];
+        if let Some((_, generic)) = guessed.iter().find(|(word, _)| lower.contains(word)) {
+            return 1 << generic_value(generic).expect("generic family");
+        }
+    }
+    1
+}
+
+/// `48-guessfamily.conf`: the word in a family name and the generic
+/// family it gives a request, in the order of the rules.
+const GUESSED_GENERIC_FAMILIES: [(&str, &str); 13] = [
+    ("mono", "monospace"),
+    ("sans", "sans-serif"),
+    ("serif", "serif"),
+    ("emoji", "emoji"),
+    ("math", "math"),
+    ("system-ui", "system-ui"),
+    ("cursive", "cursive"),
+    ("fantasy", "fantasy"),
+    ("ui-sans-serif", "ui-sans-serif"),
+    ("ui-serif", "ui-serif"),
+    ("ui-monospace", "ui-monospace"),
+    ("ui-rounded", "ui-rounded"),
+    ("fangsong", "fangsong"),
+];
+
 /// `FcStrCmpIgnoreBlanksAndCase`: family names compare without regard to
 /// case and blanks.
 fn normalize_family(name: &str) -> String {
@@ -591,7 +702,6 @@ impl FontConfig {
             emmentaler,
             conf_files: conf_files.clone(),
             aliases: Vec::new(),
-            reject_variable: false,
             font_dirs: RefCell::new(Vec::new()),
             font_files: RefCell::new(Vec::new()),
             db: RefCell::new(None),
@@ -600,6 +710,7 @@ impl FontConfig {
             faces: RefCell::new(Rc::new(Vec::new())),
             cache: RefCell::new(FontCache::default()),
             fontsets: RefCell::new(HashMap::new()),
+            alias_generic_families: OnceCell::new(),
         };
         for conf_file in &conf_files {
             let parsed = std::fs::read_to_string(conf_file).ok().and_then(|text| parse_xml(&text));
@@ -633,22 +744,15 @@ impl FontConfig {
                     let strong = element.attribute("binding") == Some("strong");
                     self.aliases.push(Alias { family, strong, prefer: list("prefer"), accept: list("accept"), default: list("default") });
                 }
-                "selectfont" => {
-                    for reject in element.children_named("rejectfont") {
-                        for pattern in reject.children_named("pattern") {
-                            for patelt in pattern.children_named("patelt") {
-                                let truth = patelt.child("bool").map(|b| b.text.trim() == "true");
-                                // Fonts without outlines cannot be loaded
-                                // here at all, so only variable fonts
-                                // remain to be rejected.
-                                if matches!(patelt.attribute("name"), Some("variable" | "namedinstance")) && truth == Some(true) {
-                                    self.reject_variable = true;
-                                }
-                            }
-                        }
-                    }
-                }
                 "dir" => self.font_dirs.borrow_mut().push(element.text.trim().to_owned()),
+                // <selectfont>: LilyPond's files reject the patterns of
+                // variable fonts as a whole and of their named instances.
+                // Fontconfig still lists the default instance of such a
+                // font as a pattern of its own, and that is the only one
+                // here (fontdb has one face per font, not per instance),
+                // so nothing is rejected.  Fonts without outlines, the
+                // other ones the stock configuration rejects, cannot be
+                // loaded here at all.
                 // <match>: the files only use it to force the resolution,
                 // which is fixed in this implementation; <cachedir>: there
                 // is no cache.
@@ -726,7 +830,6 @@ impl FontConfig {
                 },
                 weight: fc_weight(f64::from(info.weight.0)),
                 width: fc_width_of_stretch(info.stretch),
-                variable: Cell::new(None),
                 font_version: Cell::new(None),
                 languages: self
                     .cache
@@ -734,6 +837,7 @@ impl FontConfig {
                     .languages(path, info.index)
                     .map(<[String]>::to_vec)
                     .map_or_else(OnceCell::new, OnceCell::from),
+                generic_families: OnceCell::new(),
             });
         }
         *self.faces.borrow_mut() = Rc::new(faces);
@@ -783,9 +887,10 @@ impl FontConfig {
     }
 
     /// `FcConfigSubstitute`: the families to look for, most wanted first,
-    /// each with whether it is bound strongly.  The requested families
-    /// are; the stock configuration's additions are not.
-    fn substitute(&self, families: &[String]) -> Vec<(String, bool)> {
+    /// each with whether it is bound strongly, and the generic family of
+    /// the request.  The requested families are bound strongly; the stock
+    /// configuration's additions are not.
+    fn substitute(&self, families: &[String]) -> (Vec<(String, bool)>, Option<u8>) {
         let mut list: Vec<(String, bool)> = families.iter().map(|f| (f.clone(), true)).collect();
         for alias in &self.aliases {
             let wanted = normalize_family(&alias.family);
@@ -803,29 +908,44 @@ impl FontConfig {
         // rules, and Pango edits patterns with the configuration of the
         // font map.
         if self.emmentaler {
-            return list.into_iter().map(|(f, strong)| (normalize_family(&f), strong)).collect();
+            return (list.into_iter().map(|(f, strong)| (normalize_family(&f), strong)).collect(), None);
         }
-        // The stock configuration: well-known families and those whose
-        // names suggest it get a generic family at the end
-        // (`45-latin.conf`, `48-guessfamily.conf`), a request without a
-        // generic family falls back on sans-serif (`49-sansserif.conf`),
-        // and the generic families stand for lists of well-known fonts.
+        // The stock configuration: well-known families get a generic
+        // family at the end (`45-latin.conf`).
         for (generic, members) in LATIN_GENERIC_FAMILIES {
             if members.iter().any(|member| list.iter().any(|(f, _)| normalize_family(f) == normalize_family(member))) {
                 list.push(((*generic).to_owned(), false));
             }
         }
-        let lower: Vec<String> = list.iter().map(|(f, _)| f.to_lowercase()).collect();
-        let guessed = [
-            ("monospace", lower.iter().any(|f| f.contains("mono"))),
-            ("sans-serif", lower.iter().any(|f| f.contains("sans")) && lower.iter().all(|f| !f.contains("mono"))),
-            ("serif", lower.iter().any(|f| f.contains("serif")) && list.iter().all(|(f, _)| normalize_family(f) != "sans-serif")),
-        ];
-        for (generic, applies) in guessed {
-            if applies {
-                list.push((generic.to_owned(), false));
+        // `48-guessfamily.conf`, rule by rule: families whose names have
+        // "mono", "sans" or "serif" get the generic family at the end, and
+        // the first word of its list that a family has gives the request
+        // its generic family.  (The families "emoji" and "math" it adds
+        // for the words of those names, and the languages `45-generic.conf`
+        // adds for them, are not looked at.)
+        let has = |list: &[(String, bool)], word: &str| list.iter().any(|(f, _)| f.to_lowercase().contains(word));
+        let mut generic = None;
+        for (word, family) in GUESSED_GENERIC_FAMILIES {
+            let applies = match word {
+                "sans" => {
+                    if has(&list, "sans") && !has(&list, "mono") {
+                        list.push((family.to_owned(), false));
+                    }
+                    has(&list, "sans")
+                }
+                "serif" => has(&list, "serif") && list.iter().all(|(f, _)| normalize_family(f) != "sans-serif"),
+                _ => has(&list, word),
+            };
+            if applies && matches!(word, "mono" | "serif") {
+                list.push((family.to_owned(), false));
+            }
+            if applies && generic.is_none() {
+                generic = generic_value(family);
             }
         }
+        // A request without a generic family falls back on sans-serif
+        // (`49-sansserif.conf`), and the generic families stand for lists
+        // of well-known fonts.
         if !list.iter().any(|(f, _)| is_generic(&normalize_family(f))) {
             list.push(("sans-serif".to_owned(), false));
         }
@@ -850,21 +970,54 @@ impl FontConfig {
                 expanded.push((normalized, strong));
             }
         }
-        expanded
+        (expanded, generic)
     }
 
-    fn is_variable(&self, entry: &FaceEntry) -> bool {
-        if let Some(known) = entry.variable.get() {
-            return known;
+    /// The generic families the scan rules that Fontconfig makes of the
+    /// `<alias>` elements of generic families give the faces of a family
+    /// (`FcParseAliasForGenericFamily`): those of the families listed.
+    fn alias_generic_families(&self) -> &HashMap<String, u16> {
+        self.alias_generic_families.get_or_init(|| {
+            let mut members: HashMap<String, u16> = HashMap::new();
+            let mut add = |family: &str, value: u8| *members.entry(normalize_family(family)).or_default() |= 1 << value;
+            for alias in &self.aliases {
+                if let Some(value) = generic_value(&alias.family) {
+                    for family in alias.prefer.iter().chain(&alias.accept).chain(&alias.default) {
+                        add(family, value);
+                    }
+                }
+            }
+            if !self.emmentaler {
+                for generic in ["serif", "sans-serif", "monospace", "cursive", "fantasy", "emoji", "math"] {
+                    let value = generic_value(generic).expect("generic family");
+                    for family in generic_family_preferences(generic) {
+                        add(family, value);
+                    }
+                }
+            }
+            members
+        })
+    }
+
+    /// A face's generic families (`FC_GENERIC_FAMILY`): those Fontconfig
+    /// works out when it reads the font, where the scan rules take the
+    /// place of `FC_FAMILY_UNKNOWN`.
+    fn generic_families(&self, entry: &FaceEntry) -> u16 {
+        *entry.generic_families.get_or_init(|| {
+            let from_aliases =
+                entry.families.iter().filter_map(|family| self.alias_generic_families().get(family)).fold(0, |bits, b| bits | b);
+            let classified = classify_generic(&entry.display_families);
+            if from_aliases == 0 { classified } else { (classified & !1) | from_aliases }
+        })
+    }
+
+    /// `FcCompareEqual` of the generic family of a font set with a face's:
+    /// 0 if the face has it (or the request has none), 1 otherwise.
+    fn generic_score(&self, set: &FontSet, entry: &FaceEntry) -> u8 {
+        match set.generic {
+            Some(value) if self.generic_families(entry) & 1 << value == 0 => 1,
+            _ => 0,
         }
-        let variable = self
-            .db
-            .borrow()
-            .as_ref()
-            .and_then(|db| db.with_face_data(entry.id, |data, index| ttf_parser::Face::parse(data, index).is_ok_and(|f| f.is_variable())))
-            .unwrap_or(false);
-        entry.variable.set(Some(variable));
-        variable
     }
 
     fn font_version(&self, entry: &FaceEntry) -> u32 {
@@ -916,10 +1069,6 @@ impl FontConfig {
             .unwrap_or(2)
     }
 
-    fn usable(&self, entry: &FaceEntry) -> bool {
-        !(self.reject_variable && self.is_variable(entry))
-    }
-
     fn has_char(&self, entry: &FaceEntry, c: char) -> bool {
         self.db
             .borrow()
@@ -946,12 +1095,14 @@ impl FontConfig {
     }
 
     /// The position of a face in the order of `FcFontSort`: the rank of
-    /// its strongly bound family, its coverage of the language, the rank
-    /// of its weakly bound family, then the distances in slant, weight
-    /// and width (the font version comes last, see `order_group`).
-    fn score(&self, set: &FontSet, entry: &FaceEntry) -> (usize, u8, usize, f64, f64, f64) {
+    /// its strongly bound family, whether it has the generic family of
+    /// the request, its coverage of the language, the rank of its weakly
+    /// bound family, then the distances in slant, weight and width (the
+    /// font version comes last, see `order_group`).
+    fn score(&self, set: &FontSet, entry: &FaceEntry) -> (usize, u8, u8, usize, f64, f64, f64) {
         (
             Self::family_rank(set, entry, true),
+            self.generic_score(set, entry),
             self.language_score(set, entry),
             Self::family_rank(set, entry, false),
             (entry.slant - set.slant).abs(),
@@ -969,7 +1120,11 @@ impl FontConfig {
         let scores: Vec<_> = faces.iter().map(|entry| self.score(set, entry)).collect();
         let cmp = |i: usize, j: usize| {
             let (sa, sb) = (&scores[i], &scores[j]);
-            (sa.0, sa.1, sa.2).cmp(&(sb.0, sb.1, sb.2)).then(sa.3.total_cmp(&sb.3)).then(sa.4.total_cmp(&sb.4)).then(sa.5.total_cmp(&sb.5))
+            (sa.0, sa.1, sa.2, sa.3)
+                .cmp(&(sb.0, sb.1, sb.2, sb.3))
+                .then(sa.4.total_cmp(&sb.4))
+                .then(sa.5.total_cmp(&sb.5))
+                .then(sa.6.total_cmp(&sb.6))
         };
         let mut order: Vec<usize> = (0..faces.len()).collect();
         order.sort_by(|&i, &j| cmp(i, j));
@@ -1033,10 +1188,12 @@ impl FontConfig {
         // The database must exist before the generic families are
         // resolved.
         self.faces(false);
-        let (families, strong) = self.substitute(families).into_iter().unzip();
+        let (substituted, generic) = self.substitute(families);
+        let (families, strong) = substituted.into_iter().unzip();
         let set = Rc::new(FontSet {
             families,
             strong,
+            generic,
             language,
             slant: fc_slant(style),
             weight: fc_weight(f64::from(weight)),
@@ -1056,12 +1213,12 @@ impl FontConfig {
         self.fontset(&description.families(), description.style, description.weight, description.width, language)
     }
 
-    /// The first usable face in the order of the font set; with `c`,
-    /// the first that has that character.  Also tells the rank of the
-    /// family of the face in the request.
+    /// The first face in the order of the font set; with `c`, the first
+    /// that has that character.  Also tells the rank of the family of the
+    /// face in the request.
     fn first_face(&self, set: &FontSet, faces: &Rc<Vec<FaceEntry>>, c: Option<char>) -> Option<(usize, &'static FontFace)> {
         self.find_in_order(set, faces, |entry| {
-            if !self.usable(entry) || c.is_some_and(|c| !self.has_char(entry, c)) {
+            if c.is_some_and(|c| !self.has_char(entry, c)) {
                 return None;
             }
             Some((Self::rank(set, entry), face::try_open_face(&entry.file_name, entry.index).ok()?))

@@ -120,3 +120,4 @@ generate: ## Regenerate the tables extracted from the upstream sources (needs up
 	uv run --no-project python scripts/extract-interfaces.py upstream/lilypond crates/lilytub/src/grob_interface_data.rs
 	uv run --no-project python scripts/extract-translators.py upstream/lilypond crates/lilytub/src/translator_data.rs
 	uv run --no-project python scripts/extract-orth.py upstream/fontconfig crates/lilytub/src/font/fc_lang_data.rs
+	uv run --no-project python scripts/extract-generic.py upstream/fontconfig crates/lilytub/src/font/fc_generic_data.rs
