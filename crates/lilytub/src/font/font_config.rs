@@ -22,13 +22,19 @@
 //!   version, as in `FcFontMatch`.
 //! * Faces are sorted as by `FcFontSort`: by the strongly bound
 //!   families, then by whether they have the generic family of the
-//!   request, then by whether they cover the language of the text (as
-//!   Fontconfig works it out from its orthographies, `fc_lang_data`),
-//!   then by the weakly bound families, slant, weight, width and font
-//!   version.  Fonts of families that were not asked for and tie on all
-//!   that come in an order that is deterministic but not Fontconfig's.
+//!   request, then by whether they cover the languages of the request
+//!   (that of the text and that of the locale, as Fontconfig works it out
+//!   from its orthographies, `fc_lang_data`), then by the weakly bound
+//!   families, whether they are symbol fonts, slant, weight, width,
+//!   whether they are decorative, whether they are system fonts, and font
+//!   version.  As in `FcFontSetSort`, only the first face to cover each
+//!   language keeps its language score in the end; the others come after
+//!   the faces that cover none.  Fonts of families that were not asked
+//!   for and tie on all that come in an order that is deterministic but
+//!   not Fontconfig's (whose `qsort` makes it depend on all fonts).
 //! * A character missing in the best font is taken from the first font,
-//!   in that order, that has it.
+//!   in that order but for the very first, that has it (Pango's font set
+//!   is the best match followed by the sorted fonts from the second on).
 //!
 //! System fonts are only scanned when a request cannot be answered from
 //! LilyPond's own font directory.
@@ -76,6 +82,59 @@ struct FaceEntry {
     /// The face's generic families (`FC_GENERIC_FAMILY`), bit `v` for
     /// the value `v`; found out when first needed.
     generic_families: OnceCell<u16>,
+    /// `face_traits`; found out when first needed.
+    traits: OnceCell<u8>,
+    /// Whether it is an application font (LilyPond's own fonts and those
+    /// added with `ly:font-config-add-...`), which Pango gives a better
+    /// `FC_ORDER` than system fonts.
+    app: bool,
+}
+
+/// `face_traits`: the face is a symbol font (`FC_SYMBOL`).
+const TRAIT_SYMBOL: u8 = 1;
+/// `face_traits`: the face is decorative (`FC_DECORATIVE`).
+const TRAIT_DECORATIVE: u8 = 2;
+
+/// The language Fontconfig adds, weakly bound, to every pattern
+/// (`FcConfigSubstitute` with `FcGetDefaultLangs`): that of the locale,
+/// which for the reference is `en_US`.
+const LOCALE_LANGUAGE: &str = "en";
+
+/// The score of a face for a font set: the values `FcCompare` adds up
+/// per priority that matter for the patterns LilyPond's requests become,
+/// in the order of the priorities.  The font version comes after these
+/// (see `order_group`).
+#[derive(Clone, Copy)]
+struct Score {
+    family_strong: usize,
+    generic: u8,
+    /// `FcCompareLang` over the languages of the request, as
+    /// `FcCompareValueList` weighs them: 1000 per step of difference and
+    /// 100 per position in the list; `FcFontSetSort` raises it to
+    /// [`DEMOTED_LANGUAGE`] for most faces.
+    language: u32,
+    family_weak: usize,
+    symbol: u8,
+    slant: f64,
+    weight: f64,
+    width: f64,
+    decorative: u8,
+    order: u8,
+}
+
+/// The language score `FcFontSetSort` gives faces that do not satisfy a
+/// language of the request first.
+const DEMOTED_LANGUAGE: u32 = 10000;
+
+impl Score {
+    fn cmp(&self, other: &Score) -> std::cmp::Ordering {
+        (self.family_strong, self.generic, self.language, self.family_weak, self.symbol)
+            .cmp(&(other.family_strong, other.generic, other.language, other.family_weak, other.symbol))
+            .then(self.slant.total_cmp(&other.slant))
+            .then(self.weight.total_cmp(&other.weight))
+            .then(self.width.total_cmp(&other.width))
+            .then((self.decorative, self.order).cmp(&(other.decorative, other.order)))
+    }
 }
 
 /// The fonts matching a request, best first (a `PangoFontset`); the
@@ -86,7 +145,7 @@ pub struct FontSet {
     strong: Vec<bool>,
     /// The generic family of the request (`FC_GENERIC_FAMILY`), if any.
     generic: Option<u8>,
-    /// The language of the text (Pango's `FC_LANG`).
+    /// The language of the text (Pango's `FC_LANG`); empty for none.
     language: &'static str,
     slant: f64,
     weight: f64,
@@ -99,17 +158,19 @@ pub struct FontSet {
 }
 
 /// Faces in the order of `FcFontSort` for a font set: sorted by score,
-/// and within groups of equal score (`group_ends`) by font version as
-/// far as `resolved` groups.
+/// and within groups of equal score (`group_ends`) by font version for
+/// the `resolved` groups.  Before the languages are settled (not
+/// `demoted`), this is also the order of `FcFontMatch`.
 struct FaceOrder {
     faces: Rc<Vec<FaceEntry>>,
+    demoted: bool,
     /// The rank of faces of none of the requested families.
     unrelated_rank: usize,
     /// The rank of each face's family in the request.
     ranks: Vec<usize>,
     order: RefCell<Vec<usize>>,
     group_ends: Vec<usize>,
-    resolved: Cell<usize>,
+    resolved: RefCell<Vec<bool>>,
 }
 
 /// The replacement of an `FcConfig`.
@@ -129,6 +190,14 @@ pub struct FontConfig {
     /// (normalised), bit `v` for the value `v`; worked out when first
     /// needed.
     alias_generic_families: OnceCell<HashMap<String, u16>>,
+}
+
+impl FontSet {
+    /// The languages of the request: that of the text, bound strongly,
+    /// and that of the locale.
+    fn languages(&self) -> Vec<&'static str> {
+        if self.language.is_empty() { vec![LOCALE_LANGUAGE] } else { vec![self.language, LOCALE_LANGUAGE] }
+    }
 }
 
 // ---- configuration files ----------------------------------------------------------
@@ -838,6 +907,8 @@ impl FontConfig {
                     .map(<[String]>::to_vec)
                     .map_or_else(OnceCell::new, OnceCell::from),
                 generic_families: OnceCell::new(),
+                traits: self.cache.borrow().traits(path, info.index).map_or_else(OnceCell::new, OnceCell::from),
+                app: is_app_font,
             });
         }
         *self.faces.borrow_mut() = Rc::new(faces);
@@ -1047,20 +1118,20 @@ impl FontConfig {
             .get_or_init(|| self.db.borrow().as_ref().and_then(|db| db.with_face_data(entry.id, face_languages)).unwrap_or_default())
     }
 
-    /// `FcCompareLang` of the language of a font set with a face's
-    /// languages (`FcLangSetHasLang`): 0 if the face covers it, 1 if it
-    /// covers the language of another territory, 2 otherwise.
-    fn language_score(&self, set: &FontSet, entry: &FaceEntry) -> u8 {
+    /// `FcCompareLang` of a language with a face's languages
+    /// (`FcLangSetHasLang`): 0 if the face covers it, 1 if it covers the
+    /// language of another territory, 2 otherwise.
+    fn language_compare(&self, language: &str, entry: &FaceEntry) -> u32 {
         // No face covers a language without an orthography; that spares
         // opening the files.
-        if !ORTHOGRAPHIES.iter().any(|(lang, ..)| lang_compare(set.language, lang) != LangResult::DifferentLang) {
+        if !ORTHOGRAPHIES.iter().any(|(lang, ..)| lang_compare(language, lang) != LangResult::DifferentLang) {
             return 2;
         }
         let covered = self.languages(entry);
         ORTHOGRAPHIES
             .iter()
             .filter(|(lang, ..)| covered.iter().any(|c| c == lang))
-            .map(|(lang, ..)| match lang_compare(set.language, lang) {
+            .map(|(lang, ..)| match lang_compare(language, lang) {
                 LangResult::Equal => 0,
                 LangResult::DifferentTerritory => 1,
                 LangResult::DifferentLang => 2,
@@ -1069,12 +1140,42 @@ impl FontConfig {
             .unwrap_or(2)
     }
 
+    /// The language score of a face (`FcCompareValueList` for
+    /// `FC_LANG`): the best over the languages of the request.
+    fn language_score(&self, set: &FontSet, entry: &FaceEntry) -> u32 {
+        set.languages()
+            .iter()
+            .enumerate()
+            .map(|(j, language)| self.language_compare(language, entry) * 1000 + j as u32 * 100)
+            .min()
+            .unwrap_or(0)
+    }
+
+    fn traits(&self, entry: &FaceEntry) -> u8 {
+        *entry.traits.get_or_init(|| self.db.borrow().as_ref().and_then(|db| db.with_face_data(entry.id, face_traits)).unwrap_or(0))
+    }
+
+    /// Whether a face has a character in its Unicode character map, or,
+    /// for a symbol font, in its symbol one, where Fontconfig also finds
+    /// the characters of U+F000 to U+F0FF at U+0000 to U+00FF.
     fn has_char(&self, entry: &FaceEntry, c: char) -> bool {
+        let symbol = self.traits(entry) & TRAIT_SYMBOL != 0;
         self.db
             .borrow()
             .as_ref()
             .and_then(|db| {
-                db.with_face_data(entry.id, |data, index| ttf_parser::Face::parse(data, index).is_ok_and(|f| f.glyph_index(c).is_some()))
+                db.with_face_data(entry.id, |data, index| {
+                    let Ok(face) = ttf_parser::Face::parse(data, index) else { return false };
+                    if !symbol {
+                        return face.glyph_index(c).is_some();
+                    }
+                    let Some(cmap) = face.tables().cmap else { return false };
+                    let code = c as u32;
+                    cmap.subtables
+                        .into_iter()
+                        .filter(|t| t.platform_id == ttf_parser::PlatformId::Windows && t.encoding_id == 0)
+                        .any(|t| t.glyph_index(code).is_some() || (code < 0x100 && t.glyph_index(code + 0xF000).is_some()))
+                })
             })
             .unwrap_or(false)
     }
@@ -1094,38 +1195,40 @@ impl FontConfig {
         Self::family_rank(set, entry, true).min(Self::family_rank(set, entry, false))
     }
 
-    /// The position of a face in the order of `FcFontSort`: the rank of
-    /// its strongly bound family, whether it has the generic family of
-    /// the request, its coverage of the language, the rank of its weakly
-    /// bound family, then the distances in slant, weight and width (the
-    /// font version comes last, see `order_group`).
-    fn score(&self, set: &FontSet, entry: &FaceEntry) -> (usize, u8, u8, usize, f64, f64, f64) {
-        (
-            Self::family_rank(set, entry, true),
-            self.generic_score(set, entry),
-            self.language_score(set, entry),
-            Self::family_rank(set, entry, false),
-            (entry.slant - set.slant).abs(),
-            (entry.weight - set.weight).abs(),
-            (entry.width - set.width).abs(),
-        )
+    /// The score of a face (`FcCompare`): the rank of its strongly bound
+    /// family, whether it has the generic family of the request, its
+    /// coverage of the languages, the rank of its weakly bound family,
+    /// whether it is a symbol font, the distances in slant, weight and
+    /// width, whether it is decorative, and whether it is a system font
+    /// (Pango asks for `FC_ORDER` 1000, and gives application fonts 1 and
+    /// system fonts 0).
+    fn score(&self, set: &FontSet, entry: &FaceEntry) -> Score {
+        let traits = self.traits(entry);
+        Score {
+            family_strong: Self::family_rank(set, entry, true),
+            generic: self.generic_score(set, entry),
+            language: self.language_score(set, entry),
+            family_weak: Self::family_rank(set, entry, false),
+            symbol: u8::from(traits & TRAIT_SYMBOL != 0),
+            slant: (entry.slant - set.slant).abs(),
+            weight: (entry.weight - set.weight).abs(),
+            width: (entry.width - set.width).abs(),
+            decorative: u8::from(traits & TRAIT_DECORATIVE != 0),
+            order: u8::from(!entry.app),
+        }
     }
 
-    /// The order of `FcFontSort` of `faces` for `set`, as far as worked
-    /// out.
-    fn face_order(&self, set: &FontSet, faces: &Rc<Vec<FaceEntry>>) -> Rc<FaceOrder> {
-        if let Some(known) = set.orders.borrow().iter().find(|known| Rc::ptr_eq(&known.faces, faces)) {
+    /// The order of `faces` for `set`, as far as worked out: that of
+    /// `FcFontSetMatch`, or with `demoted` that of `FcFontSetSort`.
+    fn face_order(&self, set: &FontSet, faces: &Rc<Vec<FaceEntry>>, demoted: bool) -> Rc<FaceOrder> {
+        if let Some(known) = set.orders.borrow().iter().find(|known| Rc::ptr_eq(&known.faces, faces) && known.demoted == demoted) {
             return known.clone();
         }
-        let scores: Vec<_> = faces.iter().map(|entry| self.score(set, entry)).collect();
-        let cmp = |i: usize, j: usize| {
-            let (sa, sb) = (&scores[i], &scores[j]);
-            (sa.0, sa.1, sa.2, sa.3)
-                .cmp(&(sb.0, sb.1, sb.2, sb.3))
-                .then(sa.4.total_cmp(&sb.4))
-                .then(sa.5.total_cmp(&sb.5))
-                .then(sa.6.total_cmp(&sb.6))
-        };
+        let mut scores: Vec<Score> = faces.iter().map(|entry| self.score(set, entry)).collect();
+        if demoted {
+            self.settle_languages(set, &self.face_order(set, faces, false), &mut scores);
+        }
+        let cmp = |i: usize, j: usize| scores[i].cmp(&scores[j]);
         let mut order: Vec<usize> = (0..faces.len()).collect();
         order.sort_by(|&i, &j| cmp(i, j));
         let mut group_ends: Vec<usize> = (1..order.len()).filter(|&k| cmp(order[k - 1], order[k]).is_ne()).collect();
@@ -1134,29 +1237,82 @@ impl FontConfig {
         }
         let known = Rc::new(FaceOrder {
             faces: faces.clone(),
+            demoted,
             unrelated_rank: set.families.len(),
             ranks: faces.iter().map(|entry| Self::rank(set, entry)).collect(),
             order: RefCell::new(order),
+            resolved: RefCell::new(vec![false; group_ends.len()]),
             group_ends,
-            resolved: Cell::new(0),
         });
         set.orders.borrow_mut().push(known.clone());
         known
     }
 
-    /// Calls `found` on the faces in the order of `FcFontSort` for `set`
-    /// until it returns something.
-    fn find_in_order<T>(&self, set: &FontSet, faces: &Rc<Vec<FaceEntry>>, mut found: impl FnMut(&FaceEntry) -> Option<T>) -> Option<T> {
-        let known = self.face_order(set, faces);
+    /// What `FcFontSetSort` does after sorting once: going through the
+    /// faces in order, each language of the request is satisfied by the
+    /// first face that covers it (of any territory) and has not
+    /// satisfied another; all the other faces get the worst language
+    /// score, below that of faces that cover none of the languages.
+    fn settle_languages(&self, set: &FontSet, first_sort: &FaceOrder, scores: &mut [Score]) {
+        let languages = set.languages();
+        let mut satisfied = vec![false; languages.len()];
+        let mut kept = vec![false; scores.len()];
+        let mut start = 0;
+        for k in 0..first_sort.group_ends.len() {
+            let end = first_sort.group_ends[k];
+            if satisfied.iter().all(|&s| s) {
+                break;
+            }
+            // Only groups that may satisfy a language need their order.
+            if first_sort.order.borrow()[start..end].iter().any(|&i| scores[i].language < 2000) {
+                self.resolve_group(first_sort, k, start, end);
+                for &i in first_sort.order.borrow()[start..end].iter() {
+                    if scores[i].language >= 2000 {
+                        continue;
+                    }
+                    let entry = &first_sort.faces[i];
+                    if let Some(l) = (0..languages.len()).find(|&l| !satisfied[l] && self.language_compare(languages[l], entry) < 2) {
+                        satisfied[l] = true;
+                        kept[i] = true;
+                    }
+                }
+            }
+            start = end;
+        }
+        for (score, kept) in scores.iter_mut().zip(kept) {
+            if !kept {
+                score.language = DEMOTED_LANGUAGE;
+            }
+        }
+    }
+
+    fn resolve_group(&self, known: &FaceOrder, k: usize, start: usize, end: usize) {
+        if !known.resolved.borrow()[k] {
+            self.order_group(known, start, end);
+            known.resolved.borrow_mut()[k] = true;
+        }
+    }
+
+    /// Calls `found` on the faces in the order of `FcFontSetMatch` (or,
+    /// with `demoted`, of `FcFontSetSort`) for `set`, from position
+    /// `skip` on, until it returns something.
+    fn find_in_order<T>(
+        &self,
+        set: &FontSet,
+        faces: &Rc<Vec<FaceEntry>>,
+        demoted: bool,
+        skip: usize,
+        mut found: impl FnMut(&FaceEntry) -> Option<T>,
+    ) -> Option<T> {
+        let known = self.face_order(set, faces, demoted);
         let mut start = 0;
         for (k, &end) in known.group_ends.iter().enumerate() {
-            if known.resolved.get() == k {
-                self.order_group(&known, start, end);
-                known.resolved.set(k + 1);
-            }
-            let group = known.order.borrow()[start..end].to_vec();
-            if let Some(result) = group.iter().find_map(|&i| found(&faces[i])) {
-                return Some(result);
+            if end > skip {
+                self.resolve_group(&known, k, start, end);
+                let group = known.order.borrow()[start.max(skip)..end].to_vec();
+                if let Some(result) = group.iter().find_map(|&i| found(&faces[i])) {
+                    return Some(result);
+                }
             }
             start = end;
         }
@@ -1217,7 +1373,10 @@ impl FontConfig {
     /// that has that character.  Also tells the rank of the family of the
     /// face in the request.
     fn first_face(&self, set: &FontSet, faces: &Rc<Vec<FaceEntry>>, c: Option<char>) -> Option<(usize, &'static FontFace)> {
-        self.find_in_order(set, faces, |entry| {
+        // Pango's font set is the best match (`FcFontSetMatch`) followed
+        // by the faces of `FcFontSetSort` but its first.
+        let (demoted, skip) = if c.is_some() { (true, 1) } else { (false, 0) };
+        self.find_in_order(set, faces, demoted, skip, |entry| {
             if c.is_some_and(|c| !self.has_char(entry, c)) {
                 return None;
             }
@@ -1242,8 +1401,13 @@ impl FontConfig {
         })
     }
 
-    /// The font Pango's itemiser picks for a character: the first font
-    /// of the font set that has it, or else the best font.
+    /// The font Pango's itemiser picks for a character: the best font if
+    /// it has it, else the first font of the font set that has it, or
+    /// else the best font.  (Pango trims the sorted fonts: it leaves out
+    /// those that add no characters to the ones before them.  That only
+    /// makes a difference for characters of the first sorted font, which
+    /// is not in the font set, when it is not the best font; this does
+    /// not reproduce that.)
     pub fn font_for_char(&self, set: &FontSet, c: char) -> Option<&'static FontFace> {
         if let Some(known) = set.for_char.borrow().get(&c) {
             return *known;
@@ -1341,6 +1505,37 @@ fn lang_compare(s1: &str, s2: &str) -> LangResult {
         }
     }
     unreachable!()
+}
+
+/// The traits Fontconfig finds when it scans a face
+/// (`FcFreeTypeQueryFaceInternal`): [`TRAIT_SYMBOL`] if FreeType selects
+/// a symbol character map (there is no Unicode one), and
+/// [`TRAIT_DECORATIVE`] if a style name has one of the words of
+/// `decorativeConsts`, regardless of case and blanks.
+pub(super) fn face_traits(data: &[u8], index: u32) -> u8 {
+    let Ok(face) = ttf_parser::Face::parse(data, index) else { return 0 };
+    let mut traits = 0;
+    if let Some(cmap) = face.tables().cmap {
+        let subtables = || cmap.subtables.into_iter();
+        if !subtables().any(|t| t.is_unicode())
+            && subtables().any(|t| t.platform_id == ttf_parser::PlatformId::Windows && t.encoding_id == 0)
+        {
+            traits |= TRAIT_SYMBOL;
+        }
+    }
+    const DECORATIVE: [&str; 6] = ["shadow", "caps", "antiqua", "romansc", "embosed", "dunhill"];
+    let style_ids = [ttf_parser::name_id::SUBFAMILY, ttf_parser::name_id::TYPOGRAPHIC_SUBFAMILY, ttf_parser::name_id::WWS_SUBFAMILY];
+    let decorative = face.names().into_iter().filter(|n| style_ids.contains(&n.name_id)).any(|n| {
+        // Names that are not Unicode are Mac Roman, whose ASCII part is
+        // all the words need.
+        let text = n.to_string().unwrap_or_else(|| n.name.iter().map(|&b| if b.is_ascii() { b as char } else { '\u{fffd}' }).collect());
+        let squeezed: String = text.chars().filter(|c| *c != ' ').flat_map(char::to_lowercase).collect();
+        DECORATIVE.iter().any(|word| squeezed.contains(word))
+    });
+    if decorative {
+        traits |= TRAIT_DECORATIVE;
+    }
+    traits
 }
 
 /// The orthographies a face covers, as Fontconfig works them out when it
