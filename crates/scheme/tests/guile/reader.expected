@@ -1151,3 +1151,8 @@ bytestrings		no	Read bytestrings (SRFI 207), e.g. #u8"\xe2;\x88;\x9e; Improbabil
 abc#\( (def)#\" "g"#\# #t#\# #f#\space #{12'x}##<eof> #<eof>#<eof> 
 x#\space#<eof>(1 0)
 #<eof>(0 5)
+#{ g1}#
+#{a b}#
+#{}#
+#{1}#
+(a #{b c}# d e)

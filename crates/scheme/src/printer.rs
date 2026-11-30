@@ -183,13 +183,8 @@ pub fn print(v: Value, out: &mut String, write: bool) {
                 out.push_str(&s.s.borrow());
             }
         }
-        V::Sym(s) => {
-            if write {
-                write_symbol(s.name, out);
-            } else {
-                out.push_str(s.name);
-            }
-        }
+        // As in Guile, display prints symbols with their read syntax too.
+        V::Sym(s) => write_symbol(s.name, out),
         V::Keyword(k) => {
             out.push_str("#:");
             print(k.symbol, out, write);

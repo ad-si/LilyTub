@@ -519,3 +519,8 @@
     (write (read p))
     (write (list (port-line p) (port-column p)))
     (newline)))
+
+;; display prints symbols with their read syntax, as write does.
+(for-each (lambda (x) (display x) (newline))
+          (list (string->symbol " g1") (string->symbol "a b") (string->symbol "")
+                (string->symbol "1") (list 'a (string->symbol "b c") "d e")))
