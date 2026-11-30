@@ -81,3 +81,11 @@
             (ly:expect-warning "no glyph for character '♯' (U+266F MUSIC SHARP SIGN) in font")
             (show-markup font "fontsize -5 number" (in-font (make-fontsize-markup -5 (make-number-markup "♯")))))
           '("Cochin Bold" "Cochin"))
+
+;; Metric-compatible families stand in for each other (30-metric-aliases.conf),
+;; through a family that names them all: Century Schoolbook L, which macOS
+;; lacks, is set in LilyPond's TeX Gyre Schola, Liberation Serif in Times
+;; New Roman, Arimo in Arial.  Nimbus Sans Narrow has no installed stand-in
+;; and falls back on sans-serif.
+(for-each (lambda (family) (show family "Title AV"))
+          '("Century Schoolbook L" "C059" "Liberation Serif" "Nimbus Sans Narrow" "Arimo"))

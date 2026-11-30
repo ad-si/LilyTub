@@ -7,7 +7,8 @@
 //!   `<dir>` elements); the system's default configuration, which
 //!   upstream loads between them, is replaced by `fontdb`'s knowledge of
 //!   the system font directories and by the rules of Fontconfig's stock
-//!   configuration that pick generic families (`45-latin.conf`,
+//!   configuration that alias metric-compatible families
+//!   (`30-metric-aliases.conf`), that pick generic families (`45-latin.conf`,
 //!   `48-guessfamily.conf`, `49-sansserif.conf`) and the lists those
 //!   stand for (`60-generic.conf`, `60-latin.conf`,
 //!   `65-fonts-persian.conf`, `65-nonlatin.conf`, `69-unifont.conf`), as
@@ -46,6 +47,7 @@ use std::rc::Rc;
 use super::face::{self, FontFace};
 use super::fc_generic_data::GENERIC_FAMILY_CLASSES;
 use super::fc_lang_data::{EXCLUSIVE_LANGUAGES, ORTHOGRAPHIES};
+use super::fc_metric_aliases::METRIC_ALIASES;
 use super::font_cache::FontCache;
 use super::pango_description::{
     PANGO_STYLE_ITALIC, PANGO_STYLE_NORMAL, PANGO_STYLE_OBLIQUE, PANGO_WEIGHT_NORMAL, PANGO_WIDTH_NORMAL, PangoFontDescription,
@@ -980,6 +982,22 @@ impl FontConfig {
         // font map.
         if self.emmentaler {
             return (list.into_iter().map(|(f, strong)| (normalize_family(&f), strong)).collect(), None);
+        }
+        // The stock configuration: metric-compatible families stand in for
+        // each other (`30-metric-aliases.conf`).  Families put by the one
+        // tested for take its binding with "same"; those at the very end
+        // have no such place and are bound weakly (`FcConfigAdd`).
+        for alias in METRIC_ALIASES {
+            let wanted = normalize_family(alias.family);
+            let Some(at) = list.iter().position(|(f, _)| normalize_family(f) == wanted) else { continue };
+            let placed = alias.same && list[at].1;
+            for (i, family) in alias.accept.iter().enumerate() {
+                list.insert(at + 1 + i, ((*family).to_owned(), placed));
+            }
+            for (i, family) in alias.prefer.iter().enumerate() {
+                list.insert(at + i, ((*family).to_owned(), placed));
+            }
+            list.extend(alias.default.iter().map(|family| ((*family).to_owned(), false)));
         }
         // The stock configuration: well-known families get a generic
         // family at the end (`45-latin.conf`).
