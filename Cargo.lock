@@ -361,7 +361,7 @@ checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
 
 [[package]]
 name = "lilytub"
-version = "0.1.6"
+version = "0.1.7"
 dependencies = [
  "fontdb",
  "krilla",
@@ -382,11 +382,11 @@ dependencies = [
 
 [[package]]
 name = "lilytub-lalr"
-version = "0.1.6"
+version = "0.1.7"
 
 [[package]]
 name = "lilytub-scheme"
-version = "0.1.6"
+version = "0.1.7"
 dependencies = [
  "memchr",
  "num-bigint",
