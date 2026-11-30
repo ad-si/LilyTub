@@ -106,7 +106,53 @@ pub fn numerical_overflow<T>(subr: &str) -> R<T> {
 }
 
 pub fn syntax<T>(message: &str, form: Value) -> R<T> {
-    scm_error(sym!("syntax-error"), "", &format!("{message}: ~S"), Value::list(&[form]), Value::FALSE)
+    syntax_violation(Value::FALSE, message, form, Value::FALSE)
+}
+
+/// Guile's `syntax-violation`: throws `syntax-error` with `(who message
+/// source-properties form subform)`, the source properties being those
+/// of the subform, or else of the form, if it has any.
+pub fn syntax_violation<T>(who: Value, message: &str, form: Value, subform: Value) -> R<T> {
+    let located = [subform, form].into_iter().find_map(crate::reader::source_location);
+    let source = match located {
+        Some(loc) => Value::list(&[
+            Value::cons(sym!("filename"), loc.file),
+            Value::cons(sym!("line"), Value::int(loc.line)),
+            Value::cons(sym!("column"), Value::int(loc.column)),
+        ]),
+        None => Value::FALSE,
+    };
+    let strip = crate::syntax::strip;
+    throw(sym!("syntax-error"), Value::list(&[who, Value::str(message), source, strip(form), strip(subform)]))
+}
+
+/// How Guile prints a `syntax-error` throw (`syntax-error-printer`).
+fn describe_syntax_error(items: &[Value]) -> Option<String> {
+    use crate::printer::{display_string, write_string};
+    let [who, message, source, form, subform, ..] = items else { return None };
+    let message = message.as_string()?;
+    let field = |name: &str| {
+        source.list_to_vec().unwrap_or_default().into_iter().find_map(|entry| {
+            let pair = entry.as_pair()?;
+            (pair.car().symbol_name() == Some(name)).then(|| pair.cdr())
+        })
+    };
+    let location = match (field("filename"), field("line"), field("column")) {
+        (Some(file), Some(line), Some(column)) if !source.is_false() => {
+            let file = if file.is_false() { "unknown file".to_owned() } else { display_string(file) };
+            format!("{file}:{}:{}", line.as_fixnum().unwrap_or(0) + 1, display_string(column))
+        }
+        _ => "unknown location".to_owned(),
+    };
+    let who = if who.is_false() { String::new() } else { format!("{}: ", display_string(*who)) };
+    let context = if !subform.is_false() {
+        format!(" in subform {} of {}", write_string(*subform), write_string(*form))
+    } else if !form.is_false() {
+        format!(" in form {}", write_string(*form))
+    } else {
+        String::new()
+    };
+    Some(format!("Syntax error:\n{location}: {who}{message}{context}"))
 }
 
 pub fn system<T>(subr: &str, err: &std::io::Error) -> R<T> {
@@ -123,6 +169,11 @@ pub fn system<T>(subr: &str, err: &std::io::Error) -> R<T> {
 pub fn describe((key, args): (Value, Value)) -> String {
     use crate::printer::{display_string, write_string};
     let items = args.list_to_vec().unwrap_or_default();
+    if key.symbol_name() == Some("syntax-error")
+        && let Some(text) = describe_syntax_error(&items)
+    {
+        return text;
+    }
     // The `scm-error` convention: (subr message args data).
     if items.len() >= 3 && (items[1].is_string()) {
         let subr = items[0];

@@ -217,14 +217,18 @@ pub struct Ctx {
     pub tail: bool,
     /// Whether definitions here are module-level.
     pub top: bool,
+    /// Whether a definition may be here: at top level or in a body, and
+    /// in `begin` and the like there, but not in an expression.
+    pub definition: bool,
 }
 
 impl Ctx {
-    pub fn non_tail(self) -> Ctx {
-        Ctx { tail: false, ..self }
+    /// An expression in the same position as far as tail calls go.
+    pub fn expression(self) -> Ctx {
+        Ctx { definition: false, ..self }
     }
     pub fn inner(tail: bool) -> Ctx {
-        Ctx { tail, top: false }
+        Ctx { tail, top: false, definition: false }
     }
 }
 
@@ -400,6 +404,9 @@ impl Compiler {
     }
 
     fn compile_ref(&self, id: Value, s: &Scope) -> R<Node> {
+        if syntax::symbol_of(id).and_then(|sym| sym.symbol_name()) == Some("_") && self.head_macro(s, id).is_some() {
+            return underscore_error(id);
+        }
         Ok(match self.resolve(s, id) {
             Resolved::Local(var) => Node::Local(var),
             Resolved::Captured(i, var) => Node::Captured(i, var),
@@ -410,7 +417,7 @@ impl Compiler {
 
     fn compile_call(&self, x: Value, s: &Scope, c: Ctx) -> R<Node> {
         let Some(items) = x.list_to_vec() else { return error::syntax("bad call form", syntax::strip(x)) };
-        let f = self.compile(items[0], s, c.non_tail())?;
+        let f = self.compile(items[0], s, Ctx::inner(false))?;
         let mut args = Vec::with_capacity(items.len() - 1);
         for &item in &items[1..] {
             args.push(self.compile(item, s, Ctx::inner(false))?);
@@ -425,7 +432,7 @@ impl Compiler {
             n => {
                 let mut out = Vec::with_capacity(n);
                 for (i, &f) in forms.iter().enumerate() {
-                    out.push(self.compile(f, s, Ctx { tail: c.tail && i == n - 1, top: c.top })?);
+                    out.push(self.compile(f, s, Ctx { tail: c.tail && i == n - 1, ..c })?);
                 }
                 Ok(Node::Seq(nodes(&out)))
             }
@@ -433,13 +440,18 @@ impl Compiler {
     }
 
     /// Compiles a body: internal definitions are scanned first so that they
-    /// are mutually visible.
-    pub fn compile_body(&self, forms: &[Value], s: &Scope, tail: bool) -> R<Node> {
+    /// are mutually visible.  `whole` is the form the body belongs to, for
+    /// error messages; like Guile, a body must not be empty or end with a
+    /// definition.
+    pub fn compile_body(&self, forms: &[Value], s: &Scope, tail: bool, whole: Value) -> R<Node> {
         let mut queue: VecDeque<Value> = forms.iter().copied().collect();
         let mut expanded: Vec<Value> = Vec::new();
         let mut declared: Vec<(Value, &'static VarInfo)> = Vec::new();
+        // Whether the last form so far is a definition, if there is one.
+        let mut ends_with_definition = None;
         while let Some(mut form) = queue.pop_front() {
             let mut keep = true;
+            let mut definition = false;
             while let Some(p) = form.as_pair() {
                 if !syntax::is_identifier(p.car()) {
                     break;
@@ -460,11 +472,13 @@ impl Compiler {
                         {
                             declared.push((name, s.declare(name, true)));
                         }
+                        definition = true;
                         break;
                     }
                     (_, Special::DefineSyntax) => {
                         self.define_syntax_form(form, Some(s))?;
                         keep = false;
+                        definition = true;
                         break;
                     }
                     (MacroKind::Core(_), _) => break,
@@ -477,10 +491,19 @@ impl Compiler {
                     }
                 }
             }
+            if keep || definition {
+                ends_with_definition = Some(definition);
+            }
             if keep {
                 expanded.push(form);
             }
         }
+        match ends_with_definition {
+            None => return self.body_error("empty body", whole),
+            Some(true) => return self.body_error("body should end with an expression", whole),
+            Some(false) => {}
+        }
+        let body_ctx = |tail| Ctx { tail, top: false, definition: true };
         let mut out = Vec::with_capacity(expanded.len() + 1);
         if !declared.is_empty() {
             let vars: Vec<&'static VarInfo> = declared.iter().map(|(_, v)| *v).collect();
@@ -488,13 +511,33 @@ impl Compiler {
         }
         let n = expanded.len();
         for (i, &f) in expanded.iter().enumerate() {
-            out.push(self.compile(f, s, Ctx::inner(tail && i == n - 1))?);
+            out.push(self.compile(f, s, body_ctx(tail && i == n - 1))?);
         }
         Ok(match out.len() {
             0 => Node::Const(Value::UNSPECIFIED),
             1 => out[0],
             _ => Node::Seq(nodes(&out)),
         })
+    }
+
+    /// A syntax error about a body, located at the form it belongs to or
+    /// else at the innermost form with a location.
+    fn body_error<T>(&self, message: &str, whole: Value) -> R<T> {
+        if reader::source_location(whole).is_none()
+            && let Some(site) = self.site.get()
+        {
+            reader::set_source_location(whole, site);
+        }
+        error::syntax(message, syntax::strip(whole))
+    }
+
+    /// Compiles a body in a scope of its own, as `(let () body ...)`.
+    pub fn compile_let_body(&self, forms: &[Value], s: &Scope, tail: bool) -> R<Node> {
+        let mark = s.mark();
+        let whole = Value::cons(syntax::core_id("let"), Value::cons(Value::NIL, Value::list(forms)));
+        let body = self.compile_body(forms, s, tail, whole);
+        s.release(mark);
+        body
     }
 
     pub fn compile_lambda(
@@ -505,6 +548,23 @@ impl Compiler {
         body: &[Value],
         s: &Scope,
         loc: Option<SourceLoc>,
+    ) -> R<Node> {
+        let whole = Value::cons(sym!("lambda"), Value::cons(formals_form, Value::list(body)));
+        self.compile_lambda_of(name, formals_form, formals, body, s, loc, whole)
+    }
+
+    /// [`Self::compile_lambda`] for the form `whole`, which error messages
+    /// about the body show.
+    #[allow(clippy::too_many_arguments)]
+    pub fn compile_lambda_of(
+        &self,
+        name: Value,
+        formals_form: Value,
+        formals: Formals,
+        body: &[Value],
+        s: &Scope,
+        loc: Option<SourceLoc>,
+        whole: Value,
     ) -> R<Node> {
         let inner = Scope::new(Some(s));
         let mut params: Vec<&'static VarInfo> = Vec::new();
@@ -541,7 +601,7 @@ impl Compiler {
             };
             seq.push(Node::Default(var, node(init)));
         }
-        let body_node = self.compile_body(body, &inner, true)?;
+        let body_node = self.compile_body(body, &inner, true, whole)?;
         let body_node = if seq.is_empty() {
             body_node
         } else {
@@ -573,7 +633,7 @@ impl Compiler {
     /// Compiles a top-level form into a nullary function.
     pub fn compile_toplevel(&self, form: Value) -> R<&'static Lambda> {
         let scope = Scope::new(None);
-        let body = self.compile(form, &scope, Ctx { tail: true, top: true })?;
+        let body = self.compile(form, &scope, Ctx { tail: true, top: true, definition: true })?;
         Ok(heap::alloc(Lambda {
             name: Cell::new(Value::FALSE),
             nreq: 0,
@@ -727,6 +787,9 @@ fn c_lambda_star(cc: &Compiler, x: Value, s: &Scope, _: Ctx) -> R<Node> {
 }
 
 fn define_impl(cc: &Compiler, x: Value, s: &Scope, c: Ctx, star: bool, public: bool) -> R<Node> {
+    if !c.definition {
+        return error::syntax("definition in expression context, where definitions are not allowed,", syntax::strip(x));
+    }
     let it = items(x)?;
     if it.len() < 2 {
         return error::syntax("bad define", syntax::strip(x));
@@ -819,12 +882,22 @@ fn c_define_syntax(cc: &Compiler, x: Value, s: &Scope, c: Ctx) -> R<Node> {
     Ok(Node::Const(Value::UNSPECIFIED))
 }
 
+/// Guile's `_` is an auxiliary syntactic keyword (the wildcard of
+/// `syntax-case` patterns): used as an expression, it is a syntax error.
+fn c_underscore(_: &Compiler, x: Value, _: &Scope, _: Ctx) -> R<Node> {
+    underscore_error(x)
+}
+
+fn underscore_error<T>(x: Value) -> R<T> {
+    error::syntax_violation(sym!("_"), "bad use of '_' syntactic keyword", x, x)
+}
+
 fn c_if(cc: &Compiler, x: Value, s: &Scope, c: Ctx) -> R<Node> {
     let it = items(x)?;
     if it.len() < 3 || it.len() > 4 {
         return error::syntax("bad if", syntax::strip(x));
     }
-    let branch = Ctx { tail: c.tail, top: c.top };
+    let branch = c.expression();
     let test = cc.compile(it[1], s, Ctx::inner(false))?;
     let then = cc.compile(it[2], s, branch)?;
     let otherwise = match it.get(3) {
@@ -840,7 +913,7 @@ fn c_when(cc: &Compiler, x: Value, s: &Scope, c: Ctx) -> R<Node> {
         return error::syntax("bad when", syntax::strip(x));
     }
     let test = cc.compile(it[1], s, Ctx::inner(false))?;
-    let body = cc.compile_seq(&it[2..], s, c)?;
+    let body = cc.compile_let_body(&it[2..], s, c.tail)?;
     Ok(Node::If(node(test), node(body), node(Node::Const(Value::UNSPECIFIED))))
 }
 
@@ -850,7 +923,7 @@ fn c_unless(cc: &Compiler, x: Value, s: &Scope, c: Ctx) -> R<Node> {
         return error::syntax("bad unless", syntax::strip(x));
     }
     let test = cc.compile(it[1], s, Ctx::inner(false))?;
-    let body = cc.compile_seq(&it[2..], s, c)?;
+    let body = cc.compile_let_body(&it[2..], s, c.tail)?;
     Ok(Node::If(node(test), node(Node::Const(Value::UNSPECIFIED)), node(body)))
 }
 
@@ -932,7 +1005,7 @@ fn c_let(cc: &Compiler, x: Value, s: &Scope, c: Ctx) -> R<Node> {
     for (&(name, _), init) in bindings.iter().zip(inits) {
         seq.push(Node::Bind(s.declare(name, false), node(init)));
     }
-    seq.push(cc.compile_body(&it[2..], s, c.tail)?);
+    seq.push(cc.compile_body(&it[2..], s, c.tail, x)?);
     s.release(mark);
     Ok(Node::Seq(nodes(&seq)))
 }
@@ -954,7 +1027,7 @@ fn named_let(cc: &Compiler, x: Value, it: &[Value], s: &Scope, c: Ctx) -> R<Node
     let var = s.declare(name, true);
     let formals_form = Value::list(&bindings.iter().map(|(n, _)| *n).collect::<Vec<_>>());
     let formals = parse_formals(formals_form, false)?;
-    let lambda = cc.compile_lambda(name, formals_form, formals, &it[3..], s, reader::source_location(x))?;
+    let lambda = cc.compile_lambda_of(name, formals_form, formals, &it[3..], s, reader::source_location(x), x)?;
     s.release(mark);
     Ok(Node::Seq(nodes(&[
         Node::BindRec(heap::alloc_slice(&[var])),
@@ -979,7 +1052,13 @@ fn c_let_star(cc: &Compiler, x: Value, s: &Scope, c: Ctx) -> R<Node> {
         name_lambda(&n, name);
         seq.push(Node::Bind(s.declare(name, false), node(n)));
     }
-    seq.push(cc.compile_body(&it[2..], s, c.tail)?);
+    // Guile expands `let*` into nested `let`s, the innermost without
+    // bindings.
+    let whole = Value::cons(syntax::core_id("let"), Value::cons(Value::NIL, Value::list(&it[2..])));
+    if let Some(loc) = reader::source_location(x) {
+        reader::set_source_location(whole, loc);
+    }
+    seq.push(cc.compile_body(&it[2..], s, c.tail, whole)?);
     s.release(mark);
     Ok(Node::Seq(nodes(&seq)))
 }
@@ -1001,7 +1080,7 @@ fn c_letrec(cc: &Compiler, x: Value, s: &Scope, c: Ctx) -> R<Node> {
         name_lambda(&n, name);
         seq.push(Node::InitRec(var, node(n)));
     }
-    seq.push(cc.compile_body(&it[2..], s, c.tail)?);
+    seq.push(cc.compile_body(&it[2..], s, c.tail, x)?);
     s.release(mark);
     Ok(Node::Seq(nodes(&seq)))
 }
@@ -1040,11 +1119,45 @@ fn prim_call(name: &str, args: &[Node]) -> Node {
     Node::Call(node(Node::Const(module::core_ref(name))), nodes(args), false)
 }
 
+/// Checks an interface specification of `use-modules` or of
+/// `#:use-module` in `define-module` as Guile's macros do: a module name,
+/// or a module name followed by keyword arguments.
+fn check_interface_spec(whole: Value, spec: Value) -> R<()> {
+    let Some(p) = spec.as_pair() else { return Ok(()) };
+    if p.car().as_pair().is_none() {
+        return Ok(());
+    }
+    let mut args = p.cdr();
+    while let Some(arg) = args.as_pair() {
+        let kw = arg.car();
+        // A symbol written `:foo` stands for the keyword `#:foo`.
+        let keyword_like = syntax::strip(kw).symbol_name().is_some_and(|name| name.starts_with(':') && name.len() > 1);
+        if keyword_name(syntax::strip(kw)).is_none() && !keyword_like {
+            return error::syntax_violation(sym!("define-module"), "expected keyword arg", whole, kw);
+        }
+        let Some(value) = arg.cdr().as_pair() else {
+            return error::syntax("source expression failed to match any pattern", syntax::strip(args));
+        };
+        args = value.cdr();
+    }
+    Ok(())
+}
+
 fn c_define_module(_: &Compiler, x: Value, _: &Scope, _: Ctx) -> R<Node> {
+    let it = items(x)?;
+    for pair in it.windows(2).skip(2) {
+        let kw = syntax::strip(pair[0]);
+        if matches!(keyword_name(kw), Some("use-module" | "use-syntax")) {
+            check_interface_spec(x, pair[1])?;
+        }
+    }
     Ok(prim_call("%define-module", &[Node::Const(syntax::strip(x.cdr()?))]))
 }
 
 fn c_use_modules(cc: &Compiler, x: Value, _: &Scope, _: Ctx) -> R<Node> {
+    for spec in items(x)?.into_iter().skip(1) {
+        check_interface_spec(x, spec)?;
+    }
     Ok(prim_call("%use-modules", &[Node::Const(cc.module), Node::Const(syntax::strip(x.cdr()?))]))
 }
 
@@ -1173,6 +1286,7 @@ pub(crate) fn init() {
     defcore("defmacro*", c_define_syntax, Special::DefineSyntax);
     defcore("defmacro*-public", c_define_syntax, Special::DefineSyntax);
     defcore("if", c_if, Special::None);
+    defcore("_", c_underscore, Special::None);
     defcore("when", c_when, Special::None);
     defcore("unless", c_unless, Special::None);
     defcore("set!", c_set, Special::None);

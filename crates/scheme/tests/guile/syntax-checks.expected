@@ -1,0 +1,34 @@
+(syntax-error #f "definition in expression context, where definitions are not allowed," (define x 1) #f)
+(syntax-error #f "definition in expression context, where definitions are not allowed," (define x 1) #f)
+(syntax-error #f "definition in expression context, where definitions are not allowed," (define x 6) #f)
+(syntax-error #f "definition in expression context, where definitions are not allowed," (define y 1) #f)
+(syntax-error #f "definition in expression context, where definitions are not allowed," (define x 1) #f)
+(syntax-error #f "body should end with an expression" (lambda () (define x 1)) #f)
+(syntax-error #f "body should end with an expression" (let () (display 1) (define y 2)) #f)
+(syntax-error #f "body should end with an expression" (let () (define x 1)) #f)
+(syntax-error #f "body should end with an expression" (let loop () (define x 1)) #f)
+(syntax-error #f "empty body" (let () (begin)) #f)
+(syntax-error #f "body should end with an expression" (let () (define x 1)) #f)
+(syntax-error #f "body should end with an expression" (let () (define x 1)) #f)
+1
+2
+3
+4
+5
+6
+7
+8
+(syntax-error _ "bad use of '_' syntactic keyword" (_ 1) (_ 1))
+(syntax-error _ "bad use of '_' syntactic keyword" _ _)
+9
+(1 2)
+10
+(syntax-error define-module "expected keyword arg" (use-modules ((srfi srfi-1) (ice-9 format))) (ice-9 format))
+(syntax-error define-module "expected keyword arg" (define-module (test spec) #:use-module ((srfi srfi-1) (ice-9 format))) (ice-9 format))
+11
+("one" "two" #t)
+3
+"a-b"
+0
+0
+127

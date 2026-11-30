@@ -29,6 +29,12 @@ fn begin(forms: &[Value]) -> Value {
     Value::cons(k("begin"), l(forms))
 }
 
+/// `(let () body ...)`: Guile makes the bodies of `cond` and `case`
+/// clauses bodies, where definitions are allowed.
+fn let_body(forms: &[Value]) -> Value {
+    l(&[&[k("let"), Value::NIL], forms].concat())
+}
+
 fn thunk(body: &[Value]) -> Value {
     Value::cons(k("lambda"), Value::cons(Value::NIL, l(body)))
 }
@@ -46,14 +52,14 @@ fn r_cond(_: &Compiler, x: Value) -> R<Value> {
             return error::syntax("bad cond clause", strip(clause));
         }
         if name_is(parts[0], "else") {
-            out = begin(&parts[1..]);
+            out = let_body(&parts[1..]);
         } else if parts.len() == 1 {
             out = l(&[k("or"), parts[0], out]);
         } else if name_is(parts[1], "=>") && parts.len() == 3 {
             let t = gensym("cond");
             out = l(&[k("let"), l(&[l(&[t, parts[0]])]), l(&[k("if"), t, l(&[parts[2], t]), out])]);
         } else {
-            out = l(&[k("if"), parts[0], begin(&parts[1..]), out]);
+            out = l(&[k("if"), parts[0], let_body(&parts[1..]), out]);
         }
     }
     Ok(out)
@@ -71,7 +77,7 @@ fn r_case(_: &Compiler, x: Value) -> R<Value> {
         if cp.is_empty() {
             return error::syntax("bad case clause", strip(clause));
         }
-        let body = if cp.len() == 3 && name_is(cp[1], "=>") { l(&[cp[2], t]) } else { begin(&cp[1..]) };
+        let body = if cp.len() == 3 && name_is(cp[1], "=>") { l(&[cp[2], t]) } else { let_body(&cp[1..]) };
         if name_is(cp[0], "else") {
             out = body;
         } else {

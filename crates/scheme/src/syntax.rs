@@ -723,7 +723,7 @@ fn c_let_syntax(cc: &Compiler, x: Value, s: &Scope, c: Ctx) -> R<Node> {
         let form = Value::list(&[core_id("define-syntax"), parts[0], parts[1]]);
         cc.define_syntax_form(form, Some(s))?;
     }
-    let body = cc.compile_body(&items[2..], s, c.tail);
+    let body = cc.compile_body(&items[2..], s, c.tail, x);
     s.release(mark);
     body
 }
@@ -796,7 +796,7 @@ pub(crate) fn init() {
     prim!("syntax-source", 1, 0, false, |_| Ok(Value::FALSE));
     prim!("syntax-violation", 3, 1, false, |a| {
         let message = a[1].as_string().unwrap_or_default();
-        error::syntax(&message, strip(a[2]))
+        error::syntax_violation(a[0], &message, a[2], a.get(3).copied().unwrap_or(Value::FALSE))
     });
     prim!("macro?", 1, 0, false, |a| Ok(Value::bool(a[0].downcast::<Macro>().is_some())));
     prim!("macro-transformer", 1, 0, false, |a| {
