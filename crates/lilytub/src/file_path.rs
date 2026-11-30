@@ -6,6 +6,7 @@ use std::path::Path;
 
 thread_local! {
     static GLOBAL_PATH: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
+    static SET_UP: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
 }
 
 pub fn is_file(name: &str) -> bool {
@@ -17,8 +18,12 @@ pub fn is_dir(name: &str) -> bool {
 }
 
 /// Adds the current directory and the data directories to the search
-/// path, around whatever `-I` already put there (`setup_paths`).
+/// path, around whatever `-I` already put there (`setup_paths`); only
+/// the first call does anything.
 pub fn setup(datadir: &str) {
+    if SET_UP.replace(true) {
+        return;
+    }
     append("");
     // The last item comes first in the path.
     prepend(&format!("{datadir}/fonts/svg/"));

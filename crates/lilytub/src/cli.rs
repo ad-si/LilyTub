@@ -303,8 +303,10 @@ pub fn run(mut args: Vec<String>) -> u8 {
     for dir in &cl.include_dirs {
         file_path::append(dir);
     }
+    file_path::setup(&datadir);
 
-    // Change to the directory given with --output.
+    // Change to the directory given with --output (after `setup_paths`,
+    // so that the working directory comes first in the search path).
     if !cl.globals.output_name.is_empty() {
         let output_name = cl.globals.output_name.clone();
         // An existing directory is used as such; anything else is split.
