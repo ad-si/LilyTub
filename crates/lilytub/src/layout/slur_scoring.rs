@@ -357,7 +357,7 @@ impl SlurScoreState {
         let Some(layout) = me.layout() else {
             return null_dereference("Slur_score_state::fill", "the layout of a slur");
         };
-        self.line_thickness = layout.get_dimension(sym!("line-thickness"));
+        self.line_thickness = layout.get_dimension(sym!("line-thickness"))?;
         self.thickness = me.get_property_real(sym!("thickness"), 1.0)? * self.line_thickness;
 
         self.dir = self.slur_direction()?;

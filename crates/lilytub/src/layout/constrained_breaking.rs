@@ -458,7 +458,7 @@ impl ConstrainedBreaking {
         let ragged_last = variable_is_true(layout, "ragged-last");
 
         let line = &self.all[self.breaks[i]..=self.breaks[j]];
-        let line_dims = line_dimension_interval(layout, i);
+        let line_dims = line_dimension_interval(layout, i)?;
         let last = j == self.breaks.len() - 1;
         let mut ragged = ragged_right || (last && ragged_last);
 
@@ -721,8 +721,8 @@ impl ConstrainedBreaking {
         read_spacing_spec(page_breaking_spacing_spec, &mut self.system_system_min_distance, sym!("minimum-distance"))?;
         read_spacing_spec(title_spec, &mut self.score_markup_min_distance, sym!("minimum-distance"))?;
 
-        let first_line = line_dimension_interval(l, 0);
-        let other_lines = line_dimension_interval(l, 1);
+        let first_line = line_dimension_interval(l, 0)?;
+        let other_lines = line_dimension_interval(l, 1)?;
         // Do all the rod/spring problems.
         self.breaks = pscore.get_break_indices()?;
         self.all = pscore.root_system().used_columns()?;
@@ -1114,14 +1114,18 @@ pub(crate) mod tests {
 
         let line_width = 20.0 + f64::from(r.below(1600)) / 8.0;
         layout.set_variable(intern("line-width"), Value::real(line_width));
+        // The harness's Output_def reads unset dimensions as 0; LilyPond's
+        // paper defaults always set them.
         let mut indent = 0.0;
         if r.below(3) == 0 {
             indent = f64::from(r.below(80)) / 8.0;
-            layout.set_variable(intern("indent"), Value::real(indent));
         }
+        layout.set_variable(intern("indent"), Value::real(indent));
+        let mut short_indent = 0.0;
         if r.below(4) == 0 {
-            layout.set_variable(intern("short-indent"), Value::real(f64::from(r.below(40)) / 8.0));
+            short_indent = f64::from(r.below(40)) / 8.0;
         }
+        layout.set_variable(intern("short-indent"), Value::real(short_indent));
         let ragged_right = r.below(4);
         if ragged_right < 2 {
             layout.set_variable(intern("ragged-right"), Value::bool(ragged_right == 0));

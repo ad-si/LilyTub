@@ -42,7 +42,7 @@ pub fn print(smob: Value) -> R {
     let Some(layout) = me.layout() else {
         return null_dereference("a grob without layout");
     };
-    let sl = layout.get_dimension(sym!("line-thickness"));
+    let sl = layout.get_dimension(sym!("line-thickness"))?;
 
     let heads = extract_grob_set(Some(me.grob()), sym!("heads"))?;
 

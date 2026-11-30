@@ -11,7 +11,7 @@ use crate::stencil::filled_box;
 /// `me->layout ()->get_dimension (ly_symbol2scm ("line-thickness"))`
 fn staff_line_thickness(me: &'static Grob, function: &str) -> R<f64> {
     match me.layout() {
-        Some(layout) => Ok(layout.get_dimension(sym!("line-thickness"))),
+        Some(layout) => Ok(layout.get_dimension(sym!("line-thickness"))?),
         None => null_dereference(function, "the layout of a grob"),
     }
 }

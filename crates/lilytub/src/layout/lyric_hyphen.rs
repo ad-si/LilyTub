@@ -111,7 +111,7 @@ pub fn print(smob: Value) -> R {
     let Some(layout) = me.layout() else {
         return null_dereference(FUNCTION, "a grob without layout");
     };
-    let lt = layout.get_dimension(sym!("line-thickness"));
+    let lt = layout.get_dimension(sym!("line-thickness"))?;
     let th = me.get_property_real(sym!("thickness"), 1.0)? * lt;
     let font_size_step = me.get_property_real(sym!("font-size"), 0.0)?;
     let h = me.get_property_real(sym!("height"), 0.5)? * 2.0_f64.powf(font_size_step / 6.0);

@@ -203,7 +203,7 @@ pub fn line_thickness(me: &'static Grob) -> R<f64> {
     if let Some(st) = get_staff_symbol(me)? {
         return staff_symbol::get_line_thickness(st);
     }
-    Ok(layout_of(me)?.get_dimension(sym!("line-thickness")))
+    layout_of(me)?.get_dimension(sym!("line-thickness"))
 }
 
 /// `Staff_symbol_referencer::get_position`: `static Real get_position (Grob *)`

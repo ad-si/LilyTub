@@ -64,7 +64,7 @@ fn brew_flexa(me: &'static Grob, solid: bool, width: f64, thickness: f64, begin:
     let ypos_correction = -0.1 * staff_space * sign(slope);
     let slope_correction = 0.2 * staff_space * sign(slope);
     let corrected_slope = slope + slope_correction / width;
-    let blotdiameter = layout_of(me, "brew_flexa")?.get_dimension(sym!("blot-diameter"));
+    let blotdiameter = layout_of(me, "brew_flexa")?.get_dimension(sym!("blot-diameter"))?;
     width = contract(2.0, blotdiameter, width);
 
     if solid {

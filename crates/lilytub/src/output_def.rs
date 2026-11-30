@@ -8,7 +8,7 @@
 use std::cell::Cell;
 
 use lilytub_scheme::value::Variable;
-use lilytub_scheme::{Object, R, Value, intern, module, number, prim};
+use lilytub_scheme::{Object, R, Value, intern, module, prim};
 
 use crate::input::Input;
 use crate::ly_module;
@@ -78,8 +78,10 @@ impl OutputDef {
         module::module_define(self.scope, sym, val);
     }
 
-    pub fn get_dimension(&self, sym: Value) -> f64 {
-        self.lookup_variable(sym).map_or(0.0, |v| to_real(v, 0.0))
+    /// `from_scm<double>` of the variable: an error if it is unset or not
+    /// a real number.
+    pub fn get_dimension(&self, sym: Value) -> R<f64> {
+        crate::layout::staff_symbol_referencer::scm_to_double(self.lookup_variable(sym).unwrap_or(Value::UNDEFINED))
     }
 
     /// Derives consistent values for the margins and the line width from
@@ -151,10 +153,10 @@ impl Object for OutputDef {
 }
 
 /// `line_dimension_interval`: the indent and the line width of line `n`.
-pub fn line_dimension_interval(def: &OutputDef, n: usize) -> crate::geometry::Interval {
-    let lw = def.get_dimension(intern("line-width"));
-    let ind = if n != 0 { def.get_dimension(intern("short-indent")) } else { def.get_dimension(intern("indent")) };
-    crate::geometry::Interval::new(ind, lw)
+pub fn line_dimension_interval(def: &OutputDef, n: usize) -> R<crate::geometry::Interval> {
+    let lw = def.get_dimension(intern("line-width"))?;
+    let ind = if n != 0 { def.get_dimension(intern("short-indent"))? } else { def.get_dimension(intern("indent"))? };
+    Ok(crate::geometry::Interval::new(ind, lw))
 }
 
 pub fn as_output_def(v: Value) -> Option<&'static OutputDef> {
@@ -194,7 +196,6 @@ pub(crate) fn init() {
     prim!("ly:output-def-clone", 1, 0, false, |a| Ok(def_arg("ly_output_def_clone", a[0])?.clone_def().value()));
     prim!("ly:paper-get-number", 2, 0, false, |a| {
         let def = def_arg("ly_paper_get_number", a[0])?;
-        let value = def.lookup_variable(a[1]);
-        Ok(Value::real(value.filter(|v| number::is_number(*v)).map_or(0.0, |v| to_real(v, 0.0))))
+        Ok(Value::real(def.get_dimension(a[1])?))
     });
 }

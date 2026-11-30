@@ -121,7 +121,7 @@ pub fn raw_stencil(me: &'static Grob, slope: f64, dir: Direction) -> R<Stencil> 
     let ss = staff_symbol_referencer::staff_space(me)?;
     let mut thick = me.get_property_real(sym!("beam-thickness"), 1.0)?;
     let mut width = me.get_property_real(sym!("beam-width"), 1.0)?;
-    let blot = layout_of(me)?.get_dimension(sym!("blot-diameter"));
+    let blot = layout_of(me)?.get_dimension(sym!("blot-diameter"))?;
     let mut shape = me.get_property(sym!("shape"))?;
     if !shape.is_symbol() {
         shape = sym!("beam-like");

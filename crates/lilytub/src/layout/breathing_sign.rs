@@ -16,7 +16,7 @@ use crate::stencil::round_filled_box;
 /// dereferences the layout without a check.
 fn blot_diameter(me: &'static Grob, function: &str) -> R<f64> {
     match me.layout() {
-        Some(layout) => Ok(layout.get_dimension(sym!("blot-diameter"))),
+        Some(layout) => Ok(layout.get_dimension(sym!("blot-diameter"))?),
         None => error::misc(function, "grob ~a has no layout (it was not typeset in a system)", &[Value::string(me.name())]),
     }
 }

@@ -804,21 +804,21 @@ struct PdfOutputter {
 }
 
 impl PdfOutputter {
-    fn new(basename: &str, paper: &OutputDef, use_left_margin: bool, use_page_links: bool, page_count: usize) -> PdfOutputter {
+    fn new(basename: &str, paper: &OutputDef, use_left_margin: bool, use_page_links: bool, page_count: usize) -> R<PdfOutputter> {
         let mut left_margin = None;
         if use_left_margin {
             let padding = program_option::get_option("eps-box-padding");
             if lilytub_scheme::number::is_number(padding) {
-                left_margin = Some(-paper.get_dimension(sym!("mm")) * to_real(padding, 0.0));
+                left_margin = Some(-paper.get_dimension(sym!("mm"))? * to_real(padding, 0.0));
             }
         }
         let settings = SerializeSettings { enable_tagging: false, ..SerializeSettings::default() };
-        PdfOutputter {
+        Ok(PdfOutputter {
             doc: Document::new_with(settings),
             fonts: FontCache::default(),
             ps: PsCache::default(),
             settings: Settings {
-                scale_factor: paper.get_dimension(sym!("output-scale")) / BIGPOINT_CONSTANT,
+                scale_factor: paper.get_dimension(sym!("output-scale"))? / BIGPOINT_CONSTANT,
                 point_and_click: program_option::get_option("point-and-click"),
                 use_page_links,
                 page_count,
@@ -828,7 +828,7 @@ impl PdfOutputter {
             page_settings: None,
             base: Matrix::scale(1.0, 1.0),
             left_margin,
-        }
+        })
     }
 
     /// `create_surface`: the page size comes from the first stencil.
@@ -1091,7 +1091,7 @@ pub(crate) fn init() {
         }
         let pages = stencils.list_to_vec().unwrap_or_default();
         let Some(first) = pages.first().and_then(|s| as_stencil(*s)) else { return Ok(Value::UNSPECIFIED) };
-        let mut out = PdfOutputter::new(&basename.as_string().unwrap_or_default(), paper, false, true, pages.len());
+        let mut out = PdfOutputter::new(&basename.as_string().unwrap_or_default(), paper, false, true, pages.len())?;
         out.create_surface(first.extent_box());
         out.handle_metadata(header)?;
         out.handle_outline(paper)?;
@@ -1111,7 +1111,7 @@ pub(crate) fn init() {
             return Ok(Value::UNSPECIFIED);
         }
         let Some(stencil) = as_stencil(stencil) else { return Ok(Value::UNSPECIFIED) };
-        let mut out = PdfOutputter::new(&basename.as_string().unwrap_or_default(), paper, true, false, 1);
+        let mut out = PdfOutputter::new(&basename.as_string().unwrap_or_default(), paper, true, false, 1)?;
         out.create_surface(stencil.extent_box());
         out.output_page(stencil.expr())?;
         out.close();

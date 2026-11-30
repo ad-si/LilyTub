@@ -116,7 +116,7 @@ pub fn big_rest(me: &'static Grob, width: f64) -> R<Stencil> {
     let Some(layout) = me.layout() else {
         return null_dereference("Multi_measure_rest::big_rest", "a grob without layout");
     };
-    let slt = layout.get_dimension(sym!("line-thickness"));
+    let slt = layout.get_dimension(sym!("line-thickness"))?;
     let y = slt * thick_thick / 2.0 * ss;
     let ythick = hair_thick * slt * ss;
     let b = Box::new(Interval::new(0.0, std_max(0.0, contract_sub_mul(width, 2.0, ythick))), Interval::new(-y, y));

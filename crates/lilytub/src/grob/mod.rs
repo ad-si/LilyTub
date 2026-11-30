@@ -431,7 +431,7 @@ impl Grob {
             // background is neither coloured nor a point-and-click target.
             // A transparent grob has no whiteout.
             if !transparent && (number::is_number(self.get_property(sym!("whiteout"))?) || to_bool(self.get_property(sym!("whiteout"))?)) {
-                let line_thickness = self.layout_or_error()?.get_dimension(sym!("line-thickness"));
+                let line_thickness = self.layout_or_error()?.get_dimension(sym!("line-thickness"))?;
                 let mut whiteout_color = self.get_property(sym!("whiteout-color"))?;
                 if !(whiteout_color.is_string() || whiteout_color.is_pair()) {
                     whiteout_color = Value::str("white");

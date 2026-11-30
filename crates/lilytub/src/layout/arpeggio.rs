@@ -172,7 +172,7 @@ pub fn pure_height(smob: Value, _start: Value, _end: Value) -> R {
 /// A bracket with the given Y extent.
 pub fn print_(me: &'static Grob, y_extent: Interval) -> R<Stencil> {
     let thickness =
-        layout_of(me, "Chord_bracket::print")?.get_dimension(sym!("line-thickness")) * me.get_property_real(sym!("thickness"), 1.0)?;
+        layout_of(me, "Chord_bracket::print")?.get_dimension(sym!("line-thickness"))? * me.get_property_real(sym!("thickness"), 1.0)?;
     let side = me.get_property_direction(sym!("direction"), LEFT)?;
     let width = me.get_property_real(sym!("protrusion"), 0.4)?;
     Ok(crate::stencil::bracket(Axis::Y, y_extent, thickness, width * -side.sign(), thickness))
@@ -205,8 +205,8 @@ pub fn print__(me: &'static Grob, positions: Interval) -> R<Stencil> {
     let mut heads = positions * staff_symbol_referencer::staff_space(me)?;
 
     let layout = layout_of(me, "Chord_slur::print")?;
-    let lt = layout.get_dimension(sym!("line-thickness")) * me.get_property_real(sym!("line-thickness"), 1.0)?;
-    let th = layout.get_dimension(sym!("line-thickness")) * me.get_property_real(sym!("thickness"), 1.0)?;
+    let lt = layout.get_dimension(sym!("line-thickness"))? * me.get_property_real(sym!("line-thickness"), 1.0)?;
+    let th = layout.get_dimension(sym!("line-thickness"))? * me.get_property_real(sym!("thickness"), 1.0)?;
     let side = me.get_property_direction(sym!("direction"), LEFT)?;
 
     // Adjust the lower position to include the note head in the interval.

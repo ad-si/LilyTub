@@ -79,14 +79,14 @@ pub fn staff_brace(me: &'static Grob, y: f64) -> R<Stencil> {
 
 /// `System_start_delimiter::simple_bar`: `static Stencil simple_bar (Grob *, Real)`
 pub fn simple_bar(me: &'static Grob, h: f64) -> R<Stencil> {
-    let lt = layout_of(me, "System_start_delimiter::simple_bar")?.get_dimension(sym!("line-thickness"));
+    let lt = layout_of(me, "System_start_delimiter::simple_bar")?.get_dimension(sym!("line-thickness"))?;
     let w = lt * me.get_property_real(sym!("thickness"), 1.0)?;
     Ok(round_filled_box(Box::new(Interval::new(0.0, w), Interval::new(-h / 2.0, h / 2.0)), lt))
 }
 
 /// `System_start_delimiter::line_bracket`: `static Stencil line_bracket (Grob *, Real)`
 pub fn line_bracket(me: &'static Grob, height: f64) -> R<Stencil> {
-    let thick = layout_of(me, "System_start_delimiter::line_bracket")?.get_dimension(sym!("line-thickness"))
+    let thick = layout_of(me, "System_start_delimiter::line_bracket")?.get_dimension(sym!("line-thickness"))?
         * me.get_property_real(sym!("thickness"), 1.0)?;
     let w = 0.8;
 

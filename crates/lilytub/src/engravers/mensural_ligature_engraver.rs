@@ -316,7 +316,7 @@ impl MensuralLigatureEngraver {
     fn propagate_properties(&self, ligature: Spanner, primitives: &[Item]) -> R<f64> {
         const FUNCTION: &str = "Mensural_ligature_engraver::propagate_properties";
         let mut thickness = ligature.get_property_real(sym!("thickness"), 1.3)?;
-        thickness *= non_null(ligature.layout(), FUNCTION, "the layout of the ligature")?.get_dimension(sym!("line-thickness"));
+        thickness *= non_null(ligature.layout(), FUNCTION, "the layout of the ligature")?.get_dimension(sym!("line-thickness"))?;
 
         let head_width = non_null(font_interface::get_default_font(ligature.grob())?, FUNCTION, "the font of the ligature")?
             .find_by_name("noteheads.sM1mensural")

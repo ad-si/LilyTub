@@ -21,7 +21,7 @@ pub fn print(smob: Value) -> R {
 
     // For ragged-right without ragged staves, the width is simply set to
     // the line width.
-    let mut t = layout_of(me.grob())?.get_dimension(sym!("line-thickness"));
+    let mut t = layout_of(me.grob())?.get_dimension(sym!("line-thickness"))?;
     t *= me.get_property_real(sym!("thickness"), 1.0)?;
 
     for d in [LEFT, RIGHT] {
@@ -257,13 +257,13 @@ pub fn ledger_positions(me: &'static Grob, pos: i32, head: Option<Item>) -> R<Ve
 
 /// `Staff_symbol::staff_space`: `static Real staff_space (Grob *)`
 pub fn staff_space(me: &'static Grob) -> R<f64> {
-    let ss = layout_of(me)?.get_dimension(sym!("staff-space"));
+    let ss = layout_of(me)?.get_dimension(sym!("staff-space"))?;
     Ok(me.get_property_real(sym!("staff-space"), 1.0)? * ss)
 }
 
 /// `Staff_symbol::get_line_thickness`: `static Real get_line_thickness (Grob *)`
 pub fn get_line_thickness(me: &'static Grob) -> R<f64> {
-    let lt = layout_of(me)?.get_dimension(sym!("line-thickness"));
+    let lt = layout_of(me)?.get_dimension(sym!("line-thickness"))?;
     Ok(me.get_property_real(sym!("thickness"), 1.0)? * lt)
 }
 
@@ -287,7 +287,7 @@ pub fn height(smob: Value) -> R {
         y_ext *= 0.5 * staff_space(me)?;
 
         // ...and account for the thickness of the top and bottom lines.
-        let mut t = layout_of(me)?.get_dimension(sym!("line-thickness"));
+        let mut t = layout_of(me)?.get_dimension(sym!("line-thickness"))?;
         t *= me.get_property_real(sym!("thickness"), 1.0)?;
         y_ext.widen(t / 2.0);
     } else {

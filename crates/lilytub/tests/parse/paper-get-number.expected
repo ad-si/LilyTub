@@ -1,0 +1,10 @@
+210.0
+15.0
+(wrong-type-arg (#f "Wrong type (expecting ~A): ~S" ("real number" #<undefined>) (#<undefined>)))
+(wrong-type-arg (#f "Wrong type (expecting ~A): ~S" ("real number" #<undefined>) (#<undefined>)))
+(wrong-type-arg (#f "Wrong type (expecting ~A): ~S" ("real number" "abc") ("abc")))
+0.75
+7.0
+(wrong-type-arg (#f "Wrong type (expecting ~A): ~S" ("real number" #<undefined>) (#<undefined>)))
+--- diagnostics ---
+exit status: 0

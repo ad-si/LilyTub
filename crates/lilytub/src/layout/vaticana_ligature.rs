@@ -175,9 +175,9 @@ fn vaticana_brew_primitive(me: &'static Grob) -> R<Stencil> {
     let thickness = me.get_property_real(sym!("thickness"), 1.0)?;
 
     let layout = layout_of(me, "vaticana_brew_primitive")?;
-    let line_thickness = thickness * layout.get_dimension(sym!("line-thickness"));
+    let line_thickness = thickness * layout.get_dimension(sym!("line-thickness"))?;
 
-    let blotdiameter = layout.get_dimension(sym!("blot-diameter"));
+    let blotdiameter = layout.get_dimension(sym!("blot-diameter"))?;
 
     let pos = staff_symbol_referencer::get_rounded_position(me)?;
 

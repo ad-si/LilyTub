@@ -226,7 +226,7 @@ pub fn make_tuplet_slur(me: &'static Grob, mut left_cp: Offset, mut right_cp: Of
 
     let dash_definition = me.get_property(sym!("dash-definition"))?;
     let Some(layout) = me.layout() else { return null_dereference("make_tuplet_slur", "the layout of a grob") };
-    let lt = layout.get_dimension(sym!("line-thickness"));
+    let lt = layout.get_dimension(sym!("line-thickness"))?;
     let mut mol = stencil::slur(curve, lt, lt, dash_definition)?;
 
     if let Some(number_grob) = Grob::unsmob(me.get_object(sym!("tuplet-number"))?) {

@@ -124,7 +124,7 @@ pub fn internal_calc_y_offset(smob: Value, pure: bool) -> R {
     let stem = stem_of(me, "Flag::internal_calc_y_offset")?;
     let d = get_grob_direction(stem)?;
 
-    let blot = layout_of(me)?.get_dimension(sym!("blot-diameter"));
+    let blot = layout_of(me)?.get_dimension(sym!("blot-diameter"))?;
 
     let stem_extent = if pure { stem.pure_y_extent(Some(stem), 0, INT_MAX)? } else { stem.extent(Some(stem), Axis::Y)? };
 

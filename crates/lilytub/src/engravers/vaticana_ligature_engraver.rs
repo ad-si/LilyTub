@@ -174,7 +174,7 @@ impl VaticanaLigatureEngraver {
             return null_dereference("Vaticana_ligature_engraver::align_heads", "paper column without a layout");
         };
 
-        let join_thickness = thickness * layout.get_dimension(sym!("line-thickness"));
+        let join_thickness = thickness * layout.get_dimension(sym!("line-thickness"))?;
 
         // The extra space to put between some particular configurations
         // of adjacent heads.

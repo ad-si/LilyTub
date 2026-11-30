@@ -764,7 +764,7 @@ pub fn print(grob: Value) -> R {
     }
 
     let Some(layout) = me.layout() else { return null_dereference(SUBR, "the layout of a grob") };
-    let blot = layout.get_dimension(sym!("blot-diameter"));
+    let blot = layout.get_dimension(sym!("blot-diameter"))?;
 
     let posns = me.get_property(sym!("quantized-positions"))?;
     let span = me.get_property_interval(sym!("X-positions"), Interval::new(0.0, 0.0))?;

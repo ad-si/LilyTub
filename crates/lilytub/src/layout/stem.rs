@@ -917,7 +917,7 @@ pub fn print(smob: Value) -> R {
     *stem_y.at_mut(dir) -= beam_end_corrective(me)?;
 
     let stem_width = thickness(me)?;
-    let blot = layout_of(me)?.get_dimension(sym!("blot-diameter"));
+    let blot = layout_of(me)?.get_dimension(sym!("blot-diameter"))?;
 
     let b = Box::new(Interval::new(-stem_width / 2.0, stem_width / 2.0), stem_y);
 

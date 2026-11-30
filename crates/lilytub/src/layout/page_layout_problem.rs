@@ -481,7 +481,7 @@ impl PageLayoutProblem {
                 let Some(pscore) = as_paper_score(sys.paper_score()) else {
                     return null_dereference("Page_layout_problem", "a system without a paper score");
                 };
-                let indent = line_dimension_interval(pscore.layout(), sys.get_rank()).at(LEFT);
+                let indent = line_dimension_interval(pscore.layout(), sys.get_rank())?.at(LEFT);
                 alter_spring_from_spacing_spec(spec, &mut spring);
                 read_spacing_spec(spec, &mut padding, sym!("padding"));
 
