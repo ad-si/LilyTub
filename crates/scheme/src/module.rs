@@ -391,7 +391,13 @@ pub fn custom_interface(iface: Value, select: Option<Vec<(Value, Value)>>, prefi
             }
         }
         None => {
-            for (name, var) in module_bindings(iface) {
+            // Built-in modules are views onto the core module, which has
+            // all their bindings (and more).
+            let mut bindings = module_bindings(iface);
+            if is_builtin_module(source.name.get()) {
+                bindings.extend(module_bindings(core_module()));
+            }
+            for (name, var) in bindings {
                 if !hide.contains(&name) {
                     module_add(custom, rename(name), var);
                 }
