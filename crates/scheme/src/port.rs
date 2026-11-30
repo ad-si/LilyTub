@@ -129,7 +129,16 @@ impl Port {
             read_options: Cell::new(reader::READ_OPTIONS_INHERIT_ALL),
         });
         value.downcast::<Port>().unwrap().this.set(value);
+        if value.downcast::<Port>().unwrap().is_buffered_os_sink() {
+            OPEN_BUFFERED.with(|o| o.borrow_mut().push(value));
+        }
         value
+    }
+
+    /// Whether output is buffered on the way to a file or a subprocess, and
+    /// so is lost at exit unless flushed: the heap never drops a port.
+    fn is_buffered_os_sink(&self) -> bool {
+        matches!(self.output.borrow().as_ref(), Some(Sink::File(_) | Sink::Process(_)))
     }
 
     pub fn is_input(&self) -> bool {
@@ -385,6 +394,8 @@ impl Port {
         let mut output = self.output.borrow_mut();
         if matches!(output.as_ref(), Some(Sink::File(_) | Sink::Process(_))) {
             *output = Some(Sink::Void);
+            let this = self.this.get();
+            OPEN_BUFFERED.with(|o| o.borrow_mut().retain(|&p| p != this));
         }
     }
 
@@ -535,6 +546,8 @@ thread_local! {
     ];
     static CURRENT: Cell<[Option<Value>; 4]> = const { Cell::new([None; 4]) };
     static STDIN_LOADED: Cell<bool> = const { Cell::new(false) };
+    /// The open file and pipe output ports, for `flush_all`.
+    static OPEN_BUFFERED: RefCell<Vec<Value>> = const { RefCell::new(Vec::new()) };
 }
 
 const IN: usize = 0;
@@ -590,12 +603,32 @@ pub fn with_output_to_string(f: impl FnOnce() -> R) -> R<String> {
     Ok(as_port(port).unwrap().buffer_contents().unwrap_or_default())
 }
 
-pub fn flush_all() {
+/// Flushes the standard output and error ports.
+pub fn flush_std() {
     STD.with(|s| {
         for p in s.iter() {
             as_port(*p).unwrap().flush();
         }
     });
+}
+
+/// Guile's `flush-all-ports`, which Guile also runs at exit: flushes every
+/// open output port, so that what was written to a file port that is never
+/// closed (say, the SVG file being written when an error ends the run)
+/// reaches the file.
+pub fn flush_all() {
+    flush_std();
+    let ports = OPEN_BUFFERED.with(|o| o.borrow().clone());
+    for p in ports {
+        // A port in the middle of a write is skipped rather than reentered.
+        if let Ok(mut output) = as_port(p).unwrap().output.try_borrow_mut() {
+            let _ = match output.as_mut() {
+                Some(Sink::File(f)) => f.flush(),
+                Some(Sink::Process(p)) => p.flush(),
+                _ => Ok(()),
+            };
+        }
+    }
 }
 
 fn out_port(subr: &str, a: &[Value], idx: usize) -> R<&'static Port> {

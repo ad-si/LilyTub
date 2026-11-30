@@ -112,7 +112,7 @@ pub fn print_message(level: u32, location: &str, s: &str, newline: bool) {
     if !is_loglevel(level) {
         return;
     }
-    lilytub_scheme::port::flush_all();
+    lilytub_scheme::port::flush_std();
     let mut err = std::io::stderr().lock();
     if newline && !MESSAGE_NEWLINE.with(Cell::get) {
         let _ = err.write_all(b"\n");
@@ -140,6 +140,7 @@ impl WarningAsErrorExitDeferrer {
 impl Drop for WarningAsErrorExitDeferrer {
     fn drop(&mut self) {
         if EXIT_DEFERRED.with(Cell::get) {
+            lilytub_scheme::port::flush_all();
             std::process::exit(1);
         }
         EXIT_DEFERRALS.with(|d| d.set(d.get() - 1));
@@ -179,6 +180,7 @@ fn deferrable_error(s: &str, location: &str) {
 /// Reports a fatal error and terminates the process.
 pub fn error(s: &str, location: &str) -> ! {
     print_error(s, location);
+    lilytub_scheme::port::flush_all();
     std::process::exit(1)
 }
 

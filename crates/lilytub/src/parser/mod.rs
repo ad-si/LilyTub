@@ -295,6 +295,7 @@ pub(crate) fn init() {
         if file_path::find(init).is_empty() {
             warn::warning(&format!("cannot find init file: `{init}'"), "");
             warn::warning(&format!("(search path: `{}')", file_path::to_string()), "");
+            lilytub_scheme::port::flush_all();
             std::process::exit(2);
         }
         let failed;
