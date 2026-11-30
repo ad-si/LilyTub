@@ -13,6 +13,8 @@ pub enum Sink {
     Stdout,
     Stderr,
     File(BufWriter<File>),
+    /// The standard input of a subprocess (`open-output-pipe`).
+    Process(BufWriter<std::process::ChildStdin>),
     /// In-memory string port.
     Buffer(Vec<u8>),
     /// Discards everything.
@@ -335,6 +337,7 @@ impl Port {
                     std::io::stderr().write_all(bytes)
                 }
                 Sink::File(f) => f.write_all(bytes),
+                Sink::Process(p) => p.write_all(bytes),
                 Sink::Buffer(buf) => {
                     buf.extend_from_slice(bytes);
                     Ok(())
@@ -369,6 +372,7 @@ impl Port {
                 Sink::Stdout => std::io::stdout().flush(),
                 Sink::Stderr => std::io::stderr().flush(),
                 Sink::File(f) => f.flush(),
+                Sink::Process(p) => p.flush(),
                 _ => Ok(()),
             };
         }
@@ -379,7 +383,7 @@ impl Port {
         self.closed.set(true);
         // Dropping the file sink closes the file.
         let mut output = self.output.borrow_mut();
-        if matches!(output.as_ref(), Some(Sink::File(_))) {
+        if matches!(output.as_ref(), Some(Sink::File(_) | Sink::Process(_))) {
             *output = Some(Sink::Void);
         }
     }
@@ -512,6 +516,11 @@ pub fn open_with_flags(path: &str, flags: i64, mode: u32) -> R {
         return Ok(open_input_bytes(bytes, Value::str(path)));
     }
     Ok(Port::make(None, Some(Sink::File(BufWriter::new(file))), Value::str(path)))
+}
+
+/// An output port writing to the standard input of a subprocess.
+pub fn open_output_process(stdin: std::process::ChildStdin) -> Value {
+    Port::make(None, Some(Sink::Process(BufWriter::new(stdin))), Value::FALSE)
 }
 
 pub fn as_port(v: Value) -> Option<&'static Port> {
@@ -930,7 +939,7 @@ pub(crate) fn init() {
     prim!("drain-input", 1, 0, false, |a| Ok(Value::string(in_port("drain-input", a, 0)?.drain())));
     prim!("file-port?", 1, 0, false, |a| {
         Ok(Value::bool(as_port(a[0]).is_some_and(|p| {
-            matches!(p.output.borrow().as_ref(), Some(Sink::File(_) | Sink::Stdout | Sink::Stderr))
+            matches!(p.output.borrow().as_ref(), Some(Sink::File(_) | Sink::Process(_) | Sink::Stdout | Sink::Stderr))
                 || (p.is_input() && p.name.get().is_true())
         })))
     });

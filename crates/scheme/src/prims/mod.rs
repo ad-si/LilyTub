@@ -9,6 +9,7 @@ pub mod charset;
 pub mod control;
 pub mod list;
 pub mod numeric;
+pub mod popen;
 pub mod pretty;
 pub mod regex;
 pub mod sort;
@@ -113,6 +114,7 @@ pub(crate) fn init() {
     numeric::init();
     string::init();
     system::init();
+    popen::init();
     array::init();
     charset::init();
     regex::init();
