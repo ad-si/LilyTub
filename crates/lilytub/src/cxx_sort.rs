@@ -2,7 +2,8 @@
 //! the libc++ 21 the reference LilyPond binary is built with
 //! (`__algorithm/sort.h`, `stable_sort.h`, `partial_sort.h`, `sift_down.h`,
 //! `make_heap.h`, `push_heap.h`, `pop_heap.h`, `sort_heap.h` of the macOS
-//! 26.5 SDK).
+//! 26.5 SDK). libc++ is part of the LLVM Project, under the Apache License
+//! v2.0 with LLVM Exceptions (`LICENSE-LLVM.txt` in this crate).
 //!
 //! `std::sort` is not stable: the order in which it leaves elements that
 //! compare equal depends on the algorithm, and upstream's output depends on

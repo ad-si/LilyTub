@@ -7,6 +7,8 @@ GUILE ?= guile
 PREFIX ?= $(HOME)/.local
 BINDIR = $(abspath $(DESTDIR)$(PREFIX)/bin)
 DATADIR = $(abspath $(DESTDIR)$(PREFIX)/share/lilytub)
+DOCDIR = $(abspath $(DESTDIR)$(PREFIX)/share/doc/lilytub)
+DOCS := README.md LICENSE NOTICE.md AUTHORS.md crates/lilytub/LICENSE-LLVM.txt
 BINARIES := lilytub lilytub-scheme
 
 .PHONY: help
@@ -39,11 +41,13 @@ install: $(RELEASE_STAMP) ## Install the binaries and data files under PREFIX (d
 	rm -rf '$(DATADIR)'
 	cd crates/lilytub/data && find . -type d -exec install -d '$(DATADIR)/{}' \;
 	cd crates/lilytub/data && find . -type f ! -name GNUmakefile -exec install -m 644 {} '$(DATADIR)/{}' \;
+	install -d '$(DOCDIR)'
+	install -m 644 $(DOCS) '$(DOCDIR)'
 
 .PHONY: uninstall
 uninstall: ## Remove what install put under PREFIX
 	rm -f $(foreach b,$(BINARIES),'$(BINDIR)/$(b)')
-	rm -rf '$(DATADIR)'
+	rm -rf '$(DATADIR)' '$(DOCDIR)'
 
 PLAYGROUND_WASM := target/wasm32-wasip1/wasm/lilytub.wasm
 
@@ -121,3 +125,4 @@ generate: ## Regenerate the tables extracted from the upstream sources (needs up
 	uv run --no-project python scripts/extract-translators.py upstream/lilypond crates/lilytub/src/translator_data.rs
 	uv run --no-project python scripts/extract-orth.py upstream/fontconfig crates/lilytub/src/font/fc_lang_data.rs
 	uv run --no-project python scripts/extract-generic.py upstream/fontconfig crates/lilytub/src/font/fc_generic_data.rs
+	uv run --no-project python scripts/extract-authors.py upstream/lilypond AUTHORS.md

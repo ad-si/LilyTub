@@ -247,7 +247,18 @@ regression tests, rendered one after the other:
   `~/.cache/lilytub`), so the first run that needs system fonts is slower
   than later ones.
 
+## Credits
+
+LilyTub exists because of the work of the authors of
+[GNU LilyPond](https://lilypond.org), above all Han-Wen Nienhuys and Jan
+Nieuwenhuizen: its Scheme and `.ly` files in `crates/lilytub/data/` are
+theirs, and the Rust code ports their C++ code. They are listed in
+[AUTHORS.md](AUTHORS.md). LilyTub also ports code from GNU Guile, GNU
+Bison, Pango, Fontconfig and LLVM's libc++; [NOTICE.md](NOTICE.md) says
+what comes from where, under which copyright and licence.
+
 ## Licence
 
-GPL-3.0-or-later, like GNU LilyPond, from which the Scheme and `.ly` files in
-`crates/lilytub/data/` are taken and whose C++ sources this project ports.
+GPL-3.0-or-later, like GNU LilyPond. Exceptions are LilyPond's
+`ly/articulate.ly` (GPL-3.0-only) and the bundled fonts, whose licences
+are listed in [`crates/lilytub/data/fonts/README.md`](crates/lilytub/data/fonts/README.md).
