@@ -371,7 +371,7 @@ impl Compiler {
 
     pub fn compile(&self, x: Value, s: &Scope, c: Ctx) -> R<Node> {
         if syntax::is_identifier(x) {
-            return self.compile_ref(x, s);
+            return self.compile_ref(x, s, c);
         }
         let Some(p) = x.as_pair() else {
             return Ok(Node::Const(x));
@@ -403,16 +403,31 @@ impl Compiler {
         self.compile_call(x, s, c)
     }
 
-    fn compile_ref(&self, id: Value, s: &Scope) -> R<Node> {
-        if syntax::symbol_of(id).and_then(|sym| sym.symbol_name()) == Some("_") && self.head_macro(s, id).is_some() {
-            return underscore_error(id);
+    fn compile_ref(&self, id: Value, s: &Scope, c: Ctx) -> R<Node> {
+        if let Some(mac) = self.head_macro(s, id) {
+            return self.compile_macro_ref(id, mac, s, c);
         }
         Ok(match self.resolve(s, id) {
             Resolved::Local(var) => Node::Local(var),
             Resolved::Captured(i, var) => Node::Captured(i, var),
-            Resolved::Macro(_) => return error::syntax("macro used as a variable", syntax::strip(id)),
+            Resolved::Macro(_) => unreachable!("macros are handled above"),
             Resolved::Global(symbol, module) => Node::Global(global_ref(module, symbol)),
         })
+    }
+
+    /// A keyword used as an expression.  As in Guile, the macro is applied
+    /// to the identifier itself: a transformer that accepts it (such as
+    /// `identifier-syntax`) gives an expression, and the others signal the
+    /// syntax error Guile's expander signals for the keyword.
+    fn compile_macro_ref(&self, id: Value, mac: &'static Macro, s: &Scope, c: Ctx) -> R<Node> {
+        match &mac.kind {
+            MacroKind::Rules(_) | MacroKind::Procedural(_) => {
+                let expanded = syntax::expand(self, mac, id)?;
+                self.compile(expanded, s, c)
+            }
+            MacroKind::Defmacro(_) => no_match_error(id),
+            MacroKind::Core(_) | MacroKind::Rewrite(_) => core_keyword_ref_error(id, mac),
+        }
     }
 
     fn compile_call(&self, x: Value, s: &Scope, c: Ctx) -> R<Node> {
@@ -890,6 +905,31 @@ fn c_underscore(_: &Compiler, x: Value, _: &Scope, _: Ctx) -> R<Node> {
 
 fn underscore_error<T>(x: Value) -> R<T> {
     error::syntax_violation(sym!("_"), "bad use of '_' syntactic keyword", x, x)
+}
+
+fn no_match_error<T>(x: Value) -> R<T> {
+    error::syntax("source expression failed to match any pattern", syntax::strip(x))
+}
+
+/// The error Guile's expander signals for a built-in keyword `id` used as
+/// an expression.  Most of Guile's keywords are `syntax-rules` or
+/// `syntax-case` macros whose patterns need a form; its core forms have
+/// messages of their own.
+fn core_keyword_ref_error<T>(id: Value, mac: &Macro) -> R<T> {
+    let name = mac.name.symbol_name().unwrap_or("");
+    let who = |message: &str| error::syntax_violation(mac.name, message, id, Value::FALSE);
+    match name {
+        "_" => underscore_error(id),
+        "define" | "begin" | "define-syntax" | "let-syntax" | "letrec-syntax" | "eval-when" | "define-syntax-parameter" => {
+            error::syntax("unexpected syntax", syntax::strip(id))
+        }
+        "lambda" | "lambda*" | "let" | "letrec" | "letrec*" | "set!" | "case-lambda" | "case-lambda*" => who(&format!("bad {name}")),
+        "quote" | "with-ellipsis" | "syntax-parameterize" => who("bad syntax"),
+        "syntax" => who("bad `syntax' form"),
+        "unquote" | "unquote-splicing" => who("expression not valid outside of quasiquote"),
+        "unsyntax" | "unsyntax-splicing" => error::syntax_violation(sym!("unsyntax"), "Invalid expression", id, Value::FALSE),
+        _ => no_match_error(id),
+    }
 }
 
 fn c_if(cc: &Compiler, x: Value, s: &Scope, c: Ctx) -> R<Node> {

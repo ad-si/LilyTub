@@ -47,6 +47,30 @@
     ((_ _ b) b)))
 (show (second-of 1 10))
 
+;; Keywords used as expressions: the macro gets the bare identifier.
+(show (try '(list if 1)))
+(show (try '(list cond 1)))
+(show (try '(list define 1)))
+(show (try '(list begin 1)))
+(show (try '(list lambda 1)))
+(show (try '(list let 1)))
+(show (try '(list set! 1)))
+(show (try '(list quote 1)))
+(show (try '(list syntax 1)))
+(show (try '(list case-lambda 1)))
+(show (try '(list define-public 1)))
+(define-syntax pass (syntax-rules () ((_ x) x)))
+(show (try '(list pass 1)))
+(show (try '(let-syntax ((local (syntax-rules () ((_ x) x)))) (list local 1))))
+(defmacro old-style (x) x)
+(show (try '(list old-style 1)))
+(define-syntax seven
+  (lambda (x)
+    (syntax-case x ()
+      (id (identifier? #'id) #'7)
+      ((_ a) #'a))))
+(show (list seven (seven 8)))
+
 ;; Interface specifications.
 (show (try '(use-modules ((srfi srfi-1) (ice-9 format)))))
 (show (try '(define-module (test spec) #:use-module ((srfi srfi-1) (ice-9 format)))))

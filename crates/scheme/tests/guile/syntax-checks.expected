@@ -23,6 +23,21 @@
 9
 (1 2)
 10
+(syntax-error #f "source expression failed to match any pattern" if #f)
+(syntax-error #f "source expression failed to match any pattern" cond #f)
+(syntax-error #f "unexpected syntax" define #f)
+(syntax-error #f "unexpected syntax" begin #f)
+(syntax-error lambda "bad lambda" lambda #f)
+(syntax-error let "bad let" let #f)
+(syntax-error set! "bad set!" set! #f)
+(syntax-error quote "bad syntax" quote #f)
+(syntax-error syntax "bad `syntax' form" syntax #f)
+(syntax-error case-lambda "bad case-lambda" case-lambda #f)
+(syntax-error #f "source expression failed to match any pattern" define-public #f)
+(syntax-error #f "source expression failed to match any pattern" pass #f)
+(syntax-error #f "source expression failed to match any pattern" local #f)
+(syntax-error #f "source expression failed to match any pattern" old-style #f)
+(7 8)
 (syntax-error define-module "expected keyword arg" (use-modules ((srfi srfi-1) (ice-9 format))) (ice-9 format))
 (syntax-error define-module "expected keyword arg" (define-module (test spec) #:use-module ((srfi srfi-1) (ice-9 format))) (ice-9 format))
 11
