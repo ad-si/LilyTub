@@ -474,7 +474,9 @@ fn reverse_in_place(subr: &str, lst: Value, tail: Value) -> R {
     Ok(out)
 }
 
-fn cxr(path: &'static str, name: &'static str, v: Value) -> R {
+/// `c<path>r`, e.g. `cxr("addd", "cadddr", v)`; an error names `name`,
+/// as Guile's (and libguile's `scm_cadddr` ...) do.
+pub fn cxr(path: &'static str, name: &'static str, v: Value) -> R {
     let mut cur = v;
     for step in path.bytes().rev() {
         let Some(p) = cur.as_pair() else {

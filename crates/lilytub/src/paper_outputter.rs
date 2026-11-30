@@ -3,6 +3,7 @@
 //! lily/stencil-interpret.cc).
 
 use lilytub_scheme::hashtable::{self, Mode};
+use lilytub_scheme::prims::list::cxr;
 use lilytub_scheme::{Object, R, Value, apply, module, prim, sym};
 
 use crate::geometry::{Axis, Offset};
@@ -43,10 +44,11 @@ pub fn interpret_stencil_expression(expr: Value, output: &mut dyn FnMut(Value) -
             return Ok(());
         } else if head == sym!("color") {
             let color = second()?;
-            let (r, rest) = (color.car()?, color.cdr()?);
-            let (g, rest) = (rest.car()?, rest.cdr()?);
-            let (b, rest) = (rest.car()?, rest.cdr()?);
-            output(Value::list(&[sym!("setcolor"), r, g, b, rest.car()?]))?;
+            let r = color.car()?;
+            let g = cxr("ad", "cadr", color)?;
+            let b = cxr("add", "caddr", color)?;
+            let a = cxr("addd", "cadddr", color)?;
+            output(Value::list(&[sym!("setcolor"), r, g, b, a]))?;
             interpret_stencil_expression(third()?, output, o)?;
             output(Value::list(&[sym!("resetcolor")]))?;
             return Ok(());
