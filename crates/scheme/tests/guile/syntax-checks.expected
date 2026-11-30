@@ -20,6 +20,14 @@
 8
 (syntax-error _ "bad use of '_' syntactic keyword" (_ 1) (_ 1))
 (syntax-error _ "bad use of '_' syntactic keyword" _ _)
+(syntax-error _ "bad use of '_' syntactic keyword" (_ 2) (_ 2))
+(syntax-error _ "bad use of '_' syntactic keyword" (_ 3) (_ 3))
+(syntax-error _ "bad use of '_' syntactic keyword" (_ 1) (_ 1))
+(syntax-error _ "bad use of '_' syntactic keyword" (_ 2) (_ 2))
+(syntax-error _ "bad use of '_' syntactic keyword" (_ 3) (_ 3))
+(syntax-error _ "bad use of '_' syntactic keyword" (_ 1) (_ 1))
+(syntax-error _ "bad use of '_' syntactic keyword" (_ 2) (_ 2))
+(syntax-error _ "bad use of '_' syntactic keyword" (_ 1) (_ 1))
 9
 (1 2)
 10

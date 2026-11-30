@@ -39,6 +39,17 @@
 ;; _ is a syntactic keyword, unless bound.
 (show (try '(_ 1)))
 (show (try '(define (f) (list _))))
+;; Which of several errors in a body is reported: the expressions after the
+;; last definition are expanded from the last one backwards, then the forms
+;; up to it in order.
+(show (try '(lambda () (f (_ 1)) (f (_ 2)) 3)))
+(show (try '(lambda () (f (_ 1)) (f (_ 2)) (f (_ 3)))))
+(show (try '(lambda () (define x (_ 1)) (define y (_ 2)) 3)))
+(show (try '(lambda () (define x (_ 1)) (f (_ 2)) 3)))
+(show (try '(lambda () (f (_ 1)) (define x (_ 2)) (f (_ 3)) 4)))
+(show (try '(lambda () (f (_ 1)) (define x 2) (define y (_ 3)) 4)))
+(show (try '(let () (define-syntax m (syntax-rules () ((_) 1))) (f (_ 1)) (f (_ 2)))))
+(show (try '(begin (f (_ 1)) (f (_ 2)))))
 (show (let ((_ 9)) _))
 (define (rest-args . _) _)
 (show (rest-args 1 2))

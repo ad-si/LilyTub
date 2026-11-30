@@ -464,6 +464,8 @@ impl Compiler {
         let mut declared: Vec<(Value, &'static VarInfo)> = Vec::new();
         // Whether the last form so far is a definition, if there is one.
         let mut ends_with_definition = None;
+        // The index in `expanded` of the last (non-syntax) definition.
+        let mut last_definition = None;
         while let Some(mut form) = queue.pop_front() {
             let mut keep = true;
             let mut definition = false;
@@ -511,6 +513,7 @@ impl Compiler {
             }
             if keep {
                 expanded.push(form);
+                last_definition = if definition { Some(expanded.len() - 1) } else { last_definition };
             }
         }
         match ends_with_definition {
@@ -524,10 +527,17 @@ impl Compiler {
             let vars: Vec<&'static VarInfo> = declared.iter().map(|(_, v)| *v).collect();
             out.push(Node::BindRec(heap::alloc_slice(&vars)));
         }
+        // Guile's expand-body expands the expressions after the last
+        // definition from the last one backwards, and then the forms up to
+        // that definition in order; this decides which syntax error a body
+        // with several reports.
         let n = expanded.len();
-        for (i, &f) in expanded.iter().enumerate() {
-            out.push(self.compile(f, s, body_ctx(tail && i == n - 1))?);
+        let split = last_definition.map_or(0, |k| k + 1);
+        let mut compiled = vec![Node::Const(Value::UNSPECIFIED); n];
+        for i in (split..n).rev().chain(0..split) {
+            compiled[i] = self.compile(expanded[i], s, body_ctx(tail && i == n - 1))?;
         }
+        out.extend(compiled);
         Ok(match out.len() {
             0 => Node::Const(Value::UNSPECIFIED),
             1 => out[0],
