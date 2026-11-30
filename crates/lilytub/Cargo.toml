@@ -34,9 +34,12 @@ unicode-script.workspace = true
 
 # Font files are mapped into memory, and the system's font directories
 # come from Fontconfig's configuration, except on WebAssembly, which has
-# neither memory mapping nor system fonts.
+# neither memory mapping nor system fonts.  Nor can it run Ghostscript,
+# which converts EPS images and embedded PostScript to the PDF pages that
+# krilla embeds.
 [target.'cfg(not(target_family = "wasm"))'.dependencies]
 fontdb = { workspace = true, features = ["memmap", "fontconfig"] }
+krilla = { workspace = true, features = ["pdf"] }
 memmap2.workspace = true
 
 [build-dependencies]

@@ -53,10 +53,43 @@ fn warn_once(flag: &'static std::thread::LocalKey<Cell<bool>>, message: &str) {
 }
 
 thread_local! {
-    static WARNED_EPS: Cell<bool> = const { Cell::new(false) };
-    static WARNED_EMBEDDED_PS: Cell<bool> = const { Cell::new(false) };
     static WARNED_FORMAT: Cell<bool> = const { Cell::new(false) };
 }
+
+#[cfg(not(target_family = "wasm"))]
+mod postscript;
+
+/// WebAssembly cannot run Ghostscript, which converts EPS images and
+/// embedded PostScript to PDF.
+#[cfg(target_family = "wasm")]
+mod postscript {
+    use lilytub_scheme::Value;
+
+    use super::PageOutputter;
+    use crate::warn;
+
+    #[derive(Default)]
+    pub(super) struct PsCache {
+        warned: bool,
+    }
+
+    impl PageOutputter<'_, '_> {
+        pub(super) fn eps_file(&mut self, _file_name: Value, _contents: Value, _bbox: Value, _factor: Value) {
+            self.warn_no_ghostscript();
+        }
+
+        pub(super) fn embedded_ps(&mut self, _code: Value) {
+            self.warn_no_ghostscript();
+        }
+
+        fn warn_no_ghostscript(&mut self) {
+            if !std::mem::replace(&mut self.ps.warned, true) {
+                warn::warning("EPS images and embedded PostScript are left out: the WebAssembly build cannot run Ghostscript", "");
+            }
+        }
+    }
+}
+use postscript::PsCache;
 
 /// An affine transform `[xx yx xy yy x0 y0]`, as in Cairo:
 /// `x' = xx x + xy y + x0`, `y' = yx x + yy y + y0`.
@@ -237,12 +270,15 @@ struct Settings {
     point_and_click: Value,
     use_page_links: bool,
     page_count: usize,
+    /// The page size in points.
+    page_size: (f64, f64),
 }
 
 /// Draws the stencils of one page onto a krilla surface.
 struct PageOutputter<'s, 'a> {
     surface: &'s mut Surface<'a>,
     fonts: &'s mut FontCache,
+    ps: &'s mut PsCache,
     settings: &'s Settings,
     gs: GState,
     /// Saved states, and how many krilla pushes were active when saving.
@@ -744,11 +780,11 @@ impl PageOutputter<'_, '_> {
         } else if head == sym!("utf-8-string") {
             return Ok(Value::FALSE);
         } else if head == sym!("eps-file") {
-            warn_once(&WARNED_EPS, "embedding EPS is not supported by the krilla backend; use -dbackend=ps");
+            self.eps_file(arg[0], arg[1], arg[2], arg[3]);
         } else if head == sym!("png-file") {
             self.png_file(arg[0], arg[3], arg[4])?;
         } else if head == sym!("embedded-ps") {
-            warn_once(&WARNED_EMBEDDED_PS, "embedded-ps is not supported by the krilla backend; use -dbackend=ps");
+            self.embedded_ps(arg[0]);
         }
         Ok(Value::UNSPECIFIED)
     }
@@ -758,6 +794,7 @@ impl PageOutputter<'_, '_> {
 struct PdfOutputter {
     doc: Document,
     fonts: FontCache,
+    ps: PsCache,
     settings: Settings,
     filename: String,
     page_settings: Option<PageSettings>,
@@ -779,11 +816,13 @@ impl PdfOutputter {
         PdfOutputter {
             doc: Document::new_with(settings),
             fonts: FontCache::default(),
+            ps: PsCache::default(),
             settings: Settings {
                 scale_factor: paper.get_dimension(sym!("output-scale")) / BIGPOINT_CONSTANT,
                 point_and_click: program_option::get_option("point-and-click"),
                 use_page_links,
                 page_count,
+                page_size: (0.0, 0.0),
             },
             filename: format!("{basename}.pdf"),
             page_settings: None,
@@ -817,6 +856,7 @@ impl PdfOutputter {
         }
         let (width, height) = (scaled.x.length(), scaled.y.length());
         self.page_settings = PageSettings::from_wh(width as f32, height as f32);
+        self.settings.page_size = (width, height);
         // x right and y up in staff spaces to x right and y down in
         // points, with the top left corner of the box at the origin.
         self.base = Matrix::new(sf, 0.0, 0.0, -sf, -scaled.x.left, scaled.y.right);
@@ -837,6 +877,7 @@ impl PdfOutputter {
         let mut out = PageOutputter {
             surface: &mut surface,
             fonts: &mut self.fonts,
+            ps: &mut self.ps,
             settings: &self.settings,
             gs,
             saved: Vec::new(),

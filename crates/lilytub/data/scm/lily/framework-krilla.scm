@@ -6,7 +6,8 @@
 ;;;; (at your option) any later version.
 
 ;;;; The krilla backend (-dbackend=krilla): writes PDF files directly,
-;;;; without Ghostscript.  The drawing is done in Rust
+;;;; without Ghostscript, which only converts EPS images and embedded
+;;;; PostScript.  The drawing is done in Rust
 ;;;; (crates/lilytub/src/krilla_backend.rs).
 
 (define-module (lily framework-krilla))

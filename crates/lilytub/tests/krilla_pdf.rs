@@ -1,5 +1,6 @@
 //! The krilla backend (`-dbackend=krilla`), a LilyTub extension that
-//! writes PDF files without Ghostscript.  Nothing to compare it with byte
+//! writes PDF files without Ghostscript (which only converts EPS images
+//! and embedded PostScript).  Nothing to compare it with byte
 //! for byte, so this checks the structure of the PDF: pages, links,
 //! outline, metadata and that fonts are embedded.  The objects that are
 //! not streams are packed in compressed object streams, which `expand`
@@ -29,10 +30,17 @@ const SCORE: &str = r##"\version "2.26.0"
 "##;
 
 fn run(name: &str, args: &[&str]) -> (PathBuf, Output) {
+    run_with(name, args, &[("score.ly", SCORE)])
+}
+
+/// Runs lilytub on `score.ly` in a directory with `files`.
+fn run_with(name: &str, args: &[&str], files: &[(&str, &str)]) -> (PathBuf, Output) {
     let work = Path::new(env!("CARGO_TARGET_TMPDIR")).join("krilla_pdf").join(name);
     let _ = std::fs::remove_dir_all(&work);
     std::fs::create_dir_all(&work).expect("work directory");
-    std::fs::write(work.join("score.ly"), SCORE).expect("score");
+    for (file, contents) in files {
+        std::fs::write(work.join(file), contents).expect("input file");
+    }
     let output = Command::new(env!("CARGO_BIN_EXE_lilytub")).args(args).arg("score.ly").current_dir(&work).output().expect("lilytub");
     (work, output)
 }
@@ -129,4 +137,34 @@ fn default_for_pdf_only() {
     assert!(output.status.success(), "lilytub failed\n{log}");
     assert!(!log.contains("krilla"), "{log}");
     assert!(work.join("score.ps").exists());
+}
+
+#[test]
+fn embeds_eps_and_postscript() {
+    if Command::new("gs").arg("--version").output().is_err() {
+        eprintln!("skipped: Ghostscript (gs) is not installed");
+        return;
+    }
+    const EPS: &str = "%!PS-Adobe-3.0 EPSF-3.0
+%%BoundingBox: 10 20 110 70
+0 0 1 setrgbcolor
+10 20 100 50 rectfill
+showpage
+";
+    // The logo in the footer of both pages, and again in the markup.
+    const EPS_SCORE: &str = r##"\version "2.26.0"
+\paper { oddFooterMarkup = \markup \epsfile #X #10 "box.eps" evenFooterMarkup = \oddFooterMarkup }
+\markup { \epsfile #X #20 "box.eps" \postscript "0 0 moveto 5 3 lineto stroke" }
+{ c'1 \pageBreak d'1 }
+"##;
+    let (work, output) = run_with("eps", &[], &[("score.ly", EPS_SCORE), ("box.eps", EPS)]);
+    let log = String::from_utf8_lossy(&output.stderr);
+    assert!(output.status.success(), "lilytub failed\n{log}");
+    assert!(log.contains("Layout output to `score.pdf'"), "{log}");
+    assert!(!log.contains("warning"), "{log}");
+    let pdf = expand(&std::fs::read(work.join("score.pdf")).expect("score.pdf"));
+    // One form for the EPS image, embedded once with its bounding box,
+    // and one of the page's size for the PostScript.
+    assert_eq!(count(&pdf, "/Subtype/Form"), 2);
+    assert_eq!(count(&pdf, "/BBox[0 0 100 50]"), 1);
 }
