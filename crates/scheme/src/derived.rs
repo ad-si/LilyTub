@@ -303,6 +303,68 @@ fn r_cut(_: &Compiler, x: Value) -> R<Value> {
     cut_impl(x)
 }
 
+/// The file name of `(include file)` or `(include-from-path file)`.
+fn include_file_name(x: Value) -> R<(Value, String)> {
+    match x.list_to_vec().as_deref() {
+        Some(&[_, file]) => match strip(file).as_string() {
+            Some(name) => Ok((file, name)),
+            None => error::misc(
+                "string->utf8",
+                "Wrong type argument in position ~A (expecting ~A): ~S",
+                &[Value::int(1), Value::str("string"), strip(file)],
+            ),
+        },
+        _ => error::syntax("source expression failed to match any pattern", strip(x)),
+    }
+}
+
+/// psyntax's `include`: the data in the file, read when the form is
+/// expanded, spliced in as `(begin datum ...)`.  A relative file name is
+/// relative to the directory of the file the form was read from.
+fn r_include(_: &Compiler, x: Value) -> R<Value> {
+    let (file, name) = include_file_name(x)?;
+    let path = std::path::Path::new(&name);
+    let full = if path.is_absolute() {
+        name.clone()
+    } else {
+        let dir = [file, x]
+            .into_iter()
+            .find_map(crate::reader::source_location)
+            .and_then(|loc| loc.file.as_string())
+            .and_then(|f| std::path::Path::new(&f).parent().map(|d| d.to_path_buf()));
+        match dir {
+            Some(dir) => dir.join(path).to_string_lossy().into_owned(),
+            None => {
+                return error::misc("include", "attempt to include relative file name but could not determine base dir", &[]);
+            }
+        }
+    };
+    let port = crate::port::open_input_file(&full)?;
+    let p = crate::port::as_port(port).unwrap();
+    let mut forms = Vec::new();
+    let result = loop {
+        match crate::reader::read(p) {
+            Ok(v) if v == Value::EOF => break Ok(()),
+            Ok(v) => forms.push(v),
+            Err(e) => break Err(e),
+        }
+    };
+    p.close();
+    result?;
+    Ok(begin(&forms))
+}
+
+/// psyntax's `include-from-path`: `include` of the file found on
+/// `%load-path`.
+fn r_include_from_path(c: &Compiler, x: Value) -> R<Value> {
+    let (file, name) = include_file_name(x)?;
+    let Some(found) = crate::eval::search_load_path(&name) else {
+        return error::syntax_violation(crate::sym!("include-from-path"), "file not found in path", strip(x), strip(file));
+    };
+    let canonical = std::fs::canonicalize(&found).map_or(found, |p| p.to_string_lossy().into_owned());
+    r_include(c, l(&[k("include"), Value::str(&canonical)]))
+}
+
 fn r_false_if_exception(_: &Compiler, x: Value) -> R<Value> {
     let parts = items(x)?;
     if parts.len() < 2 {
@@ -454,6 +516,8 @@ pub(crate) fn init() {
     defrewrite("cut", r_cut);
     defrewrite("cute", r_cut);
     defrewrite("false-if-exception", r_false_if_exception);
+    defrewrite("include", r_include);
+    defrewrite("include-from-path", r_include_from_path);
     defrewrite("with-syntax", r_with_syntax);
     defrewrite("define-record-type", r_define_record_type);
     defrewrite("define-once", r_define_once);

@@ -1,0 +1,8 @@
+(1 2)
+20
+system-error
+(syntax-error #f "source expression failed to match any pattern" (include))
+(syntax-error #f "source expression failed to match any pattern" (include "a" "b"))
+2
+(syntax-error include-from-path "file not found in path" (include-from-path "include-missing.inc"))
+(1 "/nonexistent-include-dir")

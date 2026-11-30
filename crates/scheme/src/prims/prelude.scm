@@ -33,3 +33,9 @@
               flags)
     (read-options-interface options)
     (read-options-interface)))
+
+;; boot-9.scm.
+(define-syntax-rule (add-to-load-path elt)
+  "Add ELT to Guile's load path, at compile-time and at run-time."
+  (eval-when (expand load eval)
+    (set! %load-path (cons elt (delete elt %load-path)))))

@@ -1,0 +1,19 @@
+(1 2)
+--- diagnostics ---
+<root>/crates/lilytub/tests/parse/scheme-keywords.ly:6:11: error: not a markup
+\markup { 
+          \include }
+<root>/crates/lilytub/tests/parse/scheme-keywords.ly:7:11: error: not a markup
+\markup { 
+          \include-from-path }
+<root>/crates/lilytub/tests/parse/scheme-keywords.ly:8:11: error: not a markup
+\markup { 
+          \add-to-load-path }
+<root>/crates/lilytub/tests/parse/scheme-keywords.ly:9:11: error: not a markup
+\markup { 
+          \define }
+<root>/crates/lilytub/tests/parse/scheme-keywords.ly:10:11: error: unknown command: `\no-such-command'
+\markup { 
+          \no-such-command }
+fatal error: failed files: "<root>/crates/lilytub/tests/parse/scheme-keywords.ly"
+exit status: 1
