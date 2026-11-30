@@ -110,11 +110,57 @@ fn dir_info(datadir: &str, to_stderr: bool) {
 /// * `--lilytub-no-init`: do not load the Scheme runtime (`lily.scm`).
 /// * `--lilytub-load FILE`: evaluate a Scheme file after start-up and exit.
 /// * `--lilytub-coverage`: report how many `ly:` procedures are implemented.
+/// * `--lilytub-snapshot`: start up as usual, then exit just before
+///   typesetting the files, leaving the process ready to be resumed by
+///   [`resume`] (the web playground's start-up snapshot).
 #[derive(Default)]
 struct DevOptions {
     no_init: bool,
     load: Option<String>,
     coverage: bool,
+    snapshot: bool,
+}
+
+/// What a run started with `--lilytub-snapshot` left for [`resume`]: its
+/// arguments (without the switch) and the files to typeset.
+struct Snapshot {
+    args: Vec<String>,
+    files: Vec<Value>,
+}
+
+thread_local! {
+    static SNAPSHOT: std::cell::RefCell<Option<Snapshot>> = const { std::cell::RefCell::new(None) };
+}
+
+/// Finishes a run whose start-up was done by an earlier run with
+/// `--lilytub-snapshot`, or returns `None` if there was none.
+///
+/// The web playground runs `lilytub --lilytub-snapshot ARGS…` once, copies
+/// the WebAssembly instance's memory when it exits, and for each later run
+/// starts a fresh instance on a copy of that memory and calls the
+/// `lilytub_resume` export (in main.rs) with ARGS.  Everything the
+/// start-up built (the interpreter, the loaded Scheme runtime, the
+/// options, the working directory) is in that memory, so the run goes on
+/// with `lilypond-main`.  `args` must be the snapshot's arguments: they
+/// were applied during the start-up.
+pub fn resume(args: &[String]) -> Option<u8> {
+    let snapshot = SNAPSHOT.with(|s| s.borrow_mut().take())?;
+    if snapshot.args != args {
+        eprintln!("{PROGRAM_NAME}: the start-up snapshot was made with other arguments");
+        return Some(1);
+    }
+    Some(typeset(&snapshot.files))
+}
+
+/// Runs `lilypond-main` on `files`.
+fn typeset(files: &[Value]) -> u8 {
+    let result = apply(crate::lily!("lilypond-main"), &[Value::list(files)]);
+    port::flush_all();
+    // lilypond-main leaves through (exit); returning from it is an error.
+    match result {
+        Ok(_) => 0,
+        Err(_) => report_scheme_error(),
+    }
 }
 
 struct CommandLine {
@@ -268,6 +314,7 @@ pub fn run(mut args: Vec<String>) -> u8 {
         match args[i].as_str() {
             "--lilytub-no-init" => dev.no_init = true,
             "--lilytub-coverage" => dev.coverage = true,
+            "--lilytub-snapshot" => dev.snapshot = true,
             "--lilytub-load" if i + 1 < args.len() => dev.load = Some(args.remove(i + 1)),
             _ => {
                 i += 1;
@@ -370,13 +417,12 @@ pub fn run(mut args: Vec<String>) -> u8 {
     }
 
     let files: Vec<Value> = cl.files.iter().map(|f| Value::str(f)).collect();
-    let result = apply(crate::lily!("lilypond-main"), &[Value::list(&files)]);
-    port::flush_all();
-    // lilypond-main leaves through (exit); returning from it is an error.
-    match result {
-        Ok(_) => 0,
-        Err(_) => report_scheme_error(),
+    if dev.snapshot {
+        port::flush_all();
+        SNAPSHOT.with(|s| *s.borrow_mut() = Some(Snapshot { args, files }));
+        return 0;
     }
+    typeset(&files)
 }
 
 pub(crate) fn init() {

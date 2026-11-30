@@ -63,20 +63,51 @@ function collectFiles(dir, prefix = "", out = new Map()) {
   return out
 }
 
+/** The arguments for each output format.  The score is always
+ * /work/score.ly, so the arguments of a format never change, which is
+ * what lets one start-up snapshot serve every run with that format. */
+function formatArgs(format, crop) {
+  const args = {
+    // Also writes score.cropped.svg: all systems, without the page.
+    svg: ["--svg", "-dcrop"],
+    // Written by the krilla backend.  Point-and-click links would point
+    // into the in-memory file system.  -dcrop would select the PS
+    // backend (for its cropped PNG), which needs Ghostscript, so the
+    // backend is given explicitly.
+    pdf: crop ? ["--pdf", "-dbackend=krilla", "-dcrop"] : ["--pdf"],
+  }[format]
+  if (!args) throw new Error(`unknown output format: ${format}`)
+  return ["lilytub", ...args, "-dno-point-and-click", "-o", "/work/score", "/work/score.ly"]
+}
+
 export class LilyTub {
   /** `module` is the compiled lilytub.wasm, `dataFiles` the unpacked
-   * data bundle. */
-  constructor(module, dataFiles) {
+   * data bundle.  With `snapshot: false`, every run starts LilyTub from
+   * scratch. */
+  constructor(module, dataFiles, { snapshot = true } = {}) {
     this.module = module
     this.dataFiles = dataFiles
+    this.useSnapshots =
+      snapshot && WebAssembly.Module.exports(module).some(({ name }) => name === "lilytub_resume")
+    /** Start-up snapshots by argument list: promises of
+     * `{ memory, log, pending }`, or of null where none could be made. */
+    this.snapshots = new Map()
   }
 
   /** Typesets `source` and returns the exit code, the log and the files
    * written: SVG pages and MIDI files, or with `format: "pdf"` a PDF file
    * (and the MIDI files), with `crop: true` also score.cropped.pdf.
+   *
    * Every run gets a fresh instance: the interpreter's heap is never
-   * freed during a run. */
+   * freed during a run.  Starting up (loading LilyPond's Scheme runtime)
+   * takes most of the time of a short score, so it is done once per
+   * format: `lilytub --lilytub-snapshot` starts up and exits just before
+   * typesetting, its memory is kept, and each run starts a fresh
+   * instance on a copy of it, where LilyTub goes on typesetting (see
+   * `cli::resume`). */
   async compile(source, { onLog, format = "svg", crop = false } = {}) {
+    const args = formatArgs(format, crop)
+    const snapshot = this.useSnapshots ? await this.snapshot(args) : null
     const log = []
     const emit = (stream, line) => {
       // With -dcrop, upstream adds PNG to the formats of the cropped file
@@ -87,7 +118,77 @@ export class LilyTub {
       log.push({ stream, line })
       onLog?.(stream, line)
     }
-    const pending = { stdout: "", stderr: "" }
+    // What the start-up printed, as if this run had printed it.
+    for (const { stream, line } of snapshot?.log ?? []) emit(stream, line)
+    const { exitCode, work } = await this.run(args, source, emit, snapshot)
+    const files = collectFiles(work.dir)
+    files.delete("score.ly")
+    return { exitCode, log, files }
+  }
+
+  /** The start-up snapshot for `args`, made on first use: the memory
+   * and what the start-up printed, the complete lines and the rest. */
+  snapshot(args) {
+    const key = JSON.stringify(args)
+    if (!this.snapshots.has(key)) {
+      this.snapshots.set(
+        key,
+        (async () => {
+          const log = []
+          const run = await this.run(
+            [args[0], "--lilytub-snapshot", ...args.slice(1)],
+            "",
+            (stream, line) => log.push({ stream, line }),
+            null,
+          )
+          // Without a snapshot, runs start from scratch.
+          if (run.exitCode !== 0) return null
+          const memory = await this.memoryChanges(new Uint8Array(run.memory.buffer))
+          return { memory, log, pending: run.pending }
+        })(),
+      )
+    }
+    return this.snapshots.get(key)
+  }
+
+  /** What a fresh instance needs to have `memory`: its size, and the
+   * ranges where it differs from the memory of a new instance (mostly the
+   * heap: the 64 MB stack, for one, is nearly all zeros), so that a
+   * resumed run copies about a quarter of it. */
+  async memoryChanges(memory) {
+    const fresh = await WebAssembly.instantiate(this.module, {
+      wasi_snapshot_preview1: new WASI([], [], []).wasiImport,
+    })
+    const initial = new Uint8Array(fresh.exports.memory.buffer)
+    // Compared in 64 KiB chunks, 8 bytes at a time.
+    const chunk = 65536
+    const words = new BigUint64Array(memory.buffer, memory.byteOffset, memory.byteLength / 8)
+    const initialWords = new BigUint64Array(initial.buffer, 0, initial.byteLength / 8)
+    const differs = (start) => {
+      for (let i = start / 8; i < (start + chunk) / 8; i++) {
+        if (words[i] !== (initialWords[i] ?? 0n)) return true
+      }
+      return false
+    }
+    const ranges = []
+    for (let start = 0; start < memory.byteLength; start += chunk) {
+      if (!differs(start)) continue
+      const last = ranges.at(-1)
+      if (last && last.end === start) last.end += chunk
+      else ranges.push({ start, end: start + chunk })
+    }
+    return {
+      size: memory.byteLength,
+      ranges: ranges.map(({ start, end }) => ({ start, bytes: memory.slice(start, end) })),
+    }
+  }
+
+  /** Runs lilytub with `args` on a fresh instance, or resumes the run
+   * that left `snapshot`, and returns the exit code, the instance's
+   * memory, the /work directory and, for a snapshot run, the text after
+   * the last newline of each stream, which the resumed run continues. */
+  async run(args, source, emit, snapshot) {
+    const pending = { stdout: "", stderr: "", ...snapshot?.pending }
     const output = (stream) => {
       const decoder = new TextDecoder()
       return new ConsoleStdout((bytes) => {
@@ -103,25 +204,9 @@ export class LilyTub {
     // The data tree is rebuilt per run, since directories keep a link
     // to their parent.
     const data = new PreopenDirectory("/data", directoryTree(this.dataFiles))
-    const formatArgs = {
-      // Also writes score.cropped.svg: all systems, without the page.
-      svg: ["--svg", "-dcrop"],
-      // Written by the krilla backend.  Point-and-click links would point
-      // into the in-memory file system.  -dcrop would select the PS
-      // backend (for its cropped PNG), which needs Ghostscript, so the
-      // backend is given explicitly.
-      pdf: crop ? ["--pdf", "-dbackend=krilla", "-dcrop"] : ["--pdf"],
-    }[format]
-    if (!formatArgs) throw new Error(`unknown output format: ${format}`)
-    const args = [
-      "lilytub",
-      ...formatArgs,
-      "-dno-point-and-click",
-      "-o",
-      "/work/score",
-      "/work/score.ly",
-    ]
     const env = ["LILYTUB_DATADIR=/data", "HOME=/work"]
+    // A resumed run must get the same file descriptors as the snapshot:
+    // the C library keeps its table of preopened directories in memory.
     const fds = [
       new OpenFile(new File([])),
       output("stdout"),
@@ -134,9 +219,20 @@ export class LilyTub {
     const instance = await WebAssembly.instantiate(this.module, {
       wasi_snapshot_preview1: wasi.wasiImport,
     })
+    const instanceMemory = instance.exports.memory
     let exitCode
     try {
-      exitCode = wasi.start(instance)
+      if (snapshot) {
+        const { size, ranges } = snapshot.memory
+        const missing = size - instanceMemory.buffer.byteLength
+        if (missing > 0) instanceMemory.grow(missing / 65536)
+        const target = new Uint8Array(instanceMemory.buffer)
+        for (const { start, bytes } of ranges) target.set(bytes, start)
+        wasi.inst = instance
+        exitCode = instance.exports.lilytub_resume()
+      } else {
+        exitCode = wasi.start(instance)
+      }
     } catch (error) {
       if (error instanceof WASIProcExit) {
         exitCode = error.code
@@ -153,11 +249,12 @@ export class LilyTub {
         exitCode = 134
       }
     }
-    for (const stream of ["stdout", "stderr"]) {
-      if (pending[stream]) emit(stream, pending[stream])
+    const snapshotRun = args[1] === "--lilytub-snapshot"
+    if (!snapshotRun) {
+      for (const stream of ["stdout", "stderr"]) {
+        if (pending[stream]) emit(stream, pending[stream])
+      }
     }
-    const files = collectFiles(work.dir)
-    files.delete("score.ly")
-    return { exitCode, log, files }
+    return { exitCode, memory: instanceMemory, work, pending }
   }
 }

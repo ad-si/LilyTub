@@ -5,6 +5,11 @@
 use std::path::{Path, PathBuf};
 
 fn main() {
+    // The web playground resumes runs from a start-up snapshot through
+    // this export (see `cli::resume`).
+    if std::env::var("CARGO_CFG_TARGET_FAMILY").is_ok_and(|f| f.split(',').any(|f| f == "wasm")) {
+        println!("cargo:rustc-link-arg-bin=lilytub=--export=lilytub_resume");
+    }
     if std::env::var_os("CARGO_FEATURE_EMBEDDED_DATA").is_some() {
         embed_data();
     }
