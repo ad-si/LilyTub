@@ -13,6 +13,7 @@ pub mod popen;
 pub mod pretty;
 pub mod regex;
 pub mod sort;
+pub mod strftime;
 pub mod string;
 pub mod system;
 

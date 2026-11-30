@@ -6,6 +6,7 @@ use std::time::{Instant, SystemTime, UNIX_EPOCH};
 
 use crate::error::{self, R};
 use crate::module::{self, defvar};
+use crate::prims::strftime::{Tm, strftime};
 use crate::prims::{int_arg, opt_arg, string_arg};
 use crate::value::{Object, Value};
 use crate::{number, prim, sym};
@@ -156,51 +157,6 @@ fn tm_vector(secs: i64) -> Value {
     items.push(Value::fixnum(0));
     items.push(Value::str("UTC"));
     Value::vector(items)
-}
-
-fn strftime(fmt: &str, tm: &[i64]) -> String {
-    const DAYS: [&str; 7] = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-    const MONTHS: [&str; 12] =
-        ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-    let (sec, min, hour, mday, mon, year, wday, yday) = (tm[0], tm[1], tm[2], tm[3], tm[4], tm[5] + 1900, tm[6], tm[7]);
-    let mut out = String::new();
-    let mut chars = fmt.chars();
-    while let Some(c) = chars.next() {
-        if c != '%' {
-            out.push(c);
-            continue;
-        }
-        match chars.next() {
-            Some('Y') => out.push_str(&year.to_string()),
-            Some('y') => out.push_str(&format!("{:02}", year % 100)),
-            Some('m') => out.push_str(&format!("{:02}", mon + 1)),
-            Some('d') => out.push_str(&format!("{mday:02}")),
-            Some('e') => out.push_str(&format!("{mday:2}")),
-            Some('H') => out.push_str(&format!("{hour:02}")),
-            Some('I') => out.push_str(&format!("{:02}", if hour % 12 == 0 { 12 } else { hour % 12 })),
-            Some('M') => out.push_str(&format!("{min:02}")),
-            Some('S') => out.push_str(&format!("{sec:02}")),
-            Some('p') => out.push_str(if hour < 12 { "AM" } else { "PM" }),
-            Some('j') => out.push_str(&format!("{:03}", yday + 1)),
-            Some('A') => out.push_str(DAYS[(wday.rem_euclid(7)) as usize]),
-            Some('a') => out.push_str(&DAYS[(wday.rem_euclid(7)) as usize][..3]),
-            Some('B') => out.push_str(MONTHS[(mon.rem_euclid(12)) as usize]),
-            Some('b' | 'h') => out.push_str(&MONTHS[(mon.rem_euclid(12)) as usize][..3]),
-            Some('F') => out.push_str(&format!("{year}-{:02}-{mday:02}", mon + 1)),
-            Some('T') => out.push_str(&format!("{hour:02}:{min:02}:{sec:02}")),
-            Some('Z') => out.push_str("UTC"),
-            Some('z') => out.push_str("+0000"),
-            Some('%') => out.push('%'),
-            Some('n') => out.push('\n'),
-            Some('t') => out.push('\t'),
-            Some(other) => {
-                out.push('%');
-                out.push(other);
-            }
-            None => out.push('%'),
-        }
-    }
-    out
 }
 
 fn run_command(program: &str, args: &[String]) -> i64 {
@@ -485,12 +441,30 @@ pub(crate) fn init() {
     });
     prim!("strftime", 2, 0, false, |a| {
         let fmt = string_arg("strftime", 1, a[0])?;
-        let Some(tm) = a[1].get::<crate::value::Vector>() else { return error::wrong_type("strftime", 2, a[1]) };
-        let fields: Vec<i64> = tm.iter().take(9).map(|v| v.as_fixnum().unwrap_or(0)).collect();
-        if fields.len() < 8 {
-            return error::wrong_type("strftime", 2, a[1]);
+        // bdtime2c: an 11-element vector of integers and the zone name.
+        let tm = match a[1].get::<crate::value::Vector>() {
+            Some(v) if v.len() == 11 => v,
+            _ => return error::wrong_type("strftime", 2, a[1]),
+        };
+        let mut fields = [0i64; 10];
+        for (i, field) in fields.iter_mut().enumerate() {
+            let Some(n) = tm.get(i).as_fixnum().and_then(|n| i32::try_from(n).ok()) else {
+                return error::wrong_type("strftime", 2, a[1]);
+            };
+            *field = n.into();
         }
-        Ok(Value::string(strftime(&fmt, &fields)))
+        let zone_value = tm.get(10);
+        let zone = if zone_value.is_false() {
+            String::new()
+        } else {
+            match zone_value.as_string() {
+                Some(z) => z.to_string(),
+                None => return error::wrong_type("strftime", 2, a[1]),
+            }
+        };
+        let [sec, min, hour, mday, mon, year, wday, yday, isdst, gmtoff] = fields;
+        let tm = Tm { sec, min, hour, mday, mon, year, wday, yday, isdst, gmtoff: -gmtoff, zone: &zone };
+        Ok(Value::string(strftime(&fmt, &tm)))
     });
     macro_rules! tm_field {
         ($($name:literal => $index:expr),*) => {
