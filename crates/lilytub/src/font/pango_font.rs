@@ -189,11 +189,14 @@ impl SizedFont {
         (self.em_scale(i32::from(face.ascender())), -self.em_scale(i32::from(face.descender())))
     }
 
-    /// The description Pango gives of the loaded font.
-    fn describe(&self) -> PangoFontDescription {
+    /// The description Pango gives of the loaded font, whose family is
+    /// the first one of the Fontconfig pattern; faces with only Macintosh
+    /// names have no Unicode family name of their own.
+    fn describe(&self, config: &FontConfig) -> PangoFontDescription {
         let face = self.face.face();
         let mut description = PangoFontDescription::new();
-        description.set_family(&self.face.family_name());
+        let family = config.face_family(self.face.file_name(), self.face.face_index()).unwrap_or_else(|| self.face.family_name());
+        description.set_family(&family);
         description.set_style(match face.style() {
             rustybuzz::ttf_parser::Style::Normal => PANGO_STYLE_NORMAL,
             rustybuzz::ttf_parser::Style::Italic => PANGO_STYLE_ITALIC,
@@ -847,7 +850,7 @@ impl PangoFont {
         }
         // Unknown characters of the sample must not ask for the metrics
         // being computed.
-        let runs = self.shape_text(&font.describe(), *font, SAMPLE, true, &[], false);
+        let runs = self.shape_text(&font.describe(&self.config), *font, SAMPLE, true, &[], false);
         let width: i32 = runs.iter().flat_map(|run| run.glyphs.iter()).map(|g| g.width).sum();
         let width = width / SAMPLE.len() as i32;
         APPROXIMATE_CHAR_WIDTHS.with(|m| m.borrow_mut().insert(key, width));

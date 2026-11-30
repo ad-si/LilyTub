@@ -70,3 +70,14 @@
 ;; Text is one) is not rejected with the font.
 (for-each (lambda (family) (show family "℣. a"))
           '("No Such Font, serif" "No Such Font, sans-serif"))
+
+;; The same for a system font whose names (Cochin's) are only in the
+;; Macintosh encoding, set with font-name: Pango lays the sample text out
+;; in the family that Fontconfig names the font by.
+(for-each (lambda (font)
+            (define (in-font m) (make-override-markup (cons 'font-name font) m))
+            (ly:expect-warning "no glyph for character '♯' (U+266F MUSIC SHARP SIGN) in font")
+            (show-markup font "number" (in-font (make-number-markup "1♯")))
+            (ly:expect-warning "no glyph for character '♯' (U+266F MUSIC SHARP SIGN) in font")
+            (show-markup font "fontsize -5 number" (in-font (make-fontsize-markup -5 (make-number-markup "♯")))))
+          '("Cochin Bold" "Cochin"))

@@ -1384,6 +1384,15 @@ impl FontConfig {
         })
     }
 
+    /// The first family (`FC_FAMILY`) Fontconfig gives the face in file
+    /// `file_name` at `index`, which is what Pango names a loaded font by.
+    pub fn face_family(&self, file_name: &str, index: u32) -> Option<String> {
+        let find = |faces: Rc<Vec<FaceEntry>>| {
+            faces.iter().find(|e| e.file_name == file_name && e.index == index).and_then(|e| e.display_families.first().cloned())
+        };
+        find(self.faces(false)).or_else(|| find(self.faces(true)))
+    }
+
     /// `pango_font_map_load_font`: the best font of a font set.
     pub fn base_font(&self, set: &FontSet) -> Option<&'static FontFace> {
         *set.base.get_or_init(|| {
