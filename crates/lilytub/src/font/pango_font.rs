@@ -145,10 +145,10 @@ impl SizedFont {
     }
 
     /// The font as it is loaded for a description of the given style
-    /// with the font configuration `config`.
+    /// with the font configuration `config`: `90-synthetic.conf` shears
+    /// faces whose Fontconfig slant is roman.
     fn for_style(mut self, config: &FontConfig, style: i32) -> SizedFont {
-        let upright = self.face.face().style() == rustybuzz::ttf_parser::Style::Normal;
-        self.slant = if config.synthesizes_slant() && style != PANGO_STYLE_NORMAL && upright { SYNTHETIC_SLANT } else { 0.0 };
+        self.slant = if config.synthesizes_slant() && style != PANGO_STYLE_NORMAL && self.face.is_roman() { SYNTHETIC_SLANT } else { 0.0 };
         self
     }
 

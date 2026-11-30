@@ -73,9 +73,8 @@ struct FaceEntry {
     /// Normalised with [`normalize_family`].
     families: Vec<String>,
     display_families: Vec<String>,
-    slant: f64,
-    weight: f64,
-    width: f64,
+    /// `face_style`; found out when first needed.
+    style: OnceCell<FaceStyle>,
     /// Fontconfig's `fontversion` (the 'head' table's font revision);
     /// found out when first needed.
     font_version: Cell<Option<u32>>,
@@ -90,6 +89,15 @@ struct FaceEntry {
     /// added with `ly:font-config-add-...`), which Pango gives a better
     /// `FC_ORDER` than system fonts.
     app: bool,
+}
+
+/// The slant, weight and width Fontconfig gives a face (`FC_SLANT`,
+/// `FC_WEIGHT`, `FC_WIDTH`), see [`face_style`].
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(super) struct FaceStyle {
+    pub slant: f64,
+    pub weight: f64,
+    pub width: f64,
 }
 
 /// `face_traits`: the face is a symbol font (`FC_SYMBOL`).
@@ -741,20 +749,6 @@ fn fc_slant(pango_style: i32) -> f64 {
     }
 }
 
-fn fc_width_of_stretch(stretch: fontdb::Stretch) -> f64 {
-    match stretch {
-        fontdb::Stretch::UltraCondensed => 50.0,
-        fontdb::Stretch::ExtraCondensed => 63.0,
-        fontdb::Stretch::Condensed => 75.0,
-        fontdb::Stretch::SemiCondensed => 87.0,
-        fontdb::Stretch::Normal => 100.0,
-        fontdb::Stretch::SemiExpanded => 113.0,
-        fontdb::Stretch::Expanded => 125.0,
-        fontdb::Stretch::ExtraExpanded => 150.0,
-        fontdb::Stretch::UltraExpanded => 200.0,
-    }
-}
-
 impl FontConfig {
     /// `make_font_config`: the configuration for the Emmentaler fonts
     /// only knows LilyPond's own font directory, so that a copy of the
@@ -894,13 +888,7 @@ impl FontConfig {
                 index: info.index,
                 families,
                 display_families: info.families.iter().map(|(name, _)| name.clone()).collect(),
-                slant: match info.style {
-                    fontdb::Style::Normal => 0.0,
-                    fontdb::Style::Italic => 100.0,
-                    fontdb::Style::Oblique => 110.0,
-                },
-                weight: fc_weight(f64::from(info.weight.0)),
-                width: fc_width_of_stretch(info.stretch),
+                style: self.cache.borrow().style(path, info.index).map_or_else(OnceCell::new, OnceCell::from),
                 font_version: Cell::new(None),
                 languages: self
                     .cache
@@ -1169,6 +1157,16 @@ impl FontConfig {
             .unwrap_or(0)
     }
 
+    fn style(&self, entry: &FaceEntry) -> FaceStyle {
+        *entry.style.get_or_init(|| {
+            self.db.borrow().as_ref().and_then(|db| db.with_face_data(entry.id, face_style)).flatten().unwrap_or(FaceStyle {
+                slant: FC_SLANT_ROMAN,
+                weight: FC_WEIGHT_MEDIUM,
+                width: FC_WIDTH_NORMAL,
+            })
+        })
+    }
+
     fn traits(&self, entry: &FaceEntry) -> u8 {
         *entry.traits.get_or_init(|| self.db.borrow().as_ref().and_then(|db| db.with_face_data(entry.id, face_traits)).unwrap_or(0))
     }
@@ -1222,15 +1220,16 @@ impl FontConfig {
     /// system fonts 0).
     fn score(&self, set: &FontSet, entry: &FaceEntry) -> Score {
         let traits = self.traits(entry);
+        let style = self.style(entry);
         Score {
             family_strong: Self::family_rank(set, entry, true),
             generic: self.generic_score(set, entry),
             language: self.language_score(set, entry),
             family_weak: Self::family_rank(set, entry, false),
             symbol: u8::from(traits & TRAIT_SYMBOL != 0),
-            slant: (entry.slant - set.slant).abs(),
-            weight: (entry.weight - set.weight).abs(),
-            width: (entry.width - set.width).abs(),
+            slant: (style.slant - set.slant).abs(),
+            weight: (style.weight - set.weight).abs(),
+            width: (style.width - set.width).abs(),
             decorative: u8::from(traits & TRAIT_DECORATIVE != 0),
             order: u8::from(!entry.app),
         }
@@ -1565,6 +1564,219 @@ pub(super) fn face_traits(data: &[u8], index: u32) -> u8 {
     traits
 }
 
+const FC_SLANT_ROMAN: f64 = 0.0;
+const FC_SLANT_ITALIC: f64 = 100.0;
+const FC_SLANT_OBLIQUE: f64 = 110.0;
+const FC_WEIGHT_MEDIUM: f64 = 100.0;
+const FC_WEIGHT_BOLD: f64 = 200.0;
+const FC_WIDTH_NORMAL: f64 = 100.0;
+
+/// `slantConsts`, `weightConsts` and `widthConsts`: the words in style
+/// names and the values they give, in the order they are tried.  A word
+/// starting with `<` only counts as a whole word.
+const SLANT_WORDS: [(&str, f64); 3] = [("italic", FC_SLANT_ITALIC), ("kursiv", FC_SLANT_ITALIC), ("oblique", FC_SLANT_OBLIQUE)];
+const WEIGHT_WORDS: [(&str, f64); 23] = [
+    ("thin", 0.0),
+    ("extralight", 40.0),
+    ("ultralight", 40.0),
+    ("demilight", 55.0),
+    ("semilight", 55.0),
+    ("light", 50.0),
+    ("book", 75.0),
+    ("regular", 80.0),
+    ("normal", 80.0),
+    ("medium", 100.0),
+    ("demibold", 180.0),
+    ("demi", 180.0),
+    ("semibold", 180.0),
+    ("extrabold", 205.0),
+    ("superbold", 205.0),
+    ("ultrabold", 205.0),
+    ("bold", 200.0),
+    ("ultrablack", 215.0),
+    ("superblack", 215.0),
+    ("extrablack", 215.0),
+    ("<ultra", 205.0),
+    ("black", 210.0),
+    ("heavy", 210.0),
+];
+const WIDTH_WORDS: [(&str, f64); 10] = [
+    ("ultracondensed", 50.0),
+    ("extracondensed", 63.0),
+    ("semicondensed", 87.0),
+    ("condensed", 75.0),
+    ("normal", 100.0),
+    ("semiexpanded", 113.0),
+    ("extraexpanded", 150.0),
+    ("ultraexpanded", 200.0),
+    ("expanded", 125.0),
+    ("extended", 125.0),
+];
+
+/// `FcCharIsPunct`.
+fn is_punct(c: u8) -> bool {
+    !c.is_ascii_alphanumeric() && c <= b'~'
+}
+
+/// `FcStringContainsConst`: the value of the first word of `words` that
+/// `style` contains, regardless of ASCII case (and of blanks, except for
+/// whole words).
+fn contains_word(style: &str, words: &[(&str, f64)]) -> Option<f64> {
+    let lower = style.to_ascii_lowercase();
+    let squeezed: String = lower.chars().filter(|c| *c != ' ').collect();
+    words.iter().find_map(|&(word, value)| {
+        let found = match word.strip_prefix('<') {
+            // `FcStrContainsWord`.
+            Some(word) => {
+                let s = lower.as_bytes();
+                (0..=s.len().saturating_sub(word.len())).any(|at| {
+                    s.len() >= word.len()
+                        && (at == 0 || is_punct(s[at - 1]))
+                        && s[at..].starts_with(word.as_bytes())
+                        && s.get(at + word.len()).is_none_or(|&c| is_punct(c))
+                })
+            }
+            None => squeezed.contains(word),
+        };
+        found.then_some(value)
+    })
+}
+
+/// The style names (name IDs 21, 17 and 2) of a face in the order
+/// `FcFreeTypeQueryFaceInternal` adds them as `FC_STYLE`: by platform
+/// (Microsoft, Unicode, Macintosh, ISO), then by name ID, encoding, US
+/// English first, language and position in the table.  Names in
+/// encodings Fontconfig cannot convert are left out; those in multibyte
+/// encodings other than UTF-16 keep only their ASCII characters, which is
+/// all the style words need.
+fn fc_style_names(names: ttf_parser::name::Names) -> Vec<String> {
+    use ttf_parser::PlatformId;
+    const NAME_IDS: [u16; 3] =
+        [ttf_parser::name_id::WWS_SUBFAMILY, ttf_parser::name_id::TYPOGRAPHIC_SUBFAMILY, ttf_parser::name_id::SUBFAMILY];
+    const MAC_ENGLISH: u16 = 0;
+    const MS_ENGLISH_US: u16 = 0x409;
+    let mut names: Vec<_> = names
+        .into_iter()
+        .enumerate()
+        .filter_map(|(idx, name)| {
+            let platform = match name.platform_id {
+                PlatformId::Windows => 0,
+                PlatformId::Unicode => 1,
+                PlatformId::Macintosh => 2,
+                PlatformId::Iso => 3,
+                PlatformId::Custom => return None,
+            };
+            let name_rank = NAME_IDS.iter().position(|&id| id == name.name_id)?;
+            let english = match name.platform_id {
+                PlatformId::Macintosh => name.language_id == MAC_ENGLISH,
+                PlatformId::Windows => name.language_id == MS_ENGLISH_US,
+                _ => false,
+            };
+            let utf16 = match (name.platform_id, name.encoding_id) {
+                (PlatformId::Unicode, _) | (PlatformId::Windows, 0 | 1 | 10) | (PlatformId::Iso, 1) => true,
+                (PlatformId::Windows, 2..=6) | (PlatformId::Iso, 0 | 2) => false,
+                // Mac Roman, except for the names in Microsoft's language
+                // IDs other than US English and Japanese.
+                (PlatformId::Macintosh, 0) => {
+                    if name.language_id >= 0x100 && ![MS_ENGLISH_US, 0x411].contains(&name.language_id) {
+                        return None;
+                    }
+                    false
+                }
+                (PlatformId::Macintosh, 1) => false,
+                _ => return None,
+            };
+            let text = if utf16 {
+                let units = name.name.as_chunks::<2>().0.iter().map(|pair| u16::from_be_bytes(*pair));
+                char::decode_utf16(units).map(|c| c.unwrap_or(char::REPLACEMENT_CHARACTER)).collect()
+            } else {
+                name.name.iter().map(|&b| if b.is_ascii() { b as char } else { char::REPLACEMENT_CHARACTER }).collect()
+            };
+            let key = (platform, name_rank, name.encoding_id, !english, name.language_id, idx);
+            Some((key, text))
+        })
+        .collect();
+    names.sort_by_key(|(key, _)| *key);
+    names.into_iter().map(|(_, text)| text).collect()
+}
+
+/// The slant, weight and width Fontconfig gives a face when it scans it
+/// (`FcFreeTypeQueryFaceInternal`): the weight and width classes of the
+/// OS/2 table, else the first style name with a word for them, else
+/// FreeType's style flags; the slant always comes from the style names
+/// first.  (Fontconfig also looks at the weight of a PostScript font
+/// dictionary when there is no OS/2 table, which no OpenType font lacks.)
+pub(super) fn face_style(data: &[u8], index: u32) -> Option<FaceStyle> {
+    // The tables are read one by one: FreeType, unlike `ttf_parser::Face`,
+    // also takes bitmap fonts with a 'bhed' table instead of 'head'.
+    let raw = ttf_parser::RawFace::parse(data, index).ok()?;
+    let table = |tag: &[u8; 4]| raw.table(ttf_parser::Tag::from_bytes(tag));
+    let u16_at = |bytes: &[u8], at: usize| bytes.get(at..at + 2).map(|b| u16::from_be_bytes([b[0], b[1]]));
+    // FreeType does not read the OS/2 table of an Apple bitmap font (one
+    // with 'bhed' instead of 'head'), and leaves all its fields zero.
+    const NO_OS2: [u8; 64] = [0; 64];
+    let apple_bitmaps = table(b"head").is_none() && table(b"bhed").is_some();
+    let os2 = if apple_bitmaps {
+        Some(&NO_OS2[..])
+    } else {
+        table(b"OS/2").filter(|os2| u16_at(os2, 0).is_some_and(|version| version != 0xffff))
+    };
+
+    let mut weight = None;
+    let mut width = None;
+    if let Some(os2) = os2 {
+        weight = u16_at(os2, 4).map(|class| fc_weight(f64::from(class)));
+        width = match u16_at(os2, 6) {
+            Some(1) => Some(50.0),
+            Some(2) => Some(63.0),
+            Some(3) => Some(75.0),
+            Some(4) => Some(87.0),
+            Some(5) => Some(100.0),
+            Some(6) => Some(113.0),
+            Some(7) => Some(125.0),
+            Some(8) => Some(150.0),
+            Some(9) => Some(200.0),
+            _ => None,
+        };
+    }
+
+    // `FT_Face::style_flags`, as FreeType's SFNT driver sets them.
+    let has_outline = [b"glyf", b"CFF ", b"CFF2"].iter().any(|tag| table(tag).is_some());
+    let (bold, italic) = match os2.filter(|_| has_outline).and_then(|os2| u16_at(os2, 62)) {
+        Some(selection) => (selection & 32 != 0, selection & (512 | 1) != 0),
+        None => {
+            let mac_style = table(b"head").or_else(|| table(b"bhed")).and_then(|head| u16_at(head, 44)).unwrap_or(0);
+            (mac_style & 1 != 0, mac_style & 2 != 0)
+        }
+    };
+
+    let names = table(b"name").and_then(ttf_parser::name::Table::parse).map(|name| name.names).unwrap_or_default();
+    let mut styles = fc_style_names(names);
+    if styles.is_empty() {
+        // FreeType's style name for a face without one.
+        styles.push(
+            match (bold, italic) {
+                (true, true) => "Bold Italic",
+                (true, false) => "Bold",
+                (false, true) => "Italic",
+                (false, false) => "Regular",
+            }
+            .to_owned(),
+        );
+    }
+    let mut slant = None;
+    for style in &styles {
+        weight = weight.or_else(|| contains_word(style, &WEIGHT_WORDS));
+        width = width.or_else(|| contains_word(style, &WIDTH_WORDS));
+        slant = slant.or_else(|| contains_word(style, &SLANT_WORDS));
+    }
+    Some(FaceStyle {
+        slant: slant.unwrap_or(if italic { FC_SLANT_ITALIC } else { FC_SLANT_ROMAN }),
+        weight: weight.unwrap_or(if bold { FC_WEIGHT_BOLD } else { FC_WEIGHT_MEDIUM }),
+        width: width.unwrap_or(FC_WIDTH_NORMAL),
+    })
+}
+
 /// The orthographies a face covers, as Fontconfig works them out when it
 /// scans the face (`FcFreeTypeQueryFaceInternal`, `FcLangSetFromCharSet`):
 /// those of which the Unicode character map has every character.  Symbol
@@ -1636,5 +1848,34 @@ mod tests {
         assert!(!ja.2.iter().any(|&(first, last)| (first..=last).contains(&0x28)));
         // Every language Pango tags Latin text with has an orthography.
         assert!(ORTHOGRAPHIES.iter().any(|(lang, ..)| lang_compare(DEFAULT_LANGUAGE, lang) != LangResult::DifferentLang));
+    }
+
+    #[test]
+    fn style_words() {
+        assert_eq!(contains_word("Oblique", &SLANT_WORDS), Some(FC_SLANT_OBLIQUE));
+        assert_eq!(contains_word("Fett, Kursiv", &SLANT_WORDS), Some(FC_SLANT_ITALIC));
+        assert_eq!(contains_word("Regular", &SLANT_WORDS), None);
+        // Blanks do not count, and the first word of the list wins.
+        assert_eq!(contains_word("Semi Bold", &WEIGHT_WORDS), Some(180.0));
+        assert_eq!(contains_word("Extra Light", &WEIGHT_WORDS), Some(40.0));
+        assert_eq!(contains_word("Semi Condensed", &WIDTH_WORDS), Some(87.0));
+        // "ultra" only as a whole word.
+        assert_eq!(contains_word("Ultra", &WEIGHT_WORDS), Some(205.0));
+        assert_eq!(contains_word("Ultra-Wide", &WEIGHT_WORDS), Some(205.0));
+        assert_eq!(contains_word("Ultrawide", &WEIGHT_WORDS), None);
+    }
+
+    #[test]
+    fn styles_of_faces() {
+        // The values `fc-query` gives.
+        let style = |file: &str| {
+            let data = std::fs::read(format!("{}/data/fonts/otf/{file}", env!("CARGO_MANIFEST_DIR"))).expect("font file");
+            let style = face_style(&data, 0).expect("face style");
+            (style.slant, style.weight, style.width)
+        };
+        assert_eq!(style("C059-BdIta.otf"), (100.0, 200.0, 100.0));
+        assert_eq!(style("NimbusSans-Italic.otf"), (100.0, 80.0, 100.0));
+        assert_eq!(style("emmentaler-20.otf"), (0.0, 80.0, 100.0));
+        assert_eq!(style("texgyrecursor-bold.otf"), (0.0, 200.0, 100.0));
     }
 }

@@ -6,7 +6,8 @@
 //! walks them, so the faces end up in the same order; a file is only
 //! parsed when its size or modification time differ from the cached
 //! ones.  The cache also keeps each face's legacy family names, the
-//! languages it covers and its traits (`face_traits`), which `FontConfig`
+//! languages it covers, its traits (`face_traits`) and its slant, weight and
+//! width as Fontconfig sees them (`face_style`), which `FontConfig`
 //! otherwise reads from the files.
 //!
 //! The walk is reproduced for macOS and Windows, where fontdb scans fixed
@@ -19,7 +20,9 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::time::UNIX_EPOCH;
 
-const MAGIC: &str = "lilytub-font-cache 3";
+use super::font_config::FaceStyle;
+
+const MAGIC: &str = "lilytub-font-cache 4";
 /// Separates the names in a list; no font name contains it.
 const SEP: char = '\u{1f}';
 
@@ -36,6 +39,8 @@ struct CachedFace {
     languages: Vec<String>,
     /// `face_traits`.
     traits: u8,
+    /// `face_style`.
+    fc_style: Option<FaceStyle>,
 }
 
 struct CachedFile {
@@ -51,6 +56,7 @@ pub struct FontCache {
     legacy_names: HashMap<(PathBuf, u32), Vec<String>>,
     languages: HashMap<(PathBuf, u32), Vec<String>>,
     traits: HashMap<(PathBuf, u32), u8>,
+    styles: HashMap<(PathBuf, u32), FaceStyle>,
 }
 
 fn cache_file() -> Option<PathBuf> {
@@ -94,6 +100,16 @@ fn stretch_of(code: &str) -> Option<fontdb::Stretch> {
     })
 }
 
+/// A `FaceStyle` as written by `write_cache`; empty for none.
+fn parse_fc_style(field: &str) -> Option<Option<FaceStyle>> {
+    if field.is_empty() {
+        return Some(None);
+    }
+    let values: Vec<f64> = field.split(' ').map(str::parse).collect::<Result<_, _>>().ok()?;
+    let [slant, weight, width] = values[..] else { return None };
+    Some(Some(FaceStyle { slant, weight, width }))
+}
+
 fn names(field: &str) -> Vec<String> {
     if field.is_empty() { Vec::new() } else { field.split(SEP).map(str::to_owned).collect() }
 }
@@ -120,7 +136,7 @@ fn read_cache(path: &Path) -> Option<HashMap<PathBuf, CachedFile>> {
                 }
                 current = Some((PathBuf::from(file), CachedFile { len: len.parse().ok()?, mtime: mtime.parse().ok()?, faces: Vec::new() }));
             }
-            ["X", index, style, weight, stretch, mono, ps, families, legacy, languages, traits] => {
+            ["X", index, style, weight, stretch, mono, ps, families, legacy, languages, traits, fc_style] => {
                 current.as_mut()?.1.faces.push(CachedFace {
                     index: index.parse().ok()?,
                     families: names(families),
@@ -132,6 +148,7 @@ fn read_cache(path: &Path) -> Option<HashMap<PathBuf, CachedFile>> {
                     legacy_names: names(legacy),
                     languages: names(languages),
                     traits: traits.parse().ok()?,
+                    fc_style: parse_fc_style(fc_style)?,
                 });
             }
             _ => return None,
@@ -158,7 +175,7 @@ fn write_cache(path: &Path, files: &[(&PathBuf, &CachedFile)]) -> std::io::Resul
         for face in &record.faces {
             let join = |list: &[String]| list.join(&SEP.to_string());
             out.push_str(&format!(
-                "X\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\n",
+                "X\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\n",
                 face.index,
                 style_code(face.style),
                 face.weight,
@@ -169,6 +186,7 @@ fn write_cache(path: &Path, files: &[(&PathBuf, &CachedFile)]) -> std::io::Resul
                 join(&face.legacy_names),
                 join(&face.languages),
                 face.traits,
+                face.fc_style.map_or_else(String::new, |s| format!("{} {} {}", s.slant, s.weight, s.width)),
             ));
         }
     }
@@ -195,6 +213,7 @@ struct Walk<'a> {
     legacy_names: HashMap<(PathBuf, u32), Vec<String>>,
     languages: HashMap<(PathBuf, u32), Vec<String>>,
     traits: HashMap<(PathBuf, u32), u8>,
+    styles: HashMap<(PathBuf, u32), FaceStyle>,
     changed: bool,
     seen: HashSet<PathBuf>,
 }
@@ -275,6 +294,9 @@ impl Walk<'_> {
             self.legacy_names.insert((path.clone(), face.index), face.legacy_names.clone());
             self.languages.insert((path.clone(), face.index), face.languages.clone());
             self.traits.insert((path.clone(), face.index), face.traits);
+            if let Some(style) = face.fc_style {
+                self.styles.insert((path.clone(), face.index), style);
+            }
         }
         self.found.push((path, record));
     }
@@ -297,6 +319,7 @@ impl Walk<'_> {
                     legacy_names: scratch.with_face_data(id, super::font_config::legacy_family_names).unwrap_or_default(),
                     languages: scratch.with_face_data(id, super::font_config::face_languages).unwrap_or_default(),
                     traits: scratch.with_face_data(id, super::font_config::face_traits).unwrap_or_default(),
+                    fc_style: scratch.with_face_data(id, super::font_config::face_style).flatten(),
                 })
             })
             .collect();
@@ -353,6 +376,7 @@ impl FontCache {
             legacy_names: HashMap::new(),
             languages: HashMap::new(),
             traits: HashMap::new(),
+            styles: HashMap::new(),
             seen: HashSet::new(),
         };
         // fontdb shares one set of seen paths between the directories.
@@ -368,6 +392,7 @@ impl FontCache {
         self.legacy_names.extend(walk.legacy_names);
         self.languages.extend(walk.languages);
         self.traits.extend(walk.traits);
+        self.styles.extend(walk.styles);
     }
 
     /// The legacy family names of a face loaded through the cache.
@@ -383,5 +408,10 @@ impl FontCache {
     /// The `face_traits` of a face loaded through the cache.
     pub fn traits(&self, path: &Path, index: u32) -> Option<u8> {
         self.traits.get(&(path.to_path_buf(), index)).copied()
+    }
+
+    /// The `face_style` of a face loaded through the cache.
+    pub(super) fn style(&self, path: &Path, index: u32) -> Option<FaceStyle> {
+        self.styles.get(&(path.to_path_buf(), index)).copied()
     }
 }

@@ -43,6 +43,9 @@ pub struct FontFace {
     index_to_charcode: OnceCell<IndexToCharcodeMap>,
     postscript_name: OnceCell<String>,
     cid_keyed: bool,
+    /// Whether Fontconfig sees the face as upright; found out when first
+    /// needed.
+    roman: OnceCell<bool>,
 }
 
 /// Why a face could not be opened (`FT_New_Face` failing).
@@ -271,6 +274,7 @@ pub fn try_open_face(file_name: &str, index: u32) -> Result<&'static FontFace, O
         index_to_charcode: OnceCell::new(),
         postscript_name: OnceCell::new(),
         cid_keyed,
+        roman: OnceCell::new(),
     }));
     FACES.with(|f| f.borrow_mut().insert(key, face));
     Ok(face)
@@ -696,6 +700,11 @@ impl FontFace {
     /// The contents of the font file.
     pub fn data(&self) -> &'static [u8] {
         self.data
+    }
+
+    /// Whether Fontconfig gives the face the slant "roman" (`face_style`).
+    pub fn is_roman(&self) -> bool {
+        *self.roman.get_or_init(|| super::font_config::face_style(self.data, self.face_index).is_none_or(|style| style.slant == 0.0))
     }
 
     pub fn face(&self) -> &ttf_parser::Face<'static> {
