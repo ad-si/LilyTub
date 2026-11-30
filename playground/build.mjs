@@ -60,7 +60,9 @@ if (!fs.existsSync(wasmPath)) {
 
 fs.rmSync(outDir, { recursive: true, force: true })
 fs.mkdirSync(outDir, { recursive: true })
-for (const name of ["index.html", "style.css"]) {
+// icon.png is the project's icon cropped to a square and scaled to 64 px
+// (twice the size it is shown at), not the full-size one, which is 0.8 MB.
+for (const name of ["index.html", "style.css", "icon.png"]) {
   fs.copyFileSync(path.join(here, "src", name), path.join(outDir, name))
 }
 // The worker is loaded as `new URL("./worker.js", import.meta.url)`, so
@@ -76,7 +78,6 @@ await esbuild.build({
   legalComments: "linked",
   logLevel: "warning",
 })
-fs.copyFileSync(path.join(root, "icon.png"), path.join(outDir, "icon.png"))
 
 const version = JSON.parse(
   fs.readFileSync(path.join(root, "Cargo.toml"), "utf8").match(/^version = (".*")$/m)[1],
