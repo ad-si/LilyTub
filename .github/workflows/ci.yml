@@ -37,7 +37,7 @@ jobs:
 
       # Not `make test`: Windows runners have no `make` on the PATH.
       - name: Run the tests
-        run: cargo test --workspace
+        run: cargo test --workspace --no-fail-fast
 
   lint:
     runs-on: ubuntu-latest
