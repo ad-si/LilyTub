@@ -685,5 +685,4 @@ pub(crate) fn init() {
     prim!("nested-ref-module", 2, 0, false, |a| Ok(lookup_registered(a[1]).unwrap_or(Value::FALSE)));
     prim!("module-observe", 2, 0, false, |_| Ok(Value::FALSE));
     prim!("module-modified", 1, 0, false, |_| Ok(Value::UNSPECIFIED));
-
 }

@@ -1115,13 +1115,8 @@ fn init_srfi1() {
         Ok(Some(_)) => Ok(Value::bool(a[0].is_nil())),
         Ok(None) => Ok(Value::FALSE),
         // Guile's (error "not a proper list in null-list?").
-        Err(()) => error::scm_error(
-            sym!("misc-error"),
-            "",
-            "~A",
-            Value::list(&[Value::str("not a proper list in null-list?")]),
-            Value::FALSE,
-        ),
+        Err(()) =>
+            error::scm_error(sym!("misc-error"), "", "~A", Value::list(&[Value::str("not a proper list in null-list?")]), Value::FALSE,),
     });
     prim!("list=", 1, 0, true, |a| {
         let same = Same::checked("list=", 1, a[0])?;
@@ -1639,7 +1634,11 @@ fn init_srfi1() {
                     break;
                 }
             }
-            if appears { inter.push(p.car()) } else { diff.push(p.car()) }
+            if appears {
+                inter.push(p.car())
+            } else {
+                diff.push(p.car())
+            }
             cur = p.cdr();
         }
         Ok(Value::values(&[diff.finish(Value::NIL), inter.finish(Value::NIL)]))

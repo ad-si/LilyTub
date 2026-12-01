@@ -194,7 +194,6 @@ fn r_with_fluids(_: &Compiler, x: Value) -> R<Value> {
     dynamic_bindings(x, "with-fluids")
 }
 
-
 fn r_and_let_star(_: &Compiler, x: Value) -> R<Value> {
     let parts = items(x)?;
     if parts.len() < 2 {
