@@ -49,9 +49,3 @@
 (syntax-error define-module "expected keyword arg" (use-modules ((srfi srfi-1) (ice-9 format))) (ice-9 format))
 (syntax-error define-module "expected keyword arg" (define-module (test spec) #:use-module ((srfi srfi-1) (ice-9 format))) (ice-9 format))
 11
-("one" "two" #t)
-3
-"a-b"
-0
-0
-127

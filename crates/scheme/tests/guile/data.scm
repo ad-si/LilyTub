@@ -119,7 +119,8 @@
 
 ;; closing file ports
 (use-modules (ice-9 rdelim))
-(let ((name (string-append "/tmp/lilytub-port-test-" (number->string (getpid)))))
+(let ((name (string-append (or (getenv "TMPDIR") (getenv "TEMP") "/tmp")
+                          "/lilytub-port-test-" (number->string (getpid)))))
   (with-output-to-file name (lambda () (display "abc")))
   (call-with-output-file name (lambda (p) (display "def" p)))
   (let ((p (open-output-file name)))

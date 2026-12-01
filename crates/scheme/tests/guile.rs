@@ -4,6 +4,10 @@
 use std::path::PathBuf;
 use std::process::Command;
 
+/// Programs that need a Unix system: `open-pipe` runs `/bin/sh`, as
+/// Guile's does.
+const UNIX_ONLY: &[&str] = &["pipes.scm"];
+
 #[test]
 fn matches_guile() {
     let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests/guile");
@@ -11,6 +15,7 @@ fn matches_guile() {
         .expect("test directory")
         .filter_map(|entry| entry.ok().map(|e| e.path()))
         .filter(|path| path.extension().is_some_and(|ext| ext == "scm"))
+        .filter(|path| cfg!(unix) || !path.file_name().is_some_and(|name| UNIX_ONLY.iter().any(|u| name == *u)))
         .collect();
     programs.sort();
     assert!(!programs.is_empty(), "no test programs found");

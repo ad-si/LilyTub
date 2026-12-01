@@ -1,7 +1,5 @@
 ;; Forms Guile rejects at expansion time, where definitions are allowed,
-;; module interface specifications and (ice-9 popen).
-
-(use-modules (ice-9 popen) (ice-9 rdelim))
+;; and module interface specifications.
 
 (define (try form)
   (catch 'syntax-error
@@ -87,17 +85,3 @@
 (show (try '(define-module (test spec) #:use-module ((srfi srfi-1) (ice-9 format)))))
 (use-modules ((srfi srfi-1) #:prefix s1:))
 (show (s1:first '(11 12)))
-
-;; Pipes.
-(let* ((port (open-input-pipe "echo one; echo two; exit 3"))
-       (first (read-line port))
-       (second (read-line port)))
-  (show (list first second (eof-object? (read-line port))))
-  (show (status:exit-val (close-pipe port))))
-(let ((port (open-pipe* OPEN_READ "printf" "%s-%s" "a" "b")))
-  (show (read-line port))
-  (show (status:exit-val (close-pipe port))))
-(let ((port (open-output-pipe "cat > /dev/null")))
-  (display "discarded\n" port)
-  (show (status:exit-val (close-pipe port))))
-(show (status:exit-val (close-pipe (open-input-pipe "exit 127"))))

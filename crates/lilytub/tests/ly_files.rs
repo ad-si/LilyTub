@@ -63,7 +63,8 @@ fn matches_lilypond() {
                 failures.push(format!("{}: missing expected output", program.display()));
                 continue;
             };
-            let actual = run(&program, &work_dir).replace(&format!("{}/", root.display()), "<root>/");
+            // On Windows, lilytub writes `\` in file names as `/`, as LilyPond does.
+            let actual = run(&program, &work_dir).replace(&format!("{}/", root.display()).replace('\\', "/"), "<root>/");
             if actual != expected {
                 let line = expected
                     .lines()

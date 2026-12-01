@@ -51,17 +51,23 @@ fn player_source(source: &str) -> String {
     out
 }
 
+/// The extension LilyPond gives MIDI files: `.mid` on Windows (see
+/// `midi-extension` in scm/lily.scm).  The fixtures are named `.midi`.
+const WRITTEN_EXT: &str = if cfg!(windows) { ".mid" } else { ".midi" };
+
 /// The names of the MIDI files in a directory that belong to the score:
-/// `NAME.midi`, `NAME-1.midi`, ...
-fn midi_files(dir: &Path, name: &str) -> Vec<String> {
+/// `NAME.midi`, `NAME-1.midi`, ... (with `ext` as the extension), without
+/// the extension.
+fn midi_files(dir: &Path, name: &str, ext: &str) -> Vec<String> {
     let mut files: Vec<String> = std::fs::read_dir(dir)
         .expect("directory")
         .filter_map(|entry| entry.ok().map(|e| e.file_name().to_string_lossy().into_owned()))
         .filter(|file| {
-            file.strip_prefix(name).and_then(|rest| rest.strip_suffix(".midi")).is_some_and(|number| {
+            file.strip_prefix(name).and_then(|rest| rest.strip_suffix(ext)).is_some_and(|number| {
                 number.is_empty() || number.strip_prefix('-').is_some_and(|n| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()))
             })
         })
+        .map(|file| file[..file.len() - ext.len()].to_owned())
         .collect();
     files.sort();
     files
@@ -93,20 +99,25 @@ fn process(program: &str, name: &str, with_player: bool, purpose: &str) -> (Path
     (work, log)
 }
 
-/// The fixture for a MIDI file written with the player: `NAME.player.midi`.
-fn player_fixture(file: &str) -> PathBuf {
-    fixtures().join(file.replace(".midi", ".player.midi"))
+/// The fixture for the MIDI file `STEM.midi`, and for the one written with
+/// the player: `STEM.player.midi`.
+fn fixture(stem: &str) -> PathBuf {
+    fixtures().join(format!("{stem}.midi"))
+}
+
+fn player_fixture(stem: &str) -> PathBuf {
+    fixtures().join(format!("{stem}.player.midi"))
 }
 
 fn run(name: &str, with_player: bool) {
-    let fixtures = fixtures();
     let (work, log) = process(env!("CARGO_BIN_EXE_lilytub"), name, with_player, "test");
 
-    let expected_files = midi_files(&fixtures, name);
+    let expected_files = midi_files(&fixtures(), name, ".midi");
     assert!(!expected_files.is_empty(), "{name}: no fixture");
-    assert_eq!(midi_files(&work, name), expected_files, "{name}: MIDI files written\n{log}");
-    for file in expected_files {
-        let fixture = if with_player && player_fixture(&file).exists() { player_fixture(&file) } else { fixtures.join(&file) };
+    assert_eq!(midi_files(&work, name, WRITTEN_EXT), expected_files, "{name}: MIDI files written\n{log}");
+    for stem in expected_files {
+        let file = format!("{stem}{WRITTEN_EXT}");
+        let fixture = if with_player && player_fixture(&stem).exists() { player_fixture(&stem) } else { fixture(&stem) };
         let expected = std::fs::read(&fixture).expect("fixture");
         let actual = std::fs::read(work.join(&file)).expect("written MIDI file");
         if actual != expected {
@@ -135,21 +146,21 @@ fn record_fixtures() {
         return;
     }
     let lilypond = std::env::var("LILYPOND").unwrap_or_else(|_| "lilypond".to_owned());
-    let fixtures = fixtures();
     for name in SCORES {
         let (direct, _) = process(&lilypond, name, false, "record");
         let (player, _) = process(&lilypond, name, true, "record");
-        let files = midi_files(&direct, name);
+        let files = midi_files(&direct, name, WRITTEN_EXT);
         assert!(!files.is_empty(), "{name}: LilyPond wrote no MIDI file");
-        assert_eq!(midi_files(&player, name), files, "{name}: MIDI files written with the player");
-        for file in files {
+        assert_eq!(midi_files(&player, name, WRITTEN_EXT), files, "{name}: MIDI files written with the player");
+        for stem in files {
+            let file = format!("{stem}{WRITTEN_EXT}");
             let direct_midi = std::fs::read(direct.join(&file)).expect("MIDI file");
             let player_midi = std::fs::read(player.join(&file)).expect("MIDI file");
-            std::fs::write(fixtures.join(&file), &direct_midi).expect("fixture");
+            std::fs::write(fixture(&stem), &direct_midi).expect("fixture");
             if player_midi == direct_midi {
-                let _ = std::fs::remove_file(player_fixture(&file));
+                let _ = std::fs::remove_file(player_fixture(&stem));
             } else {
-                std::fs::write(player_fixture(&file), &player_midi).expect("fixture");
+                std::fs::write(player_fixture(&stem), &player_midi).expect("fixture");
             }
         }
     }
