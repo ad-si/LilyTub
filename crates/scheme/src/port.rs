@@ -701,7 +701,6 @@ pub(crate) fn init() {
     prim!("set-current-input-port", 1, 0, false, |a| Ok(set_current(IN, a[0])));
     prim!("set-current-output-port", 1, 0, false, |a| Ok(set_current(OUT, a[0])));
     prim!("set-current-error-port", 1, 0, false, |a| Ok(set_current(ERR, a[0])));
-    prim!("set-current-warning-port", 1, 0, false, |a| Ok(set_current(WARN, a[0])));
 
     prim!("port?", 1, 0, false, |a| Ok(Value::bool(as_port(a[0]).is_some())));
     prim!("input-port?", 1, 0, false, |a| Ok(Value::bool(as_port(a[0]).is_some_and(Port::is_input))));
@@ -1001,13 +1000,6 @@ pub(crate) fn init() {
     });
     prim!("newline", 0, 1, false, |a| {
         out_port("newline", a, 0)?.write_str("\n")?;
-        Ok(Value::UNSPECIFIED)
-    });
-    prim!("fresh-line", 0, 1, false, |a| {
-        let port = out_port("fresh-line", a, 0)?;
-        if port.out_column.get() != 0 {
-            port.write_str("\n")?;
-        }
         Ok(Value::UNSPECIFIED)
     });
     prim!("write-line", 1, 1, false, |a| {

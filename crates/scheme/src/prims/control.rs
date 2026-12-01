@@ -558,12 +558,6 @@ pub(crate) fn init() {
             None => Value::FALSE,
         })
     });
-    prim!("procedure-arity", 1, 0, false, |a| {
-        Ok(match arity(a[0]) {
-            Some((req, opt, rest)) => Value::list(&[Value::int(req), Value::int(opt), Value::bool(rest)]),
-            None => Value::FALSE,
-        })
-    });
     prim!("make-procedure-with-setter", 2, 0, false, |a| Ok(make_procedure_with_setter(a[0], a[1])));
     prim!("procedure-with-setter?", 1, 0, false, |a| Ok(Value::bool(a[0].downcast::<ProcedureWithSetter>().is_some())));
     prim!("procedure", 1, 0, false, |a| match a[0].downcast::<ProcedureWithSetter>() {

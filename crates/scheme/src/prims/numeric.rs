@@ -115,7 +115,6 @@ pub(crate) fn init() {
         Ok(Value::bool(!number::is_exact(a[0])))
     });
     prim!("exact-integer?", 1, 0, false, |a| Ok(Value::bool(number::is_exact_integer(a[0]))));
-    prim!("exact-rational?", 1, 0, false, |a| Ok(Value::bool(number::is_exact(a[0]))));
     // Exact numbers are finite.
     prim!("nan?", 1, 0, false, |a| real_predicate("nan?", a[0], f64::is_nan));
     prim!("inf?", 1, 0, false, |a| real_predicate("inf?", a[0], f64::is_infinite));

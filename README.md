@@ -139,7 +139,10 @@ MetaFont sources when LilyPond is built), as is
   LilyPond's `syntax-case`-based replacement of `define` work across modules.
 - Guile modules, `(ice-9 match)`, the GOOPS subset LilyPond uses, records,
   the numeric tower (bignums, exact rationals), ports with encodings,
-  `format`.
+  `format`. The built-ins are split between `(guile)` and the library
+  modules as in Guile (`scripts/extract-guile-modules.py`), so code sees
+  SRFI-1, `(ice-9 regex)`, GOOPS and the like only once it imports them,
+  in `\layout` blocks as at the top level of a file.
 
 ### Parser
 

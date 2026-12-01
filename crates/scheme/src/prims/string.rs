@@ -822,7 +822,6 @@ pub(crate) fn init() {
 
     prim!("symbol->string", 1, 0, false, |a| Ok(Value::str(symbol_arg("symbol->string", 1, a[0])?)));
     prim!("string->symbol", 1, 0, false, |a| Ok(intern(&string_arg("string->symbol", 1, a[0])?)));
-    prim!("string->uninterned-symbol", 1, 0, false, |a| Ok(make_uninterned(&string_arg("string->uninterned-symbol", 1, a[0])?)));
     prim!("make-symbol", 1, 0, false, |a| Ok(make_uninterned(&string_arg("make-symbol", 1, a[0])?)));
     prim!("symbol-interned?", 1, 0, false, |a| match a[0].get::<crate::value::Symbol>() {
         Some(s) => Ok(Value::bool(s.interned)),
@@ -1083,22 +1082,6 @@ pub(crate) fn init() {
     });
     prim!("string-contains", 2, 4, false, |a| search("string-contains", a, false));
     prim!("string-contains-ci", 2, 4, false, |a| search("string-contains-ci", a, true));
-    // MIT Scheme's searches, which Guile lacks: `(pattern string start)`
-    // answers where the match begins, `(pattern string end)` where it ends.
-    prim!("string-search-forward", 3, 0, false, |a| {
-        let pattern = sstring("string-search-forward", 1, a[0])?.s.borrow();
-        let (s, sp) = text_arg("string-search-forward", a, 1, 2)?;
-        let text = s.s.borrow();
-        let part = &text[sp.bstart..];
-        Ok(part.find(&**pattern).map_or(Value::FALSE, |b| Value::int(sp.char_index(part, b) as i64)))
-    });
-    prim!("string-search-backward", 3, 0, false, |a| {
-        let pattern = sstring("string-search-backward", 1, a[0])?.s.borrow();
-        let s = sstring("string-search-backward", 2, a[1])?.s.borrow();
-        let end = bounded(a[2], 0, char_len(&s))?;
-        let part = &s[..char_offset(&s, end)];
-        Ok(part.rfind(&**pattern).map_or(Value::FALSE, |b| Value::int(char_len(&part[..b + pattern.len()]) as i64)))
-    });
     prim!("string-prefix?", 2, 4, false, |a| with_two_parts("string-prefix?", a, 2, |x, y, _, _| Value::bool(is_prefix(x, y, false))));
     prim!("string-prefix-ci?", 2, 4, false, |a| with_two_parts("string-prefix-ci?", a, 2, |x, y, _, _| Value::bool(is_prefix(x, y, true))));
     prim!("string-suffix?", 2, 4, false, |a| with_two_parts("string-suffix?", a, 2, |x, y, _, _| Value::bool(is_suffix(x, y, false))));
@@ -1263,22 +1246,5 @@ pub(crate) fn init() {
     prim!("char-is-both?", 1, 0, false, |a| {
         let c = char_arg("char-is-both?", 1, a[0])?;
         Ok(Value::bool(charset::is_upper_case(c) || charset::is_lower_case(c)))
-    });
-    // MIT Scheme's digit conversions, which Guile lacks.
-    prim!("char->digit", 1, 1, false, |a| {
-        let c = char_arg("char->digit", 1, a[0])?;
-        let radix = match opt_arg(a, 1) {
-            Some(r) => bounded(r, 2, 36)? as u32,
-            None => 10,
-        };
-        Ok(c.to_digit(radix).map_or(Value::FALSE, |d| Value::int(d as i64)))
-    });
-    prim!("digit->char", 1, 1, false, |a| {
-        let radix = match opt_arg(a, 1) {
-            Some(r) => bounded(r, 2, 36)? as u32,
-            None => 10,
-        };
-        let digit = a[0].as_fixnum().and_then(|d| u32::try_from(d).ok());
-        Ok(digit.and_then(|d| char::from_digit(d, radix)).map_or(Value::FALSE, Value::char))
     });
 }

@@ -18,6 +18,7 @@ pub mod hashtable;
 pub mod heap;
 pub mod matcher;
 pub mod module;
+mod module_data;
 pub mod number;
 pub mod port;
 pub mod prims;
@@ -68,6 +69,7 @@ pub fn init() {
     matcher::init();
     goops::init();
     prims::init_scheme_prelude();
+    module::relocate_library_bindings();
 }
 
 /// The `errno` of a failed system call.  On Windows the error is a Win32

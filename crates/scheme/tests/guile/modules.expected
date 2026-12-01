@@ -1,0 +1,12 @@
+core-only (#f #f #f #f #f #f #f #f #f #f #f #f #f #f #f #f #f #f #f #f #f #f #f #f #f #f #f #f) 
+core (#t #t #t #t #t #t #t #t #t #t #t #t #t #t #t #t) 
+guile-user (#f #f #f #f #f #f #f #f #f #f #f #f #f #f #f #f #f #f #f #f #f #f #f #f #f #f #f #f) 
+absent (#f #f #f #f #f #f #f #f #f #f) 
+before #f #f #t 
+after #t #t #t 
+srfi-1 (#t #t #t #t #t #f #f) 
+goops (#t #t #t #t #f) 
+prefix #t #t #t #f #f 
+select #t #t #f 
+6 "1" "bb" 
+imported (3 2 1) (1 2) 

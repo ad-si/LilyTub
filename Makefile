@@ -88,6 +88,10 @@ fmt: ## Format the code
 guile-expected: ## Regenerate expected Scheme test output with the reference Guile
 	GUILE=$(GUILE) scripts/guile-tests.sh record
 
+.PHONY: guile-modules
+guile-modules: build ## Regenerate which built-ins Guile keeps out of (guile), with the reference Guile (needs upstream/guile)
+	GUILE=$(GUILE) uv run --no-project python scripts/extract-guile-modules.py upstream/guile/module target/debug/lilytub-scheme crates/scheme/src/module_data.rs
+
 .PHONY: guile-diff
 guile-diff: build ## Compare LilyTub's Scheme with the expected Guile output
 	scripts/guile-tests.sh diff

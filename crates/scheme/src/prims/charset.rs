@@ -472,8 +472,6 @@ pub(crate) fn init() {
         Ok(Value::bool(cs.contains(char_arg("char-set-contains?", 2, a[1])?)))
     });
     prim!("char-set-size", 1, 0, false, |a| Ok(Value::int(size(&set_arg("char-set-size", 1, a[0])?.ranges.borrow()) as i64)));
-    // Not in Guile; kept for SRFI-14 implementations that provide it.
-    prim!("char-set-empty?", 1, 0, false, |a| Ok(Value::bool(set_arg("char-set-empty?", 1, a[0])?.ranges.borrow().is_empty())));
     prim!("char-set-hash", 1, 1, false, |a| {
         let ranges = set_arg("char-set-hash", 1, a[0])?.snapshot();
         let bound = match opt_arg(a, 1) {

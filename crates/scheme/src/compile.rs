@@ -1307,12 +1307,12 @@ fn c_current_module_ref(cc: &Compiler, _: Value, _: &Scope, _: Ctx) -> R<Node> {
 }
 
 pub fn defcore(name: &str, f: CoreFn, special: Special) {
-    let mac = syntax::make_macro(MacroKind::Core(f), crate::value::intern(name), module::core_module(), special, true);
+    let mac = syntax::make_macro(MacroKind::Core(f), crate::value::intern(name), module::builtins_module(), special, true);
     module::defvar(name, mac);
 }
 
 pub fn defrewrite(name: &str, f: RewriteFn) {
-    let mac = syntax::make_macro(MacroKind::Rewrite(f), crate::value::intern(name), module::core_module(), Special::None, true);
+    let mac = syntax::make_macro(MacroKind::Rewrite(f), crate::value::intern(name), module::builtins_module(), Special::None, true);
     module::defvar(name, mac);
 }
 
@@ -1331,7 +1331,6 @@ pub(crate) fn init() {
     defcore("define-syntax-rule", c_define_syntax, Special::DefineSyntax);
     defcore("define-macro", c_define_syntax, Special::DefineSyntax);
     defcore("defmacro", c_define_syntax, Special::DefineSyntax);
-    defcore("define-public-macro", c_define_syntax, Special::DefineSyntax);
     defcore("defmacro-public", c_define_syntax, Special::DefineSyntax);
     defcore("defmacro*", c_define_syntax, Special::DefineSyntax);
     defcore("defmacro*-public", c_define_syntax, Special::DefineSyntax);

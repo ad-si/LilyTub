@@ -155,7 +155,7 @@ pub fn core_id(name: &str) -> Value {
             return v;
         }
         let symbol = intern(name);
-        let v = Value::foreign(Ident { symbol, parent: symbol, module: module::core_module(), toplevel: true });
+        let v = Value::foreign(Ident { symbol, parent: symbol, module: module::builtins_module(), toplevel: true });
         c.borrow_mut().insert(name.to_owned(), v);
         v
     })
@@ -501,7 +501,7 @@ pub fn macro_from_definition(cc: &Compiler, form: Value, toplevel: bool) -> R<(V
             let name = head.car();
             Ok((name, make_macro(MacroKind::Rules(rules), strip(name), cc.module, Special::None, toplevel)))
         }
-        "define-macro" | "define-public-macro" | "defmacro" | "defmacro-public" | "defmacro*" | "defmacro*-public" => {
+        "define-macro" | "defmacro" | "defmacro-public" | "defmacro*" | "defmacro*-public" => {
             let (name, proc_form) = if keyword.starts_with("defmacro") {
                 // (defmacro name formals body ...)
                 (items[1], Value::cons(lambda, Value::cons(items[2], Value::list(&items[3..]))))

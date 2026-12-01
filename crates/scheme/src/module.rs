@@ -43,6 +43,25 @@ thread_local! {
     static CURRENT: Cell<Option<Value>> = const { Cell::new(None) };
     static CORE: Cell<Option<Value>> = const { Cell::new(None) };
     static LOADER: Cell<Option<ModuleLoader>> = const { Cell::new(None) };
+    /// The built-in bindings moved out of the core module into library
+    /// modules (see [`relocate_library_bindings`]).
+    static LIBRARY: RefCell<FxHashMap<Value, Value>> = RefCell::new(FxHashMap::default());
+    static BUILTINS: Cell<Option<Value>> = const { Cell::new(None) };
+}
+
+/// The module in which the built-in macros and Rust code resolve names: it
+/// sees the core bindings and the library ones, as the Guile modules that
+/// define those macros and procedures see what they use.  It has no name
+/// in the module tree, so Scheme code cannot reach it.
+pub fn builtins_module() -> Value {
+    BUILTINS.with(|b| match b.get() {
+        Some(m) => m,
+        None => {
+            let m = make_module(Value::list(&[intern("%builtins")]), sym!("directory"));
+            b.set(Some(m));
+            m
+        }
+    })
 }
 
 /// Loads the source file that defines the module `name`; returns whether a
@@ -216,7 +235,8 @@ pub fn define_module(name: Value) -> Value {
     m
 }
 
-/// Modules whose bindings all live in the core module.
+/// Modules that are built in rather than loaded from a file: their
+/// bindings are the built-ins `relocate_library_bindings` gives them.
 fn is_builtin_module(name: Value) -> bool {
     let Some(first) = name.as_pair().and_then(|p| p.car().symbol_name()) else { return false };
     matches!(first, "ice-9" | "srfi" | "oop" | "rnrs" | "system" | "language" | "guile" | "scheme" | "texinfo" | "sxml")
@@ -280,8 +300,54 @@ pub fn module_variable(m: Value, symbol: Value) -> Option<Value> {
             return Some(var);
         }
     }
+    // An interface holds just what its module exports.
+    if module.kind.get() == sym!("interface") {
+        return None;
+    }
     let core = core_module();
-    if m != core { module_local_variable(core, symbol) } else { None }
+    if m != core
+        && let Some(var) = module_local_variable(core, symbol)
+    {
+        return Some(var);
+    }
+    if m == builtins_module() { LIBRARY.with(|l| l.borrow().get(&symbol).copied()) } else { None }
+}
+
+/// Moves the built-in bindings that Guile keeps out of `(guile)` into the
+/// library modules that export them (`module_data`), and adds to those
+/// modules the core bindings they re-export, so that a module sees them
+/// only once it imports them, as in Guile.
+pub fn relocate_library_bindings() {
+    let core = as_module(core_module()).expect("core module");
+    for library in crate::module_data::LIBRARY_MODULES {
+        let name = Value::list(&library.name.split(' ').map(intern).collect::<Vec<_>>());
+        let m = define_module(name);
+        let iface = public_interface(m);
+        for &binding in library.moved {
+            let symbol = intern(binding);
+            let var = match core.obarray.borrow_mut().remove(&symbol) {
+                Some(var) => {
+                    LIBRARY.with(|l| l.borrow_mut().insert(symbol, var));
+                    var
+                }
+                // Moved already for an earlier module, or not built in.
+                None => match LIBRARY.with(|l| l.borrow().get(&symbol).copied()) {
+                    Some(var) => var,
+                    None => continue,
+                },
+            };
+            module_add(m, symbol, var);
+            module_add(iface, symbol, var);
+        }
+        for &binding in library.reexported {
+            let symbol = intern(binding);
+            if let Some(var) = module_local_variable(core_module(), symbol) {
+                module_add(m, symbol, var);
+                module_add(iface, symbol, var);
+            }
+        }
+    }
+    core.order.borrow_mut().retain(|s| core.obarray.borrow().contains_key(s));
 }
 
 pub fn module_ensure_local_variable(m: Value, symbol: Value) -> Value {
@@ -363,9 +429,10 @@ pub fn defvar(name: &str, value: Value) {
     module_define(core_module(), intern(name), value);
 }
 
-/// Value of a core binding; panics if it does not exist.
+/// Value of a built-in binding, core or library; panics if it does not
+/// exist.
 pub fn core_ref(name: &str) -> Value {
-    module_ref(core_module(), intern(name)).unwrap_or_else(|| panic!("core binding `{name}` is missing"))
+    module_ref(builtins_module(), intern(name)).unwrap_or_else(|| panic!("core binding `{name}` is missing"))
 }
 
 /// Builds an interface exposing a subset of `iface`, optionally renamed.
@@ -379,25 +446,14 @@ pub fn custom_interface(iface: Value, select: Option<Vec<(Value, Value)>>, prefi
     match select {
         Some(pairs) => {
             for (orig, seen_as) in pairs {
-                let var = match module_local_variable(iface, orig) {
-                    Some(var) => var,
-                    // Built-in modules are views onto the core module.
-                    None => match module_local_variable(core_module(), orig) {
-                        Some(var) => var,
-                        None => return error::misc("resolve-interface", "no binding `~A' in module ~A", &[orig, source.name.get()]),
-                    },
+                let Some(var) = module_local_variable(iface, orig) else {
+                    return error::misc("resolve-interface", "no binding `~A' in module ~A", &[orig, source.name.get()]);
                 };
                 module_add(custom, rename(seen_as), var);
             }
         }
         None => {
-            // Built-in modules are views onto the core module, which has
-            // all their bindings (and more).
-            let mut bindings = module_bindings(iface);
-            if is_builtin_module(source.name.get()) {
-                bindings.extend(module_bindings(core_module()));
-            }
-            for (name, var) in bindings {
+            for (name, var) in module_bindings(iface) {
                 if !hide.contains(&name) {
                     module_add(custom, rename(name), var);
                 }
@@ -630,5 +686,4 @@ pub(crate) fn init() {
     prim!("module-observe", 2, 0, false, |_| Ok(Value::FALSE));
     prim!("module-modified", 1, 0, false, |_| Ok(Value::UNSPECIFIED));
 
-    defvar("root-module", core_module());
 }

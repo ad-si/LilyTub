@@ -220,7 +220,6 @@ pub(crate) fn init() {
         }
         Ok(Value::int(n))
     });
-    prim!("hash-table-count", 1, 0, false, |a| Ok(Value::int(table("hash-table-count", a[0])?.len() as i64)));
 
     macro_rules! family {
         ($ref:literal, $set:literal, $remove:literal, $get_handle:literal, $create_handle:literal, $mode:expr) => {

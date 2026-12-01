@@ -194,27 +194,6 @@ fn r_with_fluids(_: &Compiler, x: Value) -> R<Value> {
     dynamic_bindings(x, "with-fluids")
 }
 
-fn r_fluid_let(_: &Compiler, x: Value) -> R<Value> {
-    let parts = items(x)?;
-    if parts.len() < 3 {
-        return error::syntax("bad fluid-let", strip(x));
-    }
-    let mut lets = Vec::new();
-    let mut enter = Vec::new();
-    let mut leave = Vec::new();
-    for binding in items(parts[1])? {
-        let bp = items(binding)?;
-        if bp.len() != 2 {
-            return error::syntax("bad fluid-let binding", strip(binding));
-        }
-        let (new, old) = (gensym("new"), gensym("old"));
-        lets.push(l(&[new, bp[1]]));
-        lets.push(l(&[old, bp[0]]));
-        enter.push(l(&[k("set!"), bp[0], new]));
-        leave.push(l(&[k("set!"), bp[0], old]));
-    }
-    Ok(l(&[k("let"), l(&lets), l(&[core_ref("dynamic-wind"), thunk(&enter), thunk(&parts[2..]), thunk(&leave)])]))
-}
 
 fn r_and_let_star(_: &Compiler, x: Value) -> R<Value> {
     let parts = items(x)?;
@@ -510,7 +489,6 @@ pub(crate) fn init() {
     defrewrite("define-values", r_define_values);
     defrewrite("parameterize", r_parameterize);
     defrewrite("with-fluids", r_with_fluids);
-    defrewrite("fluid-let", r_fluid_let);
     defrewrite("and-let*", r_and_let_star);
     defrewrite("while", r_while);
     defrewrite("cut", r_cut);
@@ -527,7 +505,6 @@ pub(crate) fn init() {
     defrewrite("debug-set!", r_ignore);
     defrewrite("read-set!", r_read_set);
     defrewrite("print-set!", r_ignore);
-    defrewrite("use-syntax", r_ignore);
     defrewrite("let-keywords", r_let_keywords);
     defrewrite("let-keywords*", r_let_keywords);
     defrewrite("let-optional", r_let_optional);
