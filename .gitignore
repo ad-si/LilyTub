@@ -2,6 +2,8 @@
 /upstream
 *.pdf
 *.midi
+# LilyPond's output, which the MIDI tests compare with.
+!/crates/lilytub/tests/midi/*.midi
 .DS_Store
 /.work
 __pycache__/
