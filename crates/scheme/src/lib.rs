@@ -70,6 +70,49 @@ pub fn init() {
     prims::init_scheme_prelude();
 }
 
+/// The `errno` of a failed system call.  On Windows the error is a Win32
+/// error code, which the C library (and so Guile) reports as the `errno`
+/// its `_dosmaperr` maps it to.
+pub fn errno(err: &std::io::Error) -> i32 {
+    let Some(code) = err.raw_os_error() else { return 0 };
+    if !cfg!(windows) {
+        return code;
+    }
+    // The values of the Microsoft C library's <errno.h>.
+    const ENOENT: i32 = 2;
+    const E2BIG: i32 = 7;
+    const ENOEXEC: i32 = 8;
+    const EBADF: i32 = 9;
+    const ECHILD: i32 = 10;
+    const EAGAIN: i32 = 11;
+    const ENOMEM: i32 = 12;
+    const EACCES: i32 = 13;
+    const EEXIST: i32 = 17;
+    const EXDEV: i32 = 18;
+    const EINVAL: i32 = 22;
+    const EMFILE: i32 = 24;
+    const ENOSPC: i32 = 28;
+    const EPIPE: i32 = 32;
+    const ENOTEMPTY: i32 = 41;
+    match code {
+        2 | 3 | 15 | 18 | 53 | 67 | 161 | 206 => ENOENT,
+        4 => EMFILE,
+        5 | 16 | 19..=36 | 65 | 82 | 83 | 108 | 132 | 158 | 167 => EACCES,
+        6 | 114 | 130 => EBADF,
+        7..=9 | 1816 => ENOMEM,
+        10 => E2BIG,
+        11 | 188..=202 => ENOEXEC,
+        17 => EXDEV,
+        80 | 183 => EEXIST,
+        89 | 164 | 215 => EAGAIN,
+        109 => EPIPE,
+        112 => ENOSPC,
+        128 | 129 => ECHILD,
+        145 => ENOTEMPTY,
+        _ => EINVAL,
+    }
+}
+
 /// The process id, as `getpid` gives it.  WebAssembly has no processes;
 /// there it is 1.
 pub fn process_id() -> u32 {

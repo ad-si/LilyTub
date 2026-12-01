@@ -444,7 +444,7 @@ pub fn open_input_file(path: &str) -> R {
             "open-file",
             "~A: ~S",
             Value::list(&[Value::str(&io_message(&e)), Value::str(path)]),
-            Value::list(&[Value::int(e.raw_os_error().unwrap_or(0) as i64)]),
+            Value::list(&[Value::int(i64::from(crate::errno(&e)))]),
         ),
     }
 }
@@ -466,7 +466,7 @@ pub fn open_output_file(path: &str, append: bool) -> R {
             "open-file",
             "~A: ~S",
             Value::list(&[Value::str(&io_message(&e)), Value::str(path)]),
-            Value::list(&[Value::int(e.raw_os_error().unwrap_or(0) as i64)]),
+            Value::list(&[Value::int(i64::from(crate::errno(&e)))]),
         ),
     }
 }
@@ -512,7 +512,7 @@ pub fn open_with_flags(path: &str, flags: i64, mode: u32) -> R {
             "open-fdes",
             "~A",
             Value::list(&[Value::str(&io_message(&e))]),
-            Value::list(&[Value::int(e.raw_os_error().unwrap_or(0) as i64)]),
+            Value::list(&[Value::int(i64::from(crate::errno(&e)))]),
         )
     };
     let mut file = match options.open(path) {

@@ -161,7 +161,7 @@ pub fn system<T>(subr: &str, err: &std::io::Error) -> R<T> {
         subr,
         "~A",
         Value::list(&[Value::str(&err.to_string())]),
-        Value::list(&[Value::int(err.raw_os_error().unwrap_or(0) as i64)]),
+        Value::list(&[Value::int(i64::from(crate::errno(err)))]),
     )
 }
 

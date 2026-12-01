@@ -78,7 +78,7 @@ impl TimeTracer {
         let mut included = match File::open(name) {
             Ok(f) => f,
             Err(e) => {
-                let errno = e.raw_os_error().unwrap_or(0);
+                let errno = lilytub_scheme::errno(&e);
                 self.instant(&format!("failed to open included time-trace file {name} (errno={errno}); skipping"));
                 return false;
             }
@@ -87,7 +87,7 @@ impl TimeTracer {
         let end_pos = match included.seek(SeekFrom::End(-3)) {
             Ok(pos) => pos,
             Err(e) => {
-                let errno = e.raw_os_error().unwrap_or(0);
+                let errno = lilytub_scheme::errno(&e);
                 self.instant(&format!("failed to seek in included time-trace file {name} (errno={errno}); skipping"));
                 return false;
             }
@@ -98,7 +98,7 @@ impl TimeTracer {
             return false;
         }
         if let Err(e) = included.seek(SeekFrom::Start(0)) {
-            let errno = e.raw_os_error().unwrap_or(0);
+            let errno = lilytub_scheme::errno(&e);
             self.instant(&format!("failed to rewind in included time-trace file {name} (errno={errno}); skipping"));
             return false;
         }

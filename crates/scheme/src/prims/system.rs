@@ -58,7 +58,7 @@ fn io_error<T>(subr: &str, e: &std::io::Error, path: &str) -> R<T> {
         subr,
         "~A: ~S",
         Value::list(&[Value::str(&message), Value::str(path)]),
-        Value::list(&[Value::int(e.raw_os_error().unwrap_or(0) as i64)]),
+        Value::list(&[Value::int(i64::from(crate::errno(e)))]),
     )
 }
 
