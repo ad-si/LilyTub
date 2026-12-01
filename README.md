@@ -220,30 +220,30 @@ krilla and LilyPond with Ghostscript, see [PDF output](#pdf-output)):
 
 | Score | LilyPond | LilyTub | Speedup | Peak RSS (LilyPond / LilyTub) |
 | --- | ---: | ---: | ---: | ---: |
-| `{ c'4 }`, PDF | 0.23 s | 0.05 s | 4.4× | 79 / 42 MB |
-| `morgenlied.ly`, PDF | 0.49 s | 0.12 s | 4.0× | 96 / 58 MB |
-| `morgenlied.ly`, SVG | 2.87 s | 0.22 s | 12.9× | 120 / 65 MB |
-| 200 bars × 8 staves, PDF | 5.85 s | 1.71 s | 3.4× | 478 / 374 MB |
-| 200 bars × 8 staves, SVG | 73.1 s | 4.42 s | 16.6× | 533 / 470 MB |
-| 800 bars × 8 staves, PDF | 25.0 s | 8.04 s | 3.1× | 1889 / 1533 MB |
+| `{ c'4 }`, PDF | 0.22 s | 0.05 s | 4.7× | 73 / 42 MB |
+| `morgenlied.ly`, PDF | 0.45 s | 0.10 s | 4.4× | 89 / 57 MB |
+| `morgenlied.ly`, SVG | 2.89 s | 0.13 s | 23.0× | 114 / 65 MB |
+| 200 bars × 8 staves, PDF | 5.37 s | 1.41 s | 3.8× | 468 / 377 MB |
+| 200 bars × 8 staves, SVG | 72.4 s | 1.41 s | 51.2× | 530 / 469 MB |
+| 800 bars × 8 staves, PDF | 22.8 s | 6.42 s | 3.5× | 1883 / 1515 MB |
 
 LilyTub is faster than LilyPond on every one of LilyPond's 2097
 regression tests, rendered one after the other:
 
 | Output | LilyPond | LilyTub | Median speedup | Slowest test | Mean peak RSS |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| PDF (wall time) | 563 s | 127 s | 4.4× | 1.99× | 81 / 44 MB |
-| SVG (CPU time) | 845 s | 154 s | 4.3× | 1.36× | 85 / 45 MB |
+| PDF (wall time) | 511 s | 112 s | 4.5× | 1.74× | 74 / 44 MB |
+| SVG (CPU time) | 821 s | 133 s | 4.5× | 1.38× | 78 / 46 MB |
 
-- PDF output is typically 3–4.5× faster. Writing PDF with krilla instead
-  of PostScript and Ghostscript contributes a factor of 1.3–1.7; with
-  `-dbackend=ps`, LilyTub is 2–2.5× faster than LilyPond. SVG speedups are
-  larger mainly because LilyPond's SVG backend is slow (11× slower than its
-  PDF output on the same score), not because LilyTub's engraving is.
+- PDF output is typically 3.5–5× faster. Writing PDF with krilla instead
+  of PostScript and Ghostscript contributes a factor of 1.3–1.6; with
+  `-dbackend=ps`, LilyTub is 2.8–3× faster than LilyPond. SVG speedups are
+  larger mainly because LilyPond's SVG backend is slow (13× slower than its
+  PDF output on the 200-bar score), not because LilyTub's engraving is.
 - LilyTub uses less memory than LilyPond on all but one test, even though
   its Scheme heap is never collected (see [Scheme
   interpreter](#scheme-interpreter)). The exception is
-  `qr-code-version.ly` (144 MB against 101 MB), which builds a QR code in
+  `qr-code-version.ly` (146 MB against 95 MB), which builds a QR code in
   Scheme and so produces mostly garbage.
 - On macOS and Windows, LilyTub caches what the system's font files
   contain, as Fontconfig does (in `$XDG_CACHE_HOME/lilytub`, by default
