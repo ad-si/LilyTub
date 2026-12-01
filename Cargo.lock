@@ -386,7 +386,7 @@ dependencies = [
 
 [[package]]
 name = "lilytub"
-version = "0.1.9"
+version = "0.1.10"
 dependencies = [
  "fontdb",
  "krilla",
@@ -408,11 +408,11 @@ dependencies = [
 
 [[package]]
 name = "lilytub-lalr"
-version = "0.1.9"
+version = "0.1.10"
 
 [[package]]
 name = "lilytub-scheme"
-version = "0.1.9"
+version = "0.1.10"
 dependencies = [
  "memchr",
  "num-bigint",
