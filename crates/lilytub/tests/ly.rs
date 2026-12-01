@@ -5,6 +5,11 @@
 use std::path::PathBuf;
 use std::process::Command;
 
+/// Programs whose recorded output holds only on macOS, where it was
+/// recorded: the last digits of results computed with the platform's
+/// libm (`sin`, `atan2`, `exp`, ...), or fonts installed with the system.
+const MACOS_ONLY: &[&str] = &["fused-multiply-add.scm", "stems.scm", "system-fonts.scm"];
+
 #[test]
 fn matches_lilypond() {
     let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests/ly");
@@ -12,6 +17,7 @@ fn matches_lilypond() {
         .expect("test directory")
         .filter_map(|entry| entry.ok().map(|e| e.path()))
         .filter(|path| path.extension().is_some_and(|ext| ext == "scm"))
+        .filter(|path| cfg!(target_os = "macos") || !path.file_name().is_some_and(|name| MACOS_ONLY.iter().any(|m| name == *m)))
         .collect();
     programs.sort();
     assert!(!programs.is_empty(), "no test programs found");

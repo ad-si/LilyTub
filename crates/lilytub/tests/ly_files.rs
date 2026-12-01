@@ -10,6 +10,11 @@ use std::process::Command;
 /// The suites, as in `scripts/parse-tests.sh`.
 const SUITES: &[&str] = &["parse", "trace", "engravers", "pages", "layout", "typeset"];
 
+/// Programs (`SUITE/NAME.ly`) whose recorded output holds only on macOS,
+/// where it was recorded: the last digits of results computed with the
+/// platform's libm (`sin`, `atan2`, `exp`, ...).
+const MACOS_ONLY: &[&str] = &["typeset/fused-multiply-add.ly"];
+
 fn repo_root() -> PathBuf {
     let manifest_dir = Path::new(env!("CARGO_MANIFEST_DIR"));
     manifest_dir.ancestors().nth(2).expect("repository root").to_path_buf()
@@ -46,6 +51,10 @@ fn matches_lilypond() {
             .expect("test directory")
             .filter_map(|entry| entry.ok().map(|e| e.path()))
             .filter(|path| path.extension().is_some_and(|ext| ext == "ly"))
+            .filter(|path| {
+                cfg!(target_os = "macos")
+                    || !path.file_name().is_some_and(|name| MACOS_ONLY.contains(&format!("{suite}/{}", name.to_string_lossy()).as_str()))
+            })
             .collect();
         programs.sort();
         for program in programs {

@@ -1632,6 +1632,10 @@ mod tests {
     }
 
     #[test]
+    #[cfg_attr(
+        not(target_os = "macos"),
+        ignore = "recorded with macOS's libm, whose tanh, exp and pow round differently from other platforms'"
+    )]
     fn agrees_with_upstream() {
         lilytub_scheme::run(|| {
             let data_dir = crate::boot::data_dir().expect("data directory");
