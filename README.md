@@ -101,6 +101,26 @@ the binary finds them (relative to its resolved location; `LILYTUB_DATADIR`
 overrides it, and the embedded copy is the last resort). `make uninstall`
 removes them.
 
+### As a dependency
+
+To build the `lilytub` binary as part of another Cargo project, for
+example to pin it in that project's `Cargo.lock`, add a binary crate that
+depends on `lilytub` and calls `lilytub::main`:
+
+```rust
+#[global_allocator]
+static GLOBAL: lilytub::Allocator = lilytub::Allocator;
+
+fn main() -> std::process::ExitCode {
+    lilytub::main()
+}
+```
+
+The allocator is optional, but engraving is slower without it. With
+`default-features = false`, the data files are not compiled in: install
+`crates/lilytub/data` from the crate's package next to the binary as
+`../share/lilytub`, or point `LILYTUB_DATADIR` at it.
+
 ## Architecture
 
 GNU LilyPond consists of about 130k lines of C++, 59k lines of Guile Scheme,

@@ -90,3 +90,36 @@ pub mod warn;
 
 /// Version of GNU LilyPond whose behaviour and data files LilyTub tracks.
 pub const LILYPOND_VERSION: (u32, u32, u32) = (2, 26, 0);
+
+/// The allocator the `lilytub` binary uses.  Engraving makes millions of
+/// short-lived allocations (vectors of grobs, skylines, formatted numbers)
+/// on top of the Scheme arena; mimalloc serves them faster than the
+/// system allocator.  A library cannot choose the allocator, so a binary
+/// that runs LilyTub through [`main`] should declare it as well:
+///
+/// ```ignore
+/// #[global_allocator]
+/// static GLOBAL: lilytub::Allocator = lilytub::Allocator;
+/// ```
+#[cfg(not(target_family = "wasm"))]
+pub use mimalloc::MiMalloc as Allocator;
+
+/// Runs the `lilytub` command line with the process's arguments and
+/// returns its exit status, so that another crate can build a binary
+/// that does what `lilytub` does:
+///
+/// ```ignore
+/// #[global_allocator]
+/// static GLOBAL: lilytub::Allocator = lilytub::Allocator;
+///
+/// fn main() -> std::process::ExitCode {
+///     lilytub::main()
+/// }
+/// ```
+///
+/// Like `lilytub`, it finds its data files through `$LILYTUB_DATADIR`
+/// (see [`boot::data_dir`]).  It must be called only once per process.
+pub fn main() -> std::process::ExitCode {
+    let args: Vec<String> = std::env::args().collect();
+    std::process::ExitCode::from(lilytub_scheme::run(move || cli::run(args)))
+}
