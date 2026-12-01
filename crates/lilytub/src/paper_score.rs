@@ -3,6 +3,7 @@
 //! lily/paper-score-scheme.cc).
 
 use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 
 use lilytub_scheme::{Object, R, Value, prim};
 
@@ -18,10 +19,13 @@ pub struct PaperScore {
     layout: &'static OutputDef,
     system: Cell<Option<System>>,
     paper_systems: Cell<Value>,
-    // Caches, filled by `find_break_indices`.
-    cols: RefCell<Vec<PaperColumn>>,
-    break_indices: RefCell<Vec<usize>>,
-    break_ranks: RefCell<Vec<usize>>,
+    // Caches, filled by `find_break_indices`.  Shared rather than copied
+    // out: the pure-height and pure-bound callbacks ask for them once per
+    // candidate line, and copying all columns each time made long scores
+    // quadratic.
+    cols: RefCell<Rc<[PaperColumn]>>,
+    break_indices: RefCell<Rc<[usize]>>,
+    break_ranks: RefCell<Rc<[usize]>>,
 }
 
 impl Object for PaperScore {
@@ -41,9 +45,9 @@ impl PaperScore {
             layout,
             system: Cell::new(None),
             paper_systems: Cell::new(Value::FALSE),
-            cols: RefCell::new(Vec::new()),
-            break_indices: RefCell::new(Vec::new()),
-            break_ranks: RefCell::new(Vec::new()),
+            cols: RefCell::new(Rc::from([])),
+            break_indices: RefCell::new(Rc::from([])),
+            break_ranks: RefCell::new(Rc::from([])),
         });
         let ps = v.downcast::<PaperScore>().expect("paper score");
         ps.me.set(v);
@@ -86,33 +90,33 @@ impl PaperScore {
                 break_ranks.push(col.get_column().map_or(0, PaperColumn::get_rank));
             }
         }
-        *self.cols.borrow_mut() = cols;
-        *self.break_indices.borrow_mut() = break_indices;
-        *self.break_ranks.borrow_mut() = break_ranks;
+        *self.cols.borrow_mut() = cols.into();
+        *self.break_indices.borrow_mut() = break_indices.into();
+        *self.break_ranks.borrow_mut() = break_ranks.into();
         Ok(())
     }
 
     /// Ascending indices into `get_columns` of the breakable columns.
-    pub fn get_break_indices(&self) -> R<Vec<usize>> {
+    pub fn get_break_indices(&self) -> R<Rc<[usize]>> {
         if self.break_indices.borrow().is_empty() {
             self.find_break_indices()?;
         }
-        Ok(self.break_indices.borrow().clone())
+        Ok(Rc::clone(&self.break_indices.borrow()))
     }
 
-    pub fn get_columns(&self) -> R<Vec<PaperColumn>> {
+    pub fn get_columns(&self) -> R<Rc<[PaperColumn]>> {
         if self.cols.borrow().is_empty() {
             self.find_break_indices()?;
         }
-        Ok(self.cols.borrow().clone())
+        Ok(Rc::clone(&self.cols.borrow()))
     }
 
     /// Ascending ranks of the breakable columns.
-    pub fn get_break_ranks(&self) -> R<Vec<usize>> {
+    pub fn get_break_ranks(&self) -> R<Rc<[usize]>> {
         if self.break_ranks.borrow().is_empty() {
             self.find_break_indices()?;
         }
-        Ok(self.break_ranks.borrow().clone())
+        Ok(Rc::clone(&self.break_ranks.borrow()))
     }
 
     pub fn calc_breaking(&'static self) -> R<Vec<ColumnXPositions>> {

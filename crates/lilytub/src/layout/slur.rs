@@ -551,7 +551,7 @@ mod tests {
             let later = make_tie(b, c)?;
             tie_column::add_tie(tc, later)?;
             assert_eq!((tc.get_bound(LEFT)?, tc.get_bound(RIGHT)?), (Some(a), Some(b)));
-            assert_eq!(extract_grob_set(Some(tc.grob()), sym!("ties"))?, [late.grob(), early.grob(), later.grob()]);
+            assert_eq!(extract_grob_set(Some(tc.grob()), sym!("ties"))?[..], [late.grob(), early.grob(), later.grob()]);
             // A tie that is in a tie column already stays there.
             let other = spanner("TieColumn", "tie-column-interface", "'()")?;
             tie_column::add_tie(other, late)?;

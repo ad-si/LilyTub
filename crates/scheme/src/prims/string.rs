@@ -5,13 +5,16 @@
 //! into a [`Span`] that carries both character and byte positions.  For ASCII
 //! strings the two coincide and no scanning is needed.
 
+use std::cell::RefCell;
 use std::cmp::Ordering;
+use std::ops::Range;
+use std::rc::Rc;
 
 use crate::error::{self, R};
 use crate::eval::apply;
 use crate::prims::charset::{self, CharSet};
 use crate::prims::{char_arg, int_arg, native, opt_arg, proc_arg, string_arg, symbol_arg};
-use crate::value::{Keyword, SString, Value, gensym, intern, keyword, make_uninterned};
+use crate::value::{Keyword, SString, Text, Value, gensym, intern, keyword, make_uninterned};
 use crate::{number, prim, sym};
 
 fn sstring(subr: &str, pos: usize, v: Value) -> R<&'static SString> {
@@ -326,8 +329,49 @@ fn is_suffix(x: &str, y: &str, ci: bool) -> bool {
     x.chars().rev().all(|c| ys.next().is_some_and(|d| char_downcase(c) == char_downcase(d)))
 }
 
+/// A `string-contains` in a shared buffer: the buffer, the searched bytes
+/// in it, the needle and the byte offset found.
+type SharedSearch = (Rc<str>, Range<usize>, Box<str>, Option<usize>);
+
+thread_local! {
+    /// Recent searches in shared buffers, which are never modified (a
+    /// string that shares one copies it before changing), so the result of
+    /// a search stays valid; holding the buffer keeps its address from
+    /// being reused.  `svg-defs` in `output-svg.scm` searches the whole
+    /// SVG font for `</defs>` for each glyph it draws.
+    static SHARED_SEARCHES: RefCell<Vec<SharedSearch>> = const { RefCell::new(Vec::new()) };
+}
+
+const SHARED_SEARCHES_MAX: usize = 8;
+
+/// `memmem::find`, remembering the result when `hay` lies in `buf`.
+fn find_bytes(buf: Option<&Rc<str>>, hay: &str, needle: &str) -> Option<usize> {
+    // Short haystacks are cheaper to search than to look up.
+    let Some(buf) = buf.filter(|_| hay.len() >= 4096) else {
+        return memchr::memmem::find(hay.as_bytes(), needle.as_bytes());
+    };
+    let start = hay.as_ptr() as usize - buf.as_ptr() as usize;
+    let range = start..start + hay.len();
+    SHARED_SEARCHES.with(|cache| {
+        let mut cache = cache.borrow_mut();
+        if let Some((.., found)) = cache.iter().find(|(b, r, n, _)| Rc::ptr_eq(b, buf) && *r == range && **n == *needle) {
+            return *found;
+        }
+        let found = memchr::memmem::find(hay.as_bytes(), needle.as_bytes());
+        if cache.len() == SHARED_SEARCHES_MAX {
+            cache.remove(0);
+        }
+        cache.push((buf.clone(), range, needle.into(), found));
+        found
+    })
+}
+
 /// `(subr s1 s2 [start1 end1 start2 end2])`: where `s2` occurs in `s1`.
 fn search(subr: &str, a: &[Value], ci: bool) -> R {
+    let buf = match &*sstring(subr, 1, a[0])?.s.borrow() {
+        Text::Shared { buf, .. } if !ci => Some(buf.clone()),
+        _ => None,
+    };
     with_two_parts(subr, a, 2, |x, y, sp, _| {
         let found = if ci {
             // Folding maps each character to exactly one character, so
@@ -336,7 +380,7 @@ fn search(subr: &str, a: &[Value], ci: bool) -> R {
             let needle: String = y.chars().map(char_downcase).collect();
             folded.find(&needle).map(|b| folded[..b].chars().count())
         } else {
-            memchr::memmem::find(x.as_bytes(), y.as_bytes()).map(|b| if sp.ascii { b } else { x[..b].chars().count() })
+            find_bytes(buf.as_ref(), x, y).map(|b| if sp.ascii { b } else { x[..b].chars().count() })
         };
         found.map_or(Value::FALSE, |i| Value::int((sp.start + i) as i64))
     })

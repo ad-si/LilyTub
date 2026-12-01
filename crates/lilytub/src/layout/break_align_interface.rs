@@ -52,7 +52,7 @@ pub fn ordered_elements(me: Item) -> R<Vec<&'static Grob>> {
     let mut order = break_align_order(me)?;
 
     if order.is_false() {
-        return Ok(elts);
+        return Ok(elts.into_vec());
     }
 
     let mut writable_elts = elts;

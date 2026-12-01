@@ -345,7 +345,7 @@ impl SlurScoreState {
     /// `Slur_score_state::fill`.
     pub fn fill(&mut self) -> R<()> {
         let me = self.slur;
-        self.note_columns = pointer_group_interface::extract_grob_set(Some(me.grob()), sym!("note-columns"))?;
+        self.note_columns = pointer_group_interface::extract_grob_set(Some(me.grob()), sym!("note-columns"))?.into_vec();
 
         if self.note_columns.is_empty() {
             me.suicide();
@@ -363,7 +363,7 @@ impl SlurScoreState {
         self.dir = self.slur_direction()?;
         self.parameters.fill(me.grob())?;
 
-        let columns = pointer_group_interface::extract_grob_set(Some(me.grob()), sym!("note-columns"))?;
+        let columns = pointer_group_interface::extract_grob_set(Some(me.grob()), sym!("note-columns"))?.into_vec();
         let extra_objects = pointer_group_interface::extract_grob_set(Some(me.grob()), sym!("encompass-objects"))?;
 
         for a in Axis::BOTH {

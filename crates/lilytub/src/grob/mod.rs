@@ -55,7 +55,7 @@ mod system;
 mod tests;
 
 pub use closure::{add_offset_callback, axis_offset_symbol, axis_parent_positioning, chain_callback, chain_offset_callback};
-pub use grob_array::{GrobArray, grob_array_to_list, grob_list_to_grob_array, ly_scm2link_array};
+pub use grob_array::{GrobArray, GrobSet, grob_array_to_list, grob_list_to_grob_array, ly_scm2link_array};
 pub use interval_t::{IntervalBound, IntervalT, RankInterval, Slice, vsize_to_scm};
 pub use item::{Item, spanned_time_interval};
 pub use paper_column::PaperColumn;

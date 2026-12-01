@@ -147,7 +147,13 @@ impl TranslatorGroup {
     }
 
     pub fn translators(&self) -> Vec<&'static Translator> {
-        self.simple_trans_list.get().iter().filter_map(as_translator).collect()
+        self.translators_iter().collect()
+    }
+
+    /// The translators, walking the list as upstream does rather than
+    /// copying it: this runs for every translator at every time step.
+    pub fn translators_iter(&self) -> impl Iterator<Item = &'static Translator> + use<> {
+        self.simple_trans_list.get().iter().filter_map(as_translator)
     }
 
     pub fn connect_to_context(&'static self, c: &'static Context) -> R<()> {
@@ -262,7 +268,7 @@ impl TranslatorGroup {
 
     /// Calls one of the per-timestep methods on every translator.
     pub fn precomputed_translator_foreach(&self, method: TranslatorMethod) -> R<()> {
-        for tr in self.translators() {
+        for tr in self.translators_iter() {
             tr.call_method(method)?;
         }
         Ok(())
@@ -277,7 +283,7 @@ pub fn precomputed_recurse_over_translators(c: &'static Context, method: Transla
     if let Some(tg) = tg.filter(|_| dir == DOWN) {
         tg.precomputed_translator_foreach(method)?;
     }
-    for child in c.children() {
+    for child in c.children_iter() {
         precomputed_recurse_over_translators(child, method, dir)?;
     }
     if let Some(tg) = tg.filter(|_| dir == UP) {

@@ -9,7 +9,7 @@ use lilytub_scheme::{R, Value, prim};
 
 use crate::scm::{assert_smob, assert_type, type_error};
 
-use super::grob_array::{GrobArray, ly_scm2link_array};
+use super::grob_array::{GrobArray, GrobSet, ly_scm2link_array_shared};
 use super::{Grob, Item, Spanner};
 
 pub fn count(me: &Grob, sym: Value) -> R<usize> {
@@ -68,10 +68,13 @@ pub fn add_unordered_grob(me: &Grob, sym: Value, p: &'static Grob) -> R<()> {
 /// `internal_extract_grob_array` (`extract_grob_set`, `extract_grob_array`):
 /// the grobs in the grob array `symbol` of `elt`; none if there is no such
 /// array or no grob.
-pub fn extract_grob_set(elt: Option<&Grob>, symbol: Value) -> R<Vec<&'static Grob>> {
+///
+/// The result shares the array's contents (copied only if the array changes
+/// while the result is alive), as upstream's macro binds a reference.
+pub fn extract_grob_set(elt: Option<&Grob>, symbol: Value) -> R<GrobSet> {
     match elt {
-        Some(g) => Ok(ly_scm2link_array(g.get_object(symbol)?)),
-        None => Ok(Vec::new()),
+        Some(g) => Ok(ly_scm2link_array_shared(g.get_object(symbol)?)),
+        None => Ok(GrobSet::default()),
     }
 }
 
