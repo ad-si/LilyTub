@@ -12,9 +12,14 @@ pub struct FileName {
     pub is_absolute: bool,
 }
 
+/// Backslashes to slashes: on Windows the two are interchangeable.
+fn slashify(file_name: &str) -> String {
+    file_name.replace('\\', "/").replace("//", "/")
+}
+
 /// The directory part of a file name; empty if there is none.
 pub fn dir_name(file_name: &str) -> String {
-    let mut s = file_name.replace('\\', "/").replace("//", "/");
+    let mut s = slashify(file_name);
     if s.ends_with('/') {
         s.pop();
     }
@@ -30,7 +35,17 @@ pub fn get_working_directory() -> String {
 
 impl FileName {
     pub fn new(file_name: &str) -> FileName {
-        let mut name = FileName { is_absolute: file_name.starts_with(DIRSEP), ..FileName::default() };
+        // On Windows a drive (`c:`) is the root; `c:foo` is not absolute.
+        #[cfg(windows)]
+        let slashified = slashify(file_name);
+        #[cfg(windows)]
+        let (root, file_name) = match slashified.split_once(':') {
+            Some((root, rest)) => (root.to_owned(), rest),
+            None => (String::new(), slashified.as_str()),
+        };
+        #[cfg(not(windows))]
+        let root = String::new();
+        let mut name = FileName { root, is_absolute: file_name.starts_with(DIRSEP), ..FileName::default() };
         let mut rest = file_name;
         if let Some(i) = rest.rfind(DIRSEP) {
             name.dir = rest[..i].to_owned();
@@ -138,5 +153,19 @@ mod tests {
         assert_eq!(FileName::new("/a/./b/../c/x.ly").canonicalized().to_string(), "/a/c/x.ly");
         assert_eq!(FileName::new("a/../x.ly").canonicalized().to_string(), "./x.ly");
         assert_eq!(FileName::new("b/x").absolute("/cwd").to_string(), "/cwd/b/x");
+    }
+
+    /// As in flower/test-file-name.cc.
+    #[test]
+    fn drives() {
+        if cfg!(windows) {
+            assert_eq!(FileName::new("c:/abc/def.g").absolute("/home").to_string(), "c:/abc/def.g");
+            assert_eq!(FileName::new("c:abc/def.g").absolute("c:/home").to_string(), "c:/home/abc/def.g");
+            assert_eq!(FileName::new("d:abc/def.g").absolute("c:/home").to_string(), "c:/home/abc/def.g");
+            assert_eq!(FileName::new(r"D:\a\b\score.ly").to_string(), "D:/a/b/score.ly");
+            assert_eq!(FileName::new(r"D:\a\b\score.ly").base, "score");
+        } else {
+            assert_eq!(FileName::new("c:/abc/def.g").absolute("/home").to_string(), "/home/c:/abc/def.g");
+        }
     }
 }

@@ -8,9 +8,10 @@
 //!   upstream loads between them, is replaced by `fontdb`'s knowledge of
 //!   the system font directories and by the rules of Fontconfig's stock
 //!   configuration that alias metric-compatible families
-//!   (`30-metric-aliases.conf`), that pick generic families (`45-latin.conf`,
-//!   `48-guessfamily.conf`, `49-sansserif.conf`) and the lists those
-//!   stand for (`60-generic.conf`, `60-latin.conf`,
+//!   (`30-metric-aliases.conf`), that pick generic families
+//!   (`40-nonlatin.conf`, `45-latin.conf`, `48-guessfamily.conf`,
+//!   `49-sansserif.conf`) and the lists those stand for
+//!   (`60-generic.conf`, `60-latin.conf`,
 //!   `65-fonts-persian.conf`, `65-nonlatin.conf`, `69-unifont.conf`), as
 //!   installed with the reference Fontconfig.  The configuration for the
 //!   Emmentaler fonts has none of these.
@@ -45,9 +46,9 @@ use std::collections::HashMap;
 use std::rc::Rc;
 
 use super::face::{self, FontFace};
+use super::fc_aliases::STOCK_ALIASES;
 use super::fc_generic_data::GENERIC_FAMILY_CLASSES;
 use super::fc_lang_data::{EXCLUSIVE_LANGUAGES, ORTHOGRAPHIES};
-use super::fc_metric_aliases::METRIC_ALIASES;
 use super::font_cache::FontCache;
 use super::pango_description::{
     PANGO_STYLE_ITALIC, PANGO_STYLE_NORMAL, PANGO_STYLE_OBLIQUE, PANGO_WEIGHT_NORMAL, PANGO_WIDTH_NORMAL, PangoFontDescription,
@@ -145,6 +146,12 @@ impl Score {
             .then(self.width.total_cmp(&other.width))
             .then((self.decorative, self.order).cmp(&(other.decorative, other.order)))
     }
+}
+
+/// A file name as Fontconfig keeps it: on Windows with `/` for `\`
+/// (`FcConvertDosPath`), so names compare and print the same everywhere.
+fn fc_file_name(name: &str) -> String {
+    if cfg!(windows) { name.replace('\\', "/") } else { name.to_owned() }
 }
 
 /// The fonts matching a request, best first (a `PangoFontset`); the
@@ -562,86 +569,6 @@ fn generic_family_preferences(generic: &str) -> &'static [&'static str] {
     }
 }
 
-/// The well-known families that `45-latin.conf` gives a generic family,
-/// in the order of its rules.
-const LATIN_GENERIC_FAMILIES: [(&str, &[&str]); 6] = [
-    (
-        "serif",
-        &[
-            "Bitstream Vera Serif",
-            "Cambria",
-            "Constantia",
-            "DejaVu Serif",
-            "Elephant",
-            "Garamond",
-            "Georgia",
-            "Liberation Serif",
-            "Luxi Serif",
-            "MS Serif",
-            "Nimbus Roman No9 L",
-            "Nimbus Roman",
-            "Palatino Linotype",
-            "Thorndale AMT",
-            "Thorndale",
-            "Times New Roman",
-            "Times",
-        ],
-    ),
-    (
-        "sans-serif",
-        &[
-            "Albany AMT",
-            "Albany",
-            "Arial Unicode MS",
-            "Arial",
-            "Bitstream Vera Sans",
-            "Britannic",
-            "Calibri",
-            "Candara",
-            "Century Gothic",
-            "Corbel",
-            "DejaVu Sans",
-            "Helvetica LT Std",
-            "Helvetica",
-            "Haettenschweiler",
-            "Liberation Sans",
-            "MS Sans Serif",
-            "Nimbus Sans L",
-            "Nimbus Sans",
-            "Luxi Sans",
-            "Tahoma",
-            "Trebuchet MS",
-            "Twentieth Century",
-            "Verdana",
-        ],
-    ),
-    (
-        "monospace",
-        &[
-            "Andale Mono",
-            "Bitstream Vera Sans Mono",
-            "Consolas",
-            "Courier New",
-            "Courier Std",
-            "Courier",
-            "Cumberland AMT",
-            "Cumberland",
-            "DejaVu Sans Mono",
-            "Fixedsys",
-            "Inconsolata",
-            "Liberation Mono",
-            "Luxi Mono",
-            "Nimbus Mono L",
-            "Nimbus Mono",
-            "Nimbus Mono PS",
-            "Terminal",
-        ],
-    ),
-    ("fantasy", &["Bauhaus Std", "Cooper Std", "Copperplate Gothic Std", "Impact"]),
-    ("cursive", &["Comic Sans MS", "ITC Zapf Chancery Std", "Zapfino"]),
-    ("system-ui", &["Cantarell", "Noto Sans UI", "Segoe UI", "Segoe UI Historic", "Segoe UI Symbol"]),
-];
-
 fn is_generic(normalized: &str) -> bool {
     matches!(normalized, "serif" | "sans-serif" | "sansserif" | "sans" | "monospace" | "mono" | "cursive" | "fantasy")
 }
@@ -792,7 +719,7 @@ impl FontConfig {
             warn::error(&format!("failed adding font directory: {dir}"), "");
         }
         warn::debug_output(&format!("Adding font directory: {dir}"), true, "");
-        config.font_dirs.borrow_mut().push(dir);
+        config.font_dirs.borrow_mut().push(fc_file_name(&dir));
         warn::debug_output("Building font database...", true, "");
         warn::debug_output("\n", true, "");
         config
@@ -809,7 +736,7 @@ impl FontConfig {
                     let strong = element.attribute("binding") == Some("strong");
                     self.aliases.push(Alias { family, strong, prefer: list("prefer"), accept: list("accept"), default: list("default") });
                 }
-                "dir" => self.font_dirs.borrow_mut().push(element.text.trim().to_owned()),
+                "dir" => self.font_dirs.borrow_mut().push(fc_file_name(element.text.trim())),
                 // <selectfont>: LilyPond's files reject the patterns of
                 // variable fonts as a whole and of their named instances.
                 // Fontconfig still lists the default instance of such a
@@ -845,7 +772,7 @@ impl FontConfig {
         if !crate::file_path::is_dir(name) {
             return false;
         }
-        self.font_dirs.borrow_mut().push(name.to_owned());
+        self.font_dirs.borrow_mut().push(fc_file_name(name));
         self.invalidate();
         true
     }
@@ -855,7 +782,7 @@ impl FontConfig {
         if face::num_faces(name).is_err() {
             return false;
         }
-        self.font_files.borrow_mut().push(name.to_owned());
+        self.font_files.borrow_mut().push(fc_file_name(name));
         self.invalidate();
         true
     }
@@ -869,7 +796,7 @@ impl FontConfig {
         let mut faces = Vec::new();
         for info in db.faces() {
             let fontdb::Source::File(path) = &info.source else { continue };
-            let file_name = path.to_string_lossy().into_owned();
+            let file_name = fc_file_name(&path.to_string_lossy());
             let is_app_font = self.font_dirs.borrow().iter().any(|dir| file_name.starts_with(dir.as_str()))
                 || self.font_files.borrow().contains(&file_name);
             let mut families: Vec<String> = info.families.iter().map(|(name, _)| normalize_family(name)).collect();
@@ -972,10 +899,12 @@ impl FontConfig {
             return (list.into_iter().map(|(f, strong)| (normalize_family(&f), strong)).collect(), None);
         }
         // The stock configuration: metric-compatible families stand in for
-        // each other (`30-metric-aliases.conf`).  Families put by the one
-        // tested for take its binding with "same"; those at the very end
-        // have no such place and are bound weakly (`FcConfigAdd`).
-        for alias in METRIC_ALIASES {
+        // each other (`30-metric-aliases.conf`), and well-known families get
+        // a generic family at the end (`40-nonlatin.conf`, `45-latin.conf`).
+        // Families put by the one tested for take its binding with "same";
+        // those at the very end have no such place and are bound weakly
+        // (`FcConfigAdd`).
+        for alias in STOCK_ALIASES {
             let wanted = normalize_family(alias.family);
             let Some(at) = list.iter().position(|(f, _)| normalize_family(f) == wanted) else { continue };
             let placed = alias.same && list[at].1;
@@ -986,13 +915,6 @@ impl FontConfig {
                 list.insert(at + i, ((*family).to_owned(), placed));
             }
             list.extend(alias.default.iter().map(|family| ((*family).to_owned(), false)));
-        }
-        // The stock configuration: well-known families get a generic
-        // family at the end (`45-latin.conf`).
-        for (generic, members) in LATIN_GENERIC_FAMILIES {
-            if members.iter().any(|member| list.iter().any(|(f, _)| normalize_family(f) == normalize_family(member))) {
-                list.push(((*generic).to_owned(), false));
-            }
         }
         // `48-guessfamily.conf`, rule by rule: families whose names have
         // "mono", "sans" or "serif" get the generic family at the end, and

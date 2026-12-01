@@ -464,7 +464,7 @@ impl LilyLexer {
             full = file_path::find(&full);
         }
         if full.is_empty() {
-            let prefix = if current_dir.is_empty() { String::new() } else { format!("{current_dir}:") };
+            let prefix = if current_dir.is_empty() { String::new() } else { format!("{current_dir}{}", file_path::PATHSEP) };
             let msg = format!("cannot find file: `{name}'\n(search path: `{prefix}{}')", file_path::to_string());
             self.lexer_error(&msg);
             return;

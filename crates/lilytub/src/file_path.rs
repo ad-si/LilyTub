@@ -2,7 +2,11 @@
 //! (flower/file-path.cc, lily/relocate.cc).
 
 use std::cell::RefCell;
-use std::path::Path;
+
+use crate::file_name::FileName;
+
+/// The separator of the directories in a search path.
+pub const PATHSEP: &str = if cfg!(windows) { ";" } else { ":" };
 
 thread_local! {
     static GLOBAL_PATH: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
@@ -45,9 +49,9 @@ pub fn directories() -> Vec<String> {
     GLOBAL_PATH.with(|p| p.borrow().clone())
 }
 
-/// The search path joined with `:`, for messages.
+/// The search path joined with `:` (`;` on Windows), for messages.
 pub fn to_string() -> String {
-    directories().join(":")
+    directories().join(PATHSEP)
 }
 
 /// Finds a file: absolute names are checked as they are, others are
@@ -57,11 +61,24 @@ pub fn find(name: &str) -> String {
     if name.is_empty() || name == "-" {
         return name.to_owned();
     }
-    if Path::new(name).is_absolute() {
-        return if is_file(name) { name.to_owned() } else { String::new() };
+    let file_name = FileName::new(name);
+    if file_name.is_absolute {
+        let file_name = file_name.to_string();
+        return if is_file(&file_name) { file_name } else { String::new() };
     }
     for dir in directories() {
-        let candidate = if dir.is_empty() { name.to_owned() } else { format!("{}/{name}", dir.trim_end_matches('/')) };
+        // `dir` and `name` concatenated.
+        let mut file_name = FileName::new(name);
+        let mut dir = FileName::new(&dir);
+        file_name.root = std::mem::take(&mut dir.root);
+        file_name.is_absolute = std::mem::take(&mut dir.is_absolute);
+        let dir = dir.to_string();
+        if file_name.dir.is_empty() {
+            file_name.dir = dir;
+        } else if !dir.is_empty() {
+            file_name.dir = format!("{dir}/{}", file_name.dir);
+        }
+        let candidate = file_name.to_string();
         if is_file(&candidate) {
             return candidate;
         }
