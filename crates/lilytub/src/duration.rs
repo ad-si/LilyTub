@@ -220,13 +220,13 @@ pub(crate) fn init() {
     prim!("ly:duration->moment", 1, 0, false, |a| {
         Ok(Moment::from_main(duration_arg("ly_duration_2_moment", 1, a[0])?.length()).to_value())
     });
-    prim!("ly:duration->number", 1, 0, false, |a| Ok(from_rational(duration_arg("ly_duration_2_number", 1, a[0])?.length())));
+    prim!("ly:duration->number", 1, 0, false, |a| from_rational(duration_arg("ly_duration_2_number", 1, a[0])?.length()));
     prim!("ly:duration->string", 1, 0, false, |a| Ok(Value::string(duration_arg("ly_duration_2_string", 1, a[0])?.to_string())));
     prim!("ly:duration-factor", 1, 0, false, |a| {
         let factor = duration_arg("ly_duration_factor", 1, a[0])?.factor();
         Ok(Value::cons(Value::int(factor.numerator()), Value::int(factor.denominator())))
     });
-    prim!("ly:duration-scale", 1, 0, false, |a| Ok(from_rational(duration_arg("ly_duration_scale", 1, a[0])?.factor())));
+    prim!("ly:duration-scale", 1, 0, false, |a| from_rational(duration_arg("ly_duration_scale", 1, a[0])?.factor()));
     prim!("ly:duration-compress", 2, 0, false, |a| {
         let d = duration_arg("ly_duration_compress", 1, a[0])?;
         assert_type(is_rational(a[1]), "ly_duration_compress", 2, a[1], "rational")?;

@@ -211,14 +211,14 @@ pub(crate) fn init() {
         let d = moment_arg("ly_moment_mod", 2, a[1])?;
         Ok(Moment::new(m.main_part % d.main_part, m.grace_part % d.main_part).to_value())
     });
-    prim!("ly:moment-grace", 1, 0, false, |a| Ok(from_rational(moment_arg("ly_moment_grace", 1, a[0])?.grace_part)));
+    prim!("ly:moment-grace", 1, 0, false, |a| from_rational(moment_arg("ly_moment_grace", 1, a[0])?.grace_part));
     prim!("ly:moment-grace-numerator", 1, 0, false, |a| {
         Ok(Value::int(moment_arg("ly_moment_grace_numerator", 1, a[0])?.grace_part.numerator()))
     });
     prim!("ly:moment-grace-denominator", 1, 0, false, |a| {
         Ok(Value::int(moment_arg("ly_moment_grace_denominator", 1, a[0])?.grace_part.denominator()))
     });
-    prim!("ly:moment-main", 1, 0, false, |a| Ok(from_rational(moment_arg("ly_moment_main", 1, a[0])?.main_part)));
+    prim!("ly:moment-main", 1, 0, false, |a| from_rational(moment_arg("ly_moment_main", 1, a[0])?.main_part));
     prim!("ly:moment-main-numerator", 1, 0, false, |a| {
         Ok(Value::int(moment_arg("ly_moment_main_numerator", 1, a[0])?.main_part.numerator()))
     });

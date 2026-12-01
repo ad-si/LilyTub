@@ -23,15 +23,16 @@ pub fn to_rational(v: Value) -> Rational {
     }
 }
 
-/// `to_scm (Rational)`.
-pub fn from_rational(r: Rational) -> Value {
+/// `to_scm (Rational)`. A NaN (0/0) goes through `scm_divide (0, 0)`, which
+/// throws `numerical-overflow`.
+pub fn from_rational(r: Rational) -> R<Value> {
     if r.is_infinite() {
-        return Value::real(if r.is_negative() { f64::NEG_INFINITY } else { f64::INFINITY });
+        return Ok(Value::real(if r.is_negative() { f64::NEG_INFINITY } else { f64::INFINITY }));
     }
     if r.is_nan() {
-        return Value::real(f64::NAN);
+        return error::numerical_overflow("divide");
     }
-    number::make_ratio(r.numerator(), r.denominator())
+    Ok(number::make_ratio(r.numerator(), r.denominator()))
 }
 
 /// `scm_is_integer`.

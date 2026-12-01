@@ -165,6 +165,29 @@ pub fn system<T>(subr: &str, err: &std::io::Error) -> R<T> {
     )
 }
 
+/// The keys for which boot-9.scm sets `scm-error-printer` as exception
+/// printer; others (e.g. `numerical-overflow`) print as "Throw to key".
+const SCM_ERROR_PRINTER_KEYS: &[&str] = &[
+    "goops-error",
+    "host-not-found",
+    "misc-error",
+    "no-data",
+    "no-recovery",
+    "null-pointer-error",
+    "out-of-memory",
+    "out-of-range",
+    "program-error",
+    "read-error",
+    "regular-expression-syntax",
+    "signal",
+    "stack-overflow",
+    "system-error",
+    "try-again",
+    "unbound-variable",
+    "wrong-number-of-args",
+    "wrong-type-arg",
+];
+
 /// Renders a caught throw the way Guile reports an uncaught error.
 pub fn describe((key, args): (Value, Value)) -> String {
     use crate::printer::{display_string, write_string};
@@ -174,13 +197,21 @@ pub fn describe((key, args): (Value, Value)) -> String {
     {
         return text;
     }
-    // The `scm-error` convention: (subr message args data).
-    if items.len() >= 3 && (items[1].is_string()) {
+    // boot-9.scm's `keyword-error-printer`.
+    if key.symbol_name() == Some("keyword-argument-error")
+        && items.len() >= 4
+        && let Ok(faulty) = items[3].car()
+    {
+        return format!("{}: {}", display_string(items[1]), write_string(faulty));
+    }
+    // The `scm-error` convention: (subr message args data), for the keys
+    // that boot-9.scm gives `scm-error-printer`.
+    if items.len() >= 3 && items[1].is_string() && key.symbol_name().is_some_and(|k| SCM_ERROR_PRINTER_KEYS.contains(&k)) {
         let subr = items[0];
         let message = items[1].as_string().unwrap_or_default();
         let fmt_args = items[2].list_to_vec().unwrap_or_default();
         let body = crate::format::simple_format(&message, &fmt_args).unwrap_or(message);
         return if subr.is_false() { body } else { format!("In procedure {}: {}", display_string(subr), body) };
     }
-    format!("Throw to key `{}' with args `{}'", display_string(key), write_string(args))
+    format!("Throw to key `{}' with args `{}'.", display_string(key), write_string(args))
 }

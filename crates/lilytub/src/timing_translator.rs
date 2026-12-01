@@ -320,7 +320,7 @@ impl TranslatorImpl for TimingTranslator {
                 // A time signature scaled by \scaleDurations scales the
                 // nominal measure length by the same factor.
                 let factor = ev.get_property(sym!("duration")).downcast::<Duration>().map_or(Rational::from_int(1), Duration::factor);
-                poly_mlen = number::mul(poly_mlen, crate::scm::from_rational(factor))?;
+                poly_mlen = number::mul(poly_mlen, crate::scm::from_rational(factor)?)?;
                 if !lilytub_scheme::equal(poly_mlen, ref_mlen) {
                     ev.warning(&format!("conflicting measure length: {}", write_string(poly_mlen)));
                     warn::warning(&format!("measure length in Timing context: {}", write_string(ref_mlen)), "");

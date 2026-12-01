@@ -220,7 +220,7 @@ impl IteratorImpl for QuoteIterator {
                         let diff = pitch_interval(&mp, &qp);
                         ev = as_stream_event(ev.clone_prob()).expect("copy of a stream event");
                         ev.make_transposable();
-                        ev.transpose(diff);
+                        ev.transpose(diff)?;
                     }
                     if let Some(handle) = self.quote_handle.get() {
                         handle.event_source().broadcast(ev)?;

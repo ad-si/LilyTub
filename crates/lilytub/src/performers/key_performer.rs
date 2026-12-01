@@ -56,7 +56,7 @@ impl TranslatorImpl for KeyPerformer {
 
         let tp = tr.get_property(sym!("instrumentTransposition"));
         if let Some(tp) = tp.downcast::<Pitch>() {
-            pitchlist = transpose_key_alist(pitchlist, *tp);
+            pitchlist = transpose_key_alist(pitchlist, *tp)?;
         }
 
         let acc = apply(lily!("alterations-in-key"), &[pitchlist])?;
@@ -64,7 +64,7 @@ impl TranslatorImpl for KeyPerformer {
         let first = pitchlist.car()?;
         let key_do = Pitch::new(0, to_i32(first.car()?), to_rational(first.cdr()?));
 
-        let c_pitchlist = transpose_key_alist(pitchlist, key_do.negated());
+        let c_pitchlist = transpose_key_alist(pitchlist, key_do.negated())?;
 
         // MIDI keys are too limited for lilypond scales.  We check for
         // minor scale and assume major otherwise.

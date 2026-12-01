@@ -285,7 +285,8 @@ pub(crate) fn init() {
     defrewrite("match-let*", r_match_let);
 
     prim!("%match-error", 1, 0, false, |a| {
-        error::scm_error(crate::sym!("match-error"), "match", "no matching pattern: ~S", Value::list(&[a[0]]), Value::FALSE)
+        // ice-9/match.scm: (throw 'match-error "match" "no matching pattern" datum)
+        error::throw(crate::sym!("match-error"), Value::list(&[Value::str("match"), Value::str("no matching pattern"), a[0]]))
     });
     // Number of pairs in a possibly improper list; -1 if not a pair chain.
     prim!("%improper-length", 1, 0, false, |a| {

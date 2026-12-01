@@ -234,10 +234,6 @@ fn buffer_error<T>(subr: &str, i: i64) -> R<T> {
     throw(sym!("out-of-range"), Value::str(subr), "Argument 2 out of range: ~S", Value::list(&[i]), Value::list(&[i]))
 }
 
-fn overflow_error<T>(subr: &str) -> R<T> {
-    throw(sym!("numerical-overflow"), Value::str(subr), "Numerical overflow", Value::FALSE, Value::FALSE)
-}
-
 /// Guile's `integer->char`.
 fn integer_to_char(v: Value) -> R<char> {
     match v.as_fixnum() {
@@ -1378,7 +1374,7 @@ impl Fmt {
             if modifier.colon() {
                 let width = int(commawidth)?;
                 if width == 0 {
-                    return overflow_error("truncate-quotient");
+                    return error::numerical_overflow("truncate-quotient");
                 }
                 numlen += (numstr_len - if negative { 2 } else { 1 }) / width;
             }
@@ -1392,7 +1388,7 @@ impl Fmt {
         if modifier.colon() {
             let width = int(commawidth)?;
             if width == 0 {
-                return overflow_error("truncate-remainder");
+                return error::numerical_overflow("truncate-remainder");
             }
             let start = numstr_len % width;
             let ns = if negative { 1 } else { 0 };

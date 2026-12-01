@@ -325,9 +325,9 @@ impl Prob {
     }
 
     /// Transposes all pitches in the mutable properties, in place.
-    pub fn transpose(&self, delta: Pitch) {
+    pub fn transpose(&self, delta: Pitch) -> R<()> {
         if to_bool(self.get_property(sym!("untransposable"))) {
-            return;
+            return Ok(());
         }
         for entry in self.mutable.get().iter() {
             let Some(e) = entry.as_pair() else { continue };
@@ -340,18 +340,19 @@ impl Prob {
                 e.set_cdr(transposed.to_value());
             } else if prop == sym!("element") {
                 if let Some(m) = val.downcast::<Prob>() {
-                    m.transpose(delta);
+                    m.transpose(delta)?;
                 }
             } else if prop == sym!("elements") || prop == sym!("articulations") {
                 for item in val.iter() {
                     if let Some(p) = item.downcast::<Prob>() {
-                        p.transpose(delta);
+                        p.transpose(delta)?;
                     }
                 }
             } else if prop == sym!("pitch-alist") && val.is_pair() {
-                e.set_cdr(transpose_key_alist(val, delta));
+                e.set_cdr(transpose_key_alist(val, delta)?);
             }
         }
+        Ok(())
     }
 
     /// Converts music to a stream event of the corresponding class.
@@ -531,7 +532,7 @@ pub fn music_list_to_relative(list: Value, p: Pitch, ret_first: bool) -> R<Pitch
 
 /// Transposes a key signature alist, whose keys are steps or
 /// `(octave . step)` pairs.
-pub fn transpose_key_alist(alist: Value, p: Pitch) -> Value {
+pub fn transpose_key_alist(alist: Value, p: Pitch) -> R<Value> {
     let mut out = Vec::new();
     for entry in alist.iter() {
         let Some(e) = entry.as_pair() else { continue };
@@ -539,13 +540,13 @@ pub fn transpose_key_alist(alist: Value, p: Pitch) -> Value {
         if let Some(k) = key.as_pair() {
             let orig = Pitch::new(to_i32(k.car()), to_i32(k.cdr()), to_rational(alter)).transposed(p);
             let new_key = Value::cons(Value::int(orig.octave() as i64), Value::int(orig.notename() as i64));
-            out.push(Value::cons(new_key, crate::scm::from_rational(orig.alteration())));
+            out.push(Value::cons(new_key, crate::scm::from_rational(orig.alteration())?));
         } else if lilytub_scheme::number::is_number(key) {
             let orig = Pitch::new(0, to_i32(key), to_rational(alter)).transposed(p);
-            out.push(Value::cons(Value::int(orig.notename() as i64), crate::scm::from_rational(orig.alteration())));
+            out.push(Value::cons(Value::int(orig.notename() as i64), crate::scm::from_rational(orig.alteration())?));
         }
     }
-    Value::list(&out)
+    Ok(Value::list(&out))
 }
 
 fn optional(a: &[Value], i: usize) -> Option<Value> {
@@ -648,7 +649,7 @@ pub(crate) fn init() {
     prim!("ly:music-transpose", 2, 0, false, |a| {
         let m = music_arg("ly_music_transpose", 1, a[0])?;
         let p = assert_smob::<Pitch>("ly_music_transpose", 2, a[1], "Pitch")?;
-        m.transpose(*p);
+        m.transpose(*p)?;
         Ok(a[0])
     });
     prim!("ly:make-music-relative!", 2, 0, false, |a| {
@@ -677,7 +678,7 @@ pub(crate) fn init() {
     });
     prim!("ly:transpose-key-alist", 2, 0, false, |a| {
         let p = *assert_smob::<Pitch>("ly_transpose_key_alist", 2, a[1], "Pitch")?;
-        Ok(transpose_key_alist(a[0], p))
+        transpose_key_alist(a[0], p)
     });
 
     // ---- stream events ---------------------------------------------------

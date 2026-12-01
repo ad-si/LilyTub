@@ -219,7 +219,7 @@ impl TranslatorImpl for SpacingEngraver {
         let proportional_scm = tr.get_property(sym!("proportionalNotationDuration"));
         let proportional = if is_rational(proportional_scm) { to_rational(proportional_scm) } else { -Rational::INFINITY };
         if proportional >= Rational::ZERO {
-            let scm = from_rational(proportional);
+            let scm = from_rational(proportional)?;
             musical_column.set_property(sym!("shortest-playing-duration"), scm)?;
             musical_column.set_property(sym!("shortest-starter-duration"), scm)?;
             musical_column.set_property(sym!("used"), Value::TRUE)?;
@@ -257,8 +257,8 @@ impl TranslatorImpl for SpacingEngraver {
         shortest_playing = min(shortest_playing, starter);
 
         // Upstream asserts that `starter` is not zero here; it cannot be.
-        musical_column.set_property(sym!("shortest-playing-duration"), from_rational(shortest_playing))?;
-        musical_column.set_property(sym!("shortest-starter-duration"), from_rational(starter))?;
+        musical_column.set_property(sym!("shortest-playing-duration"), from_rational(shortest_playing)?)?;
+        musical_column.set_property(sym!("shortest-starter-duration"), from_rational(starter)?)?;
         Ok(())
     }
 

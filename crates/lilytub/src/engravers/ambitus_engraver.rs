@@ -229,7 +229,7 @@ impl TranslatorImpl for AmbitusEngraver {
                     accidental.suicide();
                     head.set_object(sym!("accidental-grob"), Value::NIL);
                 } else {
-                    accidental.set_property(sym!("alteration"), crate::scm::from_rational(p.alteration()))?;
+                    accidental.set_property(sym!("alteration"), crate::scm::from_rational(p.alteration())?)?;
                 }
                 separation_item::add_conditional_item(head.grob(), accidental_placement.grob())?;
                 accidental_placement::add_accidental(accidental_placement.grob(), accidental.grob(), false, 0)?;

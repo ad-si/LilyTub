@@ -297,9 +297,9 @@ pub(crate) fn init() {
     prim!("ly:pitch-negate", 1, 0, false, |a| Ok(pitch_arg("ly_pitch_negate", 1, a[0])?.negated().to_value()));
     prim!("ly:pitch-steps", 1, 0, false, |a| Ok(Value::int(pitch_arg("ly_pitch_steps", 1, a[0])?.steps() as i64)));
     prim!("ly:pitch-octave", 1, 0, false, |a| Ok(Value::int(pitch_arg("ly_pitch_octave", 1, a[0])?.octave() as i64)));
-    prim!("ly:pitch-alteration", 1, 0, false, |a| Ok(from_rational(pitch_arg("ly_pitch_alteration", 1, a[0])?.alteration())));
+    prim!("ly:pitch-alteration", 1, 0, false, |a| from_rational(pitch_arg("ly_pitch_alteration", 1, a[0])?.alteration()));
     prim!("ly:pitch-notename", 1, 0, false, |a| Ok(Value::int(pitch_arg("ly_pitch_notename", 1, a[0])?.notename() as i64)));
-    prim!("ly:pitch-tones", 1, 0, false, |a| Ok(from_rational(pitch_arg("ly_pitch_tones", 1, a[0])?.tone_pitch())));
+    prim!("ly:pitch-tones", 1, 0, false, |a| from_rational(pitch_arg("ly_pitch_tones", 1, a[0])?.tone_pitch()));
     prim!("ly:pitch-quartertones", 1, 0, false, |a| {
         Ok(Value::int(pitch_arg("ly_pitch_quartertones", 1, a[0])?.rounded_quartertone_pitch() as i64))
     });

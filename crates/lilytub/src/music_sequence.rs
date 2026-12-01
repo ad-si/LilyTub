@@ -13,12 +13,13 @@ use crate::rational::Rational;
 use crate::scm::type_error;
 use crate::warn;
 
-pub fn transpose_music_list(list: Value, delta: Pitch) {
+pub fn transpose_music_list(list: Value, delta: Pitch) -> R<()> {
     for item in list.iter() {
         if let Some(p) = as_prob(item) {
-            p.transpose(delta);
+            p.transpose(delta)?;
         }
     }
+    Ok(())
 }
 
 pub fn cumulative_length(list: Value) -> R<Moment> {

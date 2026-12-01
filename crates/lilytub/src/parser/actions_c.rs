@@ -348,7 +348,7 @@ fn bass_figure_alteration(f: &Frame) -> R {
             }
         }
 
-        m.set("alteration", from_rational(alter));
+        m.set("alteration", from_rational(alter)?);
         if bracket {
             m.set("alteration-bracket", Value::TRUE);
         }

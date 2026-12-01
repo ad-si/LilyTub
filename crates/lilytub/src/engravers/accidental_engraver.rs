@@ -440,7 +440,7 @@ impl TranslatorImpl for AccidentalEngraver {
                 } else {
                     // Upstream: not really correct if there is more than
                     // one note head with the same note name.
-                    localsig = assoc_prepend_x(localsig, key, Value::cons(from_rational(a), position))?;
+                    localsig = assoc_prepend_x(localsig, key, Value::cons(from_rational(a)?, position))?;
                 }
 
                 // The signature is set in this context even if it was found

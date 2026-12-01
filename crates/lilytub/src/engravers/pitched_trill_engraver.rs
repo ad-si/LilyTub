@@ -113,7 +113,7 @@ impl PitchedTrillEngraver {
             self.trill_accidental.set(Some(trill_accidental));
 
             // fixme upstream: naming -> alterations
-            trill_accidental.set_property(sym!("alteration"), from_rational(p.alteration()))?;
+            trill_accidental.set_property(sym!("alteration"), from_rational(p.alteration())?)?;
             side_position_interface::add_support(trill_accidental.grob(), trill_head.grob())?;
 
             trill_head.set_object(sym!("accidental-grob"), trill_accidental.self_scm());
