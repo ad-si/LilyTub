@@ -1075,6 +1075,10 @@ fn init_lists() {
 fn init_srfi1() {
     prim!("xcons", 2, 0, false, |a| Ok(Value::cons(a[1], a[0])));
     prim!("first", 1, 0, false, |a| nth("first", a[0], 0));
+    prim!("car+cdr", 1, 0, false, |a| {
+        let p = pair("car", 1, a[0])?;
+        Ok(Value::values(&[p.car(), p.cdr()]))
+    });
     prim!("second", 1, 0, false, |a| nth("second", a[0], 1));
     prim!("third", 1, 0, false, |a| nth("third", a[0], 2));
     prim!("fourth", 1, 0, false, |a| nth("fourth", a[0], 3));
@@ -1102,6 +1106,46 @@ fn init_srfi1() {
         Ok(Some(n)) => Ok(Value::int(n as i64)),
         Ok(None) => Ok(Value::FALSE),
         Err(()) => error::wrong_type("length+", 1, a[0]),
+    });
+    prim!("proper-list?", 1, 0, false, |a| Ok(Value::bool(a[0].is_list())));
+    prim!("circular-list?", 1, 0, false, |a| Ok(Value::bool(matches!(length_plus(a[0]), Ok(None)))));
+    prim!("dotted-list?", 1, 0, false, |a| Ok(Value::bool(length_plus(a[0]).is_err())));
+    prim!("not-pair?", 1, 0, false, |a| Ok(Value::bool(!a[0].is_pair())));
+    prim!("null-list?", 1, 0, false, |a| match length_plus(a[0]) {
+        Ok(Some(_)) => Ok(Value::bool(a[0].is_nil())),
+        Ok(None) => Ok(Value::FALSE),
+        // Guile's (error "not a proper list in null-list?").
+        Err(()) => error::scm_error(
+            sym!("misc-error"),
+            "",
+            "~A",
+            Value::list(&[Value::str("not a proper list in null-list?")]),
+            Value::FALSE,
+        ),
+    });
+    prim!("list=", 1, 0, true, |a| {
+        let same = Same::checked("list=", 1, a[0])?;
+        for w in a[1..].windows(2) {
+            let (mut l, mut r) = (w[0], w[1]);
+            loop {
+                if l.is_nil() {
+                    if !r.is_nil() {
+                        return Ok(Value::FALSE);
+                    }
+                    break;
+                }
+                if r.is_nil() {
+                    return Ok(Value::FALSE);
+                }
+                let (lp, rp) = (pair("car", 1, l)?, pair("car", 1, r)?);
+                if !same.test(lp.car(), rp.car())? {
+                    return Ok(Value::FALSE);
+                }
+                l = lp.cdr();
+                r = rp.cdr();
+            }
+        }
+        Ok(Value::TRUE)
     });
 
     prim!("take", 2, 0, false, list_head);
@@ -1164,6 +1208,43 @@ fn init_srfi1() {
             cur = p.cdr();
         }
         Ok(Value::values(&[out.finish(Value::NIL), cur]))
+    });
+    prim!("split-at!", 2, 0, false, |a| {
+        let Some(k) = number::to_i64(a[1]) else { return error::wrong_type("split-at!", 2, a[1]) };
+        if k < 0 {
+            return error::out_of_range("split-at!", 2, a[1]);
+        }
+        if k == 0 {
+            return Ok(Value::values(&[Value::NIL, a[0]]));
+        }
+        let mut cur = a[0];
+        for _ in 1..k {
+            cur = pair("cdr", 1, cur)?.cdr();
+        }
+        let last = pair("cdr", 1, cur)?;
+        let rest = last.cdr();
+        last.set_cdr(Value::NIL);
+        Ok(Value::values(&[a[0], rest]))
+    });
+    prim!("take-while!", 2, 0, false, |a| {
+        let pred = proc_arg("take-while!", 1, a[0])?;
+        let mut prev: Option<&'static Pair> = None;
+        let mut cur = a[1];
+        while !cur.is_nil() {
+            let p = pair("car", 1, cur)?;
+            if !truthy(apply(pred, &[p.car()])?) {
+                return Ok(match prev {
+                    Some(prev) => {
+                        prev.set_cdr(Value::NIL);
+                        a[1]
+                    }
+                    None => Value::NIL,
+                });
+            }
+            prev = Some(p);
+            cur = p.cdr();
+        }
+        Ok(a[1])
     });
     prim!("take-while", 2, 0, false, |a| {
         let pred = proc_arg("take-while", 1, a[0])?;
@@ -1261,6 +1342,37 @@ fn init_srfi1() {
 
     prim!("fold", 3, 0, true, fold);
     prim!("fold-right", 3, 0, true, fold_right);
+    prim!("pair-fold", 3, 0, true, |a| {
+        let kons = proc_arg("pair-fold", 1, a[0])?;
+        let mut acc = a[1];
+        let mut cursors = a[2..].to_vec();
+        // The tails are taken before KONS sees the pairs, which it may
+        // modify.
+        while !cursors.iter().any(|c| c.is_nil()) {
+            let tails = cursors.iter().map(|&c| Ok(pair("cdr", 1, c)?.cdr())).collect::<R<Vec<_>>>()?;
+            let mut row = std::mem::replace(&mut cursors, tails);
+            row.push(acc);
+            acc = apply(kons, &row)?;
+        }
+        Ok(acc)
+    });
+    prim!("pair-fold-right", 3, 0, true, |a| {
+        let kons = proc_arg("pair-fold-right", 1, a[0])?;
+        // Guile recurses down the lists before calling KONS from the last
+        // pairs back.
+        let mut rows = Vec::new();
+        let mut cursors = a[2..].to_vec();
+        while !cursors.iter().any(|c| c.is_nil()) {
+            let tails = cursors.iter().map(|&c| Ok(pair("cdr", 1, c)?.cdr())).collect::<R<Vec<_>>>()?;
+            rows.push(std::mem::replace(&mut cursors, tails));
+        }
+        let mut acc = a[1];
+        for mut row in rows.into_iter().rev() {
+            row.push(acc);
+            acc = apply(kons, &row)?;
+        }
+        Ok(acc)
+    });
     prim!("reduce", 3, 0, false, |a| {
         let f = proc_arg("reduce", 1, a[0])?;
         if a[2].is_nil() {
@@ -1365,6 +1477,23 @@ fn init_srfi1() {
         }
         Ok(Value::values(&[firsts.finish(Value::NIL), seconds.finish(Value::NIL)]))
     });
+    /// `unzip3` to `unzip5`: (map first l), (map second l) and so on, one
+    /// list after the other.
+    fn unzip(subr: &'static str, lst: Value, n: usize) -> R {
+        let items = list_arg(subr, 1, lst)?;
+        let mut columns = Vec::with_capacity(n);
+        for k in 0..n {
+            let mut column = ListBuilder::new();
+            for &item in &items {
+                column.push(nth(subr, item, k)?);
+            }
+            columns.push(column.finish(Value::NIL));
+        }
+        Ok(Value::values(&columns))
+    }
+    prim!("unzip3", 1, 0, false, |a| unzip("unzip3", a[0], 3));
+    prim!("unzip4", 1, 0, false, |a| unzip("unzip4", a[0], 4));
+    prim!("unzip5", 1, 0, false, |a| unzip("unzip5", a[0], 5));
 
     // Sets represented as lists.  A procedure `=` is always called with an
     // element of an earlier list first.
@@ -1378,7 +1507,7 @@ fn init_srfi1() {
         }
         Ok(set)
     });
-    prim!("lset-union", 1, 0, true, |a| {
+    fn lset_union(a: &[Value]) -> R {
         let same = Same::checked("lset-union", 1, a[0])?;
         let mut set = Value::NIL;
         for &lst in &a[1..] {
@@ -1399,8 +1528,9 @@ fn init_srfi1() {
             }
         }
         Ok(set)
-    });
-    prim!("lset-intersection", 2, 0, true, |a| {
+    }
+    prim!("lset-union", 1, 0, true, lset_union);
+    fn lset_intersection(a: &[Value]) -> R {
         let same = Same::checked("lset-intersection", 1, a[0])?;
         let mut out = ListBuilder::new();
         let mut cur = a[1];
@@ -1419,7 +1549,8 @@ fn init_srfi1() {
             cur = p.cdr();
         }
         Ok(out.finish(Value::NIL))
-    });
+    }
+    prim!("lset-intersection", 2, 0, true, lset_intersection);
     fn in_any(subr: &'static str, x: Value, lists: &[Value], same: Same) -> R<bool> {
         for &lst in lists {
             if contains(subr, x, lst, same, false)? {
@@ -1442,7 +1573,7 @@ fn init_srfi1() {
         }
         remove_strict("lset-difference!", a[1], |x| in_any("lset-difference!", x, &a[2..], same))
     });
-    prim!("lset-xor", 1, 0, true, |a| {
+    fn lset_xor(a: &[Value]) -> R {
         let same = Same::checked("lset-xor", 1, a[0])?;
         let mut set = Value::NIL;
         for &lst in &a[1..] {
@@ -1465,7 +1596,8 @@ fn init_srfi1() {
             set = out.finish(Value::NIL);
         }
         Ok(set)
-    });
+    }
+    prim!("lset-xor", 1, 0, true, lset_xor);
     /// `lset<=` and, with `both_ways`, `lset=`.
     fn lset_compare(subr: &'static str, a: &[Value], both_ways: bool) -> R {
         let same = Same::checked(subr, 1, a[0])?;
@@ -1492,6 +1624,45 @@ fn init_srfi1() {
     }
     prim!("lset<=", 1, 0, true, |a| lset_compare("lset<=", a, false));
     prim!("lset=", 1, 0, true, |a| lset_compare("lset=", a, true));
+    /// The elements of the first list missing from some other list, and
+    /// those in all of them, as two values.
+    fn lset_diff_intersection(a: &[Value]) -> R {
+        let same = Same::checked("lset-diff+intersection", 1, a[0])?;
+        let (mut diff, mut inter) = (ListBuilder::new(), ListBuilder::new());
+        let mut cur = a[1];
+        while !cur.is_nil() {
+            let p = pair("car", 1, cur)?;
+            let mut appears = true;
+            for &other in &a[2..] {
+                if !contains("member", p.car(), other, same, false)? {
+                    appears = false;
+                    break;
+                }
+            }
+            if appears { inter.push(p.car()) } else { diff.push(p.car()) }
+            cur = p.cdr();
+        }
+        Ok(Value::values(&[diff.finish(Value::NIL), inter.finish(Value::NIL)]))
+    }
+    prim!("lset-diff+intersection", 2, 0, true, lset_diff_intersection);
+    // Guile's linear-update variants check the equivalence and call the
+    // plain ones.
+    prim!("lset-union!", 1, 0, true, |a| {
+        proc_arg("lset-union!", 1, a[0])?;
+        lset_union(a)
+    });
+    prim!("lset-intersection!", 2, 0, true, |a| {
+        proc_arg("lset-intersection!", 1, a[0])?;
+        lset_intersection(a)
+    });
+    prim!("lset-xor!", 1, 0, true, |a| {
+        proc_arg("lset-xor!", 1, a[0])?;
+        lset_xor(a)
+    });
+    prim!("lset-diff+intersection!", 2, 0, true, |a| {
+        proc_arg("lset-diff+intersection!", 1, a[0])?;
+        lset_diff_intersection(a)
+    });
 }
 
 fn init_alists() {
