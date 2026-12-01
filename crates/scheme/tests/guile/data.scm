@@ -119,8 +119,8 @@
 
 ;; closing file ports
 (use-modules (ice-9 rdelim))
-(let ((name (string-append (or (getenv "TMPDIR") (getenv "TEMP") "/tmp")
-                          "/lilytub-port-test-" (number->string (getpid)))))
+(define tmpdir (or (getenv "TMPDIR") (getenv "TEMP") "/tmp"))
+(let ((name (string-append tmpdir "/lilytub-port-test-" (number->string (getpid)))))
   (with-output-to-file name (lambda () (display "abc")))
   (call-with-output-file name (lambda (p) (display "def" p)))
   (let ((p (open-output-file name)))
@@ -135,14 +135,13 @@
   (delete-file name)
   (newline))
 
-;; open with flags: exclusive creation, permissions, errors
-(let ((name (string-append "/tmp/lilytub-open-test-" (number->string (getpid)))))
+;; open with flags: exclusive creation, errors (permissions: permissions.scm)
+(let ((name (string-append tmpdir "/lilytub-open-test-" (number->string (getpid)))))
   (let ((p (open name (logior O_WRONLY O_CREAT O_EXCL) #o640)))
     (write (list (output-port? p) (input-port? p)))
     (display "first line" p)
     (newline p)
     (close-port p))
-  (write (logand (stat:perms (stat name)) #o777))
   (write (catch 'system-error (lambda () (open name (logior O_WRONLY O_CREAT O_EXCL)))
                 (lambda args (list (car args) (cadr args) (system-error-errno args)))))
   (let ((p (open name O_RDONLY)))

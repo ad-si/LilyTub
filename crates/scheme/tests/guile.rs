@@ -5,8 +5,8 @@ use std::path::PathBuf;
 use std::process::Command;
 
 /// Programs that need a Unix system: `open-pipe` runs `/bin/sh`, as
-/// Guile's does.
-const UNIX_ONLY: &[&str] = &["pipes.scm"];
+/// Guile's does, and Windows has no file permissions.
+const UNIX_ONLY: &[&str] = &["permissions.scm", "pipes.scm"];
 
 #[test]
 fn matches_guile() {

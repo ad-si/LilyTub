@@ -47,4 +47,4 @@ goops-error
 #(0 x 0) 3 x (0 x 0) #(1 2) #<unspecified> 
 #t abc #:xyz #t foobar #t 
 #t#t#t"uvw"
-(#t #f)416(system-error "open-fdes" 17)(#t #f "first line")"second"#<eof>(system-error "open-fdes" "~A" 2)
+(#t #f)(system-error "open-fdes" 17)(#t #f "first line")"second"#<eof>(system-error "open-fdes" "~A" 2)

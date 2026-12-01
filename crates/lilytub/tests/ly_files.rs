@@ -21,9 +21,10 @@ fn repo_root() -> PathBuf {
 }
 
 fn run(program: &Path, work_dir: &Path) -> String {
+    // With `/` on Windows too: some messages show the name as given.
     let output = Command::new(env!("CARGO_BIN_EXE_lilytub"))
         .arg("--loglevel=WARN")
-        .arg(program)
+        .arg(program.to_string_lossy().replace('\\', "/"))
         .current_dir(work_dir)
         // Until the font subsystem is merged.
         .env("LILYTUB_SKIP", "ly:reset-all-fonts")
