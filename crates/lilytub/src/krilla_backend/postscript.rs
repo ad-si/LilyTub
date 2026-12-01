@@ -6,7 +6,7 @@ use std::sync::Arc;
 
 use krilla::geom::Size;
 use krilla::pdf::{Pdf, PdfDocument};
-use lilytub_scheme::Value;
+use lilytub_scheme::{R, Value, error, sym};
 
 use super::{Matrix, PageOutputter};
 use crate::scm::to_real;
@@ -30,8 +30,6 @@ impl Matrix {
 #[derive(Default)]
 pub(super) struct PsCache {
     documents: HashMap<Vec<u8>, Option<PdfDocument>>,
-    /// Whether Ghostscript could not be run, which is not tried again.
-    no_ghostscript: bool,
 }
 
 /// Why `ps_to_pdf` failed.
@@ -43,12 +41,13 @@ enum PsError {
 }
 
 impl PsCache {
-    fn get(&mut self, program: Vec<u8>) -> Option<PdfDocument> {
+    /// The program converted to PDF, or `None` (after a warning) if
+    /// Ghostscript failed on it.  If Ghostscript cannot be run at all,
+    /// the file fails, as `ly:system` makes it fail in LilyPond, instead
+    /// of giving a PDF file with graphics missing.
+    fn get(&mut self, program: Vec<u8>) -> R<Option<PdfDocument>> {
         if let Some(doc) = self.documents.get(&program) {
-            return doc.clone();
-        }
-        if self.no_ghostscript {
-            return None;
+            return Ok(doc.clone());
         }
         let doc = match ps_to_pdf(&program).and_then(|pdf| Pdf::new(pdf).map_err(|e| PsError::Failed(format!("{e:?}")))) {
             Ok(pdf) if pdf.pages().len() == 1 => Some(PdfDocument::new(Arc::new(pdf))),
@@ -60,9 +59,8 @@ impl PsCache {
                 None
             }
             Err(PsError::NoGhostscript(message)) => {
-                warn::warning(&format!("EPS images and embedded PostScript are left out: {message}"), "");
-                self.no_ghostscript = true;
-                None
+                warn::non_fatal_error(&format!("EPS images and embedded PostScript need Ghostscript: {message}"), "");
+                return error::throw(sym!("ly-file-failed"), Value::NIL);
             }
             Err(PsError::Failed(message)) => {
                 warn::warning(&format!("cannot convert PostScript to PDF: {message}"), "");
@@ -70,7 +68,7 @@ impl PsCache {
             }
         };
         self.documents.insert(program, doc.clone());
-        doc
+        Ok(doc)
     }
 }
 
@@ -160,13 +158,13 @@ impl PageOutputter<'_, '_> {
     /// `factor`, its lower left corner at the current point.  Ghostscript
     /// converts it to PDF, as `dump-eps` in output-ps.scm writes it into
     /// the PostScript output.
-    pub(super) fn eps_file(&mut self, file_name: Value, contents: Value, bbox: Value, factor: Value) {
+    pub(super) fn eps_file(&mut self, file_name: Value, contents: Value, bbox: Value, factor: Value) -> R<()> {
         let b: Vec<f64> = bbox.iter().map(|v| to_real(v, 0.0)).collect();
-        let [x0, y0, x1, y1] = b[..] else { return };
+        let [x0, y0, x1, y1] = b[..] else { return Ok(()) };
         let (bw, bh) = (x1 - x0, y1 - y0);
-        let Some(contents) = contents.with_str(latin1_bytes) else { return };
+        let Some(contents) = contents.with_str(latin1_bytes) else { return Ok(()) };
         if !(bw > 0.0 && bh > 0.0) {
-            return;
+            return Ok(());
         }
         let name = file_name.as_string().unwrap_or_default();
         let mut program = format!(
@@ -176,25 +174,26 @@ impl PageOutputter<'_, '_> {
         .into_bytes();
         program.extend_from_slice(&contents);
         program.extend_from_slice(format!("\n%%EndDocument\n{END_EPSF}showpage\n").as_bytes());
-        let Some(doc) = self.ps.get(program) else { return };
+        let Some(doc) = self.ps.get(program)? else { return Ok(()) };
         let factor = to_real(factor, 1.0);
         let (x, y) = self.current;
-        let Some(size) = Size::from_wh((bw * factor) as f32, (bh * factor) as f32) else { return };
+        let Some(size) = Size::from_wh((bw * factor) as f32, (bh * factor) as f32) else { return Ok(()) };
         // The PDF page is y-down, user space y-up.
         self.surface.push_transform(&Matrix::new(1.0, 0.0, 0.0, -1.0, x, y + bh * factor).to_krilla());
         self.surface.draw_pdf_page(&doc, size, 0);
         self.surface.pop();
+        Ok(())
     }
 
     /// `embedded-ps`: PostScript code run at the current point, in the
     /// coordinates and with the color of the PS backend, where staff
     /// spaces are the units.  Ghostscript converts it to a PDF page of the
     /// size of the page, which covers the page.
-    pub(super) fn embedded_ps(&mut self, code: Value) {
-        let Some(code) = code.with_str(latin1_bytes) else { return };
-        let Some(inverse) = self.gs.ctm.invert() else { return };
+    pub(super) fn embedded_ps(&mut self, code: Value) -> R<()> {
+        let Some(code) = code.with_str(latin1_bytes) else { return Ok(()) };
+        let Some(inverse) = self.gs.ctm.invert() else { return Ok(()) };
         let (pw, ph) = self.settings.page_size;
-        let Some(size) = Size::from_wh(pw as f32, ph as f32) else { return };
+        let Some(size) = Size::from_wh(pw as f32, ph as f32) else { return Ok(()) };
         // User space to the PDF page's space, which is y-up.
         let [a, b, c, d, e, f] = self.gs.ctm.0;
         let [red, green, blue, _] = self.gs.rgba.map(|v| v.clamp(0.0, 1.0));
@@ -208,9 +207,10 @@ impl PageOutputter<'_, '_> {
         .into_bytes();
         program.extend_from_slice(&code);
         program.extend_from_slice(b"\nshowpage\n");
-        let Some(doc) = self.ps.get(program) else { return };
+        let Some(doc) = self.ps.get(program)? else { return Ok(()) };
         self.surface.push_transform(&inverse.to_krilla());
         self.surface.draw_pdf_page(&doc, size, 0);
         self.surface.pop();
+        Ok(())
     }
 }

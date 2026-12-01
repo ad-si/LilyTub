@@ -63,7 +63,7 @@ mod postscript;
 /// embedded PostScript to PDF.
 #[cfg(target_family = "wasm")]
 mod postscript {
-    use lilytub_scheme::Value;
+    use lilytub_scheme::{R, Value};
 
     use super::PageOutputter;
     use crate::warn;
@@ -74,12 +74,14 @@ mod postscript {
     }
 
     impl PageOutputter<'_, '_> {
-        pub(super) fn eps_file(&mut self, _file_name: Value, _contents: Value, _bbox: Value, _factor: Value) {
+        pub(super) fn eps_file(&mut self, _file_name: Value, _contents: Value, _bbox: Value, _factor: Value) -> R<()> {
             self.warn_no_ghostscript();
+            Ok(())
         }
 
-        pub(super) fn embedded_ps(&mut self, _code: Value) {
+        pub(super) fn embedded_ps(&mut self, _code: Value) -> R<()> {
             self.warn_no_ghostscript();
+            Ok(())
         }
 
         fn warn_no_ghostscript(&mut self) {
@@ -780,11 +782,11 @@ impl PageOutputter<'_, '_> {
         } else if head == sym!("utf-8-string") {
             return Ok(Value::FALSE);
         } else if head == sym!("eps-file") {
-            self.eps_file(arg[0], arg[1], arg[2], arg[3]);
+            self.eps_file(arg[0], arg[1], arg[2], arg[3])?;
         } else if head == sym!("png-file") {
             self.png_file(arg[0], arg[3], arg[4])?;
         } else if head == sym!("embedded-ps") {
-            self.embedded_ps(arg[0]);
+            self.embedded_ps(arg[0])?;
         }
         Ok(Value::UNSPECIFIED)
     }

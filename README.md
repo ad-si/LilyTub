@@ -49,8 +49,8 @@ lilytub -dbackend=ps score.ly   # score.pdf through PostScript and Ghostscript
 The pages look the same either way, but the files differ:
 
 - EPS images (`\epsfile`) and `\postscript` are embedded as PDF forms,
-  each distinct image only once; without `gs` they are left out with a
-  warning.
+  each distinct image only once. If `gs` cannot be run, the file fails
+  and no PDF is written, as with LilyPond.
 - Landscape pages are landscape pages, not rotated portrait pages.
 - Point-and-click links cover the whole of rotated or scaled grobs.
 - The files are smaller: about half the size with point-and-click.

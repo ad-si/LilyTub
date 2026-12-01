@@ -35,13 +35,24 @@ fn run(name: &str, args: &[&str]) -> (PathBuf, Output) {
 
 /// Runs lilytub on `score.ly` in a directory with `files`.
 fn run_with(name: &str, args: &[&str], files: &[(&str, &str)]) -> (PathBuf, Output) {
+    run_env(name, args, files, &[])
+}
+
+/// `run_with`, with the environment variables `env` set.
+fn run_env(name: &str, args: &[&str], files: &[(&str, &str)], env: &[(&str, &Path)]) -> (PathBuf, Output) {
     let work = Path::new(env!("CARGO_TARGET_TMPDIR")).join("krilla_pdf").join(name);
     let _ = std::fs::remove_dir_all(&work);
     std::fs::create_dir_all(&work).expect("work directory");
     for (file, contents) in files {
         std::fs::write(work.join(file), contents).expect("input file");
     }
-    let output = Command::new(env!("CARGO_BIN_EXE_lilytub")).args(args).arg("score.ly").current_dir(&work).output().expect("lilytub");
+    let output = Command::new(env!("CARGO_BIN_EXE_lilytub"))
+        .args(args)
+        .arg("score.ly")
+        .envs(env.iter().copied())
+        .current_dir(&work)
+        .output()
+        .expect("lilytub");
     (work, output)
 }
 
@@ -167,4 +178,26 @@ showpage
     // and one of the page's size for the PostScript.
     assert_eq!(count(&pdf, "/Subtype/Form"), 2);
     assert_eq!(count(&pdf, "/BBox[0 0 100 50]"), 1);
+}
+
+#[test]
+fn fails_without_ghostscript_for_postscript() {
+    const PS_SCORE: &str = r##"\version "2.26.0"
+\markup \postscript "0 0 moveto 5 3 lineto stroke"
+{ c'1 }
+"##;
+    // A `PATH` without Ghostscript.
+    let empty = Path::new(env!("CARGO_TARGET_TMPDIR")).join("krilla_pdf").join("empty-path");
+    std::fs::create_dir_all(&empty).expect("empty directory");
+    let (work, output) = run_env("no-gs", &[], &[("score.ly", PS_SCORE)], &[("PATH", &empty)]);
+    let log = String::from_utf8_lossy(&output.stderr);
+    assert!(!output.status.success(), "lilytub succeeded\n{log}");
+    assert!(log.contains("error: EPS images and embedded PostScript need Ghostscript"), "{log}");
+    assert!(!work.join("score.pdf").exists(), "a PDF file was written\n{log}");
+
+    // Scores without PostScript don't need it.
+    let (work, output) = run_env("no-gs-needed", &[], &[("score.ly", SCORE)], &[("PATH", &empty)]);
+    let log = String::from_utf8_lossy(&output.stderr);
+    assert!(output.status.success(), "lilytub failed\n{log}");
+    assert!(work.join("score.pdf").exists());
 }
