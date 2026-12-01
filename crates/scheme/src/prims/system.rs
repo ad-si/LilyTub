@@ -315,8 +315,11 @@ pub(crate) fn init() {
     prim!("stat:perms", 1, 0, false, |a| stat_field("stat:perms", a, 14));
     prim!("basename", 1, 1, false, |a| {
         let path = string_arg("basename", 1, a[0])?;
-        let trimmed = path.trim_end_matches('/');
-        let mut base = if trimmed.is_empty() && !path.is_empty() { "/" } else { trimmed.rsplit('/').next().unwrap_or("") }.to_owned();
+        // "/" and "//" are special, as POSIX's basename specifies.
+        if path == "/" || path == "//" {
+            return Ok(Value::str("/"));
+        }
+        let mut base = path[last_component(&path)..].to_owned();
         if let Some(suffix) = opt_arg(a, 1) {
             let suffix = string_arg("basename", 2, suffix)?;
             if base.len() > suffix.len() && base.ends_with(&suffix) {
@@ -325,16 +328,7 @@ pub(crate) fn init() {
         }
         Ok(Value::string(base))
     });
-    prim!("dirname", 1, 0, false, |a| {
-        let path = string_arg("dirname", 1, a[0])?;
-        let trimmed = path.trim_end_matches('/');
-        Ok(Value::str(match trimmed.rfind('/') {
-            Some(0) => "/",
-            Some(i) => trimmed[..i].trim_end_matches('/'),
-            None if trimmed.is_empty() && !path.is_empty() => "/",
-            None => ".",
-        }))
-    });
+    prim!("dirname", 1, 0, false, |a| Ok(Value::string(dir_name(&string_arg("dirname", 1, a[0])?))));
     prim!("canonicalize-path", 1, 0, false, |a| {
         let path = string_arg("canonicalize-path", 1, a[0])?;
         match std::fs::canonicalize(&path) {
@@ -581,4 +575,64 @@ pub(crate) fn init() {
         crate::port::as_port(port).unwrap().write_str(&format!("{}\n", parts.join(" ")))?;
         Ok(Value::UNSPECIFIED)
     });
+}
+
+// File names as Gnulib's dirname module (which Guile uses) takes them
+// apart: on Windows, `\` separates as well as `/`, a drive (`c:`)
+// prefixes the name and may be followed by a relative name, and `//`
+// starts a network name.
+
+fn is_slash(b: u8) -> bool {
+    b == b'/' || (cfg!(windows) && b == b'\\')
+}
+
+/// `FILE_SYSTEM_PREFIX_LEN`: the length of the drive prefix.
+fn prefix_len(file: &[u8]) -> usize {
+    if cfg!(windows) && file.len() >= 2 && file[0].is_ascii_alphabetic() && file[1] == b':' { 2 } else { 0 }
+}
+
+/// `last_component`: where the last component of `file` starts.
+fn last_component(file: &str) -> usize {
+    let file = file.as_bytes();
+    let mut base = prefix_len(file);
+    while base < file.len() && is_slash(file[base]) {
+        base += 1;
+    }
+    let mut last_was_slash = false;
+    for (i, &b) in file.iter().enumerate().skip(base) {
+        if is_slash(b) {
+            last_was_slash = true;
+        } else if last_was_slash {
+            base = i;
+            last_was_slash = false;
+        }
+    }
+    base
+}
+
+/// `mdir_name`: the leading directories of `file`.
+fn dir_name(file: &str) -> String {
+    let bytes = file.as_bytes();
+    let at = |i: usize| bytes.get(i).copied().unwrap_or(0);
+    // `dir_len`.
+    let prefix = prefix_len(bytes);
+    let mut prefix_length = prefix;
+    prefix_length += if prefix != 0 {
+        usize::from(is_slash(at(prefix)))
+    } else if is_slash(at(0)) {
+        // `DOUBLE_SLASH_IS_DISTINCT_ROOT`.
+        if cfg!(windows) && is_slash(at(1)) && !is_slash(at(2)) { 2 } else { 1 }
+    } else {
+        0
+    };
+    let mut length = last_component(file);
+    while prefix_length < length && is_slash(bytes[length - 1]) {
+        length -= 1;
+    }
+    let append_dot = length == 0 || (cfg!(windows) && length == prefix && at(2) != 0 && !is_slash(at(2)));
+    let mut dir = file[..length].to_owned();
+    if append_dot {
+        dir.push('.');
+    }
+    dir
 }
