@@ -57,8 +57,8 @@ pub fn print(grob: Value) -> R {
         xext = Interval::new(0.0, 0.0);
     }
 
-    let mut left_br = bracket::make_enclosing_bracket(me, me, elements.clone(), Axis::Y, LEFT)?;
-    let mut right_br = bracket::make_enclosing_bracket(me, me, elements, Axis::Y, RIGHT)?;
+    let mut left_br = bracket::make_enclosing_bracket(me, me, elements.to_vec(), Axis::Y, LEFT)?;
+    let mut right_br = bracket::make_enclosing_bracket(me, me, elements.into_vec(), Axis::Y, RIGHT)?;
 
     xext.widen(me.get_property_real(sym!("padding"), 0.25)?);
     left_br.translate_axis(xext.at(LEFT), Axis::X)?;

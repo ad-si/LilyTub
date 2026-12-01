@@ -34,7 +34,7 @@ pub fn print(smob: Value) -> R {
         }
     }
 
-    let b = bracket::make_enclosing_bracket(me_grob, me_grob, enclosed, Axis::X, get_grob_direction(me_grob)?)?;
+    let b = bracket::make_enclosing_bracket(me_grob, me_grob, enclosed.into_vec(), Axis::X, get_grob_direction(me_grob)?)?;
     Ok(b.to_value())
 }
 

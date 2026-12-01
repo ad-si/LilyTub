@@ -1,5 +1,12 @@
 use std::process::ExitCode;
 
+// Engraving makes millions of short-lived allocations (vectors of grobs,
+// skylines, formatted numbers) on top of the Scheme arena; mimalloc serves
+// them faster than the system allocator.
+#[cfg(not(target_family = "wasm"))]
+#[global_allocator]
+static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
+
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().collect();
     ExitCode::from(lilytub_scheme::run(move || lilytub::cli::run(args)))

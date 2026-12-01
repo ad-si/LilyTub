@@ -584,7 +584,7 @@ impl EngraverGroup {
             return true;
         }
         let Some(context) = tg.context() else { return false };
-        context.children().into_iter().filter_map(group_of_context).any(|(child_tg, group)| group.pending_grobs(child_tg))
+        context.children_iter().filter_map(group_of_context).any(|(child_tg, group)| group.pending_grobs(child_tg))
     }
 
     /// Lets the engravers process and acknowledge the grobs announced in
@@ -593,7 +593,7 @@ impl EngraverGroup {
         loop {
             // DOCME upstream: why is this inside the loop?
             if let Some(context) = tg.context() {
-                for (child_tg, group) in context.children().into_iter().filter_map(group_of_context) {
+                for (child_tg, group) in context.children_iter().filter_map(group_of_context) {
                     group.do_announces(child_tg)?;
                 }
             }

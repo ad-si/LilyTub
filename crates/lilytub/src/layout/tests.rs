@@ -112,7 +112,7 @@ fn pure_heights_of_a_group_in_a_score() {
         }
 
         root.pre_processing()?;
-        assert_eq!(crate::grob::missing::paper_score_get_break_ranks(ps.value())?, vec![0, 2, 4]);
+        assert_eq!(crate::grob::missing::paper_score_get_break_ranks(ps.value())?[..], [0, 2, 4]);
 
         let relevant = axis_group_interface::calc_pure_relevant_grobs(g.self_scm())?;
         assert_eq!(names(&GrobArray::unsmob(relevant).expect("grob array").array()), ["A", "B", "D", "C"]);

@@ -724,7 +724,7 @@ impl ConstrainedBreaking {
         let first_line = line_dimension_interval(l, 0)?;
         let other_lines = line_dimension_interval(l, 1)?;
         // Do all the rod/spring problems.
-        self.breaks = pscore.get_break_indices()?;
+        self.breaks = pscore.get_break_indices()?.to_vec();
         self.all = pscore.root_system().used_columns()?;
         let break_count = self.breaks.len();
         self.lines.resize(break_count, break_count, LineDetails::default());

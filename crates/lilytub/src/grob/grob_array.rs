@@ -2,6 +2,8 @@
 //! `elements` (lily/grob-array.cc, lily/grob-array-scheme.cc).
 
 use std::cell::{Cell, Ref, RefCell, RefMut};
+use std::ops::{Deref, DerefMut};
+use std::rc::Rc;
 
 use lilytub_scheme::{Object, R, Value, apply, display_string, error, number, prim};
 
@@ -12,8 +14,107 @@ use crate::warn;
 use super::interval_t::vsize_to_scm;
 use super::{Grob, uniquify};
 
+/// The grobs of an array.  Shared with the snapshots taken of it, which
+/// are copied only when the array changes while one is alive: callbacks
+/// read large arrays such as a system's `columns` far more often than
+/// anything changes them.
+type GrobVec = Rc<Vec<&'static Grob>>;
+
+/// A snapshot of a grob array (`extract_grob_set`) that shares the
+/// array's contents.  It reads like a `Vec`; changing it copies the
+/// contents first, so the array itself never changes through it.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct GrobSet(GrobVec);
+
+impl PartialEq<Vec<&'static Grob>> for GrobSet {
+    fn eq(&self, other: &Vec<&'static Grob>) -> bool {
+        *self.0 == *other
+    }
+}
+
+impl GrobSet {
+    pub fn into_vec(self) -> Vec<&'static Grob> {
+        Rc::unwrap_or_clone(self.0)
+    }
+}
+
+impl Deref for GrobSet {
+    type Target = Vec<&'static Grob>;
+    fn deref(&self) -> &Vec<&'static Grob> {
+        &self.0
+    }
+}
+
+impl DerefMut for GrobSet {
+    fn deref_mut(&mut self) -> &mut Vec<&'static Grob> {
+        Rc::make_mut(&mut self.0)
+    }
+}
+
+impl From<Vec<&'static Grob>> for GrobSet {
+    fn from(v: Vec<&'static Grob>) -> GrobSet {
+        GrobSet(Rc::new(v))
+    }
+}
+
+impl From<GrobSet> for Vec<&'static Grob> {
+    fn from(s: GrobSet) -> Vec<&'static Grob> {
+        s.into_vec()
+    }
+}
+
+/// The owning iterator of a [`GrobSet`].
+pub struct GrobSetIter {
+    set: GrobVec,
+    front: usize,
+    back: usize,
+}
+
+impl Iterator for GrobSetIter {
+    type Item = &'static Grob;
+    fn next(&mut self) -> Option<&'static Grob> {
+        if self.front == self.back {
+            return None;
+        }
+        self.front += 1;
+        Some(self.set[self.front - 1])
+    }
+    fn size_hint(&self) -> (usize, Option<usize>) {
+        (self.back - self.front, Some(self.back - self.front))
+    }
+}
+
+impl DoubleEndedIterator for GrobSetIter {
+    fn next_back(&mut self) -> Option<&'static Grob> {
+        if self.front == self.back {
+            return None;
+        }
+        self.back -= 1;
+        Some(self.set[self.back])
+    }
+}
+
+impl ExactSizeIterator for GrobSetIter {}
+
+impl IntoIterator for GrobSet {
+    type Item = &'static Grob;
+    type IntoIter = GrobSetIter;
+    fn into_iter(self) -> GrobSetIter {
+        let back = self.0.len();
+        GrobSetIter { set: self.0, front: 0, back }
+    }
+}
+
+impl<'a> IntoIterator for &'a GrobSet {
+    type Item = &'a &'static Grob;
+    type IntoIter = std::slice::Iter<'a, &'static Grob>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.0.iter()
+    }
+}
+
 pub struct GrobArray {
-    grobs: RefCell<Vec<&'static Grob>>,
+    grobs: RefCell<GrobVec>,
     ordered: Cell<bool>,
     this: Cell<Value>,
 }
@@ -21,7 +122,8 @@ pub struct GrobArray {
 impl GrobArray {
     /// A new, empty, ordered array.
     pub fn new() -> &'static GrobArray {
-        let value = Value::foreign(GrobArray { grobs: RefCell::new(Vec::new()), ordered: Cell::new(true), this: Cell::new(Value::FALSE) });
+        let value =
+            Value::foreign(GrobArray { grobs: RefCell::new(Rc::default()), ordered: Cell::new(true), this: Cell::new(Value::FALSE) });
         let array = value.downcast::<GrobArray>().expect("grob array");
         array.this.set(value);
         array
@@ -72,36 +174,42 @@ impl GrobArray {
 
     pub fn remove_duplicates(&self) {
         assert!(!self.ordered.get());
-        uniquify(&mut self.grobs.borrow_mut());
+        uniquify(Rc::make_mut(&mut self.grobs.borrow_mut()));
     }
 
     pub fn clear(&self) {
-        self.grobs.borrow_mut().clear();
+        Rc::make_mut(&mut self.grobs.borrow_mut()).clear();
     }
 
     pub fn add(&self, x: &'static Grob) {
-        self.grobs.borrow_mut().push(x);
+        Rc::make_mut(&mut self.grobs.borrow_mut()).push(x);
     }
 
     pub fn set_array(&self, src: &[&'static Grob]) {
-        *self.grobs.borrow_mut() = src.to_vec();
+        *self.grobs.borrow_mut() = Rc::new(src.to_vec());
     }
 
     /// A snapshot of the contents.  Prefer this for loops that call back
     /// into Scheme or otherwise might touch the array.
     pub fn array(&self) -> Vec<&'static Grob> {
-        self.grobs.borrow().clone()
+        self.grobs.borrow().to_vec()
+    }
+
+    /// A snapshot of the contents that shares them with the array until
+    /// either changes.
+    pub fn shared(&self) -> GrobSet {
+        GrobSet(Rc::clone(&self.grobs.borrow()))
     }
 
     /// Direct read access; must not be held while the array may change.
     pub fn array_reference(&self) -> Ref<'_, Vec<&'static Grob>> {
-        self.grobs.borrow()
+        Ref::map(self.grobs.borrow(), |v| &**v)
     }
 
     /// Direct write access; must not be held across calls that may read
     /// the array.
     pub fn array_reference_mut(&self) -> RefMut<'_, Vec<&'static Grob>> {
-        self.grobs.borrow_mut()
+        RefMut::map(self.grobs.borrow_mut(), Rc::make_mut)
     }
 }
 
@@ -122,6 +230,11 @@ impl Object for GrobArray {
 /// `ly_scm2link_array`: the grobs of a grob array value, or none.
 pub fn ly_scm2link_array(x: Value) -> Vec<&'static Grob> {
     GrobArray::unsmob(x).map_or_else(Vec::new, GrobArray::array)
+}
+
+/// `ly_scm2link_array`, sharing the array's contents.
+pub fn ly_scm2link_array_shared(x: Value) -> GrobSet {
+    GrobArray::unsmob(x).map_or_else(GrobSet::default, GrobArray::shared)
 }
 
 pub fn grob_list_to_grob_array(lst: Value) -> Value {

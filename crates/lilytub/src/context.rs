@@ -211,7 +211,13 @@ impl Context {
     }
 
     pub fn children(&self) -> Vec<&'static Context> {
-        self.context_list.get().iter().filter_map(as_context).collect()
+        self.children_iter().collect()
+    }
+
+    /// The child contexts, walking the list as upstream does rather than
+    /// copying it.
+    pub fn children_iter(&self) -> impl Iterator<Item = &'static Context> + use<> {
+        self.context_list.get().iter().filter_map(as_context)
     }
 
     pub fn event_source(&self) -> &'static Dispatcher {

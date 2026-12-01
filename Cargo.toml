@@ -16,6 +16,7 @@ fontdb = { version = "0.23", default-features = false, features = ["std", "fs"] 
 krilla = { version = "0.8.2", default-features = false, features = ["raster-images"] }
 memchr = "2"
 memmap2 = "0.9"
+mimalloc = { version = "0.1", default-features = false }
 miniz_oxide = "0.8"
 num-bigint = "0.4"
 num-integer = "0.1"

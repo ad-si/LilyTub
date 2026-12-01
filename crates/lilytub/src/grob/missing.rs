@@ -73,7 +73,7 @@ pub fn paper_score_typeset_system(pscore: Value, system: System) -> R<()> {
 
 /// `Paper_score::get_break_ranks`: the ranks of the columns at which a
 /// line may be broken, in ascending order.
-pub fn paper_score_get_break_ranks(pscore: Value) -> R<Vec<usize>> {
+pub fn paper_score_get_break_ranks(pscore: Value) -> R<std::rc::Rc<[usize]>> {
     match crate::paper_score::as_paper_score(pscore) {
         Some(ps) => ps.get_break_ranks(),
         None => crate::scm::type_error("get_break_ranks", 1, pscore, "Paper_score"),
@@ -82,7 +82,7 @@ pub fn paper_score_get_break_ranks(pscore: Value) -> R<Vec<usize>> {
 
 /// `Paper_score::get_break_indices`: for each break rank, the index of
 /// its column in `get_columns`.
-pub fn paper_score_get_break_indices(pscore: Value) -> R<Vec<usize>> {
+pub fn paper_score_get_break_indices(pscore: Value) -> R<std::rc::Rc<[usize]>> {
     match crate::paper_score::as_paper_score(pscore) {
         Some(ps) => ps.get_break_indices(),
         None => crate::scm::type_error("get_break_indices", 1, pscore, "Paper_score"),
@@ -90,7 +90,7 @@ pub fn paper_score_get_break_indices(pscore: Value) -> R<Vec<usize>> {
 }
 
 /// `Paper_score::get_columns`.
-pub fn paper_score_get_columns(pscore: Value) -> R<Vec<PaperColumn>> {
+pub fn paper_score_get_columns(pscore: Value) -> R<std::rc::Rc<[PaperColumn]>> {
     match crate::paper_score::as_paper_score(pscore) {
         Some(ps) => ps.get_columns(),
         None => crate::scm::type_error("get_columns", 1, pscore, "Paper_score"),

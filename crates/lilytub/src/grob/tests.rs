@@ -383,7 +383,7 @@ fn seams_raise_errors() {
         expect_warning("axes should be nonempty")?;
         root.add_column(col)?;
         assert_eq!((col.get_rank(), root.column(0)?), (0, Some(col)));
-        assert_eq!((extract_grob_set(Some(root.grob()), sym!("elements"))?, col.get_y_parent()), (vec![col.grob()], None));
+        assert_eq!((extract_grob_set(Some(root.grob()), sym!("elements"))?.into_vec(), col.get_y_parent()), (vec![col.grob()], None));
 
         // A child of an alignment needs the alignment's pure translation.
         let alignment = make_grob_from_alist(scheme("'((meta . ((name . A) (classes . (Spanner)) (interfaces . (align-interface)))))")?)?;

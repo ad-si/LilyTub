@@ -102,7 +102,7 @@ pub fn boxes(me: &'static Grob, left: Option<&'static Grob>) -> R<Vec<Box>> {
             elts.extend(other_elts);
             elts
         }
-        None => read_only_elts,
+        None => read_only_elts.into_vec(),
     };
 
     let ycommon = common_refpoint_of_array(&elts, Some(me), Axis::Y);

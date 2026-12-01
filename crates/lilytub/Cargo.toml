@@ -41,6 +41,7 @@ unicode-script.workspace = true
 fontdb = { workspace = true, features = ["memmap", "fontconfig"] }
 krilla = { workspace = true, features = ["pdf"] }
 memmap2.workspace = true
+mimalloc.workspace = true
 
 [build-dependencies]
 lilytub-lalr.workspace = true
