@@ -361,7 +361,7 @@ fn r_include_from_path(c: &Compiler, x: Value) -> R<Value> {
     let Some(found) = crate::eval::search_load_path(&name) else {
         return error::syntax_violation(crate::sym!("include-from-path"), "file not found in path", strip(x), strip(file));
     };
-    let canonical = std::fs::canonicalize(&found).map_or(found, |p| p.to_string_lossy().into_owned());
+    let canonical = crate::canonicalize(&found).map_or(found, |p| p.to_string_lossy().into_owned());
     r_include(c, l(&[k("include"), Value::str(&canonical)]))
 }
 

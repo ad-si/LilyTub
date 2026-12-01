@@ -20,7 +20,7 @@ pub fn data_dir() -> Option<PathBuf> {
     }
     // Resolving symlinks makes a link to the binary (as package managers
     // put in their `bin`) find the data of the installation it points to.
-    if let Ok(exe) = std::env::current_exe().and_then(|exe| exe.canonicalize())
+    if let Ok(exe) = std::env::current_exe().and_then(lilytub_scheme::canonicalize)
         && let Some(prefix) = exe.parent().and_then(Path::parent)
     {
         let dir = prefix.join("share/lilytub");
@@ -30,7 +30,7 @@ pub fn data_dir() -> Option<PathBuf> {
     }
     let dev = Path::new(env!("CARGO_MANIFEST_DIR")).join("data");
     if is_data_dir(&dev) {
-        return dev.canonicalize().ok();
+        return lilytub_scheme::canonicalize(dev).ok();
     }
     #[cfg(feature = "embedded-data")]
     if let Some(dir) = embedded::extract() {

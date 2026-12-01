@@ -83,6 +83,21 @@ pub fn process_id() -> u32 {
     }
 }
 
+/// `std::fs::canonicalize`, but on Windows a path on a drive comes back
+/// as `C:\...` rather than in the verbatim form `\\?\C:\...`, in which
+/// `/` is not a separator: joining `data/ly` to it would name nothing.
+pub fn canonicalize(path: impl AsRef<std::path::Path>) -> std::io::Result<std::path::PathBuf> {
+    let canonical = std::fs::canonicalize(path)?;
+    #[cfg(windows)]
+    if let Some(std::path::Component::Prefix(prefix)) = canonical.components().next()
+        && let std::path::Prefix::VerbatimDisk(_) = prefix.kind()
+        && let Some(rest) = canonical.to_str().and_then(|s| s.strip_prefix(r"\\?\"))
+    {
+        return Ok(std::path::PathBuf::from(rest));
+    }
+    Ok(canonical)
+}
+
 /// Stack size of the interpreter thread.  Scheme code recurses deeply and
 /// each Scheme call consumes several native frames.
 #[cfg(not(target_family = "wasm"))]
