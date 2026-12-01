@@ -39,8 +39,14 @@ impl TranslatorImpl for RestCollisionEngraver {
     fn process_acknowledged(&self, tr: &'static Translator) -> R<()> {
         let mut rest_count: usize = 0;
         // Upstream collects the columns in a std::unordered_set of
-        // pointers, whose order depends on the addresses of the grobs; here
-        // they stay in the order of busyGrobs.
+        // pointers, which libc++ iterates in the reverse of the order of
+        // insertion unless a node joins a bucket further down, which
+        // depends on the hashes of the addresses (see `get_support_set` in
+        // side_position_interface.rs).  The order matters: Rest_collision
+        // keeps it among rests of the same direction and shift, and stacks
+        // them outwards in that order.  Here the columns come in the reverse of the
+        // order of busyGrobs: always libc++'s for two columns, and its most
+        // likely one for more.
         let mut columns: Vec<Item> = Vec::new();
         let now = tr.now_mom();
 
@@ -74,7 +80,7 @@ impl TranslatorImpl for RestCollisionEngraver {
         if self.rest_collision.get().is_none() && rest_count != 0 && columns.len() > 1 {
             let rest_collision = make_item(tr, "RestCollision", Value::NIL)?.grob();
             self.rest_collision.set(Some(rest_collision));
-            for column in columns {
+            for column in columns.into_iter().rev() {
                 rest_collision::add_column(rest_collision, column.grob())?;
             }
         }
