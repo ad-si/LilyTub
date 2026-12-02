@@ -25,7 +25,7 @@ use crate::port::{self, Port};
 use crate::prims::charset;
 use crate::prims::pretty;
 use crate::prims::string::{char_downcase, char_upcase, titlecase};
-use crate::printer::{display_string, write_string};
+use crate::printer::{self, display_string, write_string};
 use crate::sym;
 use crate::value::{V, Value};
 
@@ -69,55 +69,64 @@ impl SimpleSink {
             SimpleSink::Port(p) => p.write_str(s),
         }
     }
+
+    /// Writes `v` as `display` (or with `writing`, `write`) would; into a
+    /// buffer, without making a string of it first.
+    fn print(&mut self, v: Value, writing: bool) -> R<()> {
+        match self {
+            SimpleSink::Buf(b) => {
+                printer::print(v, b, writing);
+                Ok(())
+            }
+            SimpleSink::Port(p) => p.write_str(&if writing { write_string(v) } else { display_string(v) }),
+        }
+    }
 }
 
 /// `scm_simple_format` on a sink: the text between directives is written as
 /// the directives are reached, so a port sees the output up to an error.
+/// LilyPond's backends call it for every grob, so the text between
+/// directives is written as slices of `message`, without copies.
 fn simple_format_into(sink: &mut SimpleSink, message: &str, args: &[Value]) -> R<()> {
     let subr = "simple-format";
-    let msg: Vec<char> = message.chars().collect();
-    let end = msg.len();
-    let piece = |a: usize, b: usize| -> String { msg[a..b].iter().collect() };
     let mut args = args.iter();
+    // `start`: the first byte not yet written; `p`: where to look for the
+    // next `~`.  Every directive is ASCII, so `~` and it take two bytes.
     let mut start = 0;
     let mut p = 0;
-    while p != end {
-        if msg[p] == '~' {
-            p += 1;
-            if p == end {
-                break;
+    while let Some(offset) = message[p..].find('~') {
+        let tilde = p + offset;
+        // A `~` at the end is written as it is.
+        let Some(c) = message[tilde + 1..].chars().next() else { break };
+        let writing = match c {
+            'A' | 'a' => false,
+            'S' | 's' => true,
+            '~' => {
+                sink.write(&message[start..=tilde])?;
+                start = tilde + 2;
+                p = start;
+                continue;
             }
-            let c = msg[p];
-            let writing = match c {
-                'A' | 'a' => false,
-                'S' | 's' => true,
-                '~' => {
-                    sink.write(&piece(start, p))?;
-                    start = p + 1;
-                    p += 1;
-                    continue;
-                }
-                '%' => {
-                    sink.write(&piece(start, p - 1))?;
-                    sink.write("\n")?;
-                    start = p + 1;
-                    p += 1;
-                    continue;
-                }
-                _ => {
-                    return error::misc(subr, "FORMAT: Unsupported format option ~~~A - use (ice-9 format) instead", &[Value::char(c)]);
-                }
-            };
-            let Some(&arg) = args.next() else {
-                return error::misc(subr, "FORMAT: Missing argument for ~~~A", &[Value::char(c)]);
-            };
-            sink.write(&piece(start, p - 1))?;
-            sink.write(&if writing { write_string(arg) } else { display_string(arg) })?;
-            start = p + 1;
-        }
-        p += 1;
+            '%' => {
+                sink.write(&message[start..tilde])?;
+                sink.write("\n")?;
+                start = tilde + 2;
+                p = start;
+                continue;
+            }
+            _ => {
+                return error::misc(subr, "FORMAT: Unsupported format option ~~~A - use (ice-9 format) instead", &[Value::char(c)]);
+            }
+        };
+        let Some(&arg) = args.next() else {
+            return error::misc(subr, "FORMAT: Missing argument for ~~~A", &[Value::char(c)]);
+        };
+        sink.write(&message[start..tilde])?;
+        sink.print(arg, writing)?;
+        start = tilde + 2;
+        p = start;
     }
-    sink.write(&piece(start, p))?;
+    sink.write(&message[start..])?;
     let rest = args.len();
     if rest > 0 {
         return error::misc(subr, "FORMAT: ~A superfluous arguments", &[Value::int(rest as i64)]);
@@ -127,7 +136,7 @@ fn simple_format_into(sink: &mut SimpleSink, message: &str, args: &[Value]) -> R
 
 /// `(simple-format #f message arg ...)`.
 pub fn simple_format_string(message: &str, args: &[Value]) -> R<String> {
-    let mut sink = SimpleSink::Buf(String::new());
+    let mut sink = SimpleSink::Buf(String::with_capacity(message.len()));
     simple_format_into(&mut sink, message, args)?;
     match sink {
         SimpleSink::Buf(b) => Ok(b),
@@ -148,6 +157,9 @@ fn simple_format_prim(a: &[Value]) -> R {
         }
     };
     let Some(message) = a[1].as_string() else { return error::wrong_type_expecting(subr, 2, "string", a[1]) };
+    if let SimpleSink::Buf(b) = &mut sink {
+        b.reserve(message.len());
+    }
     simple_format_into(&mut sink, &message, &a[2..])?;
     Ok(match sink {
         SimpleSink::Buf(b) => Value::string(b),
