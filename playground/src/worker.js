@@ -55,8 +55,12 @@ const ready = (async () => {
       if (match) fonts.push({ family, ...fontStyle(match[1]), data: bytes.slice() })
     }
   }
+  const lilytub = new LilyTub(module, data)
+  // Starting up takes longer than typesetting a short score; done here,
+  // it is not counted in the time the page shows for the first score.
+  await lilytub.prepare()
   postMessage({ type: "ready", version: manifest.version, fonts })
-  return new LilyTub(module, data)
+  return lilytub
 })()
 
 ready.catch((error) => postMessage({ type: "failed", message: String(error) }))

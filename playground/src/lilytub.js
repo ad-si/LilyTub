@@ -128,6 +128,15 @@ export class LilyTub {
     return { exitCode, log, files }
   }
 
+  /** Gets a format ready ahead of its first run, so that the first run
+   * takes about as long as the later ones: makes the start-up snapshot,
+   * then typesets a note, which has the browser optimize the code that
+   * typesetting runs (the first score would otherwise take twice as long). */
+  async prepare({ format = "svg", crop = false } = {}) {
+    if (this.useSnapshots) await this.snapshot(formatArgs(format, crop))
+    await this.compile(`\\version "2.26.0"\n{ c'4 }\n`, { format, crop })
+  }
+
   /** The start-up snapshot for `args`, made on first use: the memory
    * and what the start-up printed, the complete lines and the rest. */
   snapshot(args) {
