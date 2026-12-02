@@ -48,7 +48,7 @@ use std::rc::Rc;
 use super::face::{self, FontFace};
 use super::fc_aliases::STOCK_ALIASES;
 use super::fc_generic_data::GENERIC_FAMILY_CLASSES;
-use super::fc_lang_data::{EXCLUSIVE_LANGUAGES, ORTHOGRAPHIES};
+use super::fc_lang_data::{EXCLUSIVE_LANGUAGES, ORTHOGRAPHIES, Orthography};
 use super::font_cache::FontCache;
 use super::pango_description::{
     PANGO_STYLE_ITALIC, PANGO_STYLE_NORMAL, PANGO_STYLE_OBLIQUE, PANGO_WEIGHT_NORMAL, PANGO_WIDTH_NORMAL, PangoFontDescription,
@@ -79,8 +79,11 @@ struct FaceEntry {
     /// Fontconfig's `fontversion` (the 'head' table's font revision);
     /// found out when first needed.
     font_version: Cell<Option<u32>>,
-    /// The orthographies the face covers; found out when first needed.
+    /// The orthographies the face covers, if the font cache knows them.
     languages: OnceCell<Vec<String>>,
+    /// Otherwise whether it covers each of `ORTHOGRAPHIES`, found out
+    /// for each when first needed (empty until then).
+    coverage: RefCell<Vec<Option<bool>>>,
     /// The face's generic families (`FC_GENERIC_FAMILY`), bit `v` for
     /// the value `v`; found out when first needed.
     generic_families: OnceCell<u16>,
@@ -825,6 +828,7 @@ impl FontConfig {
                     .languages(path, info.index)
                     .map(<[String]>::to_vec)
                     .map_or_else(OnceCell::new, OnceCell::from),
+                coverage: RefCell::new(Vec::new()),
                 generic_families: OnceCell::new(),
                 traits: self.cache.borrow().traits(path, info.index).map_or_else(OnceCell::new, OnceCell::from),
                 app: is_app_font,
@@ -1042,10 +1046,24 @@ impl FontConfig {
         version
     }
 
-    fn languages<'a>(&self, entry: &'a FaceEntry) -> &'a [String] {
-        entry
-            .languages
-            .get_or_init(|| self.db.borrow().as_ref().and_then(|db| db.with_face_data(entry.id, face_languages)).unwrap_or_default())
+    /// Whether a face covers the orthography `ORTHOGRAPHIES[k]`.  Unless
+    /// the font cache knows the face's languages, only the orthographies
+    /// asked about are looked at.
+    fn covers(&self, entry: &FaceEntry, k: usize) -> bool {
+        if let Some(languages) = entry.languages.get() {
+            return languages.iter().any(|c| c == ORTHOGRAPHIES[k].0);
+        }
+        let mut coverage = entry.coverage.borrow_mut();
+        if coverage.is_empty() {
+            coverage.resize(ORTHOGRAPHIES.len(), None);
+        }
+        *coverage[k].get_or_insert_with(|| {
+            self.db
+                .borrow()
+                .as_ref()
+                .and_then(|db| db.with_face_data(entry.id, |data, index| face_covers(data, index, &ORTHOGRAPHIES[k])))
+                .unwrap_or(false)
+        })
     }
 
     /// `FcCompareLang` of a language with a face's languages
@@ -1057,15 +1075,16 @@ impl FontConfig {
         if !ORTHOGRAPHIES.iter().any(|(lang, ..)| lang_compare(language, lang) != LangResult::DifferentLang) {
             return 2;
         }
-        let covered = self.languages(entry);
         ORTHOGRAPHIES
             .iter()
-            .filter(|(lang, ..)| covered.iter().any(|c| c == lang))
-            .map(|(lang, ..)| match lang_compare(language, lang) {
-                LangResult::Equal => 0,
-                LangResult::DifferentTerritory => 1,
-                LangResult::DifferentLang => 2,
+            .enumerate()
+            .filter_map(|(k, (lang, ..))| match lang_compare(language, lang) {
+                LangResult::Equal => Some((k, 0)),
+                LangResult::DifferentTerritory => Some((k, 1)),
+                LangResult::DifferentLang => None,
             })
+            .filter(|&(k, _)| self.covers(entry, k))
+            .map(|(_, score)| score)
             .min()
             .unwrap_or(2)
     }
@@ -1709,13 +1728,27 @@ pub(super) fn face_style(data: &[u8], index: u32) -> Option<FaceStyle> {
 /// as many charset leaves as that one.
 pub(super) fn face_languages(data: &[u8], index: u32) -> Vec<String> {
     let Ok(face) = ttf_parser::Face::parse(data, index) else { return Vec::new() };
-    let Some(cmap) = face.tables().cmap else { return Vec::new() };
+    let Some(exclusive) = exclusive_leaves(&face) else { return Vec::new() };
+    ORTHOGRAPHIES.iter().filter(|orthography| covers(&face, exclusive, orthography)).map(|(lang, ..)| (*lang).to_owned()).collect()
+}
+
+/// Whether a face covers one orthography, as in [`face_languages`].
+fn face_covers(data: &[u8], index: u32, orthography: &Orthography) -> bool {
+    let Ok(face) = ttf_parser::Face::parse(data, index) else { return false };
+    exclusive_leaves(&face).is_some_and(|exclusive| covers(&face, exclusive, orthography))
+}
+
+/// What [`face_languages`] needs to know of a face besides its character
+/// map: `None` if it covers no orthography, else the number of charset
+/// leaves of the CJK language that the face claims alone, if any.
+fn exclusive_leaves(face: &ttf_parser::Face) -> Option<Option<usize>> {
+    let cmap = face.tables().cmap?;
     let subtables = || cmap.subtables.into_iter();
     // FreeType selects a Unicode character map, or else a symbol one.
     let symbol =
         !subtables().any(|t| t.is_unicode()) && subtables().any(|t| t.platform_id == ttf_parser::PlatformId::Windows && t.encoding_id == 0);
     if symbol {
-        return Vec::new();
+        return None;
     }
     // FcLangIsExclusiveFromOs2
     let os2 = face.raw_face().table(ttf_parser::Tag::from_bytes(b"OS/2"));
@@ -1736,18 +1769,16 @@ pub(super) fn face_languages(data: &[u8], index: u32) -> Vec<String> {
             }
         }
     }
+    Some(exclusive)
+}
+
+/// Whether a face that is not a symbol font covers an orthography.
+fn covers(face: &ttf_parser::Face, exclusive: Option<usize>, (lang, leaves, ranges): &Orthography) -> bool {
+    // Upstream compares the numbers of leaves only.
+    let excluded = exclusive
+        .is_some_and(|wanted| EXCLUSIVE_LANGUAGES.iter().any(|&(_, l, _)| lang_compare(lang, l) == LangResult::Equal) && *leaves != wanted);
     let has = |c: u32| char::from_u32(c).and_then(|c| face.glyph_index(c)).is_some_and(|g| g.0 != 0);
-    ORTHOGRAPHIES
-        .iter()
-        .filter(|(lang, leaves, ranges)| {
-            // Upstream compares the numbers of leaves only.
-            let excluded = exclusive.is_some_and(|wanted| {
-                EXCLUSIVE_LANGUAGES.iter().any(|&(_, l, _)| lang_compare(lang, l) == LangResult::Equal) && *leaves != wanted
-            });
-            !excluded && ranges.iter().all(|&(first, last)| (first..=last).all(has))
-        })
-        .map(|(lang, ..)| (*lang).to_owned())
-        .collect()
+    !excluded && ranges.iter().all(|&(first, last)| (first..=last).all(has))
 }
 
 #[cfg(test)]

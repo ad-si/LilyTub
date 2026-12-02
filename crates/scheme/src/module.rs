@@ -25,6 +25,16 @@ pub struct Module {
     pub binder: Cell<Value>,
     /// Insertion order of local definitions, for deterministic iteration.
     pub order: RefCell<Vec<Value>>,
+    /// A bit for each symbol ever bound in `obarray` (`key_bit`), so that
+    /// most lookups of a symbol that the module does not bind need not
+    /// hash it: a module sees the bindings of the ten or so modules it
+    /// uses, most of which bind a handful of names.
+    keys: Cell<u64>,
+}
+
+#[inline]
+fn key_bit(symbol: Value) -> u64 {
+    1 << (symbol.bits().wrapping_mul(0x9E37_79B9_7F4A_7C15) >> 58)
 }
 
 impl Object for Module {
@@ -82,6 +92,7 @@ pub fn make_module(name: Value, kind: Value) -> Value {
         submodules: Cell::new(Value::FALSE),
         binder: Cell::new(Value::FALSE),
         order: RefCell::new(Vec::new()),
+        keys: Cell::new(0),
     })
 }
 
@@ -273,8 +284,15 @@ pub fn resolve_interface(name: Value) -> R<Value> {
 
 /// Variable bound directly in `m`.
 pub fn module_local_variable(m: Value, symbol: Value) -> Option<Value> {
-    let module = as_module(m)?;
-    if let Some(&var) = module.obarray.borrow().get(&symbol) {
+    local_variable(as_module(m)?, m, symbol)
+}
+
+/// `module_local_variable` of `m`, which is `module`.
+#[inline]
+fn local_variable(module: &Module, m: Value, symbol: Value) -> Option<Value> {
+    if module.keys.get() & key_bit(symbol) != 0
+        && let Some(&var) = module.obarray.borrow().get(&symbol)
+    {
         return Some(var);
     }
     let binder = module.binder.get();
@@ -290,12 +308,15 @@ pub fn module_local_variable(m: Value, symbol: Value) -> Option<Value> {
 /// Variable visible in `m`: local, imported, or built in.
 pub fn module_variable(m: Value, symbol: Value) -> Option<Value> {
     let module = as_module(m)?;
-    if let Some(var) = module_local_variable(m, symbol) {
+    if let Some(var) = local_variable(module, m, symbol) {
         return Some(var);
     }
     // Later imports take precedence, as in Guile's duplicate handler `last`.
-    let uses = module.uses.borrow().clone();
-    for &used in uses.iter().rev() {
+    // Indexed rather than iterated, since a binder may add imports.
+    let mut i = module.uses.borrow().len();
+    while i > 0 {
+        i -= 1;
+        let Some(used) = module.uses.borrow().get(i).copied() else { continue };
         if let Some(var) = module_local_variable(used, symbol) {
             return Some(var);
         }
@@ -363,6 +384,7 @@ pub fn module_ensure_local_variable(m: Value, symbol: Value) -> Value {
 /// Binds `symbol` to an existing variable object.
 pub fn module_add(m: Value, symbol: Value, var: Value) {
     let module = as_module(m).expect("module");
+    module.keys.set(module.keys.get() | key_bit(symbol));
     if module.obarray.borrow_mut().insert(symbol, var).is_none() {
         module.order.borrow_mut().push(symbol);
     }

@@ -20,7 +20,7 @@ pub use text::{format_f64, parse, read_number, to_string_radix};
 pub use trans::{acos, acosh, asin, asinh, atan, atan2, atanh, cos, cosh, exp, expt, integer_expt, log, log10, sin, sinh, sqrt, tan, tanh};
 
 use crate::error::{self, R};
-use crate::value::{Bignum, Complex, Ratio, V, Value};
+use crate::value::{Bignum, Complex, Flonum, Ratio, V, Value};
 
 #[derive(Clone, Debug)]
 pub enum Num {
@@ -653,6 +653,12 @@ pub fn parity(subr: &'static str, v: Value, odd: bool) -> R<bool> {
 
 /// Converts any real number to `f64`.
 pub fn to_f64(v: Value) -> Option<f64> {
+    if let Some(n) = v.as_fixnum() {
+        return Some(n as f64);
+    }
+    if let Some(f) = v.get::<Flonum>() {
+        return Some(f.0);
+    }
     match v.view() {
         V::Int(n) => Some(n as f64),
         V::Real(f) => Some(f),

@@ -7,6 +7,7 @@
 
 use std::cell::{OnceCell, RefCell};
 use std::collections::HashMap;
+use std::rc::Rc;
 
 use ttf_parser::{GlyphId, OutlineBuilder, Tag};
 
@@ -46,7 +47,17 @@ pub struct FontFace {
     /// Whether Fontconfig sees the face as upright; found out when first
     /// needed.
     roman: OnceCell<bool>,
+    /// The results of `name_index`, which searches the glyph names one by
+    /// one.
+    name_indexes: RefCell<HashMap<std::boxed::Box<str>, u32>>,
+    /// The results of `outline_steps`, by glyph.
+    outlines: RefCell<HashMap<usize, Option<Rc<[Step]>>>>,
+    /// The results of `hb_glyph_extents`, by glyph.
+    extents: RefCell<HashMap<u32, Option<GlyphExtents>>>,
 }
+
+/// `(x_bearing, y_bearing, width, height)` of a glyph.
+pub type GlyphExtents = (i32, i32, i32, i32);
 
 /// Why a face could not be opened (`FT_New_Face` failing).
 #[derive(Debug)]
@@ -275,6 +286,9 @@ pub fn try_open_face(file_name: &str, index: u32) -> Result<&'static FontFace, O
         postscript_name: OnceCell::new(),
         cid_keyed,
         roman: OnceCell::new(),
+        name_indexes: RefCell::new(HashMap::new()),
+        outlines: RefCell::new(HashMap::new()),
+        extents: RefCell::new(HashMap::new()),
     }));
     FACES.with(|f| f.borrow_mut().insert(key, face));
     Ok(face)
@@ -800,6 +814,15 @@ impl FontFace {
 
     /// `FT_Get_Name_Index`: 0 if there is no glyph of that name.
     pub fn name_index(&self, name: &str) -> u32 {
+        if let Some(&index) = self.name_indexes.borrow().get(name) {
+            return index;
+        }
+        let index = self.uncached_name_index(name);
+        self.name_indexes.borrow_mut().insert(name.into(), index);
+        index
+    }
+
+    fn uncached_name_index(&self, name: &str) -> u32 {
         let face = self.face();
         let found = if self.font_format() == "CFF" {
             face.tables().cff.as_ref().and_then(|cff| cff.glyph_index_by_name(name))
@@ -991,7 +1014,16 @@ impl FontFace {
     ///
     /// Difference from FreeType: a TrueType contour that begins with an
     /// off-curve point is walked from another of its points.
-    fn outline_steps(&self, glyph: usize) -> Option<Vec<Step>> {
+    fn outline_steps(&self, glyph: usize) -> Option<Rc<[Step]>> {
+        if let Some(steps) = self.outlines.borrow().get(&glyph) {
+            return steps.clone();
+        }
+        let steps = self.uncached_outline_steps(glyph).map(Rc::from);
+        self.outlines.borrow_mut().insert(glyph, steps.clone());
+        steps
+    }
+
+    fn uncached_outline_steps(&self, glyph: usize) -> Option<Vec<Step>> {
         if !self.has_outlines() {
             return None;
         }
@@ -1012,7 +1044,7 @@ impl FontFace {
     /// the unscaled outline.
     pub fn unscaled_indexed_char_dimensions(&self, glyph: usize) -> Box {
         let mut cbox = IntBox::EMPTY;
-        for step in self.outline_steps(glyph).unwrap_or_default() {
+        for &step in self.outline_steps(glyph).as_deref().unwrap_or_default() {
             match step {
                 Step::MoveTo(to) | Step::LineTo(to) => cbox.update(to),
                 Step::ConicTo(control, to) => {
@@ -1042,7 +1074,7 @@ impl FontFace {
         let offset = |p: Point| Offset::new(p.0 as f64, p.1 as f64);
         let mut segments = Vec::new();
         let (mut start, mut cur) = ((0, 0), (0, 0));
-        for step in self.outline_steps(glyph)? {
+        for &step in self.outline_steps(glyph)?.iter() {
             match step {
                 Step::MoveTo(to) => {
                     start = to;
@@ -1092,7 +1124,16 @@ impl FontFace {
     /// compute them (which is what Pango uses): `(x_bearing, y_bearing,
     /// width, height)` with `height` negative, or `None` for a glyph
     /// without extents.
-    pub fn hb_glyph_extents(&self, glyph: u32) -> Option<(i32, i32, i32, i32)> {
+    pub fn hb_glyph_extents(&self, glyph: u32) -> Option<GlyphExtents> {
+        if let Some(&extents) = self.extents.borrow().get(&glyph) {
+            return extents;
+        }
+        let extents = self.uncached_hb_glyph_extents(glyph);
+        self.extents.borrow_mut().insert(glyph, extents);
+        extents
+    }
+
+    fn uncached_hb_glyph_extents(&self, glyph: u32) -> Option<GlyphExtents> {
         let id = GlyphId(u16::try_from(glyph).ok()?);
         let face = self.face();
         if let Some(glyf) = face.tables().glyf {

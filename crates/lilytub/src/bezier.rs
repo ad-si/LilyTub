@@ -2,6 +2,7 @@
 //! lily/bezier-scheme.cc).
 
 use std::f64::consts::PI;
+use std::sync::OnceLock;
 
 use lilytub_scheme::{R, Value, number, prim};
 
@@ -137,11 +138,23 @@ impl Bezier {
     }
 
     pub fn polynomial(&self, a: Axis) -> Polynomial {
-        let mut p = Polynomial::new(0.0, 0.0);
+        // The sum of the scaled Bernstein polynomials, added up in the
+        // same order as `Polynomial::add_assign` would.
+        static BASIS: OnceLock<[[f64; CONTROL_COUNT]; CONTROL_COUNT]> = OnceLock::new();
+        let basis = BASIS.get_or_init(|| {
+            std::array::from_fn(|j| {
+                let b = bernstein(j);
+                std::array::from_fn(|i| b.coefs.get(i).copied().unwrap_or(0.0))
+            })
+        });
+        let mut coefs = [0.0; CONTROL_COUNT];
         for (j, control) in self.control.iter().enumerate() {
-            p.add_assign(&bernstein(j).scaled(control[a]));
+            let fact = control[a];
+            for (c, b) in coefs.iter_mut().zip(&basis[j]) {
+                *c += b * fact;
+            }
         }
-        p
+        Polynomial { coefs: coefs.to_vec() }
     }
 
     /// Finds t such that the derivative is proportional to `deriv`.

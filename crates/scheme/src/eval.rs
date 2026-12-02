@@ -7,7 +7,7 @@ use smallvec::SmallVec;
 use crate::compile::{CaptureSrc, Compiler, GlobalRef, Lambda, Node, Scope, VarInfo};
 use crate::error::{self, R};
 use crate::syntax::{self, MacroKind, Special};
-use crate::value::{Closure, Keyword, Primitive, V, Value, Variable};
+use crate::value::{Closure, Keyword, Primitive, Value, Variable};
 use crate::{heap, module, port, reader};
 
 pub type ArgVec = SmallVec<[Value; 8]>;
@@ -497,17 +497,9 @@ pub fn apply(f: Value, args: &[Value]) -> R {
     if let Some(c) = f.get::<Closure>() {
         return apply_closure(f, c, args);
     }
-    match f.view() {
-        V::Prim(p) => {
-            check_arity(p, f, args.len())?;
-            (p.func)(args)
-        }
-        V::Closure(c) => apply_closure(f, c, args),
-        V::Foreign(obj) => match obj.apply(f, args) {
-            Some(r) => r,
-            None => error::wrong_type_to_apply(f),
-        },
-        _ => error::wrong_type_to_apply(f),
+    match f.as_object().and_then(|obj| obj.apply(f, args)) {
+        Some(r) => r,
+        None => error::wrong_type_to_apply(f),
     }
 }
 

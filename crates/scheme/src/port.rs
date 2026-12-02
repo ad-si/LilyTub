@@ -1,5 +1,6 @@
 //! Ports: string and file input/output with line and column tracking.
 
+use std::borrow::Cow;
 use std::cell::{Cell, RefCell};
 use std::fs::File;
 use std::io::{BufWriter, Read, Write};
@@ -24,7 +25,9 @@ pub enum Sink {
 }
 
 pub struct Input {
-    pub bytes: Vec<u8>,
+    /// The input, which may be borrowed from data that lives for the
+    /// whole run (a source file read by the reader in place).
+    pub bytes: Cow<'static, [u8]>,
     pub pos: usize,
 }
 
@@ -171,9 +174,8 @@ impl Port {
                     let mut input = self.input.borrow_mut();
                     let input = input.as_mut().unwrap();
                     // Consumed lookahead is dropped so the buffer stays small.
-                    input.bytes.clear();
+                    input.bytes = Cow::Owned(c.encode_utf8(&mut buf).as_bytes().to_vec());
                     input.pos = 0;
-                    input.bytes.extend_from_slice(c.encode_utf8(&mut buf).as_bytes());
                 }
             }
             Err(_) => self.soft_error.set(Some(error::pending())),
@@ -230,7 +232,8 @@ impl Port {
         let rest = &input.bytes[input.pos..];
         let n = rest.iter().position(|&b| !(b' '..=b'~').contains(&b) || stop(b)).unwrap_or(rest.len());
         if let Some(out) = out.as_mut() {
-            out.push_str(std::str::from_utf8(&rest[..n]).expect("ASCII"));
+            // SAFETY: printable ASCII, as checked above.
+            out.push_str(unsafe { std::str::from_utf8_unchecked(&rest[..n]) });
         }
         input.pos += n;
         self.column.set(self.column.get() + n as i64);
@@ -247,7 +250,7 @@ impl Port {
             let mut buf = [0u8; 4];
             let encoded = if latin1 { vec![c as u32 as u8] } else { c.encode_utf8(&mut buf).as_bytes().to_vec() };
             let pos = input.pos;
-            input.bytes.splice(pos..pos, encoded);
+            input.bytes.to_mut().splice(pos..pos, encoded);
         }
         // scm_ungetc (ports.c).
         if c == '\n' {
@@ -424,11 +427,16 @@ impl Port {
 }
 
 pub fn open_input_string(s: &str) -> Value {
-    Port::make(Some(Input { bytes: s.as_bytes().to_vec(), pos: 0 }), None, Value::FALSE)
+    Port::make(Some(Input { bytes: Cow::Owned(s.as_bytes().to_vec()), pos: 0 }), None, Value::FALSE)
 }
 
 pub fn open_input_bytes(bytes: Vec<u8>, name: Value) -> Value {
-    Port::make(Some(Input { bytes, pos: 0 }), None, name)
+    Port::make(Some(Input { bytes: Cow::Owned(bytes), pos: 0 }), None, name)
+}
+
+/// An input port on data that lives for the whole run, read in place.
+pub fn open_input_static(bytes: &'static [u8], name: Value) -> Value {
+    Port::make(Some(Input { bytes: Cow::Borrowed(bytes), pos: 0 }), None, name)
 }
 
 pub fn open_output_string() -> Value {
@@ -540,7 +548,7 @@ pub fn as_port(v: Value) -> Option<&'static Port> {
 
 thread_local! {
     static STD: [Value; 3] = [
-        Port::make(Some(Input { bytes: Vec::new(), pos: 0 }), None, Value::str("standard input")),
+        Port::make(Some(Input { bytes: Cow::Owned(Vec::new()), pos: 0 }), None, Value::str("standard input")),
         Port::make(None, Some(Sink::Stdout), Value::str("standard output")),
         Port::make(None, Some(Sink::Stderr), Value::str("standard error")),
     ];
@@ -584,7 +592,7 @@ pub fn current_input_port() -> Value {
         STDIN_LOADED.with(|l| l.set(true));
         let mut bytes = Vec::new();
         let _ = std::io::stdin().read_to_end(&mut bytes);
-        *as_port(port).unwrap().input.borrow_mut() = Some(Input { bytes, pos: 0 });
+        *as_port(port).unwrap().input.borrow_mut() = Some(Input { bytes: Cow::Owned(bytes), pos: 0 });
     }
     port
 }
@@ -796,7 +804,7 @@ pub(crate) fn init() {
         let modes = string_arg("make-soft-port", 2, a[1])?;
         let reads = modes.contains('r') || modes.contains('+');
         let writes = modes.contains('w') || modes.contains('a') || modes.contains('+');
-        let input = reads.then(|| Input { bytes: Vec::new(), pos: 0 });
+        let input = reads.then(|| Input { bytes: Cow::Owned(Vec::new()), pos: 0 });
         let output = writes.then(|| Sink::Soft(procs.get(0), procs.get(1), procs.get(2)));
         let port = Port::make(input, output, Value::FALSE);
         if reads && procs.get(3).is_true() {
