@@ -874,6 +874,11 @@ pub fn eqv(a: Value, b: Value) -> bool {
     if a == b {
         return true;
     }
+    // Only numbers of the same type can be eqv without being eq.
+    match (a.obj_tag(), b.obj_tag()) {
+        (Some(x), Some(y)) if x == y => {}
+        _ => return false,
+    }
     match (a.view(), b.view()) {
         (V::Real(x), V::Real(y)) => real_eqv(x, y),
         (V::Big(x), V::Big(y)) => x == y,
@@ -888,6 +893,14 @@ pub fn equal(a: Value, b: Value) -> bool {
     loop {
         if a == b {
             return true;
+        }
+        // Values of different types are never equal: only pairs (which
+        // have no object tag) and objects of the same type need a look.
+        if !(a.is_pair() && b.is_pair()) {
+            match (a.obj_tag(), b.obj_tag()) {
+                (Some(x), Some(y)) if x == y => {}
+                _ => return false,
+            }
         }
         match (a.view(), b.view()) {
             (V::Pair(x), V::Pair(y)) => {

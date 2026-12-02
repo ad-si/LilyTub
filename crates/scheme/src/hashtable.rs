@@ -90,6 +90,16 @@ struct Inner {
     index: FxHashMap<Key, usize>,
     entries: Vec<Option<(Key, Value)>>,
     live: usize,
+    /// A bit for each key added with `eq?` hashing, so that most `eq?`
+    /// lookups of a key that is not in the table need not hash it; all
+    /// bits once a key is added another way.
+    eq_filter: u64,
+}
+
+/// The bit of `key` in `Inner::eq_filter`.
+#[inline]
+fn eq_filter_bit(key: Value) -> u64 {
+    1 << (key.bits().wrapping_mul(0x9E37_79B9_7F4A_7C15) >> 58)
 }
 
 impl Inner {
@@ -131,12 +141,16 @@ impl HashTable {
 
     pub fn get(&self, key: Value, mode: Mode) -> Option<Value> {
         let inner = self.inner.borrow();
+        if mode == Mode::Eq && inner.eq_filter & eq_filter_bit(key) == 0 {
+            return None;
+        }
         let &i = inner.index.get(&Key { value: key, mode })?;
         inner.entries[i].map(|(_, v)| v)
     }
 
     pub fn set(&self, key: Value, value: Value, mode: Mode) {
         let mut inner = self.inner.borrow_mut();
+        inner.eq_filter |= if mode == Mode::Eq { eq_filter_bit(key) } else { u64::MAX };
         let k = Key { value: key, mode };
         if let Some(&i) = inner.index.get(&k) {
             let stored = inner.entries[i].expect("live entry").0;
