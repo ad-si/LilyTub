@@ -232,7 +232,8 @@ impl Port {
         let rest = &input.bytes[input.pos..];
         let n = rest.iter().position(|&b| !(b' '..=b'~').contains(&b) || stop(b)).unwrap_or(rest.len());
         if let Some(out) = out.as_mut() {
-            out.push_str(std::str::from_utf8(&rest[..n]).expect("ASCII"));
+            // SAFETY: printable ASCII, as checked above.
+            out.push_str(unsafe { std::str::from_utf8_unchecked(&rest[..n]) });
         }
         input.pos += n;
         self.column.set(self.column.get() + n as i64);
