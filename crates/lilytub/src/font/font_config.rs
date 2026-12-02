@@ -767,10 +767,12 @@ impl FontConfig {
         self.fontsets.borrow_mut().clear();
     }
 
-    /// `FcConfigAppFontAddDir`.
+    /// `FcConfigAppFontAddDir`.  Like Fontconfig, which skips directories
+    /// whose cache it cannot read, a directory that does not exist adds no
+    /// fonts but is no failure.
     pub fn add_font_directory(&self, name: &str) -> bool {
         if !crate::file_path::is_dir(name) {
-            return false;
+            return true;
         }
         self.font_dirs.borrow_mut().push(fc_file_name(name));
         self.invalidate();
