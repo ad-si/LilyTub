@@ -109,6 +109,19 @@ impl TieFormattingProblem {
         }
     }
 
+    /// The horizontal extent of a tied note head.  An omitted head
+    /// (`\omit NoteHead`) has none, which gives NaN coordinates and fails
+    /// upstream's assertion in `Building::precompute` (issue #6040), so
+    /// it counts as a point at its position instead.
+    fn head_x_extent(&self, head: &'static Grob) -> R<Interval> {
+        let x = head.extent(self.x_refpoint, Axis::X)?;
+        if !x.is_empty() {
+            return Ok(x);
+        }
+        let position = head.relative_coordinate(self.x_refpoint, Axis::X)?;
+        Ok(Interval::new(position, position))
+    }
+
     /// `Tie_formatting_problem::print_ties_configuration`.
     pub fn print_ties_configuration(&self, ties: &TiesConfiguration) {
         for i in 0..ties.size() {
@@ -156,7 +169,7 @@ impl TieFormattingProblem {
             let p = staff_symbol_referencer::get_position(head)?;
             let y = Interval::new((p - 1.0) * 0.5 * staff_space, (p + 1.0) * 0.5 * staff_space);
 
-            let x = head.extent(self.x_refpoint, Axis::X)?;
+            let x = self.head_x_extent(head)?;
             head_boxes.push(Box::new(x, y));
             boxes.push(Box::new(x, y));
 
@@ -219,7 +232,7 @@ impl TieFormattingProblem {
                 };
 
                 // In case of invisible stem, don't pass x-center of heads.
-                let x_center = head.extent(self.x_refpoint, Axis::X)?.center();
+                let x_center = self.head_x_extent(head)?.center();
                 let mut x_ext = Interval::EMPTY;
                 *x_ext.at_mut(-dir) = x_center;
                 *x_ext.at_mut(dir) = f64::INFINITY * dir.sign();
@@ -642,7 +655,7 @@ impl TieFormattingProblem {
         for d in [LEFT, RIGHT] {
             let Some(note_head) = spec.note_head_drul[d] else { continue };
 
-            let head_x = note_head.extent(self.x_refpoint, Axis::X)?;
+            let head_x = self.head_x_extent(note_head)?;
             let dist = head_x.distance(conf.attachment_x.at(d));
 
             // TODO (upstream): flatten with log or sqrt.
