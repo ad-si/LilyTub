@@ -298,6 +298,12 @@ button.primary {
 
 .page.cropped { padding: 16px; }
 
+/* Grobs with a point-and-click link: clicking selects their source.
+   The page stays white in dark mode, so the colours are fixed. */
+.page .source-link { cursor: pointer; }
+.page .source-link:hover { color: #1565c0; }
+.page .source-link.selected { color: #d84315; }
+
 .page .page-download {
   position: absolute;
   top: 6px;

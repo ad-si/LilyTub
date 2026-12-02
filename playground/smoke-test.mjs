@@ -61,9 +61,15 @@ const names = [...result.files.keys()].sort()
 console.log(`exit ${result.exitCode} in ${elapsed} ms, files: ${names.join(", ")}`)
 
 const svg = new TextDecoder().decode(result.files.get("score.svg") ?? new Uint8Array())
+const croppedSvg = new TextDecoder().decode(result.files.get("score.cropped.svg") ?? new Uint8Array())
+// The page selects a clicked grob's source by its point-and-click link:
+// here the first note, the `c'4` on line 4.
+const firstNoteLink = 'xlink:href="textedit:///work/score.ly:4:24:'
 const failures = [
   result.exitCode !== 0 && `exit code ${result.exitCode}`,
   !svg.includes("<svg") && "no SVG page",
+  !svg.includes(firstNoteLink) && "no point-and-click link to the first note in the SVG",
+  !croppedSvg.includes(firstNoteLink) && "no point-and-click link to the first note in the cropped SVG",
   !svg.includes("Smoke test") && "the title is missing from the SVG",
   !result.files.has("score.midi") && "no MIDI file",
   result.log.some(({ line }) => line.includes("cannot find a font")) && "a font is missing",

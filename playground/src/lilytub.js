@@ -68,16 +68,18 @@ function collectFiles(dir, prefix = "", out = new Map()) {
  * what lets one start-up snapshot serve every run with that format. */
 function formatArgs(format, crop) {
   const args = {
-    // Also writes score.cropped.svg: all systems, without the page.
+    // Also writes score.cropped.svg: all systems, without the page.  The
+    // point-and-click links (textedit:///work/score.ly:line:char:column)
+    // let the page select a grob's source when it is clicked.
     svg: ["--svg", "-dcrop"],
     // Written by the krilla backend.  Point-and-click links would point
     // into the in-memory file system.  -dcrop would select the PS
     // backend (for its cropped PNG), which needs Ghostscript, so the
     // backend is given explicitly.
-    pdf: crop ? ["--pdf", "-dbackend=krilla", "-dcrop"] : ["--pdf"],
+    pdf: [...(crop ? ["--pdf", "-dbackend=krilla", "-dcrop"] : ["--pdf"]), "-dno-point-and-click"],
   }[format]
   if (!args) throw new Error(`unknown output format: ${format}`)
-  return ["lilytub", ...args, "-dno-point-and-click", "-o", "/work/score", "/work/score.ly"]
+  return ["lilytub", ...args, "-o", "/work/score", "/work/score.ly"]
 }
 
 export class LilyTub {

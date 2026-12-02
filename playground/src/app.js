@@ -22,10 +22,19 @@ const saveSettings = () => localStorage.setItem(`${STORAGE_KEY}:settings`, JSON.
 // ---------------------------------------------------------------------
 // Editor
 
+/** Counts the edits, so that the pages are known to have been engraved
+ * from the text as it is (see `highlightSelection`). */
+let sourceVersion = 0
+
 const source = createEditor($("editor"), {
   onChange: (text) => {
+    sourceVersion++
     localStorage.setItem(`${STORAGE_KEY}:source`, text)
     if (auto.checked) scheduleEngrave()
+  },
+  onSelect: (range) => {
+    selection = range
+    highlightSelection()
   },
   onRun: () => engrave(),
 })
@@ -136,7 +145,7 @@ $("download-midi").addEventListener("click", () => {
   for (const { name, bytes } of output.midi) download(name, bytes, "audio/midi")
 })
 $("download-svg").addEventListener("click", () => {
-  for (const { name, bytes } of shownPages()) download(name, bytes, "image/svg+xml")
+  for (const { name, bytes } of shownPages()) downloadSvg(name, bytes)
 })
 
 // The PDF is engraved only when asked for: a run writes either SVG or PDF.
@@ -251,14 +260,30 @@ function applyZoom() {
   }
 }
 
+/** The point-and-click link of a grob: `textedit://FILE:LINE:CHAR:END`,
+ * with LINE 1-based and CHAR the 0-based offset in code points. */
+const SOURCE_LINK = /^textedit:\/\/(.*):(\d+):(\d+):\d+$/
+const sourceLinkHref = (a) => a.getAttribute("xlink:href") ?? a.getAttribute("href") ?? ""
+
 /** Parses an SVG page and removes what could run code: the page shows
- * the output of shared, untrusted scores. */
+ * the output of shared, untrusted scores.  The point-and-click links
+ * into the score become `data-line` and `data-char` attributes. */
 function sanitizedSvg(text) {
   const doc = new DOMParser().parseFromString(text, "image/svg+xml")
   const svg = doc.documentElement
   if (svg.nodeName !== "svg") return null
   for (const element of [...svg.querySelectorAll("*")]) {
     const name = element.localName.toLowerCase()
+    const link = name === "a" && SOURCE_LINK.exec(sourceLinkHref(element))
+    if (link) {
+      for (const attribute of [...element.attributes]) element.removeAttribute(attribute.name)
+      if (decodeURIComponent(link[1]) === "/work/score.ly") {
+        element.setAttribute("class", "source-link")
+        element.dataset.line = link[2]
+        element.dataset.char = link[3]
+      }
+      continue
+    }
     if (["script", "foreignobject", "iframe", "object", "embed", "use", "animate", "set"].includes(name)) {
       element.remove()
       continue
@@ -278,6 +303,61 @@ function sanitizedSvg(text) {
   return document.importNode(svg, true)
 }
 
+/** An SVG file without the point-and-click links, which point into the
+ * playground's in-memory file system. */
+function withoutSourceLinks(bytes) {
+  const text = new TextDecoder().decode(bytes)
+  if (!text.includes("textedit://")) return bytes
+  const doc = new DOMParser().parseFromString(text, "image/svg+xml")
+  if (doc.documentElement.nodeName !== "svg") return bytes
+  for (const a of [...doc.getElementsByTagNameNS("http://www.w3.org/2000/svg", "a")]) {
+    if (SOURCE_LINK.test(sourceLinkHref(a))) a.replaceWith(...a.childNodes)
+  }
+  return new XMLSerializer().serializeToString(doc)
+}
+
+function downloadSvg(name, bytes) {
+  download(name, withoutSourceLinks(bytes), "image/svg+xml")
+}
+
+/** Selects the source of a clicked grob in the editor, which in turn
+ * highlights the grob. */
+pages.addEventListener("click", (event) => {
+  const link = event.target.closest?.(".source-link")
+  if (link) source.select(Number(link.dataset.line), Number(link.dataset.char))
+})
+
+/** The editor's main selection after the cursor last moved, or null
+ * after an edit: the grobs follow the cursor, not the typing. */
+let selection = null
+/** The edit count of the text the shown pages were engraved from. */
+let renderedVersion = -1
+/** The shown pages' links with the text they stand for, made on first
+ * use: `[{ link, from, to }]`. */
+let linkRanges = null
+
+/** Highlights the grobs whose source is selected, or, with an empty
+ * selection, at the cursor.  Not while the pages were engraved from
+ * another text, where the links point to the wrong places. */
+function highlightSelection() {
+  for (const link of pages.querySelectorAll(".source-link.selected")) link.classList.remove("selected")
+  if (!selection || sourceVersion !== renderedVersion) return
+  linkRanges ??= [...pages.querySelectorAll(".source-link")]
+    .map((link) => ({ link, range: source.linkRange(Number(link.dataset.line), Number(link.dataset.char)) }))
+    .filter(({ range }) => range)
+    .map(({ link, range }) => ({ link, ...range }))
+  const { from, to } = selection
+  let hits
+  if (from < to) {
+    hits = linkRanges.filter((r) => r.from < to && r.to > from)
+  } else {
+    // In a token, or else just after one (as after typing it).
+    hits = linkRanges.filter((r) => r.from <= from && from < r.to)
+    if (!hits.length) hits = linkRanges.filter((r) => r.to === from)
+  }
+  for (const { link } of hits) link.classList.add("selected")
+}
+
 function lengthInMm(value) {
   const match = /^([\d.]+)(mm|pt|px)?$/.exec(value ?? "")
   if (!match) return null
@@ -293,6 +373,8 @@ function shownPages() {
 function renderPages() {
   pages.replaceChildren()
   pages.classList.remove("stale")
+  renderedVersion = output.version ?? -1
+  linkRanges = null
   if (!output.pages.length) {
     const p = document.createElement("p")
     p.className = "placeholder"
@@ -312,7 +394,7 @@ function renderPages() {
     link.href = "#"
     link.addEventListener("click", (event) => {
       event.preventDefault()
-      download(name, bytes, "image/svg+xml")
+      downloadSvg(name, bytes)
     })
     page.append(link)
     pages.append(page)
@@ -324,6 +406,7 @@ function renderPages() {
     svg.removeAttribute("height")
   }
   applyZoom()
+  highlightSelection()
 }
 
 // ---------------------------------------------------------------------
@@ -439,7 +522,7 @@ function engrave() {
     setStatus("Stopped: the score took too long", true)
     startWorker()
   }, TIMEOUT_MS)
-  running = { id, timer, stem: fileStem(source.value) }
+  running = { id, timer, stem: fileStem(source.value), version: sourceVersion }
   log.replaceChildren()
   pages.classList.add("stale")
   setStatus("Engraving…")
@@ -450,7 +533,7 @@ const byNumber = (a, b) => a.name.localeCompare(b.name, undefined, { numeric: tr
 
 function finish(message) {
   clearTimeout(running.timer)
-  const { stem } = running
+  const { stem, version } = running
   running = null
   // LilyTub writes score.svg, score-2.midi, …; downloads use the title.
   const files = Object.entries(message.files).map(([name, bytes]) => ({ name: name.replace(/^score/, stem), bytes }))
@@ -459,6 +542,7 @@ function finish(message) {
     cropped: files.filter((f) => f.name.endsWith(".cropped.svg")).sort(byNumber),
     midi: files.filter((f) => /\.midi?$/.test(f.name)).sort(byNumber),
     done: true,
+    version,
   }
   const ms = Math.round(message.milliseconds)
   const errors = log.querySelectorAll(".line.error").length
