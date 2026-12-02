@@ -70,6 +70,8 @@ const failures = [
   !svg.includes("<svg") && "no SVG page",
   !svg.includes(firstNoteLink) && "no point-and-click link to the first note in the SVG",
   !croppedSvg.includes(firstNoteLink) && "no point-and-click link to the first note in the cropped SVG",
+  // Its head and its stem (which the head caused) both link to it.
+  svg.split(firstNoteLink).length - 1 < 2 && "no point-and-click link to the first note's stem in the SVG",
   !svg.includes("Smoke test") && "the title is missing from the SVG",
   !result.files.has("score.midi") && "no MIDI file",
   result.log.some(({ line }) => line.includes("cannot find a font")) && "a font is missing",

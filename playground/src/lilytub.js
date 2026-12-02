@@ -63,6 +63,19 @@ function collectFiles(dir, prefix = "", out = new Map()) {
   return out
 }
 
+/** Gives the grobs that a grob caused (stems, flags, dots of a note
+ * head, …) the point-and-click link of that grob.  Upstream links only
+ * the grobs an event caused, so that selecting a note would highlight
+ * its head but not its stem.  Patches the SVG backend's `grob-cause`,
+ * which output-svg.scm puts in its dispatch list when it is loaded. */
+const LINK_CAUSED_GROBS = `(let* ((m (resolve-module '(lily output-svg)))
+       (link (module-ref m 'grob-cause)))
+  (define (source-grob grob)
+    (let ((cause (ly:grob-property grob 'cause)))
+      (if (ly:grob? cause) (source-grob cause) grob)))
+  (set-cdr! (assq 'grob-cause (module-ref m 'stencil-dispatch-alist))
+            (lambda (offset grob) (link offset (source-grob grob)))))`
+
 /** The arguments for each output format.  The score is always
  * /work/score.ly, so the arguments of a format never change, which is
  * what lets one start-up snapshot serve every run with that format. */
@@ -71,7 +84,7 @@ function formatArgs(format, crop) {
     // Also writes score.cropped.svg: all systems, without the page.  The
     // point-and-click links (textedit:///work/score.ly:line:char:column)
     // let the page select a grob's source when it is clicked.
-    svg: ["--svg", "-dcrop"],
+    svg: ["--svg", "-dcrop", "-e", LINK_CAUSED_GROBS],
     // Written by the krilla backend.  Point-and-click links would point
     // into the in-memory file system.  -dcrop would select the PS
     // backend (for its cropped PNG), which needs Ghostscript, so the
