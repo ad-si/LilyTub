@@ -284,7 +284,12 @@ pub fn resolve_interface(name: Value) -> R<Value> {
 
 /// Variable bound directly in `m`.
 pub fn module_local_variable(m: Value, symbol: Value) -> Option<Value> {
-    let module = as_module(m)?;
+    local_variable(as_module(m)?, m, symbol)
+}
+
+/// `module_local_variable` of `m`, which is `module`.
+#[inline]
+fn local_variable(module: &Module, m: Value, symbol: Value) -> Option<Value> {
     if module.keys.get() & key_bit(symbol) != 0
         && let Some(&var) = module.obarray.borrow().get(&symbol)
     {
@@ -303,12 +308,15 @@ pub fn module_local_variable(m: Value, symbol: Value) -> Option<Value> {
 /// Variable visible in `m`: local, imported, or built in.
 pub fn module_variable(m: Value, symbol: Value) -> Option<Value> {
     let module = as_module(m)?;
-    if let Some(var) = module_local_variable(m, symbol) {
+    if let Some(var) = local_variable(module, m, symbol) {
         return Some(var);
     }
     // Later imports take precedence, as in Guile's duplicate handler `last`.
-    let uses = module.uses.borrow().clone();
-    for &used in uses.iter().rev() {
+    // Indexed rather than iterated, since a binder may add imports.
+    let mut i = module.uses.borrow().len();
+    while i > 0 {
+        i -= 1;
+        let Some(used) = module.uses.borrow().get(i).copied() else { continue };
         if let Some(var) = module_local_variable(used, symbol) {
             return Some(var);
         }
