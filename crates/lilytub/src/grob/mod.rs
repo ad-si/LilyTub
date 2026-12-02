@@ -140,6 +140,12 @@ pub struct Grob {
     immutable_property_alist: Cell<Value>,
     mutable_property_alist: Cell<Value>,
     object_alist: Cell<Value>,
+    /// Key filters (`property::key_bit`) of the mutable property and
+    /// object alists, which are only changed through the grob.
+    mutable_keys: Cell<u64>,
+    object_keys: Cell<u64>,
+    /// The index of the immutable property alist, once looked up.
+    immutable_index: Cell<Option<&'static property::AlistIndex>>,
     interfaces: Cell<Value>,
     class: ClassData,
 }
@@ -208,6 +214,9 @@ impl Grob {
             immutable_property_alist: Cell::new(immutable),
             mutable_property_alist: Cell::new(Value::NIL),
             object_alist: Cell::new(Value::NIL),
+            mutable_keys: Cell::new(0),
+            object_keys: Cell::new(0),
+            immutable_index: Cell::new(None),
             interfaces: Cell::new(Value::NIL),
             class,
         });
@@ -273,6 +282,9 @@ impl Grob {
             immutable_property_alist: Cell::new(s.immutable_property_alist.get()),
             mutable_property_alist: Cell::new(ly_alist_copy(s.mutable_property_alist.get())),
             object_alist: Cell::new(Value::NIL),
+            mutable_keys: Cell::new(s.mutable_keys.get()),
+            object_keys: Cell::new(0),
+            immutable_index: Cell::new(s.immutable_index.get()),
             interfaces: Cell::new(s.interfaces.get()),
             class,
         });
@@ -611,7 +623,9 @@ impl Grob {
             None => Value::NIL,
         });
         self.object_alist.set(Value::NIL);
+        self.object_keys.set(0);
         self.immutable_property_alist.set(Value::NIL);
+        self.immutable_index.set(None);
         self.interfaces.set(Value::NIL);
     }
 

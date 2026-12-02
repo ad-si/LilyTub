@@ -29,44 +29,32 @@ thread_local! {
     static GROB_PROPERTY_CALLBACK_STACK: Cell<Value> = const { Cell::new(Value::NIL) };
 }
 
-/// Immutable property alists at least this long are looked up through an
-/// index.
-const INDEX_MIN_LENGTH: usize = 16;
-
 /// The handle of each key of an alist, as `assq` would find it.
-type AlistIndex = FxHashMap<Value, Value>;
+pub(super) type AlistIndex = FxHashMap<Value, Value>;
 
 thread_local! {
-    /// Indexes of the immutable property alists, by the alist; `None` for
-    /// a short alist.  A grob's immutable properties are the grob
-    /// description of its context, shared by all grobs that the context
-    /// creates until the next `\override`, and no code modifies them in
-    /// place; the heap is never collected, so an alist is never replaced
-    /// by another at the same address.
-    static ALIST_INDEXES: RefCell<FxHashMap<Value, Option<&'static AlistIndex>>> = RefCell::new(FxHashMap::default());
+    /// Indexes of the immutable property alists, by the alist.  A grob's
+    /// immutable properties are the grob description of its context,
+    /// shared by all grobs that the context creates until the next
+    /// `\override`, and no code modifies them in place; the heap is never
+    /// collected, so an alist is never replaced by another at the same
+    /// address.
+    static ALIST_INDEXES: RefCell<FxHashMap<Value, &'static AlistIndex>> = RefCell::new(FxHashMap::default());
 }
 
-/// `assq` on an immutable property alist.
-fn immutable_assq(sym: Value, alist: Value) -> Option<Value> {
-    if !alist.is_pair() {
-        return None;
-    }
-    let index = ALIST_INDEXES.with(|indexes| {
+/// The index of an immutable property alist (a pair).
+fn immutable_alist_index(alist: Value) -> &'static AlistIndex {
+    ALIST_INDEXES.with(|indexes| {
         *indexes.borrow_mut().entry(alist).or_insert_with(|| {
-            alist.iter().nth(INDEX_MIN_LENGTH - 1)?;
             let mut index = AlistIndex::default();
             for entry in alist.iter() {
                 if let Some(p) = entry.as_pair() {
                     index.entry(p.car()).or_insert(entry);
                 }
             }
-            Some(Box::leak(Box::new(index)))
+            Box::leak(Box::new(index))
         })
-    });
-    match index {
-        Some(index) => index.get(&sym).copied(),
-        None => assq(sym, alist),
-    }
+    })
 }
 
 fn print_property_callback_stack() {
@@ -94,9 +82,21 @@ enum Alist {
     Object,
 }
 
+/// The bit of `key` in a key filter: the set of bits of the keys of an
+/// alist, which tells for most keys that are not in the alist that they
+/// are not, without walking it.
+pub(super) fn key_bit(key: Value) -> u64 {
+    1 << (key.bits().wrapping_mul(0x9E37_79B9_7F4A_7C15) >> 58)
+}
+
+/// `assq` on an alist whose keys are all in `filter`.
+fn filtered_assq(key: Value, alist: Value, filter: u64) -> Option<Value> {
+    if filter & key_bit(key) == 0 { None } else { assq(key, alist) }
+}
+
 /// `scm_assq_set_x`: updates an entry in place, or adds one at the front.
-fn assq_set_x(alist: Value, key: Value, value: Value) -> Value {
-    match assq(key, alist).and_then(|h| h.as_pair()) {
+fn assq_set_x(alist: Value, key: Value, value: Value, filter: u64) -> Value {
+    match filtered_assq(key, alist, filter).and_then(|h| h.as_pair()) {
         Some(p) => {
             p.set_cdr(value);
             alist
@@ -126,11 +126,18 @@ fn assq_remove_x(alist: Value, key: Value) -> Value {
 }
 
 impl Grob {
-    fn alist(&self, which: Alist) -> &Cell<Value> {
+    fn alist(&self, which: Alist) -> (&Cell<Value>, &Cell<u64>) {
         match which {
-            Alist::Mutable => &self.mutable_property_alist,
-            Alist::Object => &self.object_alist,
+            Alist::Mutable => (&self.mutable_property_alist, &self.mutable_keys),
+            Alist::Object => (&self.object_alist, &self.object_keys),
         }
+    }
+
+    /// `scm_assq_set_x` on one of the grob's alists.
+    fn assq_set_on_alist(&self, which: Alist, sym: Value, v: Value) {
+        let (alist, keys) = self.alist(which);
+        alist.set(assq_set_x(alist.get(), sym, v, keys.get()));
+        keys.set(keys.get() | key_bit(sym));
     }
 
     /// `instrumented_set_property`.  The modification callback it would
@@ -178,19 +185,35 @@ impl Grob {
             check_interfaces_for_property(self, sym);
         }
 
-        let alist = self.alist(which);
-        alist.set(assq_set_x(alist.get(), sym, v));
+        self.assq_set_on_alist(which, sym, v);
         Ok(())
+    }
+
+    /// `assq` on the immutable property alist.
+    fn immutable_assq(&self, sym: Value) -> Option<Value> {
+        let index = match self.immutable_index.get() {
+            Some(index) => index,
+            None => {
+                let alist = self.immutable_property_alist.get();
+                if !alist.is_pair() {
+                    return None;
+                }
+                let index = immutable_alist_index(alist);
+                self.immutable_index.set(Some(index));
+                index
+            }
+        };
+        index.get(&sym).copied()
     }
 
     /// `get_property_data` (`internal_get_property_data`): the value as it
     /// is stored, without running callbacks; `'()` if unset.
     pub fn get_property_data(&self, sym: Value) -> Value {
-        if let Some(handle) = assq(sym, self.mutable_property_alist.get()).and_then(|h| h.as_pair()) {
+        if let Some(handle) = filtered_assq(sym, self.mutable_property_alist.get(), self.mutable_keys.get()).and_then(|h| h.as_pair()) {
             return handle.cdr();
         }
 
-        let handle = immutable_assq(sym, self.immutable_property_alist.get()).and_then(|h| h.as_pair());
+        let handle = self.immutable_assq(sym).and_then(|h| h.as_pair());
 
         if DO_INTERNAL_TYPE_CHECKING.with(Cell::get)
             && let Some(handle) = handle
@@ -264,8 +287,7 @@ impl Grob {
         let marker = sym!("calculation-in-progress");
         // The marker reveals a cyclic call chain.  If the callback throws,
         // it stays in place, as it does upstream.
-        let alist = self.alist(which);
-        alist.set(assq_set_x(alist.get(), sym, marker));
+        self.assq_set_on_alist(which, sym, marker);
 
         let debug = DEBUG_PROPERTY_CALLBACKS.with(Cell::get);
         if debug {
@@ -288,7 +310,7 @@ impl Grob {
         if !self.is_live() {
             return;
         }
-        self.object_alist.set(assq_set_x(self.object_alist.get(), s, v));
+        self.assq_set_on_alist(Alist::Object, s, v);
     }
 
     /// `del_property` (`internal_del_property`): removes a mutable property.
@@ -303,7 +325,7 @@ impl Grob {
             crate::profile::note_property_access(crate::profile::LookupTable::Grob, sym)?;
         }
 
-        if let Some(handle) = assq(sym, self.object_alist.get()).and_then(|h| h.as_pair()) {
+        if let Some(handle) = filtered_assq(sym, self.object_alist.get(), self.object_keys.get()).and_then(|h| h.as_pair()) {
             let mut val = handle.cdr();
             if val.is_procedure() {
                 val = self.try_callback_on_alist(Alist::Object, sym, val)?;

@@ -297,6 +297,7 @@ impl Grob {
         // `alist` may be the object alist itself; the new one is built in
         // place, entry by entry, as upstream does.
         self.object_alist.set(Value::NIL);
+        self.object_keys.set(0);
         let mut tail: Option<&'static lilytub_scheme::value::Pair> = None;
         let mut s = alist;
         while let Some(p) = s.as_pair() {
@@ -311,6 +312,7 @@ impl Grob {
                     Some(last) => last.set_cdr(cell),
                     None => self.object_alist.set(cell),
                 }
+                self.object_keys.set(self.object_keys.get() | super::property::key_bit(sym));
                 tail = cell.as_pair();
             }
             s = p.cdr();

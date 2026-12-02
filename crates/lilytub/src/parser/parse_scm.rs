@@ -32,7 +32,7 @@ pub fn parse_embedded_scheme(start: Input, parser: &LilyParser) -> R<(Option<Val
     let byte_offset = start.start();
     let (line_number, _, column, _) = start.get_counts();
     let data = file.data();
-    let scheme_port = port::open_input_bytes(data[byte_offset.min(data.len())..].to_vec(), Value::str(&file.name));
+    let scheme_port = port::open_input_static(&data[byte_offset.min(data.len())..], Value::str(&file.name));
     let p = port::as_port(scheme_port).expect("port");
     p.line.set(line_number as i64 - 1);
     p.column.set(column as i64 - 1);
@@ -43,8 +43,7 @@ pub fn parse_embedded_scheme(start: Input, parser: &LilyParser) -> R<(Option<Val
     let depth = eval::call_depth();
     let read = reader::read(p);
     let consumed = p.position();
-    // The port only serves this one read; its buffer, a copy of the rest
-    // of the file, would otherwise stay allocated for the whole run.
+    // The port only serves this one read.
     p.input.borrow_mut().take();
     let form = match read {
         Ok(form) => form,
