@@ -201,3 +201,31 @@ fn fails_without_ghostscript_for_postscript() {
     assert!(output.status.success(), "lilytub failed\n{log}");
     assert!(work.join("score.pdf").exists());
 }
+
+/// Bookmarks come from the `\tocItem`s, also without a typeset
+/// `\table-of-contents` and in other bookparts than the table, and keep
+/// their nesting; a plain `\label` makes none.  Cairo, which the backend
+/// ports, makes untitled bookmarks in all these cases.
+#[test]
+fn outline_from_toc_items() {
+    let score = r#"\version "2.26.0"
+\book {
+  \bookpart { \markuplist \table-of-contents }
+  \bookpart {
+    \tocItem Mass \markup "Mass"
+    \tocItem Mass.Kyrie \markup "Kyrie"
+    { c'1 \label #'plain }
+  }
+  \bookpart { \tocItem Mass.Gloria \markup "Gloria" { d'1 } }
+}
+"#;
+    let (work, output) = run_with("outline", &["-dbackend=krilla"], &[("score.ly", score)]);
+    assert!(output.status.success(), "lilytub failed\n{}", String::from_utf8_lossy(&output.stderr));
+    let pdf = expand(&std::fs::read(work.join("score.pdf")).expect("score.pdf"));
+    assert_eq!(count(&pdf, "/Title(Mass)"), 1);
+    assert_eq!(count(&pdf, "/Title(Kyrie)"), 1);
+    assert_eq!(count(&pdf, "/Title(Gloria)"), 1);
+    assert_eq!(count(&pdf, "/Title()"), 0, "untitled bookmark");
+    // Mass has two children; the outline counts the three items.
+    assert_eq!(count(&pdf, "/Count 2") + count(&pdf, "/Count -2"), 1);
+}

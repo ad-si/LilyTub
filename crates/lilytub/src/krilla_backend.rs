@@ -946,6 +946,17 @@ impl PdfOutputter {
             return Ok(());
         }
         let toc_alist = paper.lookup_variable(sym!("label-alist-table")).unwrap_or(Value::NIL);
+        // `label-alist-table` holds the TOC items only once
+        // `\table-of-contents` has been typeset with this paper, so Cairo
+        // makes untitled bookmarks for scores without one, for TOC items in
+        // other bookparts and for plain `\label`s.  Take the TOC items from
+        // toc-init.ly's `toc-items` instead, and skip labels that are not
+        // TOC items, as the PS backend does (`dump-pdf-bookmarks`).
+        let toc_items = match module::module_ref(module::current_module(), sym!("toc-items")) {
+            Some(proc) if proc.is_procedure() => apply(proc, &[])?,
+            _ => Value::NIL,
+        };
+        let toc_entry = |id: Value| assq_ref(id, toc_alist).or_else(|| assq_ref(id, toc_items)).filter(|alist| alist.is_pair());
         let page_numbers = paper.lookup_variable(sym!("label-absolute-page-table")).unwrap_or(Value::NIL);
         let mut entries = Vec::new();
         for entry in page_numbers.iter() {
@@ -969,7 +980,7 @@ impl PdfOutputter {
             if hashtable::table_ref(chosen, *id, Mode::Eqv).map(to_i64) != Some(i as i64) {
                 continue;
             }
-            let alist = assq_ref(*id, toc_alist).unwrap_or(Value::NIL);
+            let Some(alist) = toc_entry(*id) else { continue };
             let text = apply(lily!("markup->string"), &[assq_ref(sym!("text"), alist).unwrap_or(Value::FALSE)])?;
             let parent = assq_ref(sym!("parent"), alist).filter(|p| p.is_true());
             let parent = parent.and_then(|p| hashtable::table_ref(index_of, p, Mode::Eq)).map(|v| to_i64(v) as usize);

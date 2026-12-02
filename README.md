@@ -53,6 +53,9 @@ The pages look the same either way, but the files differ:
   and no PDF is written, as with LilyPond.
 - Landscape pages are landscape pages, not rotated portrait pages.
 - Point-and-click links cover the whole of rotated or scaled grobs.
+- The outline has a bookmark for every `\tocItem`, also in scores without
+  a `\table-of-contents` and in other bookparts than the table, and none
+  for plain `\label`s.
 - The files are smaller: about half the size with point-and-click.
 
 ## Playground
