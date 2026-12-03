@@ -61,6 +61,8 @@ pub mod pdf_object_streams;
 pub mod performer;
 pub mod performers;
 pub mod pitch;
+#[cfg(all(feature = "play", not(target_family = "wasm")))]
+pub mod play;
 pub mod polynomial;
 pub mod prob;
 pub mod profile;
@@ -121,5 +123,9 @@ pub use mimalloc::MiMalloc as Allocator;
 /// (see [`boot::data_dir`]).  It must be called only once per process.
 pub fn main() -> std::process::ExitCode {
     let args: Vec<String> = std::env::args().collect();
+    #[cfg(all(feature = "play", not(target_family = "wasm")))]
+    if args.get(1).is_some_and(|a| a == "play") {
+        return play::main(args);
+    }
     std::process::ExitCode::from(lilytub_scheme::run(move || cli::run(args)))
 }
