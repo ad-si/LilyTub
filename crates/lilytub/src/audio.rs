@@ -4,7 +4,7 @@
 //! without printing pages, and then
 //!
 //! * `lilytub play [OPTION]... FILE...` plays the MIDI files;
-//! * `lilytub render [OPTION]... FILE...` writes them to WAV files in the
+//! * `lilytub audio [OPTION]... FILE...` writes them to WAV files in the
 //!   current directory, named after them (`score.wav`, `score-1.wav`, …).
 //!
 //! Not built for WebAssembly, which has no audio device.
@@ -22,7 +22,7 @@ const SAMPLE_RATE: u32 = 44_100;
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum Command {
     Play,
-    Render,
+    Audio,
 }
 
 impl Command {
@@ -30,7 +30,7 @@ impl Command {
     pub fn from_name(name: &str) -> Option<Self> {
         match name {
             "play" => Some(Self::Play),
-            "render" => Some(Self::Render),
+            "audio" => Some(Self::Audio),
             _ => None,
         }
     }
@@ -38,7 +38,7 @@ impl Command {
     fn name(self) -> &'static str {
         match self {
             Self::Play => "play",
-            Self::Render => "render",
+            Self::Audio => "audio",
         }
     }
 }
@@ -46,7 +46,7 @@ impl Command {
 fn usage(command: Command) {
     let what = match command {
         Command::Play => "play it",
-        Command::Render => "write it to WAV files in the current\ndirectory, named after the MIDI files (FILE.wav, FILE-1.wav, ...)",
+        Command::Audio => "write it to WAV files in the current\ndirectory, named after the MIDI files (FILE.wav, FILE-1.wav, ...)",
     };
     print!(
         "Usage: lilytub {} [OPTION]... FILE...\n\n\
@@ -58,7 +58,7 @@ fn usage(command: Command) {
     );
 }
 
-/// Runs `lilytub play` or `lilytub render`; `args` are the process's
+/// Runs `lilytub play` or `lilytub audio`; `args` are the process's
 /// arguments, with the subcommand as the first after the program name.
 pub fn main(command: Command, mut args: Vec<String>) -> ExitCode {
     args.remove(1);
@@ -112,7 +112,7 @@ fn run_in(command: Command, dir: &Path, out_dir: &Path, mut args: Vec<String>) -
                 eprintln!("Playing {name}...");
                 rumpl::output::play::play(seq, GAIN, TAIL_SECONDS)
             }
-            Command::Render => {
+            Command::Audio => {
                 let wav = out_dir.join(Path::new(midi.file_name().unwrap_or_default()).with_extension("wav"));
                 eprintln!("Audio output to `{}'...", wav.display());
                 rumpl::output::render::render_to_wav(&seq, &wav, SAMPLE_RATE, GAIN, TAIL_SECONDS)

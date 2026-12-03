@@ -62,14 +62,14 @@ The pages look the same either way, but the files differ:
 
 `lilytub play` typesets a score to MIDI in a temporary directory and plays
 it with [rumpl](https://github.com/ad-si/rumpl), a sample-free General MIDI
-synthesizer. `lilytub render` writes the sound to WAV files in the current
+synthesizer. `lilytub audio` writes the sound to WAV files in the current
 directory instead, one for each MIDI file the score produces (`score.wav`,
 `score-1.wav`, …). Neither prints pages, and only scores with a `\midi`
 block produce MIDI output. Both take the same options as `lilytub`:
 
 ```sh
 lilytub play score.ly     # play it
-lilytub render score.ly   # write score.wav
+lilytub audio score.ly    # write score.wav
 ```
 
 On Linux, building them needs the ALSA headers (`libasound2-dev` on Debian

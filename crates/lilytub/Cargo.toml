@@ -16,7 +16,7 @@ default = ["embedded-data", "audio"]
 # Compiles the data tree into the binary and extracts it to the user's
 # cache directory when no installed copy is found.
 embedded-data = []
-# The `lilytub play FILE.ly` and `lilytub render FILE.ly` subcommands,
+# The `lilytub play FILE.ly` and `lilytub audio FILE.ly` subcommands,
 # which play the score's MIDI output with rumpl or write it to WAV files.
 # They have no effect on WebAssembly, which has no audio device.
 audio = ["dep:rumpl"]

@@ -96,12 +96,12 @@ fn usage() {
     #[cfg(all(feature = "audio", not(target_family = "wasm")))]
     {
         println!("       {PROGRAM_NAME} play [OPTION]... FILE...");
-        println!("       {PROGRAM_NAME} render [OPTION]... FILE...");
+        println!("       {PROGRAM_NAME} audio [OPTION]... FILE...");
     }
     println!();
     println!("Typeset music and/or produce MIDI from FILE.");
     #[cfg(all(feature = "audio", not(target_family = "wasm")))]
-    println!("With `play', play the MIDI output of FILE; with `render', write it\nto WAV files.");
+    println!("With `play', play the MIDI output of FILE; with `audio', write it\nto WAV files.");
     println!();
     println!("LilyTub produces beautiful music notation.");
     print!("For more information, see {PROGRAM_URL}\n\n");
