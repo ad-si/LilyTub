@@ -119,10 +119,18 @@ fn main() -> std::process::ExitCode {
 }
 ```
 
-The allocator is optional, but engraving is slower without it. With
-`default-features = false`, the data files are not compiled in: install
-`crates/lilytub/data` from the crate's package next to the binary as
-`../share/lilytub`, or point `LILYTUB_DATADIR` at it.
+The allocator is optional, but engraving is slower without it.
+
+With the default `embedded-data` feature, the binary carries its data
+files and extracts them to the user's cache directory when it finds no
+installed copy. To install them yourself instead, for example into an
+application bundle, call `lilytub::boot::write_data(dir)`, e.g. from a
+command of your binary that your packaging step runs, and put `dir` next to
+the binary as `../share/lilytub` or point `LILYTUB_DATADIR` at it.
+
+With `default-features = false`, the data files are not compiled in:
+install `crates/lilytub/data` from the crate's package next to the binary
+as `../share/lilytub`, or point `LILYTUB_DATADIR` at it.
 
 ## Architecture
 
