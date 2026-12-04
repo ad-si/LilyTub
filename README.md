@@ -58,6 +58,24 @@ The pages look the same either way, but the files differ:
   for plain `\label`s.
 - The files are smaller: about half the size with point-and-click.
 
+## Playing scores
+
+`lilytub play` typesets a score to MIDI in a temporary directory and plays
+it with [rumpl](https://github.com/ad-si/rumpl), a sample-free General MIDI
+synthesizer. `lilytub audio` writes the sound to WAV files in the current
+directory instead, one for each MIDI file the score produces (`score.wav`,
+`score-1.wav`, …). Neither prints pages, and only scores with a `\midi`
+block produce MIDI output. Both take the same options as `lilytub`:
+
+```sh
+lilytub play score.ly     # play it
+lilytub audio score.ly    # write score.wav
+```
+
+On Linux, building them needs the ALSA headers (`libasound2-dev` on Debian
+and Ubuntu, `alsa-lib-devel` on Fedora). Build without the default `audio`
+feature to leave them out. The WebAssembly build never includes them.
+
 ## Playground
 
 **[ad-si.github.io/LilyTub](https://ad-si.github.io/LilyTub/)** runs LilyTub
