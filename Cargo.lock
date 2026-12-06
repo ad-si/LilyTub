@@ -515,12 +515,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "hound"
-version = "3.5.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "62adaabb884c94955b19907d60019f4e145d091c75345379e70d1ee696f7854f"
-
-[[package]]
 name = "image-webp"
 version = "0.2.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1210,13 +1204,12 @@ checksum = "6c20b6793b5c2fa6553b250154b78d6d0db37e72700ae35fad9387a46f487c97"
 
 [[package]]
 name = "rumpl"
-version = "0.3.0"
+version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "33cb02df43f716b32ea2ddcc36b45c09a6dac8e06ee0773a68d966270b905f22"
+checksum = "33228431a5d136ebc2f005e37e85faa4377951d30e7c82295c6db3a639bfa39f"
 dependencies = [
  "anyhow",
  "cpal",
- "hound",
  "midly",
  "ringbuf",
 ]
