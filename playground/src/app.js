@@ -1,5 +1,5 @@
 import { examples } from "./examples.js"
-import { MidiPlayer, parseMidi } from "./midi.js"
+import { AudioPlayer } from "./audio.js"
 import { createEditor } from "./editor.js"
 
 const $ = (id) => document.getElementById(id)
@@ -196,20 +196,38 @@ function finishPdf(message) {
 // ---------------------------------------------------------------------
 // MIDI playback
 
-const player = new MidiPlayer()
-player.onEnded = () => (playButton.textContent = "▶ Play")
+const player = new AudioPlayer()
+
+/** Shows whether a score is "stopped", "loading" (until the first sound,
+ * while the synthesizer is downloaded) or "playing".  A click stops it
+ * unless it is stopped. */
+function setPlayState(state) {
+  playButton.textContent = { stopped: "▶ Play", loading: "Stop", playing: "■ Stop" }[state]
+  playButton.title = state === "stopped" ? "Play the MIDI output" : "Stop playing"
+  playButton.classList.toggle("loading", state === "loading")
+  if (state === "loading") playButton.setAttribute("aria-busy", "true")
+  else playButton.removeAttribute("aria-busy")
+}
+
+player.onStart = () => setPlayState("playing")
+player.onEnded = () => setPlayState("stopped")
+player.onError = (message) => {
+  setPlayState("stopped")
+  setStatus(`Cannot play the MIDI file: ${message}`, true)
+}
 
 playButton.addEventListener("click", () => {
   if (player.playing) {
     player.stop()
-    playButton.textContent = "▶ Play"
+    setPlayState("stopped")
     return
   }
   const midi = output.midi[0]
   if (!midi) return
   try {
-    player.play(parseMidi(midi.bytes))
-    playButton.textContent = "■ Stop"
+    player.play(midi.bytes)
+    // Once the synthesizer is loaded, the first sound follows at once.
+    setPlayState(player.loaded ? "playing" : "loading")
   } catch (error) {
     setStatus(`Cannot play the MIDI file: ${error.message}`, true)
   }
@@ -561,7 +579,7 @@ function finish(message) {
   playButton.disabled = !output.midi.length
   if (player.playing) {
     player.stop()
-    playButton.textContent = "▶ Play"
+    setPlayState("stopped")
   }
   if (queued) {
     queued = false

@@ -1,0 +1,216 @@
+//! [rumpl](https://github.com/ad-si/rumpl) built for the web playground
+//! (`wasm32-unknown-unknown`): renders the MIDI files LilyTub writes to
+//! audio, a block at a time, so that the page can play the beginning while
+//! the rest is still to be rendered.
+//!
+//! The interface is a few C functions on pointers into the module's
+//! memory; `playground/src/rumpl.js` wraps them.
+
+use std::cell::RefCell;
+use std::mem::ManuallyDrop;
+
+use rumpl::midi::Sequence;
+use rumpl::sequencer::Sequencer;
+use rumpl::synth::Synth;
+
+/// The master gain and the seconds of sound after the last event, as in
+/// `lilytub audio`.
+const GAIN: f32 = 0.8;
+const TAIL_SECONDS: f32 = 3.0;
+
+thread_local! {
+    /// Why the last `player_new` failed.
+    static ERROR: RefCell<String> = const { RefCell::new(String::new()) };
+}
+
+/// A MIDI file being rendered.
+pub struct Player {
+    /// Borrows `sequence`, so it is dropped first.
+    sequencer: ManuallyDrop<Sequencer<'static>>,
+    sequence: *mut Sequence,
+    synth: Synth,
+    /// Frames still to be rendered.
+    remaining: u64,
+    /// The sequencer's interleaved stereo output, split into `left` and
+    /// `right` for the page's `AudioBuffer`s.
+    interleaved: Vec<f32>,
+    left: Vec<f32>,
+    right: Vec<f32>,
+}
+
+impl Player {
+    fn new(midi: &[u8], sample_rate: u32) -> Result<Self, String> {
+        if sample_rate == 0 {
+            return Err("the sample rate is 0".into());
+        }
+        let sequence = rumpl::midi::parse(midi).map_err(|error| format!("{error:#}"))?;
+        let sequence = Box::into_raw(Box::new(sequence));
+        // SAFETY: `sequence` stays allocated until `drop`, which drops the
+        // sequencer before freeing it.
+        let sequencer = Sequencer::new(unsafe { &*sequence }, sample_rate, TAIL_SECONDS);
+        let mut synth = Synth::new(sample_rate as f32);
+        synth.master_gain = GAIN;
+        Ok(Self {
+            remaining: sequencer.total_samples(),
+            sequencer: ManuallyDrop::new(sequencer),
+            sequence,
+            synth,
+            interleaved: Vec::new(),
+            left: Vec::new(),
+            right: Vec::new(),
+        })
+    }
+
+    /// Renders the next `frames` frames, or fewer at the end, into `left`
+    /// and `right`, and returns how many.
+    fn render(&mut self, frames: usize) -> usize {
+        let frames = frames.min(usize::try_from(self.remaining).unwrap_or(usize::MAX));
+        self.interleaved.resize(frames * 2, 0.0);
+        self.sequencer.render_block(&mut self.synth, &mut self.interleaved);
+        self.left.clear();
+        self.right.clear();
+        for &[left, right] in self.interleaved.as_chunks::<2>().0 {
+            self.left.push(left);
+            self.right.push(right);
+        }
+        self.remaining -= frames as u64;
+        frames
+    }
+}
+
+impl Drop for Player {
+    fn drop(&mut self) {
+        // SAFETY: the sequencer is not used after this, and nothing else
+        // borrows the sequence.
+        unsafe {
+            ManuallyDrop::drop(&mut self.sequencer);
+            drop(Box::from_raw(self.sequence));
+        }
+    }
+}
+
+/// Allocates `len` bytes for the page to copy a MIDI file into.
+#[unsafe(no_mangle)]
+pub extern "C" fn alloc(len: usize) -> *mut u8 {
+    Box::into_raw(vec![0u8; len].into_boxed_slice()).cast()
+}
+
+/// Frees what `alloc` returned.
+///
+/// # Safety
+///
+/// `ptr` and `len` are a pointer `alloc` returned and the length it was
+/// given, not freed yet.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn dealloc(ptr: *mut u8, len: usize) {
+    drop(unsafe { Box::from_raw(std::ptr::slice_from_raw_parts_mut(ptr, len)) });
+}
+
+/// Starts rendering the MIDI file in the `len` bytes at `midi` at
+/// `sample_rate` frames a second.  Returns null if it cannot be read; then
+/// `error_ptr` and `error_len` give the reason.
+///
+/// # Safety
+///
+/// `midi` points to `len` readable bytes.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn player_new(midi: *const u8, len: usize, sample_rate: u32) -> *mut Player {
+    let midi = unsafe { std::slice::from_raw_parts(midi, len) };
+    match Player::new(midi, sample_rate) {
+        Ok(player) => Box::into_raw(Box::new(player)),
+        Err(error) => {
+            ERROR.with_borrow_mut(|e| *e = error);
+            std::ptr::null_mut()
+        }
+    }
+}
+
+/// The UTF-8 text of the last `player_new` error.
+#[unsafe(no_mangle)]
+pub extern "C" fn error_ptr() -> *const u8 {
+    ERROR.with_borrow(|e| e.as_ptr())
+}
+
+/// The length in bytes of the last `player_new` error.
+#[unsafe(no_mangle)]
+pub extern "C" fn error_len() -> usize {
+    ERROR.with_borrow(|e| e.len())
+}
+
+/// Renders the next `frames` frames and returns how many it rendered:
+/// fewer at the end, and 0 once all have been.  `player_left` and
+/// `player_right` point to them until the next call.
+///
+/// # Safety
+///
+/// `player` is a pointer `player_new` returned, not freed yet.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn player_render(player: *mut Player, frames: usize) -> usize {
+    unsafe { &mut *player }.render(frames)
+}
+
+/// The left channel of what `player_render` rendered.
+///
+/// # Safety
+///
+/// As for `player_render`.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn player_left(player: *const Player) -> *const f32 {
+    unsafe { &*player }.left.as_ptr()
+}
+
+/// The right channel of what `player_render` rendered.
+///
+/// # Safety
+///
+/// As for `player_render`.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn player_right(player: *const Player) -> *const f32 {
+    unsafe { &*player }.right.as_ptr()
+}
+
+/// Frees a player.
+///
+/// # Safety
+///
+/// As for `player_render`; the pointer is not used again.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn player_free(player: *mut Player) {
+    drop(unsafe { Box::from_raw(player) });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const MIDI: &[u8] = include_bytes!("../../lilytub/tests/midi/many-staves.midi");
+
+    #[test]
+    fn renders_the_whole_file_with_its_tail() {
+        let sample_rate = 8000;
+        let mut player = Player::new(MIDI, sample_rate).unwrap();
+        let expected = player.remaining;
+        let (mut frames, mut peak) = (0, 0f32);
+        loop {
+            let n = player.render(1000);
+            assert_eq!((player.left.len(), player.right.len()), (n, n));
+            peak = player.left.iter().chain(&player.right).fold(peak, |p, s| p.max(s.abs()));
+            frames += n as u64;
+            if n < 1000 {
+                break;
+            }
+        }
+        assert_eq!(frames, expected);
+        assert_eq!(player.render(1000), 0);
+        // The notes are heard, and the tail is three seconds.
+        assert!(peak > 0.01, "peak {peak}");
+        let seconds = frames as f64 / f64::from(sample_rate);
+        assert!(seconds > TAIL_SECONDS as f64 + 1.0, "{seconds} s");
+    }
+
+    #[test]
+    fn reports_what_is_not_a_midi_file() {
+        assert!(Player::new(b"not MIDI", 44_100).is_err_and(|e| e.contains("MIDI")));
+        assert!(Player::new(MIDI, 0).is_err());
+    }
+}

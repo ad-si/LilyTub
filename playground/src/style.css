@@ -348,3 +348,24 @@ button.primary {
 
   .masthead nav a:first-child { display: none; }
 }
+
+/* The play button while the synthesizer is downloaded: a spinner in
+   place of the ■ of "■ Stop". */
+#play.loading::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  vertical-align: -1px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  #play.loading::before { animation: none; }
+}

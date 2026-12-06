@@ -1,0 +1,68 @@
+// Renders the MIDI file the page plays with rumpl, a chunk at a time as
+// the page asks for them.  The module is loaded at the first request, so
+// a visit that plays nothing does not download it.
+//
+// Messages from the page, each with the `id` of a playback:
+//   { type: "start", id, midi, sampleRate }  begins rendering `midi`
+//   { type: "render", id, frames }           asks for the next chunk
+//   { type: "stop", id }                     ends it
+// and to the page:
+//   { type: "chunk", id, left, right, done } the chunk's two channels
+//   { type: "error", id, message }
+
+import { loadManifest, loadWasm } from "./load.js"
+import { Rumpl } from "./rumpl.js"
+
+let rumpl = null
+
+function loadRumpl() {
+  rumpl ??= (async () => new Rumpl(await loadWasm((await loadManifest()).audio)))().catch((error) => {
+    // Tried again at the next playback.
+    rumpl = null
+    throw error
+  })
+  return rumpl
+}
+
+/** The playback being rendered: its id and a promise of its player. */
+let current = null
+
+function end() {
+  current?.player.then(
+    (player) => player.free(),
+    () => {},
+  )
+  current = null
+}
+
+const fail = (id, error) => postMessage({ type: "error", id, message: error?.message ?? String(error) })
+
+onmessage = async ({ data: message }) => {
+  if (message.type === "start") {
+    end()
+    const { id, midi, sampleRate } = message
+    current = { id, player: loadRumpl().then((rumpl) => rumpl.player(midi, sampleRate)) }
+    current.player.catch((error) => fail(id, error))
+  } else if (message.type === "render") {
+    const playback = current
+    if (playback?.id !== message.id) return
+    let player
+    try {
+      player = await playback.player
+    } catch {
+      return // Reported when it failed.
+    }
+    // Stopped while the player was loading.
+    if (current !== playback) return
+    try {
+      const { left, right } = player.render(message.frames)
+      const done = left.length < message.frames
+      postMessage({ type: "chunk", id: message.id, left, right, done }, [left.buffer, right.buffer])
+    } catch (error) {
+      end()
+      fail(message.id, error)
+    }
+  } else if (message.type === "stop") {
+    if (current?.id === message.id) end()
+  }
+}

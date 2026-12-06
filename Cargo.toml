@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/scheme", "crates/lalr", "crates/lilytub"]
+members = ["crates/scheme", "crates/lalr", "crates/lilytub", "crates/playground-audio"]
 
 [workspace.package]
 version = "0.1.11"
@@ -24,7 +24,7 @@ num-rational = "0.4"
 num-traits = "0.2"
 png = "0.18"
 regex = "1"
-rumpl = { version = "0.3", default-features = false, features = ["play"] }
+rumpl = { version = "0.3", default-features = false }
 rustc-hash = "2"
 rustybuzz = "0.20"
 smallvec = "1"

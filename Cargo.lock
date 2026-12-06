@@ -725,6 +725,13 @@ name = "lilytub-lalr"
 version = "0.1.11"
 
 [[package]]
+name = "lilytub-playground-audio"
+version = "0.1.11"
+dependencies = [
+ "rumpl",
+]
+
+[[package]]
 name = "lilytub-scheme"
 version = "0.1.11"
 dependencies = [

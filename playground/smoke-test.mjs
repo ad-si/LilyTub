@@ -1,7 +1,7 @@
 // Typesets the examples and a test score as the browser does (the page's
 // lilytub.js with the built site's wasm and data bundle), and checks that
-// they give SVG pages and MIDI files, and that the test score also gives a
-// PDF file, both full-page and cropped.
+// they give SVG pages and MIDI files, that the test score also gives a
+// PDF file, both full-page and cropped, and that rumpl plays its MIDI file.
 //
 // Usage: node smoke-test.mjs [SITE_DIR]
 
@@ -13,6 +13,7 @@ import { fileURLToPath, pathToFileURL } from "node:url"
 const here = path.dirname(fileURLToPath(import.meta.url))
 const site = path.resolve(process.argv[2] ?? path.join(here, "../target/playground"))
 const { LilyTub, unpackData } = await import(pathToFileURL(path.join(here, "src/lilytub.js")))
+const { Rumpl } = await import(pathToFileURL(path.join(here, "src/rumpl.js")))
 const manifest = JSON.parse(fs.readFileSync(path.join(site, "manifest.json"), "utf8"))
 const module = await WebAssembly.compile(fs.readFileSync(path.join(site, manifest.wasm)))
 const data = unpackData(new Uint8Array(zlib.gunzipSync(fs.readFileSync(path.join(site, manifest.data)))))
@@ -76,6 +77,39 @@ const failures = [
   !result.files.has("score.midi") && "no MIDI file",
   result.log.some(({ line }) => line.includes("cannot find a font")) && "a font is missing",
 ].filter(Boolean)
+
+// The score's MIDI file, played as the page plays it: rendered with rumpl
+// in chunks.  Its six quarter notes last six seconds at the default tempo,
+// and three seconds of tail follow.
+const rumpl = new Rumpl(await WebAssembly.compile(fs.readFileSync(path.join(site, manifest.audio))))
+const sampleRate = 48_000
+const audioStarted = performance.now()
+const player = rumpl.player(result.files.get("score.midi") ?? new Uint8Array(), sampleRate)
+let frames = 0
+let peak = 0
+for (;;) {
+  const { left, right } = player.render(sampleRate / 2)
+  for (let i = 0; i < left.length; i++) peak = Math.max(peak, Math.abs(left[i]), Math.abs(right[i]))
+  frames += left.length
+  if (left.length < sampleRate / 2) break
+}
+player.free()
+const audioSeconds = frames / sampleRate
+const audioElapsed = Math.round(performance.now() - audioStarted)
+console.log(`audio: ${audioSeconds.toFixed(2)} s in ${audioElapsed} ms, peak ${peak.toFixed(3)}`)
+let notMidiError = ""
+try {
+  rumpl.player(new TextEncoder().encode("not MIDI"), sampleRate)
+} catch (error) {
+  notMidiError = error.message
+}
+failures.push(
+  ...[
+    !(audioSeconds > 8.5 && audioSeconds < 9.5) && `the audio lasts ${audioSeconds} s`,
+    !(peak > 0.01 && peak <= 1) && `the audio peaks at ${peak}`,
+    !notMidiError.includes("MIDI") && `rumpl took text for a MIDI file: ${notMidiError || "no error"}`,
+  ].filter(Boolean),
+)
 
 const pdfStarted = performance.now()
 const pdfResult = await lilytub.compile(source, { format: "pdf" })
