@@ -6,7 +6,7 @@ use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, Ordering};
 
 use serde::Serialize;
-use tauri::{AppHandle, Emitter, Manager, Runtime, WebviewWindow};
+use tauri::{AppHandle, Runtime, WebviewWindow};
 use tauri_plugin_dialog::{DialogExt, MessageDialogButtons, MessageDialogKind, MessageDialogResult};
 use tauri_plugin_opener::OpenerExt;
 
@@ -28,8 +28,11 @@ impl DocumentState {
     }
 
     /// Opens the files at `paths` (given by the system while the app
-    /// runs) once the page is ready for them.
+    /// runs) once the page is ready for them.  Only macOS sends files to a
+    /// running app; elsewhere, opening a file starts another one.
+    #[cfg(target_os = "macos")]
     pub fn open<R: Runtime>(&self, app: &AppHandle<R>, paths: Vec<PathBuf>) {
+        use tauri::{Emitter, Manager};
         let mut pending = self.pending.lock().unwrap();
         match pending.as_mut() {
             Some(waiting) => waiting.extend(paths),
