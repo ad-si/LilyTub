@@ -405,7 +405,17 @@ button.primary {
 }
 
 .menu summary::-webkit-details-marker { display: none; }
-.menu summary::after { content: "▾"; margin-left: 5px; color: var(--muted); }
+/* A chevron drawn from two borders, as the "▾" glyph is tiny in most fonts. */
+.menu summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin: -3px 2px 0 8px;
+  border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted);
+  transform: rotate(45deg);
+}
+.menu[open] summary::after { margin-top: 3px; transform: rotate(225deg); }
 .menu summary:hover { border-color: var(--muted); }
 .menu.active summary { border-color: var(--accent); color: var(--accent); }
 
