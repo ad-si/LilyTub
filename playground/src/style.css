@@ -179,7 +179,10 @@ button.primary {
   user-select: none;
 }
 
+/* Takes the room the buttons leave, cut short where it lacks room. */
 .status {
+  flex: 1 1 0;
+  min-width: 0;
   color: var(--muted);
   white-space: nowrap;
   overflow: hidden;
@@ -372,3 +375,47 @@ button.primary {
 @media (prefers-reduced-motion: reduce) {
   #play.loading::before { animation: none; }
 }
+
+/* A drop-down of checkboxes (the Debug menu). */
+.menu { position: relative; }
+
+.menu summary {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary::after { content: "▾"; margin-left: 5px; color: var(--muted); }
+.menu summary:hover { border-color: var(--muted); }
+.menu.active summary { border-color: var(--accent); color: var(--accent); }
+
+.menu-items {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 180px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 15%);
+}
+
+.menu-items .check { color: var(--text); white-space: nowrap; }
+
+/* Diagnostics of the last run. */
+.editor .cm-diagnostic-error { border-left-color: var(--error); }
+.editor .cm-diagnostic-warning { border-left-color: var(--warning); }
+.editor .cm-tooltip-lint { font: 12px/18px var(--mono); }

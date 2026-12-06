@@ -136,8 +136,11 @@ const SVG_PATCH = `(let* ((m (resolve-module '(lily output-svg)))
                     closer)))))`
 
 /** The arguments for each output format.  The score is always
- * /work/score.ly, so the arguments of a format never change, which is
+ * /work/score.ly, and the settings included before it (see `compile`)
+ * /work/settings.ly, so the arguments of a format never change, which is
  * what lets one start-up snapshot serve every run with that format. */
+const SETTINGS = "/work/settings.ly"
+
 function formatArgs(format, crop) {
   const args = {
     // Also writes score.cropped.svg: all systems, without the page.  The
@@ -151,7 +154,7 @@ function formatArgs(format, crop) {
     pdf: [...(crop ? ["--pdf", "-dbackend=krilla", "-dcrop"] : ["--pdf"]), "-dno-point-and-click"],
   }[format]
   if (!args) throw new Error(`unknown output format: ${format}`)
-  return ["lilytub", ...args, "-o", "/work/score", "/work/score.ly"]
+  return ["lilytub", ...args, `-dinclude-settings=${SETTINGS}`, "-o", "/work/score", "/work/score.ly"]
 }
 
 export class LilyTub {
@@ -171,6 +174,8 @@ export class LilyTub {
   /** Typesets `source` and returns the exit code, the log and the files
    * written: SVG pages and MIDI files, or with `format: "pdf"` a PDF file
    * (and the MIDI files), with `crop: true` also score.cropped.pdf.
+   * `settings` is LilyPond code included before the score, as with
+   * `-dinclude-settings`.
    *
    * Every run gets a fresh instance: the interpreter's heap is never
    * freed during a run.  Starting up (loading LilyPond's Scheme runtime)
@@ -179,7 +184,7 @@ export class LilyTub {
    * typesetting, its memory is kept, and each run starts a fresh
    * instance on a copy of it, where LilyTub goes on typesetting (see
    * `cli::resume`). */
-  async compile(source, { onLog, format = "svg", crop = false } = {}) {
+  async compile(source, { onLog, format = "svg", crop = false, settings = "" } = {}) {
     const args = formatArgs(format, crop)
     const snapshot = this.useSnapshots ? await this.snapshot(args) : null
     const log = []
@@ -194,9 +199,10 @@ export class LilyTub {
     }
     // What the start-up printed, as if this run had printed it.
     for (const { stream, line } of snapshot?.log ?? []) emit(stream, line)
-    const { exitCode, work } = await this.run(args, source, emit, snapshot)
+    const { exitCode, work } = await this.run(args, source, emit, snapshot, settings)
     const files = collectFiles(work.dir)
     files.delete("score.ly")
+    files.delete("settings.ly")
     return { exitCode, log, files }
   }
 
@@ -267,10 +273,10 @@ export class LilyTub {
   }
 
   /** Runs lilytub with `args` on a fresh instance, or resumes the run
-   * that left `snapshot`, and returns the exit code, the instance's
+   * that left `snapshot`, on `source` and `settings`, and returns the exit code, the instance's
    * memory, the /work directory and, for a snapshot run, the text after
    * the last newline of each stream, which the resumed run continues. */
-  async run(args, source, emit, snapshot) {
+  async run(args, source, emit, snapshot, settings = "") {
     const pending = { stdout: "", stderr: "", ...snapshot?.pending }
     const output = (stream) => {
       const decoder = new TextDecoder()
@@ -282,7 +288,10 @@ export class LilyTub {
     }
     const work = new PreopenDirectory(
       "/work",
-      new Map([["score.ly", new File(new TextEncoder().encode(source))]]),
+      new Map([
+        ["score.ly", new File(new TextEncoder().encode(source))],
+        ["settings.ly", new File(new TextEncoder().encode(settings))],
+      ]),
     )
     // The data tree is rebuilt per run, since directories keep a link
     // to their parent.

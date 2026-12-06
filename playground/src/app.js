@@ -1,5 +1,6 @@
 import { examples } from "./examples.js"
 import { AudioPlayer } from "./audio.js"
+import { DEBUG_OPTIONS, debugSettings } from "./debug.js"
 import { createEditor } from "./editor.js"
 import { midiTiming } from "./midi-timing.js"
 
@@ -161,7 +162,10 @@ $("download-pdf").addEventListener("click", () => {
   const id = nextId++
   const timer = setTimeout(() => {
     worker.terminate()
-    if (running) clearTimeout(running.timer)
+    if (running) {
+      clearTimeout(running.timer)
+      source.release(running.mark)
+    }
     running = null
     pdfJob = null
     setStatus(`Stopped: the PDF took longer than ${TIMEOUT_MS / 1000} s`, true)
@@ -172,7 +176,7 @@ $("download-pdf").addEventListener("click", () => {
   pdfJob = { id, timer, stem: fileStem(source.value), cropped, errors: [] }
   updatePdfButton()
   setStatus("Engraving the PDF…")
-  worker.postMessage({ type: "compile", id, source: source.value, format: "pdf", crop: cropped })
+  worker.postMessage({ type: "compile", id, source: source.value, format: "pdf", crop: cropped, settings: currentSettings() })
 })
 
 function finishPdf(message) {
@@ -610,6 +614,51 @@ function renderPages() {
 }
 
 // ---------------------------------------------------------------------
+// Visual debugging (see debug.js)
+
+const debugMenu = $("debug")
+const debugKeys = new Set((settings.debug ?? []).filter((key) => DEBUG_OPTIONS.some((o) => o.key === key)))
+
+function updateDebugSummary() {
+  const count = debugKeys.size
+  debugMenu.querySelector("summary").textContent = count ? `Debug (${count})` : "Debug"
+  debugMenu.classList.toggle("active", count > 0)
+}
+
+for (const { key, label, title } of DEBUG_OPTIONS) {
+  const item = document.createElement("label")
+  item.className = "check"
+  item.title = title
+  const box = document.createElement("input")
+  box.type = "checkbox"
+  box.checked = debugKeys.has(key)
+  box.addEventListener("change", () => {
+    if (box.checked) debugKeys.add(key)
+    else debugKeys.delete(key)
+    settings.debug = [...debugKeys]
+    saveSettings()
+    updateDebugSummary()
+    engrave()
+  })
+  item.append(box, ` ${label}`)
+  debugMenu.querySelector(".menu-items").append(item)
+}
+updateDebugSummary()
+
+// Closed by a click elsewhere or Escape, as menus are.
+document.addEventListener("click", (event) => {
+  if (!debugMenu.contains(event.target)) debugMenu.open = false
+})
+debugMenu.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return
+  debugMenu.open = false
+  debugMenu.querySelector("summary").focus()
+})
+
+/** The LilyPond code that the aids chosen need included before the score. */
+const currentSettings = () => debugSettings([...debugKeys])
+
+// ---------------------------------------------------------------------
 // Log
 
 function appendLog(stream, line) {
@@ -637,8 +686,25 @@ function appendLog(stream, line) {
   log.scrollTop = log.scrollHeight
 }
 
+/** A message of LilyPond about the score, as `score.ly:LINE:COLUMN:
+ * error: MESSAGE`; messages about other files have no place in the editor. */
+const MESSAGE = /^(?:\/work\/)?score\.ly:(\d+):(\d+): (programming error|fatal error|error|warning): (.*)$/
+
+function parseMessage(line) {
+  const match = MESSAGE.exec(line)
+  if (!match) return null
+  const [, lineNumber, column, kind, message] = match
+  return {
+    line: Number(lineNumber),
+    column: Number(column),
+    severity: kind === "warning" ? "warning" : "error",
+    message: kind === "error" || kind === "warning" ? message : `${kind}: ${message}`,
+  }
+}
+
 function setStatus(text, isError = false) {
   status.textContent = text
+  status.title = text
   status.classList.toggle("error", isError)
 }
 
@@ -672,7 +738,11 @@ function startWorker() {
         setStatus(`Cannot start LilyTub: ${message.message}`, true)
         break
       case "log":
-        if (running?.id === message.id) appendLog(message.stream, message.line)
+        if (running?.id === message.id) {
+          appendLog(message.stream, message.line)
+          const parsed = parseMessage(message.line)
+          if (parsed) running.messages.push(parsed)
+        }
         else if (pdfJob?.id === message.id && /error/.test(message.line)) pdfJob.errors.push(message.line)
         break
       case "result":
@@ -713,6 +783,7 @@ function engrave() {
   const id = nextId++
   const timer = setTimeout(() => {
     worker.terminate()
+    source.release(running.mark)
     running = null
     if (pdfJob) {
       clearTimeout(pdfJob.timer)
@@ -722,19 +793,20 @@ function engrave() {
     setStatus("Stopped: the score took too long", true)
     startWorker()
   }, TIMEOUT_MS)
-  running = { id, timer, stem: fileStem(source.value), version: sourceVersion }
+  running = { id, timer, stem: fileStem(source.value), version: sourceVersion, mark: source.mark(), messages: [] }
   log.replaceChildren()
   pages.classList.add("stale")
   setStatus("Engraving…")
-  worker.postMessage({ type: "compile", id, source: source.value })
+  worker.postMessage({ type: "compile", id, source: source.value, settings: currentSettings() })
 }
 
 const byNumber = (a, b) => a.name.localeCompare(b.name, undefined, { numeric: true })
 
 function finish(message) {
   clearTimeout(running.timer)
-  const { stem, version } = running
+  const { stem, version, mark, messages } = running
   running = null
+  source.showDiagnostics(mark, messages)
   // LilyTub writes score.svg, score-2.midi, …; downloads use the title.
   const files = Object.entries(message.files).map(([name, bytes]) => ({ name: name.replace(/^score/, stem), bytes }))
   output = {

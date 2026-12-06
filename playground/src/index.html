@@ -50,10 +50,13 @@
       <section class="pane preview-pane" aria-label="Output">
         <div class="toolbar">
           <span id="status" class="status">Loading LilyTub…</span>
-          <span class="spacer"></span>
           <label class="check" title="Show the systems without the page around them">
             <input id="crop" type="checkbox" checked> Crop
           </label>
+          <details id="debug" class="menu">
+            <summary title="Show what LilyPond lays the music out by">Debug</summary>
+            <div class="menu-items"></div>
+          </details>
           <span class="group">
             <button id="zoom-out" title="Zoom out">−</button>
             <button id="zoom-fit" title="Fit to width">Fit</button>

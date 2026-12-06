@@ -183,6 +183,44 @@ failures.push(
     croppedProblems.length && "warnings or errors while writing the cropped PDF",
   ].filter(Boolean),
 )
+// The debugging aids of the Debug menu, each included as the page does:
+// a polyphonic score with a slur and a tie should engrave without
+// messages, and with all aids, show them.
+const { DEBUG_OPTIONS, debugSettings } = await import(pathToFileURL(path.join(here, "src/debug.js")))
+const debugSource = String.raw`\version "2.26.0"
+\relative { c'4( d e) f~ | f << { g a b } \\ { d,4. e8 } >> | \voiceThree c'4 c \oneVoice c c }
+`
+for (const { key } of DEBUG_OPTIONS) {
+  const debugResult = await lilytub.compile(debugSource, { settings: debugSettings([key]) })
+  const debugProblems = debugResult.log.filter(({ line }) => /error|warning/.test(line))
+  console.log(`debug ${key}: exit ${debugResult.exitCode}`)
+  for (const { line } of debugProblems) console.error(`  ${line}`)
+  if (debugResult.exitCode !== 0 || debugProblems.length || !debugResult.files.has("score.svg")) {
+    failures.push(`debug ${key}: exit ${debugResult.exitCode}, ${debugProblems.length} messages`)
+  }
+}
+const allDebug = await lilytub.compile(debugSource, { settings: debugSettings(DEBUG_OPTIONS.map(({ key }) => key)) })
+const debugSvg = new TextDecoder().decode(allDebug.files.get("score.svg") ?? new Uint8Array())
+const plainSvg = new TextDecoder().decode((await lilytub.compile(debugSource)).files.get("score.svg") ?? new Uint8Array())
+failures.push(
+  ...[
+    // \voiceOne (from `\\`), \voiceTwo and \voiceThree in their colours.
+    ...["85.0000%, 10.0000%, 10.0000%", "10.0000%, 35.0000%, 90.0000%", "10.0000%, 60.0000%, 20.0000%"]
+      .filter((rgb) => !debugSvg.includes(`color="rgba(${rgb}, 100.0000%)"`))
+      .map((rgb) => `debug: no voice in rgb(${rgb})`),
+    !debugSvg.includes("top-margin") && "debug: no spacing annotations",
+    !(debugSvg.length > 2 * plainSvg.length) && "debug: no more drawn with all aids than without",
+    plainSvg.includes("top-margin") && "debug: the aids of one run are left in the next",
+  ].filter(Boolean),
+)
+
+// The messages the page shows as the editor's diagnostics.
+const errorResult = await lilytub.compile(`\\version "2.26.0"\n{ c'4 \\undefinedThing d' }\n`)
+if (!errorResult.log.some(({ line }) => /^\/work\/score\.ly:2:7: error:/.test(line))) {
+  failures.push("no `score.ly:2:7: error:` message for an undefined command")
+  for (const { line } of errorResult.log) console.error(`  ${line}`)
+}
+
 if (failed) failures.push("an example failed")
 if (failures.length) {
   console.error(`FAILED: ${failures.join("; ")}`)

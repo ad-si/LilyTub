@@ -86,7 +86,10 @@ krilla backend, see [PDF output](#pdf-output)), and puts a score into a
 share link. It plays MIDI files with rumpl built for
 `wasm32-unknown-unknown` (`crates/playground-audio`), which is loaded at
 the first playback, and while playing, a cursor on the pages shows where
-the music is.
+the music is. Errors and warnings are marked in the editor, and the Debug
+menu draws skylines, Bézier control points, paper columns, the vertical
+spacing and the polyphonic voices in colours, from LilyPond code included
+with `-dinclude-settings` (`playground/src/debug.js`).
 
 ```sh
 make playground-serve   # build it and serve it on http://localhost:8000/
