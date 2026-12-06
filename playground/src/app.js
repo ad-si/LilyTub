@@ -37,6 +37,7 @@ const source = createEditor($("editor"), {
   onSelect: (range) => {
     selection = range
     highlightSelection()
+    scrollToSelection()
   },
   onRun: () => engrave(),
 })
@@ -560,6 +561,19 @@ function highlightSelection() {
   }
   for (const { link } of hits) link.classList.add("selected")
   markSelection()
+}
+
+/** Scrolls the pages to the first highlighted grob, unless one is in
+ * view already. */
+function scrollToSelection() {
+  const view = pages.getBoundingClientRect()
+  const shown = [...pages.querySelectorAll(".source-link.selected")]
+    .map((link) => ({ link, rect: link.getBoundingClientRect() }))
+    .filter(({ rect }) => rect.width || rect.height) // Drawn.
+  const inView = ({ rect }) =>
+    rect.top >= view.top && rect.bottom <= view.bottom && rect.left >= view.left && rect.right <= view.right
+  if (!shown.length || shown.some(inView)) return
+  shown[0].link.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" })
 }
 
 /** Marks beside each page where its highlighted grobs are, which are
