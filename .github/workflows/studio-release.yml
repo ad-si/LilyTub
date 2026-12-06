@@ -111,8 +111,11 @@ jobs:
         shell: bash
         run: |
           mkdir installers
-          shopt -s globstar nullglob
-          for file in target/studio/**/bundle/{dmg/*.dmg,msi/*.msi,nsis/*.exe,appimage/*.AppImage,deb/*.deb,rpm/*.rpm}; do
+          # Not `**` globs: macOS runners have bash 3.2.
+          find target/studio -path '*/bundle/*' -type f \
+            \( -path '*/dmg/*.dmg' -o -path '*/msi/*.msi' -o -path '*/nsis/*.exe' \
+               -o -path '*/appimage/*.AppImage' -o -path '*/deb/*.deb' -o -path '*/rpm/*.rpm' \) |
+          while IFS= read -r file; do
             # GitHub would turn the spaces into dots.
             name=$(basename "$file")
             cp "$file" "installers/${name// /-}"
