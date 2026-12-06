@@ -34,8 +34,38 @@ $(RELEASE_STAMP): $(SOURCES)
 	cargo build --workspace --release
 	touch $(RELEASE_BINARIES)
 
+# On macOS, install also puts LilyTub Studio's app bundle into APPDIR:
+# ~/Applications when PREFIX is under the home directory, /Applications
+# otherwise (sudo sets HOME to root's).
+ifeq ($(shell uname -s),Darwin)
+STUDIO_APP_NAME := LilyTub Studio.app
+STUDIO_APP := target/studio/release/bundle/macos/$(STUDIO_APP_NAME)
+APPDIR ?= $(if $(filter $(HOME)/%,$(abspath $(PREFIX))),$(HOME)/Applications,/Applications)
+INSTALL_APPDIR = $(abspath $(DESTDIR)$(APPDIR))
+STUDIO_SOURCES := $(SOURCES) studio/build.mjs studio/package.json studio/package-lock.json \
+	$(shell find studio/src playground/src -type f) \
+	$(shell find studio/src-tauri -path studio/src-tauri/dist -prune -o -path studio/src-tauri/gen/schemas -prune -o -type f -print)
+INSTALL_APP := install-app
+endif
+
+# A file target rather than the phony `studio`, so that `sudo make install`
+# after a build doesn't build the app again as root.  Make can't name the
+# bundle itself (a directory with a space in its name), so a stamp stands
+# in for it.
+STUDIO_APP_STAMP := target/studio/release/bundle/macos/.stamp
+$(STUDIO_APP_STAMP): $(STUDIO_SOURCES)
+	$(MAKE) studio-frontend
+	cd studio && npx tauri build --bundles app
+	touch $@
+
+.PHONY: install-app
+install-app: $(STUDIO_APP_STAMP) ## Install LilyTub Studio's app into APPDIR (macOS; part of install)
+	install -d '$(INSTALL_APPDIR)'
+	rm -rf '$(INSTALL_APPDIR)/$(STUDIO_APP_NAME)'
+	ditto '$(STUDIO_APP)' '$(INSTALL_APPDIR)/$(STUDIO_APP_NAME)'
+
 .PHONY: install
-install: $(RELEASE_STAMP) ## Install the binaries and data files under PREFIX (default ~/.local; DESTDIR supported)
+install: $(RELEASE_STAMP) $(INSTALL_APP) ## Install the binaries and data files under PREFIX (default ~/.local; DESTDIR supported), and on macOS LilyTub Studio into APPDIR
 	install -d '$(BINDIR)'
 	install -m 755 $(RELEASE_BINARIES) '$(BINDIR)'
 	rm -rf '$(DATADIR)'
@@ -48,6 +78,9 @@ install: $(RELEASE_STAMP) ## Install the binaries and data files under PREFIX (d
 uninstall: ## Remove what install put under PREFIX
 	rm -f $(foreach b,$(BINARIES),'$(BINDIR)/$(b)')
 	rm -rf '$(DATADIR)' '$(DOCDIR)'
+ifdef STUDIO_APP_NAME
+	rm -rf '$(INSTALL_APPDIR)/$(STUDIO_APP_NAME)'
+endif
 
 PLAYGROUND_WASM := target/wasm32-wasip1/wasm/lilytub.wasm
 

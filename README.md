@@ -178,8 +178,11 @@ make release && sudo make install PREFIX=/usr/local   # system-wide
 This installs `lilytub` and `lilytub-scheme` into `PREFIX/bin` and the
 Scheme, `.ly`, font and PostScript files into `PREFIX/share/lilytub`, where
 the binary finds them (relative to its resolved location; `LILYTUB_DATADIR`
-overrides it, and the embedded copy is the last resort). `make uninstall`
-removes them.
+overrides it, and the embedded copy is the last resort). On macOS it also
+builds LilyTub Studio and installs `LilyTub Studio.app` into `APPDIR`:
+`~/Applications` when `PREFIX` is in the home directory, `/Applications`
+otherwise (`make install-app` installs only the app). This needs
+Studio's build tools (see above). `make uninstall` removes them.
 
 ### As a dependency
 
