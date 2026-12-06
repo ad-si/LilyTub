@@ -17,11 +17,27 @@ export class Rumpl {
     new Uint8Array(e.memory.buffer, pointer, midi.length).set(midi)
     const player = e.player_new(pointer, midi.length, sampleRate, start)
     e.dealloc(pointer, midi.length)
-    if (!player) {
-      const error = new Uint8Array(e.memory.buffer, e.error_ptr(), e.error_len())
-      throw new Error(new TextDecoder().decode(error))
-    }
+    if (!player) throw new Error(this.#error())
     return new RumplPlayer(e, player)
+  }
+
+  /** The MIDI file in `midi` (a Uint8Array) as a WAV file, as
+   * `lilytub audio` writes it.  Throws if it is not a MIDI file. */
+  wav(midi) {
+    const e = this.exports
+    const pointer = e.alloc(midi.length)
+    new Uint8Array(e.memory.buffer, pointer, midi.length).set(midi)
+    const ok = e.wav_render(pointer, midi.length)
+    e.dealloc(pointer, midi.length)
+    if (!ok) throw new Error(this.#error())
+    const wav = new Uint8Array(e.memory.buffer, e.wav_ptr(), e.wav_len()).slice()
+    e.wav_free()
+    return wav
+  }
+
+  #error() {
+    const e = this.exports
+    return new TextDecoder().decode(new Uint8Array(e.memory.buffer, e.error_ptr(), e.error_len()))
   }
 }
 

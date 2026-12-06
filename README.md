@@ -81,7 +81,7 @@ feature to leave them out. The WebAssembly build never includes them.
 **[ad-si.github.io/LilyTub](https://ad-si.github.io/LilyTub/)** runs LilyTub
 in the browser: the `lilytub` binary built for `wasm32-wasip1`, executed in a
 Web Worker on an in-memory file system. It shows SVG output, can play and
-download the MIDI files, engraves the score as PDF for download (with the
+download the MIDI files and render them to WAV for download, engraves the score as PDF for download (with the
 krilla backend, see [PDF output](#pdf-output)), and puts a score into a
 share link. It plays MIDI files with rumpl built for
 `wasm32-unknown-unknown` (`crates/playground-audio`), which is loaded at

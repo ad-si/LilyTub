@@ -1,6 +1,8 @@
 // Renders the MIDI file the page plays with rumpl, a chunk at a time as
-// the page asks for them.  The module is loaded at the first request, so
-// a visit that plays nothing does not download it.
+// the page asks for them, or a MIDI file to a WAV file at once.  The
+// module is loaded at the first request, so a visit that plays nothing
+// does not download it.  The page renders WAV files in a worker of its
+// own, so that playback does not wait for them.
 //
 // Messages from the page, each with the `id` of a playback:
 //   { type: "start", id, midi, sampleRate, start }
@@ -8,8 +10,10 @@
 //                                            `start` seconds into it
 //   { type: "render", id, frames }           asks for the next chunk
 //   { type: "stop", id }                     ends it
+//   { type: "wav", id, midi }                renders `midi` to a WAV file
 // and to the page:
 //   { type: "chunk", id, left, right, done } the chunk's two channels
+//   { type: "wav", id, wav }                 the WAV file's bytes
 //   { type: "error", id, message }
 
 import { loadManifest, loadWasm } from "./load.js"
@@ -66,5 +70,12 @@ onmessage = async ({ data: message }) => {
     }
   } else if (message.type === "stop") {
     if (current?.id === message.id) end()
+  } else if (message.type === "wav") {
+    try {
+      const wav = (await loadRumpl()).wav(message.midi)
+      postMessage({ type: "wav", id: message.id, wav }, [wav.buffer])
+    } catch (error) {
+      fail(message.id, error)
+    }
   }
 }

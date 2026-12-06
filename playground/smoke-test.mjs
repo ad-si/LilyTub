@@ -117,6 +117,12 @@ for (;;) {
 }
 laterPlayer.free()
 const laterSeconds = laterFrames / sampleRate
+// The WAV download: the same sound as `lilytub audio` writes, 16-bit
+// stereo at 44.1 kHz after a 44-byte header.
+const wav = rumpl.wav(result.files.get("score.midi") ?? new Uint8Array())
+const wavView = new DataView(wav.buffer)
+const wavSeconds = (wav.length - 44) / 4 / 44_100
+console.log(`wav: ${wav.length} bytes, ${wavSeconds.toFixed(2)} s`)
 let notMidiError = ""
 try {
   rumpl.player(new TextEncoder().encode("not MIDI"), sampleRate)
@@ -135,6 +141,9 @@ failures.push(
     !(laterPeak > 0.01) && `the audio from 3 s on starts silent (peak ${laterPeak})`,
     !(peak > 0.01 && peak <= 1) && `the audio peaks at ${peak}`,
     !notMidiError.includes("MIDI") && `rumpl took text for a MIDI file: ${notMidiError || "no error"}`,
+    !(new TextDecoder().decode(wav.subarray(0, 4)) === "RIFF" && wavView.getUint32(24, true) === 44_100) &&
+      "the WAV file has no 44.1 kHz RIFF header",
+    !(Math.abs(wavSeconds - audioSeconds) < 0.01) && `the WAV file lasts ${wavSeconds} s, the audio ${audioSeconds} s`,
   ].filter(Boolean),
 )
 

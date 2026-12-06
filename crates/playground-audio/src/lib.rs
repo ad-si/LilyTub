@@ -1,7 +1,7 @@
 //! [rumpl](https://github.com/ad-si/rumpl) built for the web playground
 //! (`wasm32-unknown-unknown`): renders the MIDI files LilyTub writes to
 //! audio, a block at a time, so that the page can play the beginning while
-//! the rest is still to be rendered.
+//! the rest is still to be rendered, or at once to a WAV file.
 //!
 //! The interface is a few C functions on pointers into the module's
 //! memory; `playground/src/rumpl.js` wraps them.
@@ -10,6 +10,7 @@ use std::cell::RefCell;
 use std::mem::ManuallyDrop;
 
 use rumpl::midi::{Event, Sequence};
+use rumpl::output::render::{RenderOptions, render_to_writer};
 use rumpl::sequencer::Sequencer;
 use rumpl::synth::Synth;
 
@@ -18,14 +19,29 @@ use rumpl::synth::Synth;
 const GAIN: f32 = 0.8;
 const TAIL_SECONDS: f32 = 3.0;
 
+/// The sample rate of WAV files, as in `lilytub audio`.
+const WAV_SAMPLE_RATE: u32 = 44_100;
+
 /// How much earlier than the start an event may be and still be played
 /// from the start: the page computes the start from the MIDI file's tempo
 /// map on its own, so a note there can come out a rounding error earlier.
 const START_TOLERANCE_SECONDS: f64 = 1e-3;
 
 thread_local! {
-    /// Why the last `player_new` failed.
+    /// Why the last `player_new` or `wav_render` failed.
     static ERROR: RefCell<String> = const { RefCell::new(String::new()) };
+    /// The WAV file `wav_render` wrote last.
+    static WAV: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
+}
+
+/// The MIDI file `midi` as a WAV file, as `lilytub audio` writes it:
+/// dithered 16-bit stereo at 44.1 kHz.
+fn wav(midi: &[u8]) -> Result<Vec<u8>, String> {
+    let sequence = rumpl::midi::parse(midi).map_err(|error| format!("{error:#}"))?;
+    let options = RenderOptions { sample_rate: WAV_SAMPLE_RATE, gain: GAIN, tail_seconds: TAIL_SECONDS, ..RenderOptions::default() };
+    let mut bytes = Vec::new();
+    render_to_writer(&sequence, &mut bytes, &options).map_err(|error| format!("{error:#}"))?;
+    Ok(bytes)
 }
 
 /// A MIDI file being rendered.
@@ -153,7 +169,44 @@ pub unsafe extern "C" fn player_new(midi: *const u8, len: usize, sample_rate: u3
     }
 }
 
-/// The UTF-8 text of the last `player_new` error.
+/// Renders the MIDI file in the `len` bytes at `midi` to a WAV file, which
+/// `wav_ptr` and `wav_len` then give until `wav_free`.  Returns whether
+/// it could be read; if not, `error_ptr` and `error_len` give the reason.
+///
+/// # Safety
+///
+/// `midi` points to `len` readable bytes.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn wav_render(midi: *const u8, len: usize) -> bool {
+    let midi = unsafe { std::slice::from_raw_parts(midi, len) };
+    let result = wav(midi);
+    let ok = result.is_ok();
+    match result {
+        Ok(bytes) => WAV.with_borrow_mut(|wav| *wav = bytes),
+        Err(error) => ERROR.with_borrow_mut(|e| *e = error),
+    }
+    ok
+}
+
+/// The WAV file `wav_render` wrote.
+#[unsafe(no_mangle)]
+pub extern "C" fn wav_ptr() -> *const u8 {
+    WAV.with_borrow(|wav| wav.as_ptr())
+}
+
+/// The length in bytes of the WAV file `wav_render` wrote.
+#[unsafe(no_mangle)]
+pub extern "C" fn wav_len() -> usize {
+    WAV.with_borrow(|wav| wav.len())
+}
+
+/// Frees the WAV file `wav_render` wrote.
+#[unsafe(no_mangle)]
+pub extern "C" fn wav_free() {
+    WAV.with_borrow_mut(|wav| *wav = Vec::new());
+}
+
+/// The UTF-8 text of the last `player_new` or `wav_render` error.
 #[unsafe(no_mangle)]
 pub extern "C" fn error_ptr() -> *const u8 {
     ERROR.with_borrow(|e| e.as_ptr())
@@ -240,6 +293,19 @@ mod tests {
     fn reports_what_is_not_a_midi_file() {
         assert!(Player::new(b"not MIDI", 44_100, 0.0).is_err_and(|e| e.contains("MIDI")));
         assert!(Player::new(MIDI, 0, 0.0).is_err());
+        assert!(wav(b"not MIDI").is_err_and(|e| e.contains("MIDI")));
+    }
+
+    #[test]
+    fn writes_the_whole_file_with_its_tail_as_wav() {
+        let bytes = wav(MIDI).unwrap();
+        let frames = Player::new(MIDI, WAV_SAMPLE_RATE, 0.0).unwrap().remaining;
+        // A 44-byte header and 16-bit stereo frames.
+        assert_eq!(&bytes[..4], b"RIFF");
+        assert_eq!(&bytes[8..16], b"WAVEfmt ");
+        assert_eq!(u32::from_le_bytes(bytes[24..28].try_into().unwrap()), WAV_SAMPLE_RATE);
+        assert_eq!(bytes.len() as u64, 44 + frames * 4);
+        assert!(bytes[44..].iter().any(|&b| b != 0));
     }
 
     #[test]

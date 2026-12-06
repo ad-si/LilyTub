@@ -169,6 +169,56 @@ $("download-svg").addEventListener("click", () => {
   for (const { name, bytes } of shownPages()) downloadSvg(name, bytes)
 })
 
+// The WAV files are rendered with rumpl when asked for, one at a time, in
+// a worker of their own (see audio-worker.js), made at the first.
+let wavWorker = null
+let wavJob = null // { id, files, written }
+
+function updateWavButton() {
+  $("download-wav").disabled = !!wavJob || !output.midi.length
+}
+
+function endWav(status, error = false) {
+  wavJob = null
+  updateWavButton()
+  setStatus(status, error)
+}
+
+function renderNextWav() {
+  const { id, files, written } = wavJob
+  const bytes = files[written].bytes.slice()
+  wavWorker.postMessage({ type: "wav", id, midi: bytes }, [bytes.buffer])
+}
+
+$("download-wav").addEventListener("click", () => {
+  if (wavJob || !output.midi.length) return
+  if (!wavWorker) {
+    wavWorker = new Worker(new URL("./audio-worker.js", import.meta.url), { type: "module" })
+    wavWorker.onmessage = ({ data }) => {
+      if (data.id !== wavJob?.id) return
+      if (data.type === "error") {
+        endWav(`Cannot write the WAV file: ${data.message}`, true)
+        return
+      }
+      const name = wavJob.files[wavJob.written].name.replace(/\.midi?$/, ".wav")
+      download(name, data.wav, "audio/wav")
+      wavJob.written++
+      if (wavJob.written < wavJob.files.length) renderNextWav()
+      else endWav(wavJob.files.length === 1 ? `Wrote ${name}` : `Wrote ${wavJob.files.length} WAV files`)
+    }
+    wavWorker.onerror = (event) => {
+      event.preventDefault()
+      wavWorker.terminate()
+      wavWorker = null
+      if (wavJob) endWav(`Cannot write the WAV file: ${event.message || "the audio worker failed to start"}`, true)
+    }
+  }
+  wavJob = { id: nextId++, files: output.midi, written: 0 }
+  updateWavButton()
+  setStatus("Rendering the WAV file…")
+  renderNextWav()
+})
+
 // The PDF is engraved only when asked for: a run writes either SVG or PDF.
 let pdfJob = null // { id, timer, stem, errors }
 
@@ -905,6 +955,7 @@ function finish(message) {
   $("download-svg").disabled = !output.pages.length
   updatePdfButton()
   $("download-midi").disabled = !output.midi.length
+  updateWavButton()
   playButton.disabled = !output.midi.length
   if (player.playing) {
     player.stop()
