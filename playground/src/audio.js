@@ -27,6 +27,17 @@ export class AudioPlayer {
     return this.playback !== null
   }
 
+  /** The time in the file, in seconds, of the sound heard now, or null
+   * before the first sound.  It stays at the end of the sound scheduled
+   * while the worker has fallen behind. */
+  get position() {
+    const playback = this.playback
+    if (!playback || playback.origin === null) return null
+    const context = this.context
+    const seconds = context.currentTime - (context.outputLatency || 0) - playback.origin
+    return Math.min(Math.max(seconds, 0), playback.scheduled / context.sampleRate)
+  }
+
   /** Plays the MIDI file in `midi`, a Uint8Array. */
   play(midi) {
     this.stop()

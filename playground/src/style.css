@@ -304,6 +304,9 @@ button.primary {
 .page .source-link:hover { color: #1565c0; }
 .page .source-link.selected { color: #d84315; }
 
+/* Where the music being played is. */
+.page .playback-cursor { fill: rgb(21 101 192 / 45%); pointer-events: none; }
+
 .page .page-download {
   position: absolute;
   top: 6px;

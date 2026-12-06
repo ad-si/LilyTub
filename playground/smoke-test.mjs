@@ -14,6 +14,7 @@ const here = path.dirname(fileURLToPath(import.meta.url))
 const site = path.resolve(process.argv[2] ?? path.join(here, "../target/playground"))
 const { LilyTub, unpackData } = await import(pathToFileURL(path.join(here, "src/lilytub.js")))
 const { Rumpl } = await import(pathToFileURL(path.join(here, "src/rumpl.js")))
+const { midiTiming } = await import(pathToFileURL(path.join(here, "src/midi-timing.js")))
 const manifest = JSON.parse(fs.readFileSync(path.join(site, "manifest.json"), "utf8"))
 const module = await WebAssembly.compile(fs.readFileSync(path.join(site, manifest.wasm)))
 const data = unpackData(new Uint8Array(zlib.gunzipSync(fs.readFileSync(path.join(site, manifest.data)))))
@@ -74,6 +75,12 @@ const failures = [
   // Its head and its stem (which the head caused) both link to it.
   svg.split(firstNoteLink).length - 1 < 2 && "no point-and-click link to the first note's stem in the SVG",
   !svg.includes("Smoke test") && "the title is missing from the SVG",
+  // The playback cursor's marks: the moment of the first note (`c'4`) and
+  // of the last (`f2.`, on line 4 too), and the staff.
+  !svg.includes(`<a data-when="0" data-system="0" data-score="0" style="color:inherit;" ${firstNoteLink}`) &&
+    "no moment on the first note in the SVG",
+  !/<a data-when="3\/4" [^>]*textedit:\/\/\/work\/score\.ly:4:38:/.test(svg) && "no moment on the last note in the SVG",
+  !svg.includes('<g class="lilytub-staff" data-system="0" data-score="0">') && "no staff group in the SVG",
   !result.files.has("score.midi") && "no MIDI file",
   result.log.some(({ line }) => line.includes("cannot find a font")) && "a font is missing",
 ].filter(Boolean)
@@ -103,8 +110,13 @@ try {
 } catch (error) {
   notMidiError = error.message
 }
+// At LilyPond's default tempo, 4 = 60, the last note starts after three
+// seconds, at 3/4, and the music ends at 6/4.
+const timing = midiTiming(result.files.get("score.midi") ?? new Uint8Array())
 failures.push(
   ...[
+    !(timing && Math.abs(timing.wholes(3) - 0.75) < 1e-9 && timing.endWholes === 1.5) &&
+      `the MIDI file's timing is ${timing && `${timing.wholes(3)} at 3 s, ending at ${timing.endWholes}`}`,
     !(audioSeconds > 8.5 && audioSeconds < 9.5) && `the audio lasts ${audioSeconds} s`,
     !(peak > 0.01 && peak <= 1) && `the audio peaks at ${peak}`,
     !notMidiError.includes("MIDI") && `rumpl took text for a MIDI file: ${notMidiError || "no error"}`,

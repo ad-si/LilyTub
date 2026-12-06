@@ -85,7 +85,8 @@ download the MIDI files, engraves the score as PDF for download (with the
 krilla backend, see [PDF output](#pdf-output)), and puts a score into a
 share link. It plays MIDI files with rumpl built for
 `wasm32-unknown-unknown` (`crates/playground-audio`), which is loaded at
-the first playback.
+the first playback, and while playing, a cursor on the pages shows where
+the music is.
 
 ```sh
 make playground-serve   # build it and serve it on http://localhost:8000/

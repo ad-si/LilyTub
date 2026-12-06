@@ -1,6 +1,7 @@
 import { examples } from "./examples.js"
 import { AudioPlayer } from "./audio.js"
 import { createEditor } from "./editor.js"
+import { midiTiming } from "./midi-timing.js"
 
 const $ = (id) => document.getElementById(id)
 const log = $("log")
@@ -228,10 +229,140 @@ playButton.addEventListener("click", () => {
     player.play(midi.bytes)
     // Once the synthesizer is loaded, the first sound follows at once.
     setPlayState(player.loaded ? "playing" : "loading")
+    playedTiming = midiTiming(midi.bytes)
+    if (!cursorFrame) cursorFrame = requestAnimationFrame(updateCursor)
   } catch (error) {
     setStatus(`Cannot play the MIDI file: ${error.message}`, true)
   }
 })
+
+// ---------------------------------------------------------------------
+// Playback cursor: a bar across the system at the music being played.
+
+/** The tempo map of the MIDI file being played (see midi-timing.js). */
+let playedTiming = null
+/** Where the played score's notes and rests are on the shown pages, made
+ * on first use (see `cursorLayout`): undefined until then, null where
+ * the cursor cannot be shown. */
+let layout
+/** The cursor's `<rect>` and the system it is in, or null. */
+let cursor = null
+let cursorFrame = 0
+
+/** Half the extra height of the cursor above and below the staves, in
+ * staff spaces (the SVG pages' unit), and its width. */
+const CURSOR_OVERHANG = 1.5
+const CURSOR_WIDTH = 0.4
+
+/** A moment as written by SVG_PATCH: "3/8", "2" or "-1/4". */
+function fraction(text) {
+  const [numerator, denominator = "1"] = text.split("/")
+  return Number(numerator) / Number(denominator)
+}
+
+/** The places in the shown pages of the first score's notes and rests,
+ * as `[{ when, system, x }]` by moment (in whole notes, with `system`
+ * `{ svg, top, bottom, right }` in the coordinates of its page), or null.
+ *
+ * The MIDI files are those of the scores with a `\midi` block, in order,
+ * and the pages show those with a `\layout` block, so only with as many
+ * scores on the pages as MIDI files is the MIDI file played known to be
+ * that of the first score on the pages. */
+function cursorLayout() {
+  const scores = new Set([...pages.querySelectorAll("[data-score]")].map((element) => element.dataset.score))
+  if (scores.size !== output.midi.length) return null
+  const box = (element) => {
+    try {
+      const { x, y, width, height } = element.getBBox()
+      return width || height ? { left: x, right: x + width, top: y, bottom: y + height } : null
+    } catch {
+      return null // Not rendered.
+    }
+  }
+  const systems = new Map()
+  for (const staff of pages.querySelectorAll(".lilytub-staff[data-score='0']")) {
+    const b = box(staff)
+    if (!b) continue
+    const system = systems.get(staff.dataset.system)
+    if (!system) systems.set(staff.dataset.system, { svg: staff.ownerSVGElement, ...b })
+    else if (system.svg === staff.ownerSVGElement) {
+      system.top = Math.min(system.top, b.top)
+      system.bottom = Math.max(system.bottom, b.bottom)
+      system.right = Math.max(system.right, b.right)
+    }
+  }
+  const columns = new Map()
+  for (const link of pages.querySelectorAll(".source-link[data-when][data-score='0']")) {
+    const system = systems.get(link.dataset.system)
+    const b = box(link)
+    if (!system || !b || link.ownerSVGElement !== system.svg) continue
+    const column = columns.get(link.dataset.when)
+    if (!column) columns.set(link.dataset.when, { when: fraction(link.dataset.when), system, ...b })
+    else if (column.system === system) {
+      column.left = Math.min(column.left, b.left)
+      column.right = Math.max(column.right, b.right)
+    }
+  }
+  const notes = [...columns.values()]
+    .filter(({ when }) => Number.isFinite(when))
+    .map(({ when, system, left, right }) => ({ when, system, x: (left + right) / 2 }))
+    .sort((a, b) => a.when - b.when)
+  return notes.length ? notes : null
+}
+
+/** The system and the horizontal position of the cursor at `wholes`:
+ * between the note or rest last played and the next one, moving at an
+ * even pace, or towards the end of the system before a line break. */
+function cursorPlace(notes, wholes, endWholes) {
+  let low = 0
+  let high = notes.length
+  while (low < high) {
+    const mid = (low + high) >> 1
+    if (notes[mid].when <= wholes) low = mid + 1
+    else high = mid
+  }
+  const note = notes[Math.max(0, low - 1)]
+  const next = notes[low]
+  const sameSystem = next && next.system === note.system
+  const toX = sameSystem ? next.x : note.system.right
+  const toWhen = next ? next.when : Math.max(endWholes, note.when)
+  const progress = toWhen > note.when ? Math.min(1, Math.max(0, (wholes - note.when) / (toWhen - note.when))) : 0
+  return { system: note.system, x: note.x + (toX - note.x) * progress }
+}
+
+function hideCursor() {
+  cursor?.element.remove()
+  cursor = null
+}
+
+function updateCursor() {
+  cursorFrame = 0
+  if (!player.playing) {
+    hideCursor()
+    return
+  }
+  cursorFrame = requestAnimationFrame(updateCursor)
+  const seconds = player.position
+  if (seconds === null || !playedTiming) return
+  layout ??= cursorLayout()
+  if (!layout) return
+  const { system, x } = cursorPlace(layout, playedTiming.wholes(seconds), playedTiming.endWholes)
+  if (!cursor?.element.isConnected) {
+    const element = document.createElementNS("http://www.w3.org/2000/svg", "rect")
+    element.setAttribute("class", "playback-cursor")
+    element.setAttribute("width", String(CURSOR_WIDTH))
+    cursor = { element, system: null }
+  }
+  const { element } = cursor
+  element.setAttribute("x", String(x - CURSOR_WIDTH / 2))
+  if (cursor.system !== system) {
+    cursor.system = system
+    system.svg.append(element)
+    element.setAttribute("y", String(system.top - CURSOR_OVERHANG))
+    element.setAttribute("height", String(system.bottom - system.top + 2 * CURSOR_OVERHANG))
+    element.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" })
+  }
+}
 
 // ---------------------------------------------------------------------
 // Preview
@@ -283,6 +414,10 @@ function applyZoom() {
 const SOURCE_LINK = /^textedit:\/\/(.*):(\d+):(\d+):\d+$/
 const sourceLinkHref = (a) => a.getAttribute("xlink:href") ?? a.getAttribute("href") ?? ""
 
+/** The attributes that lilytub.js's SVG_PATCH gives links, for the
+ * playback cursor. */
+const CURSOR_ATTRIBUTES = ["data-when", "data-system", "data-score"]
+
 /** Parses an SVG page and removes what could run code: the page shows
  * the output of shared, untrusted scores.  The point-and-click links
  * into the score become `data-line` and `data-char` attributes. */
@@ -294,7 +429,9 @@ function sanitizedSvg(text) {
     const name = element.localName.toLowerCase()
     const link = name === "a" && SOURCE_LINK.exec(sourceLinkHref(element))
     if (link) {
-      for (const attribute of [...element.attributes]) element.removeAttribute(attribute.name)
+      for (const attribute of [...element.attributes]) {
+        if (!CURSOR_ATTRIBUTES.includes(attribute.name)) element.removeAttribute(attribute.name)
+      }
       if (decodeURIComponent(link[1]) === "/work/score.ly") {
         element.setAttribute("class", "source-link")
         element.dataset.line = link[2]
@@ -322,14 +459,18 @@ function sanitizedSvg(text) {
 }
 
 /** An SVG file without the point-and-click links, which point into the
- * playground's in-memory file system. */
+ * playground's in-memory file system, and without the groups around the
+ * staves that are there for the playback cursor. */
 function withoutSourceLinks(bytes) {
   const text = new TextDecoder().decode(bytes)
-  if (!text.includes("textedit://")) return bytes
+  if (!text.includes("textedit://") && !text.includes("lilytub-staff")) return bytes
   const doc = new DOMParser().parseFromString(text, "image/svg+xml")
   if (doc.documentElement.nodeName !== "svg") return bytes
   for (const a of [...doc.getElementsByTagNameNS("http://www.w3.org/2000/svg", "a")]) {
     if (SOURCE_LINK.test(sourceLinkHref(a))) a.replaceWith(...a.childNodes)
+  }
+  for (const g of [...doc.getElementsByTagNameNS("http://www.w3.org/2000/svg", "g")]) {
+    if (g.getAttribute("class") === "lilytub-staff") g.replaceWith(...g.childNodes)
   }
   return new XMLSerializer().serializeToString(doc)
 }
@@ -393,6 +534,8 @@ function renderPages() {
   pages.classList.remove("stale")
   renderedVersion = output.version ?? -1
   linkRanges = null
+  layout = undefined
+  cursor = null
   if (!output.pages.length) {
     const p = document.createElement("p")
     p.className = "placeholder"
