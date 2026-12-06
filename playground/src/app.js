@@ -1,4 +1,5 @@
 import { examples } from "./examples.js"
+import { ADD_MIDI_CODE } from "./add-midi.js"
 import { ARTICULATE_CODE, usesArticulate } from "./articulate.js"
 import { AudioPlayer } from "./audio.js"
 import { DEBUG_OPTIONS, debugSettings } from "./debug.js"
@@ -245,7 +246,7 @@ $("download-pdf").addEventListener("click", () => {
   pdfJob = { id, timer, stem: fileStem(source.value), cropped, errors: [] }
   updatePdfButton()
   setStatus("Engraving the PDF…")
-  worker.postMessage({ type: "compile", id, source: source.value, format: "pdf", crop: cropped, settings: currentSettings() })
+  worker.postMessage({ type: "compile", id, source: source.value, format: "pdf", crop: cropped, settings: currentSettings({ midi: false }) })
 })
 
 function finishPdf(message) {
@@ -336,9 +337,9 @@ function fraction(text) {
 
 /** Whether the MIDI file played is known to be that of the first score
  * on the pages, where the `data-score="0"` grobs are: the MIDI files are
- * those of the scores with a `\midi` block, in order, and the pages show
- * those with a `\layout` block, so only with as many scores on the pages
- * as MIDI files. */
+ * those of all scores, in order (ADD_MIDI_CODE gives each one a `\midi`
+ * block), and the pages show those with a `\layout` block, so only with
+ * as many scores on the pages as MIDI files. */
 function playedScoreShown() {
   const scores = new Set([...pages.querySelectorAll("[data-score]")].map((element) => element.dataset.score))
   return scores.size === output.midi.length
@@ -780,8 +781,10 @@ articulate.addEventListener("change", () => {
 })
 
 /** The LilyPond code that the aids chosen, and \articulate, need included
- * before the score. */
-const currentSettings = () => debugSettings([...debugKeys]) + (articulate.checked && !articulatedInSource ? ARTICULATE_CODE : "")
+ * before the score, and with `midi`, that which gives each score a \midi
+ * block, for the MIDI files to play (the PDF download needs none). */
+const currentSettings = ({ midi = true } = {}) =>
+  debugSettings([...debugKeys]) + (articulate.checked && !articulatedInSource ? ARTICULATE_CODE : "") + (midi ? ADD_MIDI_CODE : "")
 
 // ---------------------------------------------------------------------
 // Log

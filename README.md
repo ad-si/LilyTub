@@ -85,7 +85,8 @@ download the MIDI files and render them to WAV for download, engraves the score 
 krilla backend, see [PDF output](#pdf-output)), and puts a score into a
 share link. It plays MIDI files with rumpl built for
 `wasm32-unknown-unknown` (`crates/playground-audio`), which is loaded at
-the first playback, and while playing, a cursor on the pages shows where
+the first playback. As with `lilytub play`, scores without a `\midi`
+block get one. While playing, a cursor on the pages shows where
 the music is. Errors and warnings are marked in the editor, and the Debug
 menu draws skylines, Bézier control points, paper columns, the vertical
 spacing and the polyphonic voices in colours, from LilyPond code included

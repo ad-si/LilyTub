@@ -1,6 +1,7 @@
 // Typesets the examples and a test score as the browser does (the page's
-// lilytub.js with the built site's wasm and data bundle), and checks that
-// they give SVG pages and MIDI files, that the test score also gives a
+// lilytub.js with the built site's wasm and data bundle, the examples
+// with the code that gives each score a \midi block), and checks that they
+// give SVG pages and MIDI files, that the test score also gives a
 // PDF file, both full-page and cropped, and that rumpl plays its MIDI file.
 //
 // Usage: node smoke-test.mjs [SITE_DIR]
@@ -21,6 +22,7 @@ const data = unpackData(new Uint8Array(zlib.gunzipSync(fs.readFileSync(path.join
 const lilytub = new LilyTub(module, data)
 
 const { examples } = await import(pathToFileURL(path.join(here, "src/examples.js")))
+const { ADD_MIDI_CODE } = await import(pathToFileURL(path.join(here, "src/add-midi.js")))
 let failed = false
 
 // The editor's grammar should parse the examples without errors.
@@ -35,12 +37,13 @@ for (const example of examples) {
 }
 
 for (const example of examples) {
-  const result = await lilytub.compile(example.source)
+  const result = await lilytub.compile(example.source, { settings: ADD_MIDI_CODE })
   const problems = result.log.filter(({ line }) => /error|warning|cannot find a font/.test(line))
   const pages = [...result.files.keys()].filter((name) => name.endsWith(".svg"))
-  if (result.exitCode !== 0 || problems.length || !pages.length) {
+  const midis = [...result.files.keys()].filter((name) => /\.midi?$/.test(name))
+  if (result.exitCode !== 0 || problems.length || !pages.length || !midis.length) {
     failed = true
-    console.error(`FAILED example "${example.name}": exit ${result.exitCode}, ${pages.length} pages`)
+    console.error(`FAILED example "${example.name}": exit ${result.exitCode}, ${pages.length} pages, ${midis.length} MIDI files`)
     for (const { line } of problems) console.error(`  ${line}`)
   } else {
     console.log(`example "${example.name}": ${[...result.files.keys()].sort().join(", ")}`)
@@ -284,6 +287,39 @@ failures.push(
       "articulate: music already through \\articulate is articulated again",
   ].filter(Boolean),
 )
+
+// Each score without a \midi block gets one, and keeps its pages: bare
+// music, a \score with only \layout, one with no output definitions, and
+// one in a \book, with and without \articulate (which then articulates
+// the scores given a \midi block).
+const noMidiSource = String.raw`\version "2.26.0"
+\relative { c''4\prall d-. e( f) }
+\score { \relative { g'2 a } \layout { } }
+\score { \relative { b'1 } }
+\book { \score { { c''1 } } }
+`
+const plainNoMidi = await lilytub.compile(noMidiSource)
+for (const [label, settings] of [
+  ["add-midi", ADD_MIDI_CODE],
+  ["add-midi with articulate", ARTICULATE_CODE + ADD_MIDI_CODE],
+]) {
+  const r = await lilytub.compile(noMidiSource, { settings })
+  const problems = r.log.filter(({ line }) => /error|warning/.test(line))
+  for (const { line } of problems) console.error(`  ${line}`)
+  const midis = [...r.files.keys()].filter((name) => /\.midi?$/.test(name)).sort()
+  const svgs = (result) => [...result.files.keys()].filter((name) => name.endsWith(".svg")).sort()
+  const sameSvgs =
+    JSON.stringify(svgs(r)) === JSON.stringify(svgs(plainNoMidi)) &&
+    svgs(r).every((name) => Buffer.from(r.files.get(name)).equals(Buffer.from(plainNoMidi.files.get(name))))
+  console.log(`${label}: exit ${r.exitCode}, ${midis.join(", ")}`)
+  failures.push(
+    ...[
+      (r.exitCode !== 0 || problems.length) && `${label}: exit ${r.exitCode}, ${problems.length} messages`,
+      midis.length !== 4 && `${label}: ${midis.length} MIDI files, not 4`,
+      !(sameSvgs && svgs(r).length) && `${label}: the SVG pages differ from those without it`,
+    ].filter(Boolean),
+  )
+}
 
 // The messages the page shows as the editor's diagnostics.
 const errorResult = await lilytub.compile(`\\version "2.26.0"\n{ c'4 \\undefinedThing d' }\n`)
