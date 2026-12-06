@@ -35,11 +35,12 @@ export class AudioPlayer {
     if (!playback || playback.origin === null) return null
     const context = this.context
     const seconds = context.currentTime - (context.outputLatency || 0) - playback.origin
-    return Math.min(Math.max(seconds, 0), playback.scheduled / context.sampleRate)
+    return playback.start + Math.min(Math.max(seconds, 0), playback.scheduled / context.sampleRate)
   }
 
-  /** Plays the MIDI file in `midi`, a Uint8Array. */
-  play(midi) {
+  /** Plays the MIDI file in `midi`, a Uint8Array, from `start` seconds
+   * into it. */
+  play(midi, start = 0) {
     this.stop()
     this.context ??= new AudioContext()
     const context = this.context
@@ -57,6 +58,7 @@ export class AudioPlayer {
     const sampleRate = context.sampleRate
     this.playback = {
       id: ++this.lastId,
+      start,
       output,
       chunkFrames: Math.round(sampleRate * CHUNK_SECONDS),
       // The context time of the first frame, set when it arrives, and the
@@ -68,7 +70,7 @@ export class AudioPlayer {
       sources: new Set(),
     }
     const bytes = midi.slice()
-    this.worker.postMessage({ type: "start", id: this.playback.id, midi: bytes, sampleRate }, [bytes.buffer])
+    this.worker.postMessage({ type: "start", id: this.playback.id, midi: bytes, sampleRate, start }, [bytes.buffer])
     this.#request()
   }
 

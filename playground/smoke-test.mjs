@@ -104,6 +104,19 @@ player.free()
 const audioSeconds = frames / sampleRate
 const audioElapsed = Math.round(performance.now() - audioStarted)
 console.log(`audio: ${audioSeconds.toFixed(2)} s in ${audioElapsed} ms, peak ${peak.toFixed(3)}`)
+// Played from the last note, `f2.` three seconds in, as the page does when
+// it is selected: that note and the tail, and sound from the first chunk.
+const laterPlayer = rumpl.player(result.files.get("score.midi") ?? new Uint8Array(), sampleRate, 3)
+let laterFrames = 0
+let laterPeak = 0
+for (;;) {
+  const { left } = laterPlayer.render(sampleRate / 2)
+  if (!laterFrames) laterPeak = Math.max(...left.map(Math.abs))
+  laterFrames += left.length
+  if (left.length < sampleRate / 2) break
+}
+laterPlayer.free()
+const laterSeconds = laterFrames / sampleRate
 let notMidiError = ""
 try {
   rumpl.player(new TextEncoder().encode("not MIDI"), sampleRate)
@@ -118,6 +131,8 @@ failures.push(
     !(timing && Math.abs(timing.wholes(3) - 0.75) < 1e-9 && timing.endWholes === 1.5) &&
       `the MIDI file's timing is ${timing && `${timing.wholes(3)} at 3 s, ending at ${timing.endWholes}`}`,
     !(audioSeconds > 8.5 && audioSeconds < 9.5) && `the audio lasts ${audioSeconds} s`,
+    !(laterSeconds > 5.5 && laterSeconds < 6.5) && `the audio from 3 s on lasts ${laterSeconds} s`,
+    !(laterPeak > 0.01) && `the audio from 3 s on starts silent (peak ${laterPeak})`,
     !(peak > 0.01 && peak <= 1) && `the audio peaks at ${peak}`,
     !notMidiError.includes("MIDI") && `rumpl took text for a MIDI file: ${notMidiError || "no error"}`,
   ].filter(Boolean),

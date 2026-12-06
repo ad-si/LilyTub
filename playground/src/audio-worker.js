@@ -3,7 +3,9 @@
 // a visit that plays nothing does not download it.
 //
 // Messages from the page, each with the `id` of a playback:
-//   { type: "start", id, midi, sampleRate }  begins rendering `midi`
+//   { type: "start", id, midi, sampleRate, start }
+//                                            begins rendering `midi`,
+//                                            `start` seconds into it
 //   { type: "render", id, frames }           asks for the next chunk
 //   { type: "stop", id }                     ends it
 // and to the page:
@@ -40,8 +42,8 @@ const fail = (id, error) => postMessage({ type: "error", id, message: error?.mes
 onmessage = async ({ data: message }) => {
   if (message.type === "start") {
     end()
-    const { id, midi, sampleRate } = message
-    current = { id, player: loadRumpl().then((rumpl) => rumpl.player(midi, sampleRate)) }
+    const { id, midi, sampleRate, start } = message
+    current = { id, player: loadRumpl().then((rumpl) => rumpl.player(midi, sampleRate, start)) }
     current.player.catch((error) => fail(id, error))
   } else if (message.type === "render") {
     const playback = current

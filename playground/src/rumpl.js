@@ -9,12 +9,13 @@ export class Rumpl {
   }
 
   /** Starts rendering the MIDI file in `midi` (a Uint8Array) at
-   * `sampleRate` frames a second.  Throws if it is not a MIDI file. */
-  player(midi, sampleRate) {
+   * `sampleRate` frames a second, from `start` seconds into it, leaving
+   * out the notes before.  Throws if it is not a MIDI file. */
+  player(midi, sampleRate, start = 0) {
     const e = this.exports
     const pointer = e.alloc(midi.length)
     new Uint8Array(e.memory.buffer, pointer, midi.length).set(midi)
-    const player = e.player_new(pointer, midi.length, sampleRate)
+    const player = e.player_new(pointer, midi.length, sampleRate, start)
     e.dealloc(pointer, midi.length)
     if (!player) {
       const error = new Uint8Array(e.memory.buffer, e.error_ptr(), e.error_len())

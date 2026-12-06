@@ -204,7 +204,7 @@ const player = new AudioPlayer()
  * unless it is stopped. */
 function setPlayState(state) {
   playButton.textContent = { stopped: "▶ Play", loading: "Stop", playing: "■ Stop" }[state]
-  playButton.title = state === "stopped" ? "Play the MIDI output" : "Stop playing"
+  playButton.title = state === "stopped" ? "Play the MIDI output, from the selected note if one is" : "Stop playing"
   playButton.classList.toggle("loading", state === "loading")
   if (state === "loading") playButton.setAttribute("aria-busy", "true")
   else playButton.removeAttribute("aria-busy")
@@ -226,10 +226,11 @@ playButton.addEventListener("click", () => {
   const midi = output.midi[0]
   if (!midi) return
   try {
-    player.play(midi.bytes)
+    playedTiming = midiTiming(midi.bytes)
+    const from = selectedMoment()
+    player.play(midi.bytes, from === null || !playedTiming ? 0 : Math.max(0, playedTiming.seconds(from)))
     // Once the synthesizer is loaded, the first sound follows at once.
     setPlayState(player.loaded ? "playing" : "loading")
-    playedTiming = midiTiming(midi.bytes)
     if (!cursorFrame) cursorFrame = requestAnimationFrame(updateCursor)
   } catch (error) {
     setStatus(`Cannot play the MIDI file: ${error.message}`, true)
@@ -260,17 +261,49 @@ function fraction(text) {
   return Number(numerator) / Number(denominator)
 }
 
+/** Whether the MIDI file played is known to be that of the first score
+ * on the pages, where the `data-score="0"` grobs are: the MIDI files are
+ * those of the scores with a `\midi` block, in order, and the pages show
+ * those with a `\layout` block, so only with as many scores on the pages
+ * as MIDI files. */
+function playedScoreShown() {
+  const scores = new Set([...pages.querySelectorAll("[data-score]")].map((element) => element.dataset.score))
+  return scores.size === output.midi.length
+}
+
+/** The moment (in whole notes) of the played score's note or rest that
+ * was clicked, or the nearest to the grob clicked (as its stem), while it
+ * is highlighted for the editor's selection, or else of the earliest one
+ * highlighted, or null. */
+function selectedMoment() {
+  if (!playedScoreShown()) return null
+  const links = [...pages.querySelectorAll(".source-link.selected[data-when][data-score='0']")]
+  const clicked = clickedLink?.classList.contains("selected") ? clickedLink : null
+  if (clicked && links.length) {
+    const center = (element) => {
+      const { x, y, width, height } = element.getBoundingClientRect()
+      return [x + width / 2, y + height / 2]
+    }
+    const [cx, cy] = center(clicked)
+    const distance = (link) => {
+      const [x, y] = center(link)
+      return Math.hypot(x - cx, y - cy)
+    }
+    const nearest = links.includes(clicked)
+      ? clicked
+      : links.reduce((best, link) => (distance(link) < distance(best) ? link : best))
+    return fraction(nearest.dataset.when)
+  }
+  const moments = links.map((link) => fraction(link.dataset.when)).filter(Number.isFinite)
+  return moments.length ? Math.min(...moments) : null
+}
+
 /** The places in the shown pages of the first score's notes and rests,
  * as `[{ when, system, x }]` by moment (in whole notes, with `system`
- * `{ svg, top, bottom, right }` in the coordinates of its page), or null.
- *
- * The MIDI files are those of the scores with a `\midi` block, in order,
- * and the pages show those with a `\layout` block, so only with as many
- * scores on the pages as MIDI files is the MIDI file played known to be
- * that of the first score on the pages. */
+ * `{ svg, top, bottom, right }` in the coordinates of its page), or null
+ * where the played score is not known (see `playedScoreShown`). */
 function cursorLayout() {
-  const scores = new Set([...pages.querySelectorAll("[data-score]")].map((element) => element.dataset.score))
-  if (scores.size !== output.midi.length) return null
+  if (!playedScoreShown()) return null
   const box = (element) => {
     try {
       const { x, y, width, height } = element.getBBox()
@@ -483,8 +516,14 @@ function downloadSvg(name, bytes) {
  * highlights the grob. */
 pages.addEventListener("click", (event) => {
   const link = event.target.closest?.(".source-link")
+  clickedLink = link
   if (link) source.select(Number(link.dataset.line), Number(link.dataset.char))
 })
+
+/** The grob last clicked in the pages, which playback starts from while
+ * it is selected: of a note repeated with `\repeat unfold`, all copies
+ * are selected, but one was clicked. */
+let clickedLink = null
 
 /** The editor's main selection after the cursor last moved, or null
  * after an edit: the grobs follow the cursor, not the typing. */

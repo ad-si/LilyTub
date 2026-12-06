@@ -9,7 +9,7 @@
 use std::cell::RefCell;
 use std::mem::ManuallyDrop;
 
-use rumpl::midi::Sequence;
+use rumpl::midi::{Event, Sequence};
 use rumpl::sequencer::Sequencer;
 use rumpl::synth::Synth;
 
@@ -17,6 +17,11 @@ use rumpl::synth::Synth;
 /// `lilytub audio`.
 const GAIN: f32 = 0.8;
 const TAIL_SECONDS: f32 = 3.0;
+
+/// How much earlier than the start an event may be and still be played
+/// from the start: the page computes the start from the MIDI file's tempo
+/// map on its own, so a note there can come out a rounding error earlier.
+const START_TOLERANCE_SECONDS: f64 = 1e-3;
 
 thread_local! {
     /// Why the last `player_new` failed.
@@ -39,11 +44,13 @@ pub struct Player {
 }
 
 impl Player {
-    fn new(midi: &[u8], sample_rate: u32) -> Result<Self, String> {
+    /// Renders `midi` from `start` seconds on.
+    fn new(midi: &[u8], sample_rate: u32, start: f64) -> Result<Self, String> {
         if sample_rate == 0 {
             return Err("the sample rate is 0".into());
         }
-        let sequence = rumpl::midi::parse(midi).map_err(|error| format!("{error:#}"))?;
+        let mut sequence = rumpl::midi::parse(midi).map_err(|error| format!("{error:#}"))?;
+        start_at(&mut sequence, start);
         let sequence = Box::into_raw(Box::new(sequence));
         // SAFETY: `sequence` stays allocated until `drop`, which drops the
         // sequencer before freeing it.
@@ -78,6 +85,26 @@ impl Player {
     }
 }
 
+/// Makes `sequence` begin `start` seconds in.  The notes before then are
+/// left out, also those still sounding, and the program changes,
+/// controllers and pitch bends before then all take effect at once.
+fn start_at(sequence: &mut Sequence, start: f64) {
+    if start.is_nan() || start <= 0.0 {
+        return;
+    }
+    let from = start - START_TOLERANCE_SECONDS;
+    sequence.events.retain_mut(|event| {
+        if event.time >= from {
+            event.time = (event.time - start).max(0.0);
+            true
+        } else {
+            event.time = 0.0;
+            matches!(event.event, Event::Cc { .. } | Event::Program { .. } | Event::PitchBend { .. })
+        }
+    });
+    sequence.duration = (sequence.duration - start).max(0.0);
+}
+
 impl Drop for Player {
     fn drop(&mut self) {
         // SAFETY: the sequencer is not used after this, and nothing else
@@ -107,16 +134,17 @@ pub unsafe extern "C" fn dealloc(ptr: *mut u8, len: usize) {
 }
 
 /// Starts rendering the MIDI file in the `len` bytes at `midi` at
-/// `sample_rate` frames a second.  Returns null if it cannot be read; then
-/// `error_ptr` and `error_len` give the reason.
+/// `sample_rate` frames a second, from `start` seconds into it.  Returns
+/// null if it cannot be read; then `error_ptr` and `error_len` give the
+/// reason.
 ///
 /// # Safety
 ///
 /// `midi` points to `len` readable bytes.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn player_new(midi: *const u8, len: usize, sample_rate: u32) -> *mut Player {
+pub unsafe extern "C" fn player_new(midi: *const u8, len: usize, sample_rate: u32, start: f64) -> *mut Player {
     let midi = unsafe { std::slice::from_raw_parts(midi, len) };
-    match Player::new(midi, sample_rate) {
+    match Player::new(midi, sample_rate, start) {
         Ok(player) => Box::into_raw(Box::new(player)),
         Err(error) => {
             ERROR.with_borrow_mut(|e| *e = error);
@@ -188,7 +216,7 @@ mod tests {
     #[test]
     fn renders_the_whole_file_with_its_tail() {
         let sample_rate = 8000;
-        let mut player = Player::new(MIDI, sample_rate).unwrap();
+        let mut player = Player::new(MIDI, sample_rate, 0.0).unwrap();
         let expected = player.remaining;
         let (mut frames, mut peak) = (0, 0f32);
         loop {
@@ -210,7 +238,29 @@ mod tests {
 
     #[test]
     fn reports_what_is_not_a_midi_file() {
-        assert!(Player::new(b"not MIDI", 44_100).is_err_and(|e| e.contains("MIDI")));
-        assert!(Player::new(MIDI, 0).is_err());
+        assert!(Player::new(b"not MIDI", 44_100, 0.0).is_err_and(|e| e.contains("MIDI")));
+        assert!(Player::new(MIDI, 0, 0.0).is_err());
+    }
+
+    #[test]
+    fn starts_later_in_the_file() {
+        let whole = rumpl::midi::parse(MIDI).unwrap();
+        let start = whole.duration / 2.0;
+        let mut later = rumpl::midi::parse(MIDI).unwrap();
+        start_at(&mut later, start);
+        assert!((later.duration - (whole.duration - start)).abs() < 1e-9);
+        let note_times = |sequence: &Sequence| -> Vec<f64> {
+            (sequence.events.iter()).filter(|e| matches!(e.event, Event::NoteOn { .. })).map(|e| e.time).collect()
+        };
+        // The notes from the start on, all of them and only them, shifted.
+        let expected: Vec<f64> = (note_times(&whole).into_iter())
+            .filter(|&time| time >= start - START_TOLERANCE_SECONDS)
+            .map(|time| (time - start).max(0.0))
+            .collect();
+        assert!(!expected.is_empty());
+        assert_eq!(note_times(&later), expected);
+        let player = Player::new(MIDI, 8000, start).unwrap();
+        let frames = ((whole.duration - start + f64::from(TAIL_SECONDS)) * 8000.0).ceil() as u64;
+        assert_eq!(player.remaining, frames);
     }
 }

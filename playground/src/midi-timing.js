@@ -4,7 +4,7 @@
 const DEFAULT_TEMPO = 500_000 // µs per quarter note: 120 BPM
 
 /** The timing of the standard MIDI file in `bytes` (a Uint8Array):
- * `{ wholes(seconds), endWholes }`, or null for a file it cannot read or
+ * `{ wholes(seconds), seconds(wholes), endWholes }`, or null for a file it cannot read or
  * one timed in SMPTE frames, which LilyPond never writes. */
 export function midiTiming(bytes) {
   try {
@@ -55,6 +55,13 @@ function readTiming(bytes) {
       while (i > 0 && segments[i].seconds > seconds) i--
       const { tick, seconds: start, tempo } = segments[i]
       return (tick + ((seconds - start) * 1e6 * division) / tempo) / ticksPerWhole
+    },
+    seconds(wholes) {
+      const ticks = wholes * ticksPerWhole
+      let i = segments.length - 1
+      while (i > 0 && segments[i].tick > ticks) i--
+      const { tick, seconds, tempo } = segments[i]
+      return seconds + ((ticks - tick) * tempo) / division / 1e6
     },
   }
 }
