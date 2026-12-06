@@ -106,6 +106,55 @@ are LilyPond's own C059, Nimbus Sans and Nimbus Mono PS), and Scheme code
 that recurses (without tail calls) more than about 1500 calls deep
 exhausts the browser's stack.
 
+## LilyTub Studio
+
+LilyTub Studio (`studio/`) is the playground as a desktop app, built with
+[Tauri](https://tauri.app). It typesets with the native `lilytub` instead
+of the WebAssembly build: the app runs its own binary as `lilytub`, one
+process per score, in a temporary directory. That gives it system fonts,
+and a score that loops forever is stopped by killing its process. Scores
+live in files: New, Open, Save and Save As (in the File menu and the
+toolbar) use the system's dialogs, the window's title shows the file's name
+and whether it has unsaved changes, and closing the window or quitting asks
+before discarding them. `\include`d files are searched for in the score's
+directory. The MIDI, WAV, SVG and PDF buttons ask where to save; if a score
+produces several files, the dialog asks for the first and the others go
+beside it. Files given on the command line, opened from the file manager
+(`.ly`, `.ily` and `.lyi` are associated with the app) or dropped on the
+window are opened.
+
+Installers for macOS (one for Apple Silicon and Intel), Windows and Linux
+(AppImage, `.deb`, `.rpm`) are attached to each
+[release](https://github.com/ad-si/LilyTub/releases). With a Rust
+toolchain, `cargo install lilytub-studio` builds it instead, as a plain
+binary without the app bundle's file associations (see
+[its README](studio/src-tauri/README.md) for what Linux needs first).
+
+On macOS, until the releases are signed with a Developer ID, the first
+start of a downloaded copy is blocked: open it from System Settings →
+Privacy & Security → Open Anyway. On Windows, SmartScreen asks for a
+click on "More info" → "Run anyway".
+
+```sh
+make studio-dev       # build it and run it (debug)
+make studio           # build the installers into target/studio/release/bundle
+make studio-publish   # publish it to crates.io, after lilytub
+```
+
+The installers are built by `.github/workflows/studio-release.yml` when a
+GitHub release is published, and attached to it; that file lists the
+secrets that make it sign and notarize the macOS app. Studio's crate keeps
+its version, and those of the `lilytub` crates it depends on, in
+`studio/src-tauri/Cargo.toml`, which a release must update too
+(`studio/build.mjs` refuses to build while they differ from
+`Cargo.toml`'s).
+
+Building it needs Node.js, the `wasm32-unknown-unknown` target for the
+playback (`rustup target add wasm32-unknown-unknown`) and, on Linux, the
+[libraries Tauri uses](https://tauri.app/start/prerequisites/#linux). Its
+crate is a Cargo workspace of its own, so `make build` and `make test` do
+not need them.
+
 ## Installation
 
 ```sh

@@ -77,6 +77,36 @@ playground-test: playground ## Typeset the playground's examples with the WebAss
 playground-serve: playground ## Serve the web playground on http://localhost:8000/
 	node playground/serve.mjs target/playground 8000
 
+# LilyTub Studio, the desktop app (studio/), built with Tauri.  Its crate
+# is a workspace of its own, so it is built by none of the targets above.
+studio/node_modules: studio/package.json studio/package-lock.json
+	cd studio && npm ci
+	touch $@
+
+.PHONY: studio-frontend
+studio-frontend: playground-audio-wasm playground/node_modules studio/node_modules ## Build LilyTub Studio's page into studio/src-tauri/dist
+	node studio/build.mjs $(PLAYGROUND_AUDIO_WASM)
+
+.PHONY: studio-dev
+studio-dev: studio-frontend ## Build and run LilyTub Studio (debug)
+	cd studio/src-tauri && cargo run
+
+.PHONY: studio
+studio: studio-frontend ## Build LilyTub Studio's installers into target/studio/release/bundle
+	cd studio && npx tauri build
+
+.PHONY: studio-lint
+studio-lint: studio-frontend ## Run clippy on LilyTub Studio and check its formatting
+	cd studio/src-tauri && cargo clippy --all-targets -- -D warnings
+	cd studio/src-tauri && cargo fmt -- --check
+
+# The package includes the page (dist/), so it is built fresh first.  It
+# depends on the lilytub and lilytub-scheme of the same version from
+# crates.io, so publish those first.
+.PHONY: studio-publish
+studio-publish: studio-frontend ## Publish LilyTub Studio to crates.io (after lilytub)
+	cd studio/src-tauri && cargo publish
+
 .PHONY: test
 test: ## Run all tests
 	cargo test --workspace

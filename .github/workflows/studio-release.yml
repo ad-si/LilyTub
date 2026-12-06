@@ -1,0 +1,135 @@
+name: Studio release
+
+# Builds LilyTub Studio's installers and attaches them to each GitHub
+# release when it is published.  Run by hand, it builds them as the
+# workflow run's artifacts instead.
+#
+# macOS builds are signed and notarized when the repository has these
+# secrets (see https://v2.tauri.app/distribute/sign/macos/):
+#   APPLE_CERTIFICATE           the Developer ID Application certificate
+#                               with its key, as a base64-encoded .p12 file
+#   APPLE_CERTIFICATE_PASSWORD  the .p12 file's password
+#   APPLE_SIGNING_IDENTITY      e.g. "Developer ID Application: Name (TEAMID)"
+#   APPLE_ID                    the Apple account's email address
+#   APPLE_PASSWORD              an app-specific password of that account
+#   APPLE_TEAM_ID
+# Without them, the app is signed ad hoc, which macOS lets users open only
+# from System Settings → Privacy & Security → Open Anyway.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    name: Build (${{ matrix.name }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macOS
+            os: macos-latest
+            # One app for Apple Silicon and Intel.
+            args: --target universal-apple-darwin
+            targets: aarch64-apple-darwin,x86_64-apple-darwin,wasm32-unknown-unknown
+          # The oldest supported Ubuntu, so that the AppImage and the
+          # packages run with the oldest C library.
+          - name: Linux
+            os: ubuntu-22.04
+            args: ""
+            targets: wasm32-unknown-unknown
+          - name: Windows
+            os: windows-latest
+            args: ""
+            targets: wasm32-unknown-unknown
+    runs-on: ${{ matrix.os }}
+    env:
+      HAS_APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE != '' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.targets }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            . -> target
+            studio/src-tauri -> ../../target/studio
+
+      - name: Install Tauri's libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev patchelf
+
+      # Not `make studio-frontend`: Windows runners have no `make` on the PATH.
+      - name: Build the page
+        shell: bash
+        run: |
+          cargo build --profile wasm --target wasm32-unknown-unknown -p lilytub-playground-audio
+          (cd playground && npm ci)
+          (cd studio && npm ci)
+          node studio/build.mjs target/wasm32-unknown-unknown/wasm/lilytub_playground_audio.wasm
+
+      - name: Set up signing (macOS)
+        if: runner.os == 'macOS'
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          if [ "$HAS_APPLE_CERTIFICATE" = true ]; then
+            for name in APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD APPLE_SIGNING_IDENTITY APPLE_ID APPLE_PASSWORD APPLE_TEAM_ID; do
+              echo "$name=${!name}" >> "$GITHUB_ENV"
+            done
+          else
+            echo "No Apple certificate: signing ad hoc"
+            echo "APPLE_SIGNING_IDENTITY=-" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build the installers
+        working-directory: studio
+        run: npx tauri build --ci ${{ matrix.args }}
+
+      - name: Collect the installers
+        shell: bash
+        run: |
+          mkdir installers
+          shopt -s globstar nullglob
+          for file in target/studio/**/bundle/{dmg/*.dmg,msi/*.msi,nsis/*.exe,appimage/*.AppImage,deb/*.deb,rpm/*.rpm}; do
+            # GitHub would turn the spaces into dots.
+            name=$(basename "$file")
+            cp "$file" "installers/${name// /-}"
+          done
+          ls -l installers
+          [ -n "$(ls installers)" ]
+
+      - name: Attach them to the release
+        if: github.event_name == 'release'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" installers/* --clobber
+
+      - name: Keep them as artifacts
+        if: github.event_name != 'release'
+        uses: actions/upload-artifact@v7
+        with:
+          name: lilytub-studio-${{ matrix.name }}
+          path: installers/*
