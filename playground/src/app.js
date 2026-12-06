@@ -1,4 +1,5 @@
 import { examples } from "./examples.js"
+import { ARTICULATE_CODE, usesArticulate } from "./articulate.js"
 import { AudioPlayer } from "./audio.js"
 import { DEBUG_OPTIONS, debugSettings } from "./debug.js"
 import { createEditor } from "./editor.js"
@@ -12,6 +13,22 @@ const engraveButton = $("engrave")
 const auto = $("auto")
 const crop = $("crop")
 const playButton = $("play")
+const articulate = $("articulate")
+const articulateLabel = articulate.closest("label")
+const articulateTitle = articulateLabel.title
+/** Whether the source puts music through \articulate itself. */
+let articulatedInSource = false
+
+/** Shows the Articulate checkbox as on and unchangeable while the source
+ * applies \articulate itself (the setting is then not used), and as the
+ * user set it otherwise. */
+function updateArticulate(text) {
+  articulatedInSource = usesArticulate(text, source.syntaxTree() ?? undefined)
+  articulate.disabled = articulatedInSource
+  articulate.checked = articulatedInSource || (settings.articulate ?? false)
+  articulateLabel.classList.toggle("disabled", articulatedInSource)
+  articulateLabel.title = articulatedInSource ? "The score applies \\articulate itself" : articulateTitle
+}
 
 const STORAGE_KEY = "lilytub-playground"
 /** A run taking longer than this is taken to be stuck. */
@@ -32,6 +49,7 @@ const source = createEditor($("editor"), {
   onChange: (text) => {
     sourceVersion++
     localStorage.setItem(`${STORAGE_KEY}:source`, text)
+    updateArticulate(text)
     if (auto.checked) scheduleEngrave()
   },
   onSelect: (range) => {
@@ -704,8 +722,16 @@ debugMenu.addEventListener("keydown", (event) => {
   debugMenu.querySelector("summary").focus()
 })
 
-/** The LilyPond code that the aids chosen need included before the score. */
-const currentSettings = () => debugSettings([...debugKeys])
+updateArticulate(source.value)
+articulate.addEventListener("change", () => {
+  settings.articulate = articulate.checked
+  saveSettings()
+  engrave()
+})
+
+/** The LilyPond code that the aids chosen, and \articulate, need included
+ * before the score. */
+const currentSettings = () => debugSettings([...debugKeys]) + (articulate.checked && !articulatedInSource ? ARTICULATE_CODE : "")
 
 // ---------------------------------------------------------------------
 // Log

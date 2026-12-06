@@ -214,6 +214,68 @@ failures.push(
   ].filter(Boolean),
 )
 
+// The Articulate checkbox: the \midi block's music is articulated (the
+// prall played as four notes and the staccato shortened, so the MIDI file
+// grows), the pages are as without it, and the next run is plain again.
+const { ARTICULATE_CODE, usesArticulate } = await import(pathToFileURL(path.join(here, "src/articulate.js")))
+// The checkbox shows the setting as on, and the page includes nothing,
+// when the source applies \articulate itself: commands only, not the
+// word in comments, strings, Scheme code or longer command names.
+for (const [text, expected] of [
+  [String.raw`\include "articulate.ly" \score { \articulate \music \midi { } }`, true],
+  [String.raw`{ \articulate{ c'4 } }`, true],
+  [String.raw`\include "articulate.ly" % \articulate
+%{ \articulate %} \markup "\\articulate" #(articulate m) \articulate-foo { c'4 }`, false],
+]) {
+  if (usesArticulate(text) !== expected) failures.push(`usesArticulate(${JSON.stringify(text)}) is not ${expected}`)
+}
+const articulateSource = String.raw`\version "2.26.0"
+\score { \relative { c''4\prall d-. e( f) } \layout { } \midi { } }
+`
+const articulated = await lilytub.compile(articulateSource, { settings: ARTICULATE_CODE })
+const articulateProblems = articulated.log.filter(({ line }) => /error|warning/.test(line))
+for (const { line } of articulateProblems) console.error(`  ${line}`)
+const plainArticulate = await lilytub.compile(articulateSource)
+const sizeOf = (r, name) => r.files.get(name)?.length ?? 0
+const sameSvg = Buffer.from(articulated.files.get("score.svg") ?? []).equals(
+  Buffer.from(plainArticulate.files.get("score.svg") ?? []),
+)
+console.log(`articulate: exit ${articulated.exitCode}, MIDI ${sizeOf(plainArticulate, "score.midi")} → ${sizeOf(articulated, "score.midi")} bytes`)
+failures.push(
+  ...[
+    (articulated.exitCode !== 0 || articulateProblems.length) &&
+      `articulate: exit ${articulated.exitCode}, ${articulateProblems.length} messages`,
+    !(sizeOf(articulated, "score.midi") > sizeOf(plainArticulate, "score.midi") && sizeOf(plainArticulate, "score.midi") > 0) &&
+      "articulate: the MIDI file is not articulated",
+    !(sameSvg && articulated.files.has("score.svg")) && "articulate: the SVG page differs from the one without it",
+  ].filter(Boolean),
+)
+// A file that includes articulate.ly but does not use it is articulated,
+// as if it put the music through \articulate itself (in a variable, which
+// the score copies); one that does is left as it is.
+const articulateFile = (midiMusic) => String.raw`\version "2.26.0"
+\include "articulate.ly"
+music = \relative { c''8\prall d-. e( f) g4\mordent r | c,1 | }
+\score { \music \layout { } }
+\score { ${midiMusic} \midi { } }
+`
+const midiOf = async (source, settings) => {
+  const r = await lilytub.compile(source, { settings })
+  const problems = r.log.filter(({ line }) => /error|warning/.test(line))
+  for (const { line } of problems) console.error(`  ${line}`)
+  if (r.exitCode !== 0 || problems.length) failures.push(`articulate: exit ${r.exitCode}, ${problems.length} messages`)
+  return Buffer.from(r.files.get("score.midi") ?? [])
+}
+const byHand = await midiOf(articulateFile(String.raw`\articulate \music`))
+failures.push(
+  ...[
+    !(await midiOf(articulateFile(String.raw`\music`), ARTICULATE_CODE)).equals(byHand) &&
+      "articulate: a file including articulate.ly is not played as with \\articulate",
+    !(await midiOf(articulateFile(String.raw`\articulate \music`), ARTICULATE_CODE)).equals(byHand) &&
+      "articulate: music already through \\articulate is articulated again",
+  ].filter(Boolean),
+)
+
 // The messages the page shows as the editor's diagnostics.
 const errorResult = await lilytub.compile(`\\version "2.26.0"\n{ c'4 \\undefinedThing d' }\n`)
 if (!errorResult.log.some(({ line }) => /^\/work\/score\.ly:2:7: error:/.test(line))) {

@@ -6,7 +6,7 @@ import { basicSetup } from "codemirror"
 import { EditorView, keymap } from "@codemirror/view"
 import { ChangeSet, Compartment, EditorState, Prec } from "@codemirror/state"
 import { indentWithTab } from "@codemirror/commands"
-import { indentUnit, syntaxHighlighting } from "@codemirror/language"
+import { ensureSyntaxTree, indentUnit, syntaxHighlighting } from "@codemirror/language"
 import { lintGutter, setDiagnostics } from "@codemirror/lint"
 import { oneDarkHighlightStyle } from "@codemirror/theme-one-dark"
 import { lilypond } from "codemirror-lang-lilypond"
@@ -107,6 +107,11 @@ export function createEditor(parent, { onChange, onSelect, onRun }) {
     linkRange,
     get value() {
       return view.state.doc.toString()
+    },
+    /** The syntax tree of the whole text, kept up to date as it is edited,
+     * or null if parsing it would take too long. */
+    syntaxTree() {
+      return ensureSyntaxTree(view.state, view.state.doc.length, 200)
     },
     /** Replaces the whole text, as one undoable change. */
     set value(text) {

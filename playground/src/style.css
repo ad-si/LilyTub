@@ -178,6 +178,7 @@ button.primary {
   color: var(--muted);
   user-select: none;
 }
+.check.disabled { opacity: 0.45; }
 
 /* Takes the room the buttons leave, cut short where it lacks room. */
 .status {
