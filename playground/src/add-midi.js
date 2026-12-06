@@ -1,16 +1,31 @@
-// Gives each score without a \midi block one, so that every score can be
+// Gives each score a \midi block, so that a file without one can be
 // played, as with `lilytub play`: LilyPond code that the page has LilyTub
 // include before the score (through -dinclude-settings), after that of
 // articulate.js, so that its handlers run first and \articulate also gets
 // the scores it gave a \midi block.
 //
-// It is that of MIDI_SETTINGS in crates/lilytub/src/audio.rs, but for the
-// pages: a score with no output definitions gets a \layout block as well,
+// The page includes it only for a source with no \midi block at all
+// (`hasMidiBlock`).  A file with one decides itself what is played: it
+// often has a score with only a \layout block for the pages and another
+// with only a \midi block (and \articulate or \unfoldRepeats) for the
+// sound, and the first must not be played as well.  `lilytub play` does
+// the same for each book, when the book is processed; the page decides
+// from the source instead, before the run, since \articulate splits the
+// scores as they are added to their book.
+//
+// Unlike MIDI_SETTINGS in crates/lilytub/src/audio.rs, which writes no
+// pages, a score with no output definitions gets a \layout block as well,
 // as it would be laid out with the default one, which an output definition
 // of its own replaces.  The score handlers get the scores of \score blocks;
 // the music handlers make scores of bare music themselves (with
 // collect-music-aux), so they are replaced by ones that pass those to the
 // score handlers.
+
+import { usesCommand } from "./commands.js"
+
+/** Whether `source` has a \midi block of its own.  `tree` is the editor's
+ * syntax tree, if given (see `usesCommand`). */
+export const hasMidiBlock = (source, tree) => usesCommand(source, "\\midi", tree)
 
 export const ADD_MIDI_CODE = String.raw`#(let ()
    (define (midi-def? def)

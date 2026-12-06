@@ -64,8 +64,11 @@ The pages look the same either way, but the files differ:
 it with [rumpl](https://github.com/ad-si/rumpl), a sample-free General MIDI
 synthesizer. `lilytub audio` writes the sound to WAV files in the current
 directory instead, one for each MIDI file the score produces (`score.wav`,
-`score-1.wav`, …). Neither prints pages, and scores without a `\midi`
-block get one. Both take the same options as `lilytub`:
+`score-1.wav`, …). Neither prints pages. If no score of a book has a
+`\midi` block, each of them gets one; otherwise only the scores with one
+are played, so a score with only a `\layout` block for the pages and
+another with only a `\midi` block for the sound play once. Both take the
+same options as `lilytub`:
 
 ```sh
 lilytub play score.ly     # play it
@@ -85,8 +88,8 @@ download the MIDI files and render them to WAV for download, engraves the score 
 krilla backend, see [PDF output](#pdf-output)), and puts a score into a
 share link. It plays MIDI files with rumpl built for
 `wasm32-unknown-unknown` (`crates/playground-audio`), which is loaded at
-the first playback. As with `lilytub play`, scores without a `\midi`
-block get one. While playing, a cursor on the pages shows where
+the first playback. If the source has no `\midi` block, each score gets
+one, as with `lilytub play`. While playing, a cursor on the pages shows where
 the music is. Errors and warnings are marked in the editor, and the Debug
 menu draws skylines, Bézier control points, paper columns, the vertical
 spacing and the polyphonic voices in colours, from LilyPond code included

@@ -1,8 +1,8 @@
 //! The subcommands that turn a score into sound with
 //! [rumpl](https://github.com/ad-si/rumpl), a sample-free General MIDI
 //! synthesizer: they typeset the files to MIDI in a temporary directory,
-//! without printing pages and with a `\midi` block added to each score
-//! that has none, and then
+//! without printing pages and, for a book without a `\midi` block, with
+//! one added to each of its scores, and then
 //!
 //! * `lilytub play [OPTION]... FILE...` plays the MIDI files;
 //! * `lilytub audio [OPTION]... FILE...` writes them to WAV files in the
@@ -20,40 +20,29 @@ const TAIL_SECONDS: f32 = 3.0;
 const SAMPLE_RATE: u32 = 44_100;
 
 /// LilyPond code, included before the score with `-dinclude-settings`,
-/// that adds a `\midi` block to each score that has none.  The score
-/// handlers get the scores of `\score` blocks; the music handlers make
-/// scores of bare music themselves (with `collect-music-aux`), so they are
-/// replaced by ones that pass those to the score handlers.  A score with
-/// no output definitions gets only the `\midi` block, so it is not laid
-/// out, as no pages are printed.
-const MIDI_SETTINGS: &str = r#"#(let ()
+/// that adds a `\midi` block to each score of a book with none, when the
+/// book is processed.  A book with one decides itself what is played: it
+/// often has a score with only a `\layout` block for the pages and another
+/// with only a `\midi` block (and `\articulate` or `\unfoldRepeats`) for
+/// the sound, and the first must not be played as well.  The scores of
+/// bookparts count with those of their book, and bare music has been made
+/// into scores by then.  A score with no output definitions gets only the
+/// `\midi` block, so it is not laid out, as no pages are printed.
+const MIDI_SETTINGS: &str = r#"#(let ((handler (ly:parser-lookup 'toplevel-book-handler)))
    (define (midi-def? def)
      (eq? (ly:output-def-lookup def 'output-def-kind) 'midi))
-   (define (add-midi! score)
-     (if (and (ly:score? score)
-              (not (ly:score-error? score))
-              (not (any midi-def? (ly:score-output-defs score))))
-         (ly:score-add-output-def! score (ly:output-def-clone $defaultmidi))))
-   (for-each
-    (lambda (name)
-      (let ((handler (ly:parser-lookup name)))
-        (ly:parser-define! name
-          (lambda args
-            (add-midi! (last args))
-            (apply handler args)))))
-    '(toplevel-score-handler book-score-handler bookpart-score-handler))
-   (ly:parser-define! 'toplevel-music-handler
-     (lambda (music)
-       (collect-music-aux (ly:parser-lookup 'toplevel-score-handler) music)))
-   (for-each
-    (lambda (pair)
-      (ly:parser-define! (car pair)
-        (lambda (book music)
-          (collect-music-aux
-           (lambda (score) ((ly:parser-lookup (cdr pair)) book score))
-           music))))
-    '((book-music-handler . book-score-handler)
-      (bookpart-music-handler . bookpart-score-handler))))
+   (define (book-scores book)
+     (append (filter (lambda (score) (and (ly:score? score) (not (ly:score-error? score))))
+                     (ly:book-scores book))
+             (append-map book-scores (ly:book-book-parts book))))
+   (ly:parser-define! 'toplevel-book-handler
+     (lambda (book . rest)
+       (let ((scores (book-scores book)))
+         (if (not (any (lambda (score) (any midi-def? (ly:score-output-defs score))) scores))
+             (for-each (lambda (score)
+                         (ly:score-add-output-def! score (ly:output-def-clone $defaultmidi)))
+                       scores)))
+       (apply handler book rest))))
 "#;
 
 /// What to do with the MIDI files.

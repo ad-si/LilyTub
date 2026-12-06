@@ -22,7 +22,7 @@
 // (Guile tells the observers of a module before a definition takes
 // effect), which articulate.ly does after defining it.
 
-import { lilypondLanguage } from "codemirror-lang-lilypond"
+import { usesCommand } from "./commands.js"
 
 export const ARTICULATE_CODE = String.raw`\include "articulate.ly"
 #(let ((articulate (ly:parser-lookup 'articulate))
@@ -90,17 +90,6 @@ export const ARTICULATE_CODE = String.raw`\include "articulate.ly"
 `
 
 /** Whether `source` puts music through \articulate itself: then it decides
- * what is articulated, and the page includes nothing.  Read from the
- * editor's syntax tree (`tree`, the editor's own if given, which it keeps
- * up to date as the text is edited), which tells commands from comments,
- * strings and Scheme code. */
-export function usesArticulate(source, tree = lilypondLanguage.parser.parse(source)) {
-  let found = false
-  tree.iterate({
-    enter: (node) => {
-      if (found) return false
-      if (node.name === "CommandName" && source.slice(node.from, node.to) === "\\articulate") found = true
-    },
-  })
-  return found
-}
+ * what is articulated, and the page includes nothing.  `tree` is the
+ * editor's syntax tree, if given (see `usesCommand`). */
+export const usesArticulate = (source, tree) => usesCommand(source, "\\articulate", tree)

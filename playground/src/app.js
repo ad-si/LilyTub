@@ -1,5 +1,5 @@
 import { examples } from "./examples.js"
-import { ADD_MIDI_CODE } from "./add-midi.js"
+import { ADD_MIDI_CODE, hasMidiBlock } from "./add-midi.js"
 import { ARTICULATE_CODE, usesArticulate } from "./articulate.js"
 import { AudioPlayer } from "./audio.js"
 import { DEBUG_OPTIONS, debugSettings } from "./debug.js"
@@ -19,6 +19,9 @@ const articulateLabel = articulate.closest("label")
 const articulateTitle = articulateLabel.title
 /** Whether the source puts music through \articulate itself. */
 let articulatedInSource = false
+/** Whether the source has a \midi block of its own: then no score is
+ * given one (see add-midi.js). */
+let midiInSource = false
 
 /** Shows the Articulate checkbox as on and unchangeable while the source
  * applies \articulate itself (the setting is then not used), and as the
@@ -51,6 +54,7 @@ const source = createEditor($("editor"), {
     sourceVersion++
     localStorage.setItem(`${STORAGE_KEY}:source`, text)
     updateArticulate(text)
+    midiInSource = hasMidiBlock(text, source.syntaxTree() ?? undefined)
     if (auto.checked) scheduleEngrave()
   },
   onSelect: (range) => {
@@ -337,9 +341,10 @@ function fraction(text) {
 
 /** Whether the MIDI file played is known to be that of the first score
  * on the pages, where the `data-score="0"` grobs are: the MIDI files are
- * those of all scores, in order (ADD_MIDI_CODE gives each one a `\midi`
- * block), and the pages show those with a `\layout` block, so only with
- * as many scores on the pages as MIDI files. */
+ * those of the scores with a `\midi` block, in order (or of all scores,
+ * when ADD_MIDI_CODE gives each one a `\midi` block), and the pages show
+ * those with a `\layout` block, so only with as many scores on the pages
+ * as MIDI files. */
 function playedScoreShown() {
   const scores = new Set([...pages.querySelectorAll("[data-score]")].map((element) => element.dataset.score))
   return scores.size === output.midi.length
@@ -774,6 +779,7 @@ debugMenu.addEventListener("keydown", (event) => {
 })
 
 updateArticulate(source.value)
+midiInSource = hasMidiBlock(source.value, source.syntaxTree() ?? undefined)
 articulate.addEventListener("change", () => {
   settings.articulate = articulate.checked
   saveSettings()
@@ -782,9 +788,12 @@ articulate.addEventListener("change", () => {
 
 /** The LilyPond code that the aids chosen, and \articulate, need included
  * before the score, and with `midi`, that which gives each score a \midi
- * block, for the MIDI files to play (the PDF download needs none). */
+ * block when the source has none, for the MIDI files to play (the PDF
+ * download needs none). */
 const currentSettings = ({ midi = true } = {}) =>
-  debugSettings([...debugKeys]) + (articulate.checked && !articulatedInSource ? ARTICULATE_CODE : "") + (midi ? ADD_MIDI_CODE : "")
+  debugSettings([...debugKeys]) +
+  (articulate.checked && !articulatedInSource ? ARTICULATE_CODE : "") +
+  (midi && !midiInSource ? ADD_MIDI_CODE : "")
 
 // ---------------------------------------------------------------------
 // Log

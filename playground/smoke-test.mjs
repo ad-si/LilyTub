@@ -1,6 +1,7 @@
 // Typesets the examples and a test score as the browser does (the page's
 // lilytub.js with the built site's wasm and data bundle, the examples
-// with the code that gives each score a \midi block), and checks that they
+// without a \midi block with the code that gives each score one), and
+// checks that they
 // give SVG pages and MIDI files, that the test score also gives a
 // PDF file, both full-page and cropped, and that rumpl plays its MIDI file.
 //
@@ -22,7 +23,7 @@ const data = unpackData(new Uint8Array(zlib.gunzipSync(fs.readFileSync(path.join
 const lilytub = new LilyTub(module, data)
 
 const { examples } = await import(pathToFileURL(path.join(here, "src/examples.js")))
-const { ADD_MIDI_CODE } = await import(pathToFileURL(path.join(here, "src/add-midi.js")))
+const { ADD_MIDI_CODE, hasMidiBlock } = await import(pathToFileURL(path.join(here, "src/add-midi.js")))
 let failed = false
 
 // The editor's grammar should parse the examples without errors.
@@ -37,7 +38,7 @@ for (const example of examples) {
 }
 
 for (const example of examples) {
-  const result = await lilytub.compile(example.source, { settings: ADD_MIDI_CODE })
+  const result = await lilytub.compile(example.source, { settings: hasMidiBlock(example.source) ? "" : ADD_MIDI_CODE })
   const problems = result.log.filter(({ line }) => /error|warning|cannot find a font/.test(line))
   const pages = [...result.files.keys()].filter((name) => name.endsWith(".svg"))
   const midis = [...result.files.keys()].filter((name) => /\.midi?$/.test(name))
@@ -319,6 +320,31 @@ for (const [label, settings] of [
       !(sameSvgs && svgs(r).length) && `${label}: the SVG pages differ from those without it`,
     ].filter(Boolean),
   )
+}
+
+// A source with a \midi block of its own gets no others: the page leaves
+// out the code then, so that of a score with only a \layout block for the
+// pages and another with only a \midi block for the sound, only the second
+// is played, and the cursor can follow it.  Commands only count, not the
+// word in comments, strings or longer command names.
+for (const [text, expected] of [
+  [String.raw`\score { { c'4 } \layout { } } \score { { c'4 } \midi { } }`, true],
+  [String.raw`m = \midi { \tempo 4 = 80 }`, true],
+  [String.raw`% \midi
+%{ \midi %} \markup "\\midi" \midiFoo { c'4 }`, false],
+]) {
+  if (hasMidiBlock(text) !== expected) failures.push(`hasMidiBlock(${JSON.stringify(text)}) is not ${expected}`)
+}
+const splitSource = String.raw`\version "2.26.0"
+music = \relative { c''4 d e f }
+\score { \music \layout { } }
+\score { \unfoldRepeats \music \midi { } }
+`
+{
+  const r = await lilytub.compile(splitSource, { settings: hasMidiBlock(splitSource) ? "" : ADD_MIDI_CODE })
+  const midis = [...r.files.keys()].filter((name) => /\.midi?$/.test(name))
+  console.log(`split layout and midi: exit ${r.exitCode}, ${midis.join(", ")}`)
+  if (r.exitCode !== 0 || midis.length !== 1) failures.push(`split layout and midi: exit ${r.exitCode}, ${midis.length} MIDI files, not 1`)
 }
 
 // The messages the page shows as the editor's diagnostics.
