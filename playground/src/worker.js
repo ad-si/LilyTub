@@ -1,27 +1,23 @@
 // Loads lilytub.wasm and the data bundle, then typesets the scores the
 // page sends.  Runs in a Web Worker so that a long run (or an endless
-// loop in a score's Scheme code) never blocks the page.
+// loop in a score's Scheme code) never blocks the page.  LilyTub Studio
+// runs the native binary instead, behind the same messages
+// (studio/src/engine.js).
+//
+// Messages from the page:
+//   { type: "compile", id, source, format, crop, settings, includes }
+//                          typesets `source` (see `LilyTub.compile`);
+//                          `includes`, the directories to search for
+//                          `\include`d files, is for Studio only
+// and to the page:
+//   { type: "ready", version, fonts }     ready for the first score
+//   { type: "failed", message }           cannot start
+//   { type: "log", id, stream, line }     a line the run printed
+//   { type: "result", id, exitCode, files, scorePath, milliseconds }
 
 import { LilyTub, unpackData } from "./lilytub.js"
 import { fetchChecked, loadManifest, loadWasm } from "./load.js"
-
-/** The text fonts in the data bundle, for the page to draw the SVG text
- * with the fonts LilyTub measured it with. */
-const TEXT_FONTS = [
-  [/^fonts\/otf\/C059-(\w+)\.otf$/, "C059"],
-  [/^fonts\/otf\/NimbusSans-(\w+)\.otf$/, "Nimbus Sans"],
-  [/^fonts\/otf\/NimbusMonoPS-(\w+)\.otf$/, "Nimbus Mono PS"],
-  [/^fonts\/otf\/texgyreschola-(\w+)\.otf$/, "TeX Gyre Schola"],
-  [/^fonts\/otf\/texgyreheros-(\w+)\.otf$/, "TeX Gyre Heros"],
-  [/^fonts\/otf\/texgyrecursor-(\w+)\.otf$/, "TeX Gyre Cursor"],
-]
-
-function fontStyle(variant) {
-  const v = variant.toLowerCase()
-  const bold = v.startsWith("bold") || v.startsWith("bd")
-  const italic = v.includes("ita")
-  return { weight: bold ? "700" : "400", style: italic ? "italic" : "normal" }
-}
+import { textFont } from "./fonts.js"
 
 async function loadData(url) {
   const bytes = new Uint8Array(await (await fetchChecked(url)).arrayBuffer())
@@ -36,10 +32,8 @@ const ready = (async () => {
   const [module, data] = await Promise.all([loadWasm(manifest.wasm), loadData(manifest.data)])
   const fonts = []
   for (const [path, bytes] of data) {
-    for (const [pattern, family] of TEXT_FONTS) {
-      const match = path.match(pattern)
-      if (match) fonts.push({ family, ...fontStyle(match[1]), data: bytes.slice() })
-    }
+    const font = textFont(path)
+    if (font) fonts.push({ ...font, data: bytes.slice() })
   }
   const lilytub = new LilyTub(module, data)
   // Starting up takes longer than typesetting a short score; done here,
@@ -69,6 +63,7 @@ onmessage = async ({ data: message }) => {
       id: message.id,
       exitCode: result.exitCode,
       files,
+      scorePath: result.scorePath,
       milliseconds: performance.now() - started,
     },
     Object.values(files).map((bytes) => bytes.buffer),

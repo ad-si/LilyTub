@@ -51,6 +51,13 @@ a { color: inherit; }
 
 .muted { color: var(--muted); }
 
+/* Parts of the page only in the browser or only in LilyTub Studio, whose
+   build gives <html> the class "studio". */
+html:not(.studio) [data-only="studio"],
+html.studio [data-only="web"] {
+  display: none !important;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

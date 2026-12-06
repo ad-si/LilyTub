@@ -5,6 +5,7 @@ import { AudioPlayer } from "./audio.js"
 import { DEBUG_OPTIONS, debugSettings } from "./debug.js"
 import { createEditor } from "./editor.js"
 import { midiTiming } from "./midi-timing.js"
+import * as platform from "./platform.js"
 
 const $ = (id) => document.getElementById(id)
 const log = $("log")
@@ -34,7 +35,7 @@ function updateArticulate(text) {
   articulateLabel.title = articulatedInSource ? "The score applies \\articulate itself" : articulateTitle
 }
 
-const STORAGE_KEY = "lilytub-playground"
+const { STORAGE_KEY } = platform
 /** A run taking longer than this is taken to be stuck. */
 const TIMEOUT_MS = 60_000
 const AUTO_DELAY_MS = 500
@@ -53,6 +54,7 @@ const source = createEditor($("editor"), {
   onChange: (text) => {
     sourceVersion++
     localStorage.setItem(`${STORAGE_KEY}:source`, text)
+    platform.sourceChanged(text)
     updateArticulate(text)
     midiInSource = hasMidiBlock(text, source.syntaxTree() ?? undefined)
     if (auto.checked) scheduleEngrave()
@@ -75,14 +77,26 @@ const select = $("examples")
 for (const [index, example] of examples.entries()) {
   select.add(new Option(example.name, String(index)))
 }
-select.addEventListener("change", () => {
-  setSource(examples[Number(select.value)].source)
+select.addEventListener("change", async () => {
+  const example = examples[Number(select.value)]
   select.selectedIndex = 0
+  if (!(await platform.confirmReplace())) return
+  platform.sourceReplaced()
+  setSource(example.source)
   engrave()
 })
 
 const openFile = $("open-file")
-$("open").addEventListener("click", () => openFile.click())
+$("open").addEventListener("click", async () => {
+  if (!platform.openDocument) {
+    openFile.click()
+    return
+  }
+  const text = await platform.openDocument()
+  if (text === null) return
+  setSource(text)
+  engrave()
+})
 openFile.addEventListener("change", async () => {
   const [file] = openFile.files
   openFile.value = ""
@@ -105,7 +119,7 @@ async function transform(bytes, stream) {
 
 async function shareLink(text) {
   const packed = await transform(new TextEncoder().encode(text), new CompressionStream("deflate-raw"))
-  const url = new URL(location.href)
+  const url = new URL(platform.shareBase())
   url.hash = `code=${base64url.encode(packed)}`
   return url.href
 }
@@ -123,7 +137,7 @@ async function sourceFromHash() {
 
 $("share").addEventListener("click", async () => {
   const link = await shareLink(source.value)
-  history.replaceState(null, "", link)
+  if (!platform.STUDIO) history.replaceState(null, "", link)
   try {
     await navigator.clipboard.writeText(link)
     flash($("share"), "Link copied")
@@ -143,18 +157,26 @@ function flash(button, text) {
 
 let output = { pages: [], cropped: [], midi: [] }
 
-function download(name, bytes, type) {
-  const url = URL.createObjectURL(new Blob([bytes], { type }))
-  const a = document.createElement("a")
-  a.href = url
-  a.download = name
-  a.click()
-  setTimeout(() => URL.revokeObjectURL(url), 1000)
+/** Downloads the files, or in LilyTub Studio saves them where asked, and
+ * shows where in the status bar.  `files` is `[{ name, bytes }]`. */
+async function save(files, type) {
+  try {
+    const name = await platform.saveFiles(files, type)
+    if (name) setStatus(files.length === 1 ? `Wrote ${name}` : `Wrote ${files.length} files`)
+    else setStatus("Not saved")
+    return name
+  } catch (error) {
+    setStatus(`Cannot write ${files[0]?.name ?? "the file"}: ${error.message ?? error}`, true)
+    return null
+  }
 }
 
 /** The stem of the downloaded files' names: the score's title (from a
- * plain string, or the first string of a markup), or else "score". */
-function fileStem(text) {
+ * plain string, or the first string of a markup), or else "score"; in
+ * LilyTub Studio, that of the score's file once it has one. */
+const fileStem = (text) => platform.outputStem(titleStem(text))
+
+function titleStem(text) {
   const code = text.replace(/%\{[\s\S]*?%\}/g, "").replace(/%.*$/gm, "")
   const match = code.match(/(?<![\w-])title\s*=\s*(?:#|\\markup\b[^"]*?)?"((?:[^"\\]|\\.)*)"/)
   const title = (match?.[1] ?? "")
@@ -166,18 +188,14 @@ function fileStem(text) {
   return title || "score"
 }
 
-$("download-ly").addEventListener("click", () => download(`${fileStem(source.value)}.ly`, source.value, "text/plain"))
-$("download-midi").addEventListener("click", () => {
-  for (const { name, bytes } of output.midi) download(name, bytes, "audio/midi")
-})
-$("download-svg").addEventListener("click", () => {
-  for (const { name, bytes } of shownPages()) downloadSvg(name, bytes)
-})
+$("download-ly").addEventListener("click", () => save([{ name: `${fileStem(source.value)}.ly`, bytes: source.value }], "text/plain"))
+$("download-midi").addEventListener("click", () => save(output.midi, "audio/midi"))
+$("download-svg").addEventListener("click", () => saveSvg(shownPages()))
 
 // The WAV files are rendered with rumpl when asked for, one at a time, in
 // a worker of their own (see audio-worker.js), made at the first.
 let wavWorker = null
-let wavJob = null // { id, files, written }
+let wavJob = null // { id, files, wavs }
 
 function updateWavButton() {
   $("download-wav").disabled = !!wavJob || !output.midi.length
@@ -190,8 +208,8 @@ function endWav(status, error = false) {
 }
 
 function renderNextWav() {
-  const { id, files, written } = wavJob
-  const bytes = files[written].bytes.slice()
+  const { id, files, wavs } = wavJob
+  const bytes = files[wavs.length].bytes.slice()
   wavWorker.postMessage({ type: "wav", id, midi: bytes }, [bytes.buffer])
 }
 
@@ -205,11 +223,16 @@ $("download-wav").addEventListener("click", () => {
         endWav(`Cannot write the WAV file: ${data.message}`, true)
         return
       }
-      const name = wavJob.files[wavJob.written].name.replace(/\.midi?$/, ".wav")
-      download(name, data.wav, "audio/wav")
-      wavJob.written++
-      if (wavJob.written < wavJob.files.length) renderNextWav()
-      else endWav(wavJob.files.length === 1 ? `Wrote ${name}` : `Wrote ${wavJob.files.length} WAV files`)
+      const { files, wavs } = wavJob
+      wavs.push({ name: files[wavs.length].name.replace(/\.midi?$/, ".wav"), bytes: data.wav })
+      if (wavs.length < files.length) {
+        renderNextWav()
+        return
+      }
+      // Saved together, so that LilyTub Studio asks where only once.
+      wavJob = null
+      updateWavButton()
+      save(wavs, "audio/wav")
     }
     wavWorker.onerror = (event) => {
       event.preventDefault()
@@ -218,7 +241,7 @@ $("download-wav").addEventListener("click", () => {
       if (wavJob) endWav(`Cannot write the WAV file: ${event.message || "the audio worker failed to start"}`, true)
     }
   }
-  wavJob = { id: nextId++, files: output.midi, written: 0 }
+  wavJob = { id: nextId++, files: output.midi, wavs: [] }
   updateWavButton()
   setStatus("Rendering the WAV file…")
   renderNextWav()
@@ -250,10 +273,18 @@ $("download-pdf").addEventListener("click", () => {
   pdfJob = { id, timer, stem: fileStem(source.value), cropped, errors: [] }
   updatePdfButton()
   setStatus("Engraving the PDF…")
-  worker.postMessage({ type: "compile", id, source: source.value, format: "pdf", crop: cropped, settings: currentSettings({ midi: false }) })
+  worker.postMessage({
+    type: "compile",
+    id,
+    source: source.value,
+    format: "pdf",
+    crop: cropped,
+    settings: currentSettings({ midi: false }),
+    includes: platform.includeDirectories(),
+  })
 })
 
-function finishPdf(message) {
+async function finishPdf(message) {
   clearTimeout(pdfJob.timer)
   const { stem, cropped, errors } = pdfJob
   pdfJob = null
@@ -266,9 +297,9 @@ function finishPdf(message) {
     setStatus(`Cannot write the PDF${firstError}`, true)
     return
   }
-  const name = `${stem}${suffix}`
-  download(name, pdf, "application/pdf")
-  if (message.exitCode === 0) setStatus(`Wrote ${name} in ${Math.round(message.milliseconds)} ms`)
+  const name = await save([{ name: `${stem}${suffix}`, bytes: pdf }], "application/pdf")
+  if (!name) return
+  if (message.exitCode === 0) setStatus(`Wrote ${name}; engraved in ${Math.round(message.milliseconds)} ms`)
   else setStatus(`Wrote ${name} despite errors${firstError}`, true)
 }
 
@@ -527,13 +558,14 @@ function applyZoom() {
 const SOURCE_LINK = /^textedit:\/\/(.*):(\d+):(\d+):\d+$/
 const sourceLinkHref = (a) => a.getAttribute("xlink:href") ?? a.getAttribute("href") ?? ""
 
-/** The attributes that lilytub.js's SVG_PATCH gives links, for the
+/** The attributes that lilytub-args.js's SVG_PATCH gives links, for the
  * playback cursor. */
 const CURSOR_ATTRIBUTES = ["data-when", "data-system", "data-score"]
 
 /** Parses an SVG page and removes what could run code: the page shows
  * the output of shared, untrusted scores.  The point-and-click links
- * into the score become `data-line` and `data-char` attributes. */
+ * into the score (`output.scorePath`, which the engine typeset) become
+ * `data-line` and `data-char` attributes. */
 function sanitizedSvg(text) {
   const doc = new DOMParser().parseFromString(text, "image/svg+xml")
   const svg = doc.documentElement
@@ -545,7 +577,7 @@ function sanitizedSvg(text) {
       for (const attribute of [...element.attributes]) {
         if (!CURSOR_ATTRIBUTES.includes(attribute.name)) element.removeAttribute(attribute.name)
       }
-      if (decodeURIComponent(link[1]) === "/work/score.ly") {
+      if (decodeURIComponent(link[1]) === output.scorePath) {
         element.setAttribute("class", "source-link")
         element.dataset.line = link[2]
         element.dataset.char = link[3]
@@ -572,7 +604,7 @@ function sanitizedSvg(text) {
 }
 
 /** An SVG file without the point-and-click links, which point into the
- * playground's in-memory file system, and without the groups around the
+ * engine's working directory, and without the groups around the
  * staves that are there for the playback cursor. */
 function withoutSourceLinks(bytes) {
   const text = new TextDecoder().decode(bytes)
@@ -588,8 +620,8 @@ function withoutSourceLinks(bytes) {
   return new XMLSerializer().serializeToString(doc)
 }
 
-function downloadSvg(name, bytes) {
-  download(name, withoutSourceLinks(bytes), "image/svg+xml")
+function saveSvg(files) {
+  return save(files.map(({ name, bytes }) => ({ name, bytes: withoutSourceLinks(bytes) })), "image/svg+xml")
 }
 
 /** Selects the source of a clicked grob in the editor, which in turn
@@ -721,7 +753,7 @@ function renderPages() {
     link.href = "#"
     link.addEventListener("click", (event) => {
       event.preventDefault()
-      downloadSvg(name, bytes)
+      saveSvg([{ name, bytes }])
     })
     page.append(link)
     pages.append(page)
@@ -859,7 +891,7 @@ function startWorker() {
   workerReady = false
   engraveButton.disabled = true
   updatePdfButton()
-  worker = new Worker(new URL("./worker.js", import.meta.url), { type: "module" })
+  worker = platform.createEngine()
   worker.onmessage = ({ data: message }) => {
     switch (message.type) {
       case "ready":
@@ -934,7 +966,13 @@ function engrave() {
   log.replaceChildren()
   pages.classList.add("stale")
   setStatus("Engraving…")
-  worker.postMessage({ type: "compile", id, source: source.value, settings: currentSettings() })
+  worker.postMessage({
+    type: "compile",
+    id,
+    source: source.value,
+    settings: currentSettings(),
+    includes: platform.includeDirectories(),
+  })
 }
 
 const byNumber = (a, b) => a.name.localeCompare(b.name, undefined, { numeric: true })
@@ -950,6 +988,7 @@ function finish(message) {
     pages: files.filter((f) => f.name.endsWith(".svg") && !f.name.endsWith(".cropped.svg")).sort(byNumber),
     cropped: files.filter((f) => f.name.endsWith(".cropped.svg")).sort(byNumber),
     midi: files.filter((f) => /\.midi?$/.test(f.name)).sort(byNumber),
+    scorePath: message.scorePath,
     done: true,
     version,
   }
@@ -1025,5 +1064,17 @@ divider.addEventListener("keydown", (event) => {
 // ---------------------------------------------------------------------
 // Start
 
-setSource((await sourceFromHash()) ?? localStorage.getItem(`${STORAGE_KEY}:source`) ?? examples[0].source)
+const initial = await platform.init({
+  get value() {
+    return source.value
+  },
+  set value(text) {
+    setSource(text)
+  },
+  engrave: () => engrave(),
+  /** The stem of the names of the files written from the score. */
+  stem: () => fileStem(source.value),
+  setStatus,
+})
+setSource(initial ?? (await sourceFromHash()) ?? localStorage.getItem(`${STORAGE_KEY}:source`) ?? examples[0].source)
 startWorker()
