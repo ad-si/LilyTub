@@ -111,8 +111,9 @@ jobs:
         shell: bash
         run: |
           mkdir installers
-          # Not `**` globs: macOS runners have bash 3.2.
-          find target/studio -path '*/bundle/*' -type f \
+          # Not `**` globs: macOS runners have bash 3.2.  The name leaves out
+          # the tools the bundler downloads (linuxdeploy's AppImages).
+          find target/studio -path '*/bundle/*' -type f -name 'LilyTub Studio*' \
             \( -path '*/dmg/*.dmg' -o -path '*/msi/*.msi' -o -path '*/nsis/*.exe' \
                -o -path '*/appimage/*.AppImage' -o -path '*/deb/*.deb' -o -path '*/rpm/*.rpm' \) |
           while IFS= read -r file; do
