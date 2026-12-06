@@ -64,8 +64,8 @@ The pages look the same either way, but the files differ:
 it with [rumpl](https://github.com/ad-si/rumpl), a sample-free General MIDI
 synthesizer. `lilytub audio` writes the sound to WAV files in the current
 directory instead, one for each MIDI file the score produces (`score.wav`,
-`score-1.wav`, …). Neither prints pages, and only scores with a `\midi`
-block produce MIDI output. Both take the same options as `lilytub`:
+`score-1.wav`, …). Neither prints pages, and scores without a `\midi`
+block get one. Both take the same options as `lilytub`:
 
 ```sh
 lilytub play score.ly     # play it
