@@ -307,6 +307,17 @@ button.primary {
 .page .source-link:hover { color: #1565c0; }
 .page .source-link.selected { color: #d84315; }
 
+/* Beside the page, where its selected grobs are (see markSelection). */
+.page .selection-marker {
+  position: absolute;
+  left: -10px;
+  width: 4px;
+  min-height: 8px;
+  border-radius: 2px;
+  background: #d84315;
+  pointer-events: none;
+}
+
 /* Where the music being played is. */
 .page .playback-cursor { fill: rgb(21 101 192 / 45%); pointer-events: none; }
 

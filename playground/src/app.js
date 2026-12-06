@@ -444,6 +444,7 @@ function applyZoom() {
     svg.style.width = `${mmToPx(Number(svg.dataset.width)) * scale}px`
     svg.style.height = `${mmToPx(Number(svg.dataset.height)) * scale}px`
   }
+  markSelection()
 }
 
 /** The point-and-click link of a grob: `textedit://FILE:LINE:CHAR:END`,
@@ -558,6 +559,40 @@ function highlightSelection() {
     if (!hits.length) hits = linkRanges.filter((r) => r.to === from)
   }
   for (const { link } of hits) link.classList.add("selected")
+  markSelection()
+}
+
+/** Marks beside each page where its highlighted grobs are, which are
+ * hard to spot on a full page: a bar per stretch of the page's height
+ * they cover. */
+function markSelection() {
+  for (const marker of pages.querySelectorAll(".selection-marker")) marker.remove()
+  const spans = new Map() // page -> [[top, bottom]] in px from its top
+  for (const link of pages.querySelectorAll(".source-link.selected")) {
+    const { top, bottom, width, height } = link.getBoundingClientRect()
+    if (!width && !height) continue // Not drawn.
+    const page = link.closest(".page")
+    const pageTop = page.getBoundingClientRect().top
+    if (!spans.has(page)) spans.set(page, [])
+    spans.get(page).push([top - pageTop, bottom - pageTop])
+  }
+  const PAD = 3
+  for (const [page, list] of spans) {
+    list.sort((a, b) => a[0] - b[0])
+    const merged = []
+    for (const [top, bottom] of list) {
+      const last = merged.at(-1)
+      if (last && top - PAD <= last[1] + PAD) last[1] = Math.max(last[1], bottom)
+      else merged.push([top, bottom])
+    }
+    for (const [top, bottom] of merged) {
+      const marker = document.createElement("div")
+      marker.className = "selection-marker"
+      marker.style.top = `${top - PAD}px`
+      marker.style.height = `${bottom - top + 2 * PAD}px`
+      page.append(marker)
+    }
+  }
 }
 
 function lengthInMm(value) {
