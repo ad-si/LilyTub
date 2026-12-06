@@ -102,10 +102,14 @@ studio-lint: studio-frontend ## Run clippy on LilyTub Studio and check its forma
 
 # The package includes the page (dist/), so it is built fresh first.  It
 # depends on the lilytub and lilytub-scheme of the same version from
-# crates.io, so publish those first.
+# crates.io, so publish those first.  The page and the schemas tauri-build
+# writes are ignored by Git, which `cargo publish` takes for uncommitted
+# changes, so it is allowed those after checking that the tracked files
+# it is built from have none.
 .PHONY: studio-publish
 studio-publish: studio-frontend ## Publish LilyTub Studio to crates.io (after lilytub)
-	cd studio/src-tauri && cargo publish
+	git diff --quiet HEAD -- studio playground/src || { echo 'Commit the changes to studio/ and playground/src first'; exit 1; }
+	cd studio/src-tauri && cargo publish --allow-dirty
 
 .PHONY: test
 test: ## Run all tests
