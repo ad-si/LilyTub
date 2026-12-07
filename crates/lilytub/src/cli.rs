@@ -107,6 +107,19 @@ fn usage() {
     print!("For more information, see {PROGRAM_URL}\n\n");
     println!("Options:");
     println!("{}", table_string(OPTIONS));
+    println!("The directories in ${INCLUDE_ENV} (separated by `{}') are searched", file_path::PATHSEP);
+    println!("after those given with -I.");
+}
+
+/// The environment variable listing directories to search as if given
+/// with -I: a place for music fonts and `\include`d files that stays the
+/// same across versions and can be shared with LilyPond (`lilypond -I`).
+const INCLUDE_ENV: &str = "LILYTUB_INCLUDE";
+
+/// The directories in `$LILYTUB_INCLUDE`, without empty entries.
+fn include_env() -> Vec<String> {
+    let Some(paths) = std::env::var_os(INCLUDE_ENV) else { return Vec::new() };
+    std::env::split_paths(&paths).filter(|dir| !dir.as_os_str().is_empty()).map(|dir| dir.to_string_lossy().into_owned()).collect()
 }
 
 fn dir_info(datadir: &str, to_stderr: bool) {
@@ -358,6 +371,10 @@ pub fn run(mut args: Vec<String>) -> u8 {
     }
     for dir in &cl.include_dirs {
         file_path::append(dir);
+    }
+    // As if given with -I after the command line's.
+    for dir in include_env() {
+        file_path::append(&dir);
     }
     file_path::setup(&datadir);
 

@@ -34,8 +34,13 @@ export async function saveFiles(files, type) {
  * one taken from its title. */
 export const outputStem = (fromTitle) => fromTitle
 
-/** Directories to search for `\include`d files. */
+/** Directories to search for `\include`d files and music fonts. */
 export const includeDirectories = () => []
+
+/** The folders the user added to `includeDirectories`, as
+ * `{ list(), add(), remove(folder) }` (`add` asks for one and resolves
+ * to whether the list changed), or null where there are none to add. */
+export const includeFolders = null
 
 /** Sets up what the platform adds to the page, given the editor
  * (`{ value, engrave(), stem(), setStatus(text, isError) }`), and returns

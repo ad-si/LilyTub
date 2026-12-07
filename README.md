@@ -116,8 +116,9 @@ and a score that loops forever is stopped by killing its process. Scores
 live in files: New, Open, Save and Save As (in the File menu and the
 toolbar) use the system's dialogs, the window's title shows the file's name
 and whether it has unsaved changes, and closing the window or quitting asks
-before discarding them. `\include`d files are searched for in the score's
-directory. The MIDI, WAV, SVG and PDF buttons ask where to save; if a score
+before discarding them. `\include`d files and music fonts are searched for
+in the score's directory, then in the folders added in the Folders menu (see
+[Fonts and shared files](#fonts-and-shared-files)). The MIDI, WAV, SVG and PDF buttons ask where to save; if a score
 produces several files, the dialog asks for the first and the others go
 beside it. Files given on the command line, opened from the file manager
 (`.ly`, `.ily` and `.lyi` are associated with the app) or dropped on the
@@ -183,6 +184,36 @@ builds LilyTub Studio and installs `LilyTub Studio.app` into `APPDIR`:
 `~/Applications` when `PREFIX` is in the home directory, `/Applications`
 otherwise (`make install-app` installs only the app). This needs
 Studio's build tools (see above). `make uninstall` removes them.
+
+### Fonts and shared files
+
+The data directory belongs to the installation and is replaced with it, so
+don't add files to it. Keep additional music fonts and files to `\include`
+in a folder of your own instead, which LilyTub and LilyPond can both use, and
+which stays the same across versions of either:
+
+- Music fonts, e.g. LilyJAZZ (`lilyjazz-11.otf`, …, `lilyjazz-26.otf`,
+  `lilyjazz-brace.otf`), and `.ly`/`.ily` libraries go into that folder,
+  e.g. `~/Music/LilyPond`. Pass it with `-I`, as LilyPond takes it:
+  `lilytub -I ~/Music/LilyPond score.ly`, `lilypond -I ~/Music/LilyPond
+  score.ly`. To avoid typing it each time, list it in `LILYTUB_INCLUDE`
+  (directories separated by `:`, `;` on Windows), which LilyTub searches
+  after the `-I` directories. In LilyTub Studio, add it in the Folders
+  menu.
+- Text fonts, such as `LilyJAZZText.otf`, go where the system's fonts are
+  (`~/Library/Fonts` on macOS, `~/.local/share/fonts` on Linux), where both
+  find them. To keep them in the shared folder instead, add
+  `#(ly:font-config-add-directory "/path/to/folder")` to the score or to a
+  file it includes (LilyTub Studio's preview, which draws the text itself,
+  then shows another font, but its PDF has the right one).
+
+Then select the font as with LilyPond:
+
+```lilypond
+\paper {
+  property-defaults.fonts.music = "lilyjazz"
+}
+```
 
 ### As a dependency
 

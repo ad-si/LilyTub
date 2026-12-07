@@ -40,6 +40,10 @@
           <button id="open" title="Open a .ly file from your computer"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10V2M4.5 5.5 8 2l3.5 3.5M3 13h10"/></svg>Open</button>
           <input id="open-file" type="file" accept=".ly,.ily,.lyi,text/x-lilypond,text/plain" hidden>
           <button id="save" data-only="studio" title="Save the score (Ctrl+S)">Save</button>
+          <details id="folders" class="menu" data-only="studio">
+            <summary title="Folders searched for \include files and music fonts, after the score's own">Folders</summary>
+            <div class="menu-items"></div>
+          </details>
           <button id="share" title="Copy a link to this score in the online playground">Share</button>
           <button id="download-ly" data-only="web" title="Download the source"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10"/></svg>.ly</button>
         </div>

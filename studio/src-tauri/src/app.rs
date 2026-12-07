@@ -54,6 +54,7 @@ pub fn run() {
             document::read_document,
             document::pick_open_path,
             document::pick_save_path,
+            document::pick_folder,
             document::write_file,
             document::set_document,
             document::confirm_unsaved,

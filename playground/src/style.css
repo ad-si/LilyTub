@@ -444,6 +444,19 @@ button.primary {
 
 .menu-items .check { color: var(--text); white-space: nowrap; }
 
+/* The Folders menu: a folder per row, with a button to remove it. */
+.menu-items .folder { display: flex; align-items: center; gap: 8px; }
+.menu-items .folder span {
+  flex: 1;
+  max-width: 360px;
+  overflow: hidden;
+  color: var(--text);
+  font: 12px/18px var(--mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.menu-items .note { max-width: 360px; color: var(--muted); font-size: 12px; }
+
 /* Diagnostics of the last run. */
 .editor .cm-diagnostic-error { border-left-color: var(--error); }
 .editor .cm-diagnostic-warning { border-left-color: var(--warning); }

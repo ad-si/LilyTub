@@ -100,6 +100,12 @@ pub async fn pick_open_path<R: Runtime>(app: AppHandle<R>, directory: Option<Pat
     dialog.blocking_pick_file()?.into_path().ok()
 }
 
+/// Asks for a folder to search for `\include`d files and music fonts.
+#[tauri::command]
+pub async fn pick_folder<R: Runtime>(app: AppHandle<R>) -> Option<PathBuf> {
+    app.dialog().file().set_title("Add an Include Folder").blocking_pick_folder()?.into_path().ok()
+}
+
 /// Asks where to save a file named `name` by default, in `directory` if
 /// given.
 #[tauri::command]

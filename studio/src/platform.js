@@ -67,7 +67,31 @@ export async function saveFiles(files) {
 
 export const outputStem = (fromTitle) => (file ? stemOf(file.name) : fromTitle)
 
-export const includeDirectories = () => (file ? [file.directory] : [])
+const FOLDERS_KEY = `${STORAGE_KEY}:include-folders`
+
+/** The folders chosen in the Folders menu, searched after the score's
+ * own (as with `lilytub -I`): a place for music fonts and `\include`d
+ * files kept apart from any LilyTub or LilyPond version.  The engine's
+ * process also searches those in $LILYTUB_INCLUDE, after these. */
+let folders = JSON.parse(localStorage.getItem(FOLDERS_KEY) ?? "[]")
+
+export const includeFolders = {
+  list: () => [...folders],
+  /** Asks for a folder and adds it; returns whether the list changed. */
+  async add() {
+    const folder = await invoke("pick_folder")
+    if (!folder || folders.includes(folder)) return false
+    folders = [...folders, folder]
+    localStorage.setItem(FOLDERS_KEY, JSON.stringify(folders))
+    return true
+  },
+  remove(folder) {
+    folders = folders.filter((f) => f !== folder)
+    localStorage.setItem(FOLDERS_KEY, JSON.stringify(folders))
+  },
+}
+
+export const includeDirectories = () => [...(file ? [file.directory] : []), ...folders]
 
 /** Shows the file's name in the window's title, marked while the score
  * has changes not saved, and keeps where the file is for the next start

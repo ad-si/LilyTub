@@ -800,15 +800,63 @@ for (const { key, label, title } of DEBUG_OPTIONS) {
 }
 updateDebugSummary()
 
-// Closed by a click elsewhere or Escape, as menus are.
-document.addEventListener("click", (event) => {
-  if (!debugMenu.contains(event.target)) debugMenu.open = false
-})
-debugMenu.addEventListener("keydown", (event) => {
-  if (event.key !== "Escape") return
-  debugMenu.open = false
-  debugMenu.querySelector("summary").focus()
-})
+// ---------------------------------------------------------------------
+// Include folders (LilyTub Studio): searched for \include files and
+// music fonts, after the score's own folder
+
+const foldersMenu = $("folders")
+
+function updateFolders() {
+  const folders = platform.includeFolders.list()
+  const items = foldersMenu.querySelector(".menu-items")
+  const rows = folders.map((folder) => {
+    const row = document.createElement("div")
+    row.className = "folder"
+    const path = document.createElement("span")
+    path.textContent = folder
+    path.title = folder
+    const remove = document.createElement("button")
+    remove.textContent = "Remove"
+    remove.title = `Stop searching ${folder}`
+    remove.addEventListener("click", () => {
+      platform.includeFolders.remove(folder)
+      updateFolders()
+      engrave()
+    })
+    row.append(path, remove)
+    return row
+  })
+  const note = document.createElement("p")
+  note.className = "note"
+  note.textContent = folders.length
+    ? "Searched in this order, after the score's folder, as with lilytub -I or lilypond -I."
+    : "None yet. Put music fonts (NAME-20.otf, …) and files to \\include in a folder and add it here; lilypond -I and lilytub -I take the same folder."
+  const add = document.createElement("button")
+  add.textContent = "Add Folder…"
+  add.addEventListener("click", async () => {
+    if (!(await platform.includeFolders.add())) return
+    updateFolders()
+    engrave()
+  })
+  items.replaceChildren(...rows, note, add)
+  foldersMenu.querySelector("summary").textContent = folders.length ? `Folders (${folders.length})` : "Folders"
+  foldersMenu.classList.toggle("active", folders.length > 0)
+}
+
+if (platform.includeFolders) updateFolders()
+
+// Closed by a click elsewhere or Escape, as menus are.  The click's path,
+// as a button that removes a folder is no longer in the menu after it.
+for (const menu of [debugMenu, foldersMenu]) {
+  document.addEventListener("click", (event) => {
+    if (!event.composedPath().includes(menu)) menu.open = false
+  })
+  menu.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return
+    menu.open = false
+    menu.querySelector("summary").focus()
+  })
+}
 
 updateArticulate(source.value)
 midiInSource = hasMidiBlock(source.value, source.syntaxTree() ?? undefined)
