@@ -153,9 +153,11 @@ lint: ## Run clippy and check formatting
 	cargo clippy --workspace --all-targets -- -D warnings
 	cargo fmt --all -- --check
 
-.PHONY: fmt
-fmt: ## Format the code
+.PHONY: format
+format: ## Apply clippy's fixes and format the code (also LilyTub Studio's)
+	cargo clippy --workspace --all-targets --fix --allow-dirty > /dev/null 2>&1
 	cargo fmt --all
+	cd studio/src-tauri && cargo fmt
 
 .PHONY: guile-expected
 guile-expected: ## Regenerate expected Scheme test output with the reference Guile
