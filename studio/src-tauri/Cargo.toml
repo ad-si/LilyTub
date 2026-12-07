@@ -3,7 +3,7 @@ name = "lilytub-studio"
 description = "LilyTub Studio: a desktop app for engraving LilyPond scores with LilyTub"
 # The same as the workspace's in ../../Cargo.toml, as are the versions of
 # lilytub and lilytub-scheme below (checked by ../build.mjs).
-version = "0.1.14"
+version = "0.1.15"
 edition = "2024"
 rust-version = "1.92"
 license = "GPL-3.0-or-later"
@@ -48,8 +48,8 @@ tauri-build = { version = "2", features = [] }
 [dependencies]
 # The app runs itself as lilytub to typeset (see src/engine.rs), without
 # the `audio` feature: the page plays the scores.
-lilytub = { path = "../../crates/lilytub", version = "0.1.14", default-features = false, features = ["embedded-data"] }
-lilytub-scheme = { path = "../../crates/scheme", version = "0.1.14" }
+lilytub = { path = "../../crates/lilytub", version = "0.1.15", default-features = false, features = ["embedded-data"] }
+lilytub-scheme = { path = "../../crates/scheme", version = "0.1.15" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 shared_child = "1"
