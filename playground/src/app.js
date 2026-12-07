@@ -5,6 +5,7 @@ import { AudioPlayer } from "./audio.js"
 import { DEBUG_OPTIONS, debugSettings } from "./debug.js"
 import { createEditor } from "./editor.js"
 import { midiTiming } from "./midi-timing.js"
+import { MIDI_SCORES_CODE, MIDI_SCORES_FILE, midiScores } from "./midi-scores.js"
 import * as platform from "./platform.js"
 
 const $ = (id) => document.getElementById(id)
@@ -155,7 +156,7 @@ function flash(button, text) {
 // ---------------------------------------------------------------------
 // Downloads
 
-let output = { pages: [], cropped: [], midi: [] }
+let output = { pages: [], cropped: [], midi: [], midiScores: [] }
 
 /** Downloads the files, or in LilyTub Studio saves them where asked, and
  * shows where in the status bar.  `files` is `[{ name, bytes }]`. */
@@ -373,12 +374,13 @@ function fraction(text) {
 /** Whether the MIDI file played is known to be that of the first score
  * on the pages, where the `data-score="0"` grobs are: the MIDI files are
  * those of the scores with a `\midi` block, in order (or of all scores,
- * when ADD_MIDI_CODE gives each one a `\midi` block), and the pages show
- * those with a `\layout` block, so only with as many scores on the pages
- * as MIDI files. */
+ * when ADD_MIDI_CODE gives each one a `\midi` block), one per block (see
+ * midi-scores.js), and the pages show those with a `\layout` block, so
+ * only with as many scores on the pages as scores with MIDI files. */
 function playedScoreShown() {
   const scores = new Set([...pages.querySelectorAll("[data-score]")].map((element) => element.dataset.score))
-  return scores.size === output.midi.length
+  const files = output.midiScores.reduce((sum, count) => sum + count, 0)
+  return files === output.midi.length && scores.size === output.midiScores.length
 }
 
 /** The moment (in whole notes) of the played score's note or rest that
@@ -867,10 +869,12 @@ articulate.addEventListener("change", () => {
 })
 
 /** The LilyPond code that the aids chosen, and \articulate, need included
- * before the score, and with `midi`, that which gives each score a \midi
- * block when the source has none, for the MIDI files to play (the PDF
- * download needs none). */
+ * before the score, and with `midi`, that which tells the scores of the
+ * MIDI files and that which gives each score a \midi block when the
+ * source has none, for the MIDI files to play (the PDF download needs
+ * neither). */
 const currentSettings = ({ midi = true } = {}) =>
+  (midi ? MIDI_SCORES_CODE : "") +
   debugSettings([...debugKeys]) +
   (articulate.checked && !articulatedInSource ? ARTICULATE_CODE : "") +
   (midi && !midiInSource ? ADD_MIDI_CODE : "")
@@ -1023,7 +1027,12 @@ function engrave() {
   })
 }
 
-const byNumber = (a, b) => a.name.localeCompare(b.name, undefined, { numeric: true })
+/** Orders score.midi, score-1.midi, score-2.midi, …, score-10.midi:
+ * without their extensions, as "." would come after "-". */
+const byNumber = (a, b) => {
+  const stem = ({ name }) => name.replace(/\.[^.]*$/, "")
+  return stem(a).localeCompare(stem(b), undefined, { numeric: true })
+}
 
 function finish(message) {
   clearTimeout(running.timer)
@@ -1031,11 +1040,13 @@ function finish(message) {
   running = null
   source.showDiagnostics(mark, messages)
   // LilyTub writes score.svg, score-2.midi, …; downloads use the title.
-  const files = Object.entries(message.files).map(([name, bytes]) => ({ name: name.replace(/^score/, stem), bytes }))
+  const { [MIDI_SCORES_FILE]: scoresFile, ...written } = message.files
+  const files = Object.entries(written).map(([name, bytes]) => ({ name: name.replace(/^score/, stem), bytes }))
   output = {
     pages: files.filter((f) => f.name.endsWith(".svg") && !f.name.endsWith(".cropped.svg")).sort(byNumber),
     cropped: files.filter((f) => f.name.endsWith(".cropped.svg")).sort(byNumber),
     midi: files.filter((f) => /\.midi?$/.test(f.name)).sort(byNumber),
+    midiScores: midiScores(scoresFile),
     scorePath: message.scorePath,
     done: true,
     version,

@@ -347,6 +347,34 @@ music = \relative { c''4 d e f }
   if (r.exitCode !== 0 || midis.length !== 1) failures.push(`split layout and midi: exit ${r.exitCode}, ${midis.length} MIDI files, not 1`)
 }
 
+// Which score each MIDI file is of, for the playback cursor: a score
+// writes one per \midi block, also when \articulate splits it or the page
+// gives it the \midi block.
+const { MIDI_SCORES_CODE, MIDI_SCORES_FILE, midiScores } = await import(
+  pathToFileURL(path.join(here, "src/midi-scores.js"))
+)
+for (const [label, text, settings, expected] of [
+  [
+    "two \\midi blocks",
+    String.raw`\version "2.26.0"
+\score { { c''1 } \layout { } \midi { } \midi { \tempo 4 = 140 } }
+\score { { d''1 } \layout { } }
+\score { { e''1 } \midi { } }
+`,
+    ARTICULATE_CODE,
+    [2, 1],
+  ],
+  ["added \\midi blocks", noMidiSource, ARTICULATE_CODE + ADD_MIDI_CODE, [1, 1, 1, 1]],
+]) {
+  const r = await lilytub.compile(text, { settings: MIDI_SCORES_CODE + settings })
+  const scores = midiScores(r.files.get(MIDI_SCORES_FILE))
+  const midis = [...r.files.keys()].filter((name) => /\.midi?$/.test(name))
+  console.log(`MIDI scores, ${label}: exit ${r.exitCode}, ${JSON.stringify(scores)}, ${midis.length} MIDI files`)
+  if (r.exitCode !== 0 || JSON.stringify(scores) !== JSON.stringify(expected) || midis.length !== expected.reduce((a, b) => a + b)) {
+    failures.push(`MIDI scores, ${label}: ${JSON.stringify(scores)}, not ${JSON.stringify(expected)}`)
+  }
+}
+
 // The messages the page shows as the editor's diagnostics.
 const errorResult = await lilytub.compile(`\\version "2.26.0"\n{ c'4 \\undefinedThing d' }\n`)
 if (!errorResult.log.some(({ line }) => /^\/work\/score\.ly:2:7: error:/.test(line))) {
