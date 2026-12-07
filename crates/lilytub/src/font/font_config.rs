@@ -44,6 +44,7 @@
 use std::cell::{Cell, OnceCell, RefCell};
 use std::collections::HashMap;
 use std::rc::Rc;
+use std::sync::atomic::{AtomicBool, Ordering};
 
 use super::face::{self, FontFace};
 use super::fc_aliases::STOCK_ALIASES;
@@ -54,6 +55,25 @@ use super::pango_description::{
     PANGO_STYLE_ITALIC, PANGO_STYLE_NORMAL, PANGO_STYLE_OBLIQUE, PANGO_WEIGHT_NORMAL, PANGO_WIDTH_NORMAL, PangoFontDescription,
 };
 use crate::{program_option, warn};
+
+/// Whether the generic families (`serif`, `sans`, `monospace`) stand for
+/// LilyPond's own text fonts rather than for the system's fonts that
+/// Fontconfig's stock configuration prefers.  A page that shows the SVG
+/// output draws the generic families with LilyPond's own fonts, so the
+/// text must be measured with them too.  Always so in WebAssembly, which
+/// has no system fonts.
+static OWN_GENERIC_FAMILIES: AtomicBool = AtomicBool::new(cfg!(target_family = "wasm"));
+
+/// Makes the generic families stand for LilyPond's own text fonts: C059,
+/// Nimbus Sans and Nimbus Mono PS.  System fonts still provide the
+/// characters those lack.  Takes effect for the fonts looked up after.
+pub fn use_own_generic_families() {
+    OWN_GENERIC_FAMILIES.store(true, Ordering::Relaxed);
+}
+
+fn own_generic_families() -> bool {
+    OWN_GENERIC_FAMILIES.load(Ordering::Relaxed)
+}
 
 /// An `<alias>` element: families to put before (`prefer`), right after
 /// (`accept`) and at the very end (`default`) of the family list of a
@@ -572,6 +592,17 @@ fn generic_family_preferences(generic: &str) -> &'static [&'static str] {
     }
 }
 
+/// `fontdb`'s generic family for the normalized name of one.
+fn generic_fontdb_family(normalized: &str) -> fontdb::Family<'static> {
+    match normalized {
+        "serif" => fontdb::Family::Serif,
+        "monospace" | "mono" => fontdb::Family::Monospace,
+        "cursive" => fontdb::Family::Cursive,
+        "fantasy" => fontdb::Family::Fantasy,
+        _ => fontdb::Family::SansSerif,
+    }
+}
+
 fn is_generic(normalized: &str) -> bool {
     matches!(normalized, "serif" | "sans-serif" | "sansserif" | "sans" | "monospace" | "mono" | "cursive" | "fantasy")
 }
@@ -842,10 +873,9 @@ impl FontConfig {
         let need_system = with_system && !self.emmentaler && !self.system_loaded.get();
         if self.db.borrow().is_none() {
             let mut db = fontdb::Database::new();
-            // WebAssembly has no system fonts: the generic families stand
-            // for LilyPond's own text fonts, as the playground's CSS does.
-            #[cfg(target_family = "wasm")]
-            {
+            // The generic families stand for LilyPond's own text fonts, as
+            // the playground's CSS does.
+            if own_generic_families() {
                 db.set_serif_family("C059");
                 db.set_sans_serif_family("Nimbus Sans");
                 db.set_monospace_family("Nimbus Mono PS");
@@ -955,21 +985,20 @@ impl FontConfig {
             list.push(("sans-serif".to_owned(), false));
         }
         // A generic family matches no font; the families it stands for
-        // (aliases of the stock configuration) are bound weakly.
+        // (aliases of the stock configuration) are bound weakly.  When it
+        // stands for one of LilyPond's own fonts, that comes first, bound
+        // as the generic family was: it is what was asked for.
         let mut expanded = Vec::new();
         for (family, strong) in list {
             let normalized = normalize_family(&family);
             if is_generic(&normalized) {
+                let own = own_generic_families();
+                if own && let Some(db) = self.db.borrow().as_ref() {
+                    expanded.push((normalize_family(db.family_name(&generic_fontdb_family(&normalized))), strong));
+                }
                 expanded.extend(generic_family_preferences(&normalized).iter().map(|f| (normalize_family(f), false)));
-                if let Some(db) = self.db.borrow().as_ref() {
-                    let generic = match normalized.as_str() {
-                        "serif" => fontdb::Family::Serif,
-                        "monospace" | "mono" => fontdb::Family::Monospace,
-                        "cursive" => fontdb::Family::Cursive,
-                        "fantasy" => fontdb::Family::Fantasy,
-                        _ => fontdb::Family::SansSerif,
-                    };
-                    expanded.push((normalize_family(db.family_name(&generic)), false));
+                if !own && let Some(db) = self.db.borrow().as_ref() {
+                    expanded.push((normalize_family(db.family_name(&generic_fontdb_family(&normalized))), false));
                 }
             } else {
                 expanded.push((normalized, strong));

@@ -16,6 +16,10 @@ static GLOBAL: lilytub::Allocator = lilytub::Allocator;
 fn main() -> ExitCode {
     // Started by the app to typeset a score (see `engine::compile`).
     if engine::is_engine_process() {
+        // The page draws the generic families of the SVG output with
+        // LilyPond's own fonts (see playground/src/fonts.js), as the
+        // playground's WebAssembly build measures them.
+        lilytub::font::font_config::use_own_generic_families();
         return lilytub::main();
     }
     app::run();

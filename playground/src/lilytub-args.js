@@ -2,9 +2,17 @@
 // WebAssembly engine (lilytub.js) and LilyTub Studio's native one
 // (studio/src/engine.js).
 
-/** Patches the SVG backend's `grob-cause` and `no-origin`, which
- * output-svg.scm puts in its dispatch list when it is loaded, and which
- * open and close each grob's point-and-click link:
+/** Patches the SVG backend's `grob-cause`, `no-origin` and
+ * `utf-8-string`, which output-svg.scm puts in its dispatch list when it
+ * is loaded.  Each text string gets a `textLength`, the width LilyTub
+ * gave it: LilyTub lays text out with Pango's hinted advances, as
+ * upstream does, which differ from the fonts' own advances that the web
+ * view draws with, so that the strings put side by side (as the parts of
+ * a chord name are) would otherwise overlap or have gaps between them.
+ * Their spaces are kept, as they are part of that width.
+ *
+ * `grob-cause` and `no-origin` open and close each grob's
+ * point-and-click link:
  *
  * - The grobs that a grob caused (stems, flags, dots of a note head, …)
  *   get the link of that grob.  Upstream links only the grobs an event
@@ -72,7 +80,34 @@ const SVG_PATCH = `(let* ((m (resolve-module '(lily output-svg)))
                   ""
                   (let ((closer (car closers)))
                     (set! closers (cdr closers))
-                    closer)))))`
+                    closer))))
+  (let ((utf-8-string (cdr (assq 'utf-8-string dispatch))))
+    (define (width expr)
+      (and (pair? expr)
+           (case (car expr)
+             ((glyph-string) (apply + (map car (list-ref expr 5))))
+             ((translate-stencil)
+              (let ((w (width (caddr expr))))
+                (and w (+ (caadr expr) w))))
+             ((combine-stencil)
+              (let loop ((rest (cdr expr)) (widest #f))
+                (if (null? rest)
+                    widest
+                    (let ((w (width (car rest))))
+                      (loop (cdr rest) (if (and w (or (not widest) (> w widest))) w widest))))))
+             (else #f))))
+    (set-cdr! (assq 'utf-8-string dispatch)
+              (lambda (description string orig)
+                (let* ((text (utf-8-string description string orig))
+                       (w (width orig))
+                       (tspan (string-contains text "<tspan>")))
+                  (if (and w tspan (string-prefix? "<text " text))
+                      (string-append
+                       "<text textLength=\\"" (ly:format "~4f" w) "\\""
+                       (substring text 5 tspan)
+                       "<tspan xml:space=\\"preserve\\">"
+                       (substring text (+ tspan 7)))
+                      text))))))`
 
 /** Where the WebAssembly engine puts a run's files: the score, the
  * settings included before it and the output files' path without the
