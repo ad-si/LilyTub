@@ -39,18 +39,18 @@ def main() -> None:
         "/// to put before (`prefer`), right after (`accept`) and at the very end",
         "/// (`default`) of the family list.",
         "pub struct Alias {",
-        "    pub family: &'static str,",
-        "    pub same: bool,",
-        "    pub prefer: &'static [&'static str],",
-        "    pub accept: &'static [&'static str],",
-        "    pub default: &'static [&'static str],",
+        "  pub family: &'static str,",
+        "  pub same: bool,",
+        "  pub prefer: &'static [&'static str],",
+        "  pub accept: &'static [&'static str],",
+        "  pub default: &'static [&'static str],",
         "}",
         "",
         "#[rustfmt::skip]",
         "pub const STOCK_ALIASES: &[Alias] = &[",
     ]
     for name in FILES:
-        out.append(f"    // {name}")
+        out.append(f"  // {name}")
         root = ET.parse(pathlib.Path(sys.argv[1]) / "conf.d" / name).getroot()
         for alias in root.iter("alias"):
             binding = alias.get("binding", "weak")
@@ -59,7 +59,7 @@ def main() -> None:
             assert len(tested) == 1, f"alias tests {tested}"
             assert set(child.tag for child in alias) <= {"family", "prefer", "accept", "default"}
             out.append(
-                f'    Alias {{ family: "{tested[0]}", same: {str(binding == "same").lower()}, '
+                f'  Alias {{ family: "{tested[0]}", same: {str(binding == "same").lower()}, '
                 f"prefer: {rust_list(families(alias.find('prefer')))}, "
                 f"accept: {rust_list(families(alias.find('accept')))}, "
                 f"default: {rust_list(families(alias.find('default')))} }},"

@@ -100,7 +100,7 @@ def main() -> None:
     ]
     for lang, leaves, rs in orths:
         body = ", ".join(f"(0x{a:x}, 0x{b:x})" for a, b in rs)
-        out.append(f'    ("{lang}", {leaves}, &[{body}]),')
+        out.append(f'  ("{lang}", {leaves}, &[{body}]),')
     out.append("];")
     out.append("")
     out.append("/// The number of leaves of the charsets of the languages a font can")
@@ -108,7 +108,7 @@ def main() -> None:
     out.append("/// of `ulCodePageRange1` that claims each.")
     out.append("pub const EXCLUSIVE_LANGUAGES: &[(u32, &str, usize)] = &[")
     for bit, lang in zip([17, 18, 19, 20], EXCLUSIVE):
-        out.append(f'    ({bit}, "{lang}", {exclusive[lang]}),')
+        out.append(f'  ({bit}, "{lang}", {exclusive[lang]}),')
     out.append("];")
     pathlib.Path(sys.argv[2]).write_text("\n".join(out) + "\n", encoding="utf-8")
 

@@ -64,7 +64,7 @@ def main() -> None:
     ]
     for family in sorted(classes):
         escaped = family.replace("\\", "\\\\").replace('"', '\\"')
-        out.append(f'    ("{escaped}", 0x{classes[family]:x}),')
+        out.append(f'  ("{escaped}", 0x{classes[family]:x}),')
     out.append("];")
     pathlib.Path(sys.argv[2]).write_text("\n".join(out) + "\n", encoding="utf-8")
 
