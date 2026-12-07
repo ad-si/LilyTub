@@ -31,7 +31,12 @@ fn generic_families_are_lilyponds_own_fonts() {
 \markup \fonts \sans \bold "Sans"
 \markup \fonts \typewriter \italic "Mono"
 "##,
-    fonts.display()
+    // A Scheme string: Windows paths have backslashes.
+    fonts
+      .display()
+      .to_string()
+      .replace('\\', "\\\\")
+      .replace('"', "\\\"")
   );
   let score_path = work.join("score.ly");
   std::fs::write(&score_path, score).expect("score");
