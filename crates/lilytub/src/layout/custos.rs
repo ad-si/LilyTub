@@ -15,14 +15,14 @@ use crate::layout::prelude::*;
 /// declared, but defined nowhere upstream.  The same holds for the private
 /// `Custos::add_streepjes`, which has no counterpart here.
 pub fn create_ledger_line(x_extent: Interval, me: &'static Grob) -> R<Stencil> {
-    let _ = (x_extent, me);
-    unported("Custos::create_ledger_line")
+  let _ = (x_extent, me);
+  unported("Custos::create_ledger_line")
 }
 
 /// `Custos::print`: declared as a Scheme callback, but defined nowhere upstream.
 pub fn print(arg1: Value) -> R {
-    let _ = arg1;
-    unported("Custos::print")
+  let _ = arg1;
+  unported("Custos::print")
 }
 
 pub(crate) fn init() {}

@@ -9,11 +9,11 @@
 /// to put before (`prefer`), right after (`accept`) and at the very end
 /// (`default`) of the family list.
 pub struct Alias {
-    pub family: &'static str,
-    pub same: bool,
-    pub prefer: &'static [&'static str],
-    pub accept: &'static [&'static str],
-    pub default: &'static [&'static str],
+  pub family: &'static str,
+  pub same: bool,
+  pub prefer: &'static [&'static str],
+  pub accept: &'static [&'static str],
+  pub default: &'static [&'static str],
 }
 
 #[rustfmt::skip]

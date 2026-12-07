@@ -21,26 +21,28 @@ pub mod time_signature_performer;
 
 /// `from_scm<int> (v, fallback)`: only an exact integer that fits counts.
 fn int_or(v: Value, fallback: i32) -> i32 {
-    if !number::is_exact_integer(v) {
-        return fallback;
-    }
-    number::to_i64(v).and_then(|n| i32::try_from(n).ok()).unwrap_or(fallback)
+  if !number::is_exact_integer(v) {
+    return fallback;
+  }
+  number::to_i64(v)
+    .and_then(|n| i32::try_from(n).ok())
+    .unwrap_or(fallback)
 }
 
 pub(crate) fn init() {
-    beam_performer::init();
-    control_track_performer::init();
-    drum_note_performer::init();
-    dynamic_performer::init();
-    key_performer::init();
-    lyric_performer::init();
-    mark_performer::init();
-    midi_cc_performer::init();
-    note_performer::init();
-    piano_pedal_performer::init();
-    slur_performer::init();
-    staff_performer::init();
-    tempo_performer::init();
-    tie_performer::init();
-    time_signature_performer::init();
+  beam_performer::init();
+  control_track_performer::init();
+  drum_note_performer::init();
+  dynamic_performer::init();
+  key_performer::init();
+  lyric_performer::init();
+  mark_performer::init();
+  midi_cc_performer::init();
+  note_performer::init();
+  piano_pedal_performer::init();
+  slur_performer::init();
+  staff_performer::init();
+  tempo_performer::init();
+  tie_performer::init();
+  time_signature_performer::init();
 }

@@ -30,176 +30,243 @@ const SCORE: &str = r##"\version "2.26.0"
 "##;
 
 fn run(name: &str, args: &[&str]) -> (PathBuf, Output) {
-    run_with(name, args, &[("score.ly", SCORE)])
+  run_with(name, args, &[("score.ly", SCORE)])
 }
 
 /// Runs lilytub on `score.ly` in a directory with `files`.
-fn run_with(name: &str, args: &[&str], files: &[(&str, &str)]) -> (PathBuf, Output) {
-    run_env(name, args, files, &[])
+fn run_with(
+  name: &str,
+  args: &[&str],
+  files: &[(&str, &str)],
+) -> (PathBuf, Output) {
+  run_env(name, args, files, &[])
 }
 
 /// `run_with`, with the environment variables `env` set.
-fn run_env(name: &str, args: &[&str], files: &[(&str, &str)], env: &[(&str, &Path)]) -> (PathBuf, Output) {
-    let work = Path::new(env!("CARGO_TARGET_TMPDIR")).join("krilla_pdf").join(name);
-    let _ = std::fs::remove_dir_all(&work);
-    std::fs::create_dir_all(&work).expect("work directory");
-    for (file, contents) in files {
-        std::fs::write(work.join(file), contents).expect("input file");
-    }
-    let output = Command::new(env!("CARGO_BIN_EXE_lilytub"))
-        .args(args)
-        .arg("score.ly")
-        .envs(env.iter().copied())
-        .current_dir(&work)
-        .output()
-        .expect("lilytub");
-    (work, output)
+fn run_env(
+  name: &str,
+  args: &[&str],
+  files: &[(&str, &str)],
+  env: &[(&str, &Path)],
+) -> (PathBuf, Output) {
+  let work = Path::new(env!("CARGO_TARGET_TMPDIR"))
+    .join("krilla_pdf")
+    .join(name);
+  let _ = std::fs::remove_dir_all(&work);
+  std::fs::create_dir_all(&work).expect("work directory");
+  for (file, contents) in files {
+    std::fs::write(work.join(file), contents).expect("input file");
+  }
+  let output = Command::new(env!("CARGO_BIN_EXE_lilytub"))
+    .args(args)
+    .arg("score.ly")
+    .envs(env.iter().copied())
+    .current_dir(&work)
+    .output()
+    .expect("lilytub");
+  (work, output)
 }
 
 /// The file followed by the contents of its object streams.
 fn expand(pdf: &[u8]) -> Vec<u8> {
-    let mut out = pdf.to_vec();
-    let mut at = 0;
-    while let Some(rel) = pdf[at..].windows(12).position(|w| w == b"/Type/ObjStm") {
-        let dict = at + rel;
-        let length_at = dict + pdf[dict..].windows(8).position(|w| w == b"/Length ").expect("/Length") + 8;
-        let digits = pdf[length_at..].iter().take_while(|b| b.is_ascii_digit()).count();
-        let length: usize = std::str::from_utf8(&pdf[length_at..length_at + digits]).unwrap().parse().unwrap();
-        let data = length_at + pdf[length_at..].windows(7).position(|w| w == b"stream\n").expect("stream") + 7;
-        out.extend(miniz_oxide::inflate::decompress_to_vec_zlib(&pdf[data..data + length]).expect("inflate"));
-        at = data + length;
-    }
-    out
+  let mut out = pdf.to_vec();
+  let mut at = 0;
+  while let Some(rel) = pdf[at..].windows(12).position(|w| w == b"/Type/ObjStm")
+  {
+    let dict = at + rel;
+    let length_at = dict
+      + pdf[dict..]
+        .windows(8)
+        .position(|w| w == b"/Length ")
+        .expect("/Length")
+      + 8;
+    let digits = pdf[length_at..]
+      .iter()
+      .take_while(|b| b.is_ascii_digit())
+      .count();
+    let length: usize =
+      std::str::from_utf8(&pdf[length_at..length_at + digits])
+        .unwrap()
+        .parse()
+        .unwrap();
+    let data = length_at
+      + pdf[length_at..]
+        .windows(7)
+        .position(|w| w == b"stream\n")
+        .expect("stream")
+      + 7;
+    out.extend(
+      miniz_oxide::inflate::decompress_to_vec_zlib(&pdf[data..data + length])
+        .expect("inflate"),
+    );
+    at = data + length;
+  }
+  out
 }
 
 fn count(haystack: &[u8], needle: &str) -> usize {
-    haystack.windows(needle.len()).filter(|w| *w == needle.as_bytes()).count()
+  haystack
+    .windows(needle.len())
+    .filter(|w| *w == needle.as_bytes())
+    .count()
 }
 
 #[test]
 fn writes_pdf_without_ghostscript() {
-    let (work, output) = run("pdf", &["-dbackend=krilla"]);
-    let log = String::from_utf8_lossy(&output.stderr);
-    assert!(output.status.success(), "lilytub failed\n{log}");
-    assert!(log.contains("Layout output to `score.pdf'"), "{log}");
-    assert!(!log.contains("Converting to"), "Ghostscript was used\n{log}");
-    assert!(!work.join("score.ps").exists());
+  let (work, output) = run("pdf", &["-dbackend=krilla"]);
+  let log = String::from_utf8_lossy(&output.stderr);
+  assert!(output.status.success(), "lilytub failed\n{log}");
+  assert!(log.contains("Layout output to `score.pdf'"), "{log}");
+  assert!(
+    !log.contains("Converting to"),
+    "Ghostscript was used\n{log}"
+  );
+  assert!(!work.join("score.ps").exists());
 
-    let raw = std::fs::read(work.join("score.pdf")).expect("score.pdf");
-    assert!(raw.starts_with(b"%PDF-"));
-    // Packed: an object stream and a cross-reference stream, no table.
-    assert_eq!(count(&raw, "/Type/ObjStm"), 1);
-    assert_eq!(count(&raw, "/Type/XRef"), 1);
-    assert_eq!(count(&raw, "\nxref\n"), 0);
-    assert_eq!(count(&raw, "textedit://"), 0);
-    let pdf = expand(&raw);
-    assert_eq!(count(&pdf, "/Type/Page/") + count(&pdf, "/Type/Page\n") + count(&pdf, "/Type/Page>"), 2, "two pages");
-    // Fonts are embedded as CFF: Emmentaler for the music, C059 for text.
-    assert!(count(&pdf, "Emmentaler") > 0);
-    assert!(count(&pdf, "/FontFile3") >= 2);
-    // Links: point-and-click, the URL, and the table of contents.
-    assert!(count(&pdf, "textedit://") > 10);
-    assert_eq!(count(&pdf, "https://example.org/"), 1);
-    assert!(count(&pdf, "/Dest") >= 2);
-    // The outline and the metadata.
-    assert!(count(&pdf, "/Outlines") > 0);
-    assert_eq!(count(&pdf, "/Title(First)"), 1);
-    assert_eq!(count(&pdf, "/Title(Second)"), 1);
-    assert_eq!(count(&pdf, "/Title(Krilla Test)"), 1);
-    assert_eq!(count(&pdf, "/Author(Somebody)"), 1);
+  let raw = std::fs::read(work.join("score.pdf")).expect("score.pdf");
+  assert!(raw.starts_with(b"%PDF-"));
+  // Packed: an object stream and a cross-reference stream, no table.
+  assert_eq!(count(&raw, "/Type/ObjStm"), 1);
+  assert_eq!(count(&raw, "/Type/XRef"), 1);
+  assert_eq!(count(&raw, "\nxref\n"), 0);
+  assert_eq!(count(&raw, "textedit://"), 0);
+  let pdf = expand(&raw);
+  assert_eq!(
+    count(&pdf, "/Type/Page/")
+      + count(&pdf, "/Type/Page\n")
+      + count(&pdf, "/Type/Page>"),
+    2,
+    "two pages"
+  );
+  // Fonts are embedded as CFF: Emmentaler for the music, C059 for text.
+  assert!(count(&pdf, "Emmentaler") > 0);
+  assert!(count(&pdf, "/FontFile3") >= 2);
+  // Links: point-and-click, the URL, and the table of contents.
+  assert!(count(&pdf, "textedit://") > 10);
+  assert_eq!(count(&pdf, "https://example.org/"), 1);
+  assert!(count(&pdf, "/Dest") >= 2);
+  // The outline and the metadata.
+  assert!(count(&pdf, "/Outlines") > 0);
+  assert_eq!(count(&pdf, "/Title(First)"), 1);
+  assert_eq!(count(&pdf, "/Title(Second)"), 1);
+  assert_eq!(count(&pdf, "/Title(Krilla Test)"), 1);
+  assert_eq!(count(&pdf, "/Author(Somebody)"), 1);
 }
 
 #[test]
 fn deterministic_output() {
-    let mut pdfs = Vec::new();
-    // In the same directory: the textedit links hold the score's path,
-    // and the document IDs are hashes of the content.
-    for _ in 0..2 {
-        let (work, output) = run("deterministic", &["-dbackend=krilla", "-ddeterministic"]);
-        assert!(output.status.success(), "lilytub failed\n{}", String::from_utf8_lossy(&output.stderr));
-        pdfs.push(std::fs::read(work.join("score.pdf")).expect("score.pdf"));
-    }
-    // The date Cairo uses; krilla leaves out the final apostrophe.
-    assert_eq!(count(&expand(&pdfs[0]), "/CreationDate(D:19961006211000+02'00"), 1);
-    assert!(pdfs[0] == pdfs[1], "two runs give different files");
+  let mut pdfs = Vec::new();
+  // In the same directory: the textedit links hold the score's path,
+  // and the document IDs are hashes of the content.
+  for _ in 0..2 {
+    let (work, output) =
+      run("deterministic", &["-dbackend=krilla", "-ddeterministic"]);
+    assert!(
+      output.status.success(),
+      "lilytub failed\n{}",
+      String::from_utf8_lossy(&output.stderr)
+    );
+    pdfs.push(std::fs::read(work.join("score.pdf")).expect("score.pdf"));
+  }
+  // The date Cairo uses; krilla leaves out the final apostrophe.
+  assert_eq!(
+    count(&expand(&pdfs[0]), "/CreationDate(D:19961006211000+02'00"),
+    1
+  );
+  assert!(pdfs[0] == pdfs[1], "two runs give different files");
 }
 
 #[test]
 fn ignores_other_formats() {
-    let (work, output) = run("formats", &["-dbackend=krilla", "--ps"]);
-    let log = String::from_utf8_lossy(&output.stderr);
-    assert!(output.status.success(), "lilytub failed\n{log}");
-    assert!(log.contains("the krilla backend only writes PDF"), "{log}");
-    assert!(!work.join("score.ps").exists());
-    assert!(!work.join("score.pdf").exists());
+  let (work, output) = run("formats", &["-dbackend=krilla", "--ps"]);
+  let log = String::from_utf8_lossy(&output.stderr);
+  assert!(output.status.success(), "lilytub failed\n{log}");
+  assert!(log.contains("the krilla backend only writes PDF"), "{log}");
+  assert!(!work.join("score.ps").exists());
+  assert!(!work.join("score.pdf").exists());
 }
 
 #[test]
 fn default_for_pdf_only() {
-    let (work, output) = run("default", &[]);
-    let log = String::from_utf8_lossy(&output.stderr);
-    assert!(output.status.success(), "lilytub failed\n{log}");
-    assert!(log.contains("Layout output to `score.pdf'"), "{log}");
-    assert!(work.join("score.pdf").exists());
+  let (work, output) = run("default", &[]);
+  let log = String::from_utf8_lossy(&output.stderr);
+  assert!(output.status.success(), "lilytub failed\n{log}");
+  assert!(log.contains("Layout output to `score.pdf'"), "{log}");
+  assert!(work.join("score.pdf").exists());
 
-    // PostScript needs the PS backend; no Ghostscript is involved.
-    let (work, output) = run("ps", &["--ps"]);
-    let log = String::from_utf8_lossy(&output.stderr);
-    assert!(output.status.success(), "lilytub failed\n{log}");
-    assert!(!log.contains("krilla"), "{log}");
-    assert!(work.join("score.ps").exists());
+  // PostScript needs the PS backend; no Ghostscript is involved.
+  let (work, output) = run("ps", &["--ps"]);
+  let log = String::from_utf8_lossy(&output.stderr);
+  assert!(output.status.success(), "lilytub failed\n{log}");
+  assert!(!log.contains("krilla"), "{log}");
+  assert!(work.join("score.ps").exists());
 }
 
 #[test]
 fn embeds_eps_and_postscript() {
-    if Command::new("gs").arg("--version").output().is_err() {
-        eprintln!("skipped: Ghostscript (gs) is not installed");
-        return;
-    }
-    const EPS: &str = "%!PS-Adobe-3.0 EPSF-3.0
+  if Command::new("gs").arg("--version").output().is_err() {
+    eprintln!("skipped: Ghostscript (gs) is not installed");
+    return;
+  }
+  const EPS: &str = "%!PS-Adobe-3.0 EPSF-3.0
 %%BoundingBox: 10 20 110 70
 0 0 1 setrgbcolor
 10 20 100 50 rectfill
 showpage
 ";
-    // The logo in the footer of both pages, and again in the markup.
-    const EPS_SCORE: &str = r##"\version "2.26.0"
+  // The logo in the footer of both pages, and again in the markup.
+  const EPS_SCORE: &str = r##"\version "2.26.0"
 \paper { oddFooterMarkup = \markup \epsfile #X #10 "box.eps" evenFooterMarkup = \oddFooterMarkup }
 \markup { \epsfile #X #20 "box.eps" \postscript "0 0 moveto 5 3 lineto stroke" }
 { c'1 \pageBreak d'1 }
 "##;
-    let (work, output) = run_with("eps", &[], &[("score.ly", EPS_SCORE), ("box.eps", EPS)]);
-    let log = String::from_utf8_lossy(&output.stderr);
-    assert!(output.status.success(), "lilytub failed\n{log}");
-    assert!(log.contains("Layout output to `score.pdf'"), "{log}");
-    assert!(!log.contains("warning"), "{log}");
-    let pdf = expand(&std::fs::read(work.join("score.pdf")).expect("score.pdf"));
-    // One form for the EPS image, embedded once with its bounding box,
-    // and one of the page's size for the PostScript.
-    assert_eq!(count(&pdf, "/Subtype/Form"), 2);
-    assert_eq!(count(&pdf, "/BBox[0 0 100 50]"), 1);
+  let (work, output) =
+    run_with("eps", &[], &[("score.ly", EPS_SCORE), ("box.eps", EPS)]);
+  let log = String::from_utf8_lossy(&output.stderr);
+  assert!(output.status.success(), "lilytub failed\n{log}");
+  assert!(log.contains("Layout output to `score.pdf'"), "{log}");
+  assert!(!log.contains("warning"), "{log}");
+  let pdf = expand(&std::fs::read(work.join("score.pdf")).expect("score.pdf"));
+  // One form for the EPS image, embedded once with its bounding box,
+  // and one of the page's size for the PostScript.
+  assert_eq!(count(&pdf, "/Subtype/Form"), 2);
+  assert_eq!(count(&pdf, "/BBox[0 0 100 50]"), 1);
 }
 
 #[test]
 fn fails_without_ghostscript_for_postscript() {
-    const PS_SCORE: &str = r##"\version "2.26.0"
+  const PS_SCORE: &str = r##"\version "2.26.0"
 \markup \postscript "0 0 moveto 5 3 lineto stroke"
 { c'1 }
 "##;
-    // A `PATH` without Ghostscript.
-    let empty = Path::new(env!("CARGO_TARGET_TMPDIR")).join("krilla_pdf").join("empty-path");
-    std::fs::create_dir_all(&empty).expect("empty directory");
-    let (work, output) = run_env("no-gs", &[], &[("score.ly", PS_SCORE)], &[("PATH", &empty)]);
-    let log = String::from_utf8_lossy(&output.stderr);
-    assert!(!output.status.success(), "lilytub succeeded\n{log}");
-    assert!(log.contains("error: EPS images and embedded PostScript need Ghostscript"), "{log}");
-    assert!(!work.join("score.pdf").exists(), "a PDF file was written\n{log}");
+  // A `PATH` without Ghostscript.
+  let empty = Path::new(env!("CARGO_TARGET_TMPDIR"))
+    .join("krilla_pdf")
+    .join("empty-path");
+  std::fs::create_dir_all(&empty).expect("empty directory");
+  let (work, output) =
+    run_env("no-gs", &[], &[("score.ly", PS_SCORE)], &[("PATH", &empty)]);
+  let log = String::from_utf8_lossy(&output.stderr);
+  assert!(!output.status.success(), "lilytub succeeded\n{log}");
+  assert!(
+    log.contains("error: EPS images and embedded PostScript need Ghostscript"),
+    "{log}"
+  );
+  assert!(
+    !work.join("score.pdf").exists(),
+    "a PDF file was written\n{log}"
+  );
 
-    // Scores without PostScript don't need it.
-    let (work, output) = run_env("no-gs-needed", &[], &[("score.ly", SCORE)], &[("PATH", &empty)]);
-    let log = String::from_utf8_lossy(&output.stderr);
-    assert!(output.status.success(), "lilytub failed\n{log}");
-    assert!(work.join("score.pdf").exists());
+  // Scores without PostScript don't need it.
+  let (work, output) = run_env(
+    "no-gs-needed",
+    &[],
+    &[("score.ly", SCORE)],
+    &[("PATH", &empty)],
+  );
+  let log = String::from_utf8_lossy(&output.stderr);
+  assert!(output.status.success(), "lilytub failed\n{log}");
+  assert!(work.join("score.pdf").exists());
 }
 
 /// Bookmarks come from the `\tocItem`s, also without a typeset
@@ -208,7 +275,7 @@ fn fails_without_ghostscript_for_postscript() {
 /// ports, makes untitled bookmarks in all these cases.
 #[test]
 fn outline_from_toc_items() {
-    let score = r#"\version "2.26.0"
+  let score = r#"\version "2.26.0"
 \book {
   \bookpart { \markuplist \table-of-contents }
   \bookpart {
@@ -219,13 +286,18 @@ fn outline_from_toc_items() {
   \bookpart { \tocItem Mass.Gloria \markup "Gloria" { d'1 } }
 }
 "#;
-    let (work, output) = run_with("outline", &["-dbackend=krilla"], &[("score.ly", score)]);
-    assert!(output.status.success(), "lilytub failed\n{}", String::from_utf8_lossy(&output.stderr));
-    let pdf = expand(&std::fs::read(work.join("score.pdf")).expect("score.pdf"));
-    assert_eq!(count(&pdf, "/Title(Mass)"), 1);
-    assert_eq!(count(&pdf, "/Title(Kyrie)"), 1);
-    assert_eq!(count(&pdf, "/Title(Gloria)"), 1);
-    assert_eq!(count(&pdf, "/Title()"), 0, "untitled bookmark");
-    // Mass has two children; the outline counts the three items.
-    assert_eq!(count(&pdf, "/Count 2") + count(&pdf, "/Count -2"), 1);
+  let (work, output) =
+    run_with("outline", &["-dbackend=krilla"], &[("score.ly", score)]);
+  assert!(
+    output.status.success(),
+    "lilytub failed\n{}",
+    String::from_utf8_lossy(&output.stderr)
+  );
+  let pdf = expand(&std::fs::read(work.join("score.pdf")).expect("score.pdf"));
+  assert_eq!(count(&pdf, "/Title(Mass)"), 1);
+  assert_eq!(count(&pdf, "/Title(Kyrie)"), 1);
+  assert_eq!(count(&pdf, "/Title(Gloria)"), 1);
+  assert_eq!(count(&pdf, "/Title()"), 0, "untitled bookmark");
+  // Mass has two children; the outline counts the three items.
+  assert_eq!(count(&pdf, "/Count 2") + count(&pdf, "/Count -2"), 1);
 }

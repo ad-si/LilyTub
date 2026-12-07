@@ -166,6 +166,7 @@ guile-expected: ## Regenerate expected Scheme test output with the reference Gui
 .PHONY: guile-modules
 guile-modules: build ## Regenerate which built-ins Guile keeps out of (guile), with the reference Guile (needs upstream/guile)
 	GUILE=$(GUILE) uv run --no-project python scripts/extract-guile-modules.py upstream/guile/module target/debug/lilytub-scheme crates/scheme/src/module_data.rs
+	cargo fmt --all
 
 .PHONY: guile-diff
 guile-diff: build ## Compare LilyTub's Scheme with the expected Guile output
@@ -206,3 +207,4 @@ generate: ## Regenerate the tables extracted from the upstream sources (needs up
 	uv run --no-project python scripts/extract-generic.py upstream/fontconfig crates/lilytub/src/font/fc_generic_data.rs
 	uv run --no-project python scripts/extract-aliases.py upstream/fontconfig crates/lilytub/src/font/fc_aliases.rs
 	uv run --no-project python scripts/extract-authors.py upstream/lilypond AUTHORS.md
+	cargo fmt --all

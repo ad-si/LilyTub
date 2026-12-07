@@ -18,7 +18,9 @@ use std::cell::Cell;
 
 use lilytub_scheme::{Object, R, Value, intern, prim, sym};
 
-use crate::context::{Context, context_arg, find_context_above, find_global_context};
+use crate::context::{
+  Context, context_arg, find_context_above, find_global_context,
+};
 use crate::geometry::Direction;
 use crate::moment::Moment;
 use crate::output_def::OutputDef;
@@ -31,306 +33,351 @@ use crate::{translator_ctors, warn};
 /// `Translator_precompute_index`.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum TranslatorMethod {
-    StartTranslationTimestep,
-    StopTranslationTimestep,
-    PreProcessMusic,
-    ProcessMusic,
-    ProcessAcknowledged,
+  StartTranslationTimestep,
+  StopTranslationTimestep,
+  PreProcessMusic,
+  ProcessMusic,
+  ProcessAcknowledged,
 }
 
 /// The behaviour of one translator class.  All methods default to what
 /// the `Translator` base class does.
 pub trait TranslatorImpl: 'static {
-    /// The upstream class name, e.g. `Timing_translator`.
-    fn class_name(&self) -> &'static str;
-    fn as_any(&self) -> &dyn Any;
+  /// The upstream class name, e.g. `Timing_translator`.
+  fn class_name(&self) -> &'static str;
+  fn as_any(&self) -> &dyn Any;
 
-    fn must_be_last(&self) -> bool {
-        false
-    }
-    /// Whether the translator may be used in MIDI output (performer
-    /// groups); false for engravers.
-    fn is_midi(&self) -> bool {
-        true
-    }
-    /// Whether the translator may be used in layout output (engraver
-    /// groups); false for performers.
-    fn is_layout(&self) -> bool {
-        true
-    }
+  fn must_be_last(&self) -> bool {
+    false
+  }
+  /// Whether the translator may be used in MIDI output (performer
+  /// groups); false for engravers.
+  fn is_midi(&self) -> bool {
+    true
+  }
+  /// Whether the translator may be used in layout output (engraver
+  /// groups); false for performers.
+  fn is_layout(&self) -> bool {
+    true
+  }
 
-    fn connect_to_context(&self, _tr: &'static Translator) -> R<()> {
-        Ok(())
-    }
-    fn initialize(&self, _tr: &'static Translator) -> R<()> {
-        Ok(())
-    }
-    fn finalize(&self, _tr: &'static Translator) -> R<()> {
-        Ok(())
-    }
-    fn disconnect_from_context(&self, _tr: &'static Translator) -> R<()> {
-        Ok(())
-    }
+  fn connect_to_context(&self, _tr: &'static Translator) -> R<()> {
+    Ok(())
+  }
+  fn initialize(&self, _tr: &'static Translator) -> R<()> {
+    Ok(())
+  }
+  fn finalize(&self, _tr: &'static Translator) -> R<()> {
+    Ok(())
+  }
+  fn disconnect_from_context(&self, _tr: &'static Translator) -> R<()> {
+    Ok(())
+  }
 
-    /// Called once each moment, before any user information (property
-    /// settings, events) enters the translators.
-    fn start_translation_timestep(&self, _tr: &'static Translator) -> R<()> {
-        Ok(())
-    }
-    fn stop_translation_timestep(&self, _tr: &'static Translator) -> R<()> {
-        Ok(())
-    }
-    fn pre_process_music(&self, _tr: &'static Translator) -> R<()> {
-        Ok(())
-    }
-    fn process_music(&self, _tr: &'static Translator) -> R<()> {
-        Ok(())
-    }
-    fn process_acknowledged(&self, _tr: &'static Translator) -> R<()> {
-        Ok(())
-    }
+  /// Called once each moment, before any user information (property
+  /// settings, events) enters the translators.
+  fn start_translation_timestep(&self, _tr: &'static Translator) -> R<()> {
+    Ok(())
+  }
+  fn stop_translation_timestep(&self, _tr: &'static Translator) -> R<()> {
+    Ok(())
+  }
+  fn pre_process_music(&self, _tr: &'static Translator) -> R<()> {
+    Ok(())
+  }
+  fn process_music(&self, _tr: &'static Translator) -> R<()> {
+    Ok(())
+  }
+  fn process_acknowledged(&self, _tr: &'static Translator) -> R<()> {
+    Ok(())
+  }
 
-    /// Alist of `(event-class . callback)`; a callback takes the
-    /// translator and the event.  Later registrations come first.
-    fn listener_list(&self) -> Value {
-        Value::NIL
-    }
+  /// Alist of `(event-class . callback)`; a callback takes the
+  /// translator and the event.  Later registrations come first.
+  fn listener_list(&self) -> Value {
+    Value::NIL
+  }
 
-    /// Whether this is an engraver (`dynamic_cast<Engraver *>`).
-    fn is_engraver(&self) -> bool {
-        false
-    }
+  /// Whether this is an engraver (`dynamic_cast<Engraver *>`).
+  fn is_engraver(&self) -> bool {
+    false
+  }
 
-    /// Whether this is a performer (`dynamic_cast<Performer *>`).
-    fn is_performer(&self) -> bool {
-        false
-    }
+  /// Whether this is a performer (`dynamic_cast<Performer *>`).
+  fn is_performer(&self) -> bool {
+    false
+  }
 
-    /// Performers only: called for every audio element announced in the
-    /// translator's context or below by another translator.
-    fn acknowledge_audio_element(&self, _tr: &'static Translator, _info: crate::performer::AudioElementInfo) -> R<()> {
-        Ok(())
-    }
+  /// Performers only: called for every audio element announced in the
+  /// translator's context or below by another translator.
+  fn acknowledge_audio_element(
+    &self,
+    _tr: &'static Translator,
+    _info: crate::performer::AudioElementInfo,
+  ) -> R<()> {
+    Ok(())
+  }
 
-    /// The callback acknowledging grobs with interface `sym` when they
-    /// are announced (`START`) or end (`STOP`); undefined if there is none.
-    fn get_acknowledger(&self, _sym: Value, _start_end: Direction) -> Value {
-        Value::UNDEFINED
-    }
+  /// The callback acknowledging grobs with interface `sym` when they
+  /// are announced (`START`) or end (`STOP`); undefined if there is none.
+  fn get_acknowledger(&self, _sym: Value, _start_end: Direction) -> Value {
+    Value::UNDEFINED
+  }
 }
 
 pub struct Translator {
-    me: Cell<Value>,
-    context: &'static Context,
-    imp: Box<dyn TranslatorImpl>,
+  me: Cell<Value>,
+  context: &'static Context,
+  imp: Box<dyn TranslatorImpl>,
 }
 
 impl Object for Translator {
-    fn type_name(&self) -> &'static str {
-        "Translator"
-    }
-    fn print(&self, out: &mut String, _write: bool) {
-        out.push_str(&format!("#<Translator {} >", self.class_name()));
-    }
+  fn type_name(&self) -> &'static str {
+    "Translator"
+  }
+  fn print(&self, out: &mut String, _write: bool) {
+    out.push_str(&format!("#<Translator {} >", self.class_name()));
+  }
 }
 
 pub fn as_translator(v: Value) -> Option<&'static Translator> {
-    v.downcast::<Translator>()
+  v.downcast::<Translator>()
 }
 
 /// `LY_ASSERT_SMOB (Translator, v, pos)`.
-pub fn translator_arg(subr: &str, pos: usize, v: Value) -> R<&'static Translator> {
-    match as_translator(v) {
-        Some(t) => Ok(t),
-        None => type_error(subr, pos, v, "Translator"),
-    }
+pub fn translator_arg(
+  subr: &str,
+  pos: usize,
+  v: Value,
+) -> R<&'static Translator> {
+  match as_translator(v) {
+    Some(t) => Ok(t),
+    None => type_error(subr, pos, v, "Translator"),
+  }
 }
 
 impl Translator {
-    pub fn new(context: &'static Context, imp: Box<dyn TranslatorImpl>) -> &'static Translator {
-        let v = Value::foreign(Translator { me: Cell::new(Value::FALSE), context, imp });
-        let t = v.downcast::<Translator>().expect("translator");
-        t.me.set(v);
-        t
-    }
+  pub fn new(
+    context: &'static Context,
+    imp: Box<dyn TranslatorImpl>,
+  ) -> &'static Translator {
+    let v = Value::foreign(Translator {
+      me: Cell::new(Value::FALSE),
+      context,
+      imp,
+    });
+    let t = v.downcast::<Translator>().expect("translator");
+    t.me.set(v);
+    t
+  }
 
-    pub fn value(&self) -> Value {
-        self.me.get()
-    }
+  pub fn value(&self) -> Value {
+    self.me.get()
+  }
 
-    pub fn context(&self) -> &'static Context {
-        self.context
-    }
+  pub fn context(&self) -> &'static Context {
+    self.context
+  }
 
-    pub fn class_name(&self) -> &'static str {
-        self.imp.class_name()
-    }
+  pub fn class_name(&self) -> &'static str {
+    self.imp.class_name()
+  }
 
-    pub fn implementation(&self) -> &dyn TranslatorImpl {
-        self.imp.as_ref()
-    }
+  pub fn implementation(&self) -> &dyn TranslatorImpl {
+    self.imp.as_ref()
+  }
 
-    /// The concrete translator, if it is a `T`.
-    pub fn downcast<T: TranslatorImpl>(&self) -> Option<&T> {
-        self.imp.as_any().downcast_ref::<T>()
-    }
+  /// The concrete translator, if it is a `T`.
+  pub fn downcast<T: TranslatorImpl>(&self) -> Option<&T> {
+    self.imp.as_any().downcast_ref::<T>()
+  }
 
-    pub fn now_mom(&self) -> Moment {
-        self.context.now_mom()
-    }
+  pub fn now_mom(&self) -> Moment {
+    self.context.now_mom()
+  }
 
-    pub fn get_output_def(&self) -> &'static OutputDef {
-        self.context.get_output_def()
-    }
+  pub fn get_output_def(&self) -> &'static OutputDef {
+    self.context.get_output_def()
+  }
 
-    pub fn get_group(&self) -> Option<&'static TranslatorGroup> {
-        self.context.implementation()
-    }
+  pub fn get_group(&self) -> Option<&'static TranslatorGroup> {
+    self.context.implementation()
+  }
 
-    /// The value of a context property, searching enclosing contexts.
-    pub fn get_property(&self, sym: Value) -> Value {
-        self.context.get_property(sym)
-    }
+  /// The value of a context property, searching enclosing contexts.
+  pub fn get_property(&self, sym: Value) -> Value {
+    self.context.get_property(sym)
+  }
 
-    pub fn find_global_context(&self) -> &'static Context {
-        find_global_context(self.context)
-    }
+  pub fn find_global_context(&self) -> &'static Context {
+    find_global_context(self.context)
+  }
 
-    /// The Score context above.  Upstream aborts if there is none.
-    pub fn find_score_context(&self) -> R<&'static Context> {
-        match find_context_above(Some(self.context), sym!("Score"), "")? {
-            Some(score) => Ok(score),
-            None => {
-                warn::programming_error("no score context", "");
-                lilytub_scheme::error::misc("find_score_context", "no score context", &[])
-            }
-        }
+  /// The Score context above.  Upstream aborts if there is none.
+  pub fn find_score_context(&self) -> R<&'static Context> {
+    match find_context_above(Some(self.context), sym!("Score"), "")? {
+      Some(score) => Ok(score),
+      None => {
+        warn::programming_error("no score context", "");
+        lilytub_scheme::error::misc(
+          "find_score_context",
+          "no score context",
+          &[],
+        )
+      }
     }
+  }
 
-    /// Upstream keeps heard events alive through the translator group;
-    /// nothing is ever collected here.
-    pub fn protect_event(&self, _ev: Value) {}
+  /// Upstream keeps heard events alive through the translator group;
+  /// nothing is ever collected here.
+  pub fn protect_event(&self, _ev: Value) {}
 
-    pub fn must_be_last(&self) -> bool {
-        self.imp.must_be_last()
+  pub fn must_be_last(&self) -> bool {
+    self.imp.must_be_last()
+  }
+
+  pub fn is_midi(&self) -> bool {
+    self.imp.is_midi()
+  }
+
+  pub fn is_layout(&self) -> bool {
+    self.imp.is_layout()
+  }
+
+  pub fn connect_to_context(&'static self) -> R<()> {
+    self.imp.connect_to_context(self)
+  }
+
+  pub fn initialize(&'static self) -> R<()> {
+    self.imp.initialize(self)
+  }
+
+  pub fn finalize(&'static self) -> R<()> {
+    self.imp.finalize(self)
+  }
+
+  pub fn disconnect_from_context(&'static self) -> R<()> {
+    self.imp.disconnect_from_context(self)
+  }
+
+  pub fn call_method(&'static self, method: TranslatorMethod) -> R<()> {
+    match method {
+      TranslatorMethod::StartTranslationTimestep => {
+        self.imp.start_translation_timestep(self)
+      }
+      TranslatorMethod::StopTranslationTimestep => {
+        self.imp.stop_translation_timestep(self)
+      }
+      TranslatorMethod::PreProcessMusic => self.imp.pre_process_music(self),
+      TranslatorMethod::ProcessMusic => self.imp.process_music(self),
+      TranslatorMethod::ProcessAcknowledged => {
+        self.imp.process_acknowledged(self)
+      }
     }
+  }
 
-    pub fn is_midi(&self) -> bool {
-        self.imp.is_midi()
-    }
+  pub fn get_listener_list(&self) -> Value {
+    self.imp.listener_list()
+  }
 
-    pub fn is_layout(&self) -> bool {
-        self.imp.is_layout()
-    }
-
-    pub fn connect_to_context(&'static self) -> R<()> {
-        self.imp.connect_to_context(self)
-    }
-
-    pub fn initialize(&'static self) -> R<()> {
-        self.imp.initialize(self)
-    }
-
-    pub fn finalize(&'static self) -> R<()> {
-        self.imp.finalize(self)
-    }
-
-    pub fn disconnect_from_context(&'static self) -> R<()> {
-        self.imp.disconnect_from_context(self)
-    }
-
-    pub fn call_method(&'static self, method: TranslatorMethod) -> R<()> {
-        match method {
-            TranslatorMethod::StartTranslationTimestep => self.imp.start_translation_timestep(self),
-            TranslatorMethod::StopTranslationTimestep => self.imp.stop_translation_timestep(self),
-            TranslatorMethod::PreProcessMusic => self.imp.pre_process_music(self),
-            TranslatorMethod::ProcessMusic => self.imp.process_music(self),
-            TranslatorMethod::ProcessAcknowledged => self.imp.process_acknowledged(self),
-        }
-    }
-
-    pub fn get_listener_list(&self) -> Value {
-        self.imp.listener_list()
-    }
-
-    pub fn get_acknowledger(&self, sym: Value, start_end: Direction) -> Value {
-        self.imp.get_acknowledger(sym, start_end)
-    }
+  pub fn get_acknowledger(&self, sym: Value, start_end: Direction) -> Value {
+    self.imp.get_acknowledger(sym, start_end)
+  }
 }
 
 /// The event class symbol for the name used in `ADD_LISTENER`, e.g.
 /// `time_signature` gives `time-signature-event`.
 pub fn event_class_symbol(ev_class: &str) -> Value {
-    intern(&format!("{}-event", ev_class.replace('_', "-")))
+  intern(&format!("{}-event", ev_class.replace('_', "-")))
 }
 
 /// The description alist of a translator class
 /// (`Translator::static_translator_description`).
-pub fn static_translator_description(grobs: &str, desc: &str, listener_list: Value, read: &str, write: &str) -> Value {
-    let symbols = |s: &str| Value::list(&s.split_whitespace().map(intern).collect::<Vec<_>>());
-    let mut accepted = Value::NIL;
-    for entry in listener_list.iter() {
-        if let Some(e) = entry.as_pair() {
-            accepted = Value::cons(e.car(), accepted);
-        }
+pub fn static_translator_description(
+  grobs: &str,
+  desc: &str,
+  listener_list: Value,
+  read: &str,
+  write: &str,
+) -> Value {
+  let symbols = |s: &str| {
+    Value::list(&s.split_whitespace().map(intern).collect::<Vec<_>>())
+  };
+  let mut accepted = Value::NIL;
+  for entry in listener_list.iter() {
+    if let Some(e) = entry.as_pair() {
+      accepted = Value::cons(e.car(), accepted);
     }
-    Value::list(&[
-        Value::cons(sym!("properties-written"), symbols(write)),
-        Value::cons(sym!("properties-read"), symbols(read)),
-        Value::cons(sym!("events-accepted"), accepted),
-        Value::cons(sym!("description"), Value::str(desc)),
-        Value::cons(sym!("grobs-created"), symbols(grobs)),
-    ])
+  }
+  Value::list(&[
+    Value::cons(sym!("properties-written"), symbols(write)),
+    Value::cons(sym!("properties-read"), symbols(read)),
+    Value::cons(sym!("events-accepted"), accepted),
+    Value::cons(sym!("description"), Value::str(desc)),
+    Value::cons(sym!("grobs-created"), symbols(grobs)),
+  ])
 }
 
 /// The length of an event; zero if it has none.
 pub fn get_event_length(e: &Prob) -> Moment {
-    Moment::from_value(e.get_property(sym!("length")), Moment::ZERO)
+  Moment::from_value(e.get_property(sym!("length")), Moment::ZERO)
 }
 
 /// The length of an event happening at `now`: in grace time, the whole
 /// length counts as grace time.
 pub fn get_event_length_at(e: &Prob, now: Moment) -> Moment {
-    let mut len = get_event_length(e);
-    if !now.grace_part.is_zero() {
-        len.grace_part = len.main_part;
-        len.main_part = crate::rational::Rational::ZERO;
-    }
-    len
+  let mut len = get_event_length(e);
+  if !now.grace_part.is_zero() {
+    len.grace_part = len.main_part;
+    len.main_part = crate::rational::Rational::ZERO;
+  }
+  len
 }
 
 /// The creator of a native translator class: a procedure taking a
 /// context and returning a new translator (`Translator_creator`).
 pub struct TranslatorCreator {
-    allocate: fn(&'static Context) -> R<Box<dyn TranslatorImpl>>,
+  allocate: fn(&'static Context) -> R<Box<dyn TranslatorImpl>>,
 }
 
 impl Object for TranslatorCreator {
-    fn type_name(&self) -> &'static str {
-        "Translator_creator"
-    }
-    fn apply(&self, this: Value, args: &[Value]) -> Option<R> {
-        let &[ctx] = args else {
-            return Some(lilytub_scheme::error::wrong_num_args(this));
-        };
-        Some((|| {
-            let context = context_arg("call", 1, ctx)?;
-            Ok(Translator::new(context, (self.allocate)(context)?).value())
-        })())
-    }
-    fn is_procedure(&self) -> bool {
-        true
-    }
+  fn type_name(&self) -> &'static str {
+    "Translator_creator"
+  }
+  fn apply(&self, this: Value, args: &[Value]) -> Option<R> {
+    let &[ctx] = args else {
+      return Some(lilytub_scheme::error::wrong_num_args(this));
+    };
+    Some((|| {
+      let context = context_arg("call", 1, ctx)?;
+      Ok(Translator::new(context, (self.allocate)(context)?).value())
+    })())
+  }
+  fn is_procedure(&self) -> bool {
+    true
+  }
 }
 
 /// Registers a native translator class (`ADD_TRANSLATOR`).  The
 /// documentation comes from the table extracted from upstream.
-pub fn add_translator(name: &str, listener_list: Value, allocate: fn(&'static Context) -> R<Box<dyn TranslatorImpl>>) {
-    let Some(&(_, desc, grobs, read, write, _)) = crate::translator_data::TRANSLATORS.iter().find(|t| t.0 == name) else {
-        panic!("translator {name} is not declared upstream");
-    };
-    let creator = Value::foreign(TranslatorCreator { allocate });
-    translator_ctors::add_translator_creator(creator, intern(name), static_translator_description(grobs, desc, listener_list, read, write));
+pub fn add_translator(
+  name: &str,
+  listener_list: Value,
+  allocate: fn(&'static Context) -> R<Box<dyn TranslatorImpl>>,
+) {
+  let Some(&(_, desc, grobs, read, write, _)) =
+    crate::translator_data::TRANSLATORS
+      .iter()
+      .find(|t| t.0 == name)
+  else {
+    panic!("translator {name} is not declared upstream");
+  };
+  let creator = Value::foreign(TranslatorCreator { allocate });
+  translator_ctors::add_translator_creator(
+    creator,
+    intern(name),
+    static_translator_description(grobs, desc, listener_list, read, write),
+  );
 }
 
 /// Builds the listener list of a translator class from pairs of an event
@@ -381,18 +428,26 @@ macro_rules! translator_listeners {
 }
 
 pub(crate) fn init() {
-    prim!("ly:translator?", 1, 0, false, |a| Ok(Value::bool(as_translator(a[0]).is_some())));
-    // lily/stream-event-scheme.cc; here because of get_event_length.
-    prim!("ly:event-length", 1, 1, false, |a| {
-        let Some(ev) = crate::prob::as_stream_event(a[0]) else { return type_error("ly_event_length", 1, a[0], "Stream_event") };
-        let len = match a.get(1).copied().filter(|v| !v.is_undefined()) {
-            None => get_event_length(ev),
-            Some(m) => match m.downcast::<Moment>() {
-                Some(mom) => get_event_length_at(ev, *mom),
-                None => return type_error("ly_event_length", 2, m, "Moment"),
-            },
-        };
-        Ok(len.to_value())
-    });
-    prim!("ly:translator-context", 1, 0, false, |a| Ok(translator_arg("ly_translator_context", 1, a[0])?.context().value()));
+  prim!("ly:translator?", 1, 0, false, |a| Ok(Value::bool(
+    as_translator(a[0]).is_some()
+  )));
+  // lily/stream-event-scheme.cc; here because of get_event_length.
+  prim!("ly:event-length", 1, 1, false, |a| {
+    let Some(ev) = crate::prob::as_stream_event(a[0]) else {
+      return type_error("ly_event_length", 1, a[0], "Stream_event");
+    };
+    let len = match a.get(1).copied().filter(|v| !v.is_undefined()) {
+      None => get_event_length(ev),
+      Some(m) => match m.downcast::<Moment>() {
+        Some(mom) => get_event_length_at(ev, *mom),
+        None => return type_error("ly_event_length", 2, m, "Moment"),
+      },
+    };
+    Ok(len.to_value())
+  });
+  prim!("ly:translator-context", 1, 0, false, |a| Ok(
+    translator_arg("ly_translator_context", 1, a[0])?
+      .context()
+      .value()
+  ));
 }

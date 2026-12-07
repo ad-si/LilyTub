@@ -55,4 +55,9 @@ pub const ORTHOGRAPHIES: &[Orthography] = &[
 /// The number of leaves of the charsets of the languages a font can
 /// claim exclusively, in the order of `FcCodePageRange` with the bit
 /// of `ulCodePageRange1` that claims each.
-pub const EXCLUSIVE_LANGUAGES: &[(u32, &str, usize)] = &[(17, "ja", 83), (18, "zh-cn", 82), (19, "ko", 45), (20, "zh-tw", 83)];
+pub const EXCLUSIVE_LANGUAGES: &[(u32, &str, usize)] = &[
+  (17, "ja", 83),
+  (18, "zh-cn", 82),
+  (19, "ko", 45),
+  (20, "zh-tw", 83),
+];

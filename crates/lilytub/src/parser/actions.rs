@@ -9,15 +9,24 @@ use super::driver::Frame;
 use super::{LilyParser, actions_a, actions_b, actions_c};
 
 /// Runs the action of `rule` and returns `$$`.
-pub fn reduce(parser: &LilyParser, retval: &mut Option<Value>, rule: usize, f: &mut Frame) -> R<Value> {
-    let handled = match rule {
-        1..=205 => actions_a::reduce(parser, retval, rule, f),
-        206..=394 => actions_b::reduce(parser, retval, rule, f),
-        _ => actions_c::reduce(parser, retval, rule, f),
-    };
-    match handled {
-        Some(result) => result,
-        // bison's default action: $$ = $1.
-        None => Ok(if f.is_empty() { Value::UNSPECIFIED } else { f.v(1) }),
-    }
+pub fn reduce(
+  parser: &LilyParser,
+  retval: &mut Option<Value>,
+  rule: usize,
+  f: &mut Frame,
+) -> R<Value> {
+  let handled = match rule {
+    1..=205 => actions_a::reduce(parser, retval, rule, f),
+    206..=394 => actions_b::reduce(parser, retval, rule, f),
+    _ => actions_c::reduce(parser, retval, rule, f),
+  };
+  match handled {
+    Some(result) => result,
+    // bison's default action: $$ = $1.
+    None => Ok(if f.is_empty() {
+      Value::UNSPECIFIED
+    } else {
+      f.v(1)
+    }),
+  }
 }

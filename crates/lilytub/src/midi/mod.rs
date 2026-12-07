@@ -16,31 +16,33 @@ pub mod stream;
 pub mod walker;
 
 pub use audio::{
-    AudioColumn, AudioControlChange, AudioElement, AudioElementRef, AudioInstrument, AudioItem, AudioItemRef, AudioKey, AudioNote,
-    AudioPianoPedal, AudioSpanDynamic, AudioStaff, AudioTempo, AudioText, AudioTextType, AudioTimeSignature, PedalType, moment_to_real,
-    moment_to_ticks,
+  AudioColumn, AudioControlChange, AudioElement, AudioElementRef,
+  AudioInstrument, AudioItem, AudioItemRef, AudioKey, AudioNote,
+  AudioPianoPedal, AudioSpanDynamic, AudioStaff, AudioTempo, AudioText,
+  AudioTextType, AudioTimeSignature, PedalType, moment_to_real,
+  moment_to_ticks,
 };
 pub use cc_announcer::MidiControlChangeAnnouncer;
 pub use performance::Performance;
 
 /// `String_convert::be_u16`: big-endian bytes.
 fn be_u16(u: u16) -> [u8; 2] {
-    u.to_be_bytes()
+  u.to_be_bytes()
 }
 
 /// `String_convert::be_u32`.
 fn be_u32(u: u32) -> [u8; 4] {
-    u.to_be_bytes()
+  u.to_be_bytes()
 }
 
 /// `String_convert::be_u24`: the low three bytes.
 fn be_u24(u: u32) -> [u8; 3] {
-    let [_, b2, b1, b0] = u.to_be_bytes();
-    [b2, b1, b0]
+  let [_, b2, b1, b0] = u.to_be_bytes();
+  [b2, b1, b0]
 }
 
 pub(crate) fn init() {
-    performance::init();
+  performance::init();
 }
 
 #[cfg(test)]

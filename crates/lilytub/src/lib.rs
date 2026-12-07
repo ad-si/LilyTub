@@ -122,10 +122,11 @@ pub use mimalloc::MiMalloc as Allocator;
 /// Like `lilytub`, it finds its data files through `$LILYTUB_DATADIR`
 /// (see [`boot::data_dir`]).  It must be called only once per process.
 pub fn main() -> std::process::ExitCode {
-    let args: Vec<String> = std::env::args().collect();
-    #[cfg(all(feature = "audio", not(target_family = "wasm")))]
-    if let Some(command) = args.get(1).and_then(|a| audio::Command::from_name(a)) {
-        return audio::main(command, args);
-    }
-    std::process::ExitCode::from(lilytub_scheme::run(move || cli::run(args)))
+  let args: Vec<String> = std::env::args().collect();
+  #[cfg(all(feature = "audio", not(target_family = "wasm")))]
+  if let Some(command) = args.get(1).and_then(|a| audio::Command::from_name(a))
+  {
+    return audio::main(command, args);
+  }
+  std::process::ExitCode::from(lilytub_scheme::run(move || cli::run(args)))
 }

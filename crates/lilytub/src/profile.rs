@@ -15,9 +15,9 @@ use crate::scm::scm_to_int;
 /// The tables of property accesses.
 #[derive(Clone, Copy)]
 pub enum LookupTable {
-    Context,
-    Grob,
-    Prob,
+  Context,
+  Grob,
+  Prob,
 }
 
 thread_local! {
@@ -25,39 +25,39 @@ thread_local! {
 }
 
 fn table(which: LookupTable) -> Option<Value> {
-    TABLES.with(|t| t[which as usize].get())
+  TABLES.with(|t| t[which as usize].get())
 }
 
 /// `note_property_access`: counts one access to property `sym`.
 pub fn note_property_access(which: LookupTable, sym: Value) -> R<()> {
-    let table = match table(which) {
-        Some(t) => t,
-        None => {
-            // `scm_c_make_hash_table (259)`: the size is only a hint.
-            let t = make_table();
-            TABLES.with(|tables| tables[which as usize].set(Some(t)));
-            t
-        }
-    };
-    let count = match table_ref(table, sym, Mode::Eq) {
-        Some(count) => scm_to_int(count)? + 1,
-        None => 1,
-    };
-    table_set(table, sym, Value::int(i64::from(count)), Mode::Eq);
-    Ok(())
+  let table = match table(which) {
+    Some(t) => t,
+    None => {
+      // `scm_c_make_hash_table (259)`: the size is only a hint.
+      let t = make_table();
+      TABLES.with(|tables| tables[which as usize].set(Some(t)));
+      t
+    }
+  };
+  let count = match table_ref(table, sym, Mode::Eq) {
+    Some(count) => scm_to_int(count)? + 1,
+    None => 1,
+  };
+  table_set(table, sym, Value::int(i64::from(count)), Mode::Eq);
+  Ok(())
 }
 
 pub(crate) fn init() {
-    prim!("ly:property-lookup-stats", 1, 0, false, |a| {
-        let which = if a[0] == sym!("context") {
-            Some(LookupTable::Context)
-        } else if a[0] == sym!("prob") {
-            Some(LookupTable::Prob)
-        } else if a[0] == sym!("grob") {
-            Some(LookupTable::Grob)
-        } else {
-            None
-        };
-        Ok(which.and_then(table).unwrap_or_else(make_table))
-    });
+  prim!("ly:property-lookup-stats", 1, 0, false, |a| {
+    let which = if a[0] == sym!("context") {
+      Some(LookupTable::Context)
+    } else if a[0] == sym!("prob") {
+      Some(LookupTable::Prob)
+    } else if a[0] == sym!("grob") {
+      Some(LookupTable::Grob)
+    } else {
+      None
+    };
+    Ok(which.and_then(table).unwrap_or_else(make_table))
+  });
 }

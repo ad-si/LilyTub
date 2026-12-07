@@ -21,17 +21,17 @@ pub const MM_CONSTANT: f64 = 1.0 * (MM_TO_PT * PT_TO_MM);
 pub const BIGPOINT_CONSTANT: f64 = 1.0 * (BIGPOINT_TO_POINT * PT_TO_MM);
 
 pub(crate) fn init() {
-    macro_rules! unit {
-        ($name:literal, $subr:literal, $constant:expr) => {
-            prim!($name, 1, 0, false, |a| {
-                assert_type(number::is_number(a[0]), $subr, 1, a[0], "number")?;
-                Ok(Value::real($constant * to_real(a[0], 0.0)))
-            });
-        };
-    }
-    unit!("ly:pt", "ly_pt", POINT_CONSTANT);
-    unit!("ly:cm", "ly_cm", CM_CONSTANT);
-    unit!("ly:inch", "ly_inch", INCH_CONSTANT);
-    unit!("ly:mm", "ly_mm", MM_CONSTANT);
-    unit!("ly:bp", "ly_bp", BIGPOINT_CONSTANT);
+  macro_rules! unit {
+    ($name:literal, $subr:literal, $constant:expr) => {
+      prim!($name, 1, 0, false, |a| {
+        assert_type(number::is_number(a[0]), $subr, 1, a[0], "number")?;
+        Ok(Value::real($constant * to_real(a[0], 0.0)))
+      });
+    };
+  }
+  unit!("ly:pt", "ly_pt", POINT_CONSTANT);
+  unit!("ly:cm", "ly_cm", CM_CONSTANT);
+  unit!("ly:inch", "ly_inch", INCH_CONSTANT);
+  unit!("ly:mm", "ly_mm", MM_CONSTANT);
+  unit!("ly:bp", "ly_bp", BIGPOINT_CONSTANT);
 }

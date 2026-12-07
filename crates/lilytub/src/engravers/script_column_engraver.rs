@@ -16,72 +16,85 @@ use crate::translator::{Translator, TranslatorImpl, add_translator};
 /// Finds potentially colliding scripts, and puts them in a ScriptColumn
 /// that will fix the collisions.
 pub struct ScriptColumnEngraver {
-    script_column: Cell<Option<Item>>,
-    scripts: RefCell<Vec<Item>>,
+  script_column: Cell<Option<Item>>,
+  scripts: RefCell<Vec<Item>>,
 }
 
 impl ScriptColumnEngraver {
-    fn create(_context: &'static Context) -> R<Box<dyn TranslatorImpl>> {
-        Ok(Box::new(ScriptColumnEngraver { script_column: Cell::new(None), scripts: RefCell::new(Vec::new()) }))
-    }
+  fn create(_context: &'static Context) -> R<Box<dyn TranslatorImpl>> {
+    Ok(Box::new(ScriptColumnEngraver {
+      script_column: Cell::new(None),
+      scripts: RefCell::new(Vec::new()),
+    }))
+  }
 
-    fn acknowledge_side_position(&self, _tr: &'static Translator, inf: GrobInfo) -> R<()> {
-        if let Some(it) = inf.item()
-            && !Item::is_non_musical(it.grob())?
-        {
-            self.scripts.borrow_mut().push(it);
-        }
-        Ok(())
+  fn acknowledge_side_position(
+    &self,
+    _tr: &'static Translator,
+    inf: GrobInfo,
+  ) -> R<()> {
+    if let Some(it) = inf.item()
+      && !Item::is_non_musical(it.grob())?
+    {
+      self.scripts.borrow_mut().push(it);
     }
+    Ok(())
+  }
 }
 
 impl TranslatorImpl for ScriptColumnEngraver {
-    fn class_name(&self) -> &'static str {
-        "Script_column_engraver"
+  fn class_name(&self) -> &'static str {
+    "Script_column_engraver"
+  }
+  fn as_any(&self) -> &dyn Any {
+    self
+  }
+  fn is_engraver(&self) -> bool {
+    true
+  }
+  fn is_midi(&self) -> bool {
+    false
+  }
+  fn get_acknowledger(&self, sym: Value, start_end: Direction) -> Value {
+    if start_end != START {
+      return Value::UNDEFINED;
     }
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-    fn is_engraver(&self) -> bool {
-        true
-    }
-    fn is_midi(&self) -> bool {
-        false
-    }
-    fn get_acknowledger(&self, sym: Value, start_end: Direction) -> Value {
-        if start_end != START {
-            return Value::UNDEFINED;
+    let table = engraver_acknowledgers!(ScriptColumnEngraver, "Script_column_engraver";
+        "side_position" => acknowledge_side_position,
+    );
+    lookup_acknowledger(table, sym)
+  }
+
+  fn stop_translation_timestep(&self, _tr: &'static Translator) -> R<()> {
+    if let Some(script_column) = self.script_column.get() {
+      let scripts: Vec<Item> = self.scripts.borrow().clone();
+      for scr in scripts {
+        if side_position_interface::is_on_y_axis(scr.grob())? {
+          script_column::add_side_positioned(script_column.grob(), scr.grob())?;
         }
-        let table = engraver_acknowledgers!(ScriptColumnEngraver, "Script_column_engraver";
-            "side_position" => acknowledge_side_position,
-        );
-        lookup_acknowledger(table, sym)
+      }
+      self.script_column.set(None);
     }
 
-    fn stop_translation_timestep(&self, _tr: &'static Translator) -> R<()> {
-        if let Some(script_column) = self.script_column.get() {
-            let scripts: Vec<Item> = self.scripts.borrow().clone();
-            for scr in scripts {
-                if side_position_interface::is_on_y_axis(scr.grob())? {
-                    script_column::add_side_positioned(script_column.grob(), scr.grob())?;
-                }
-            }
-            self.script_column.set(None);
-        }
+    self.scripts.borrow_mut().clear();
+    Ok(())
+  }
 
-        self.scripts.borrow_mut().clear();
-        Ok(())
+  fn process_acknowledged(&self, tr: &'static Translator) -> R<()> {
+    if self.script_column.get().is_none() && self.scripts.borrow().len() > 1 {
+      let cause = self.scripts.borrow()[0].self_scm();
+      self
+        .script_column
+        .set(Some(make_item(tr, "ScriptColumn", cause)?));
     }
-
-    fn process_acknowledged(&self, tr: &'static Translator) -> R<()> {
-        if self.script_column.get().is_none() && self.scripts.borrow().len() > 1 {
-            let cause = self.scripts.borrow()[0].self_scm();
-            self.script_column.set(Some(make_item(tr, "ScriptColumn", cause)?));
-        }
-        Ok(())
-    }
+    Ok(())
+  }
 }
 
 pub(crate) fn init() {
-    add_translator("Script_column_engraver", Value::NIL, ScriptColumnEngraver::create);
+  add_translator(
+    "Script_column_engraver",
+    Value::NIL,
+    ScriptColumnEngraver::create,
+  );
 }

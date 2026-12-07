@@ -11,28 +11,28 @@ use crate::context::Context;
 
 #[derive(Default)]
 pub struct ContextHandle {
-    context: Cell<Option<&'static Context>>,
+  context: Cell<Option<&'static Context>>,
 }
 
 impl ContextHandle {
-    pub fn get(&self) -> Option<&'static Context> {
-        self.context.get()
-    }
+  pub fn get(&self) -> Option<&'static Context> {
+    self.context.get()
+  }
 
-    pub fn set(&self, c: Option<&'static Context>) {
-        let old = self.context.get();
-        if !super::same_context(old, c) {
-            if let Some(old) = old {
-                old.remove_client();
-            }
-            self.context.set(c);
-            if let Some(new) = c {
-                new.add_client();
-            }
-        }
+  pub fn set(&self, c: Option<&'static Context>) {
+    let old = self.context.get();
+    if !super::same_context(old, c) {
+      if let Some(old) = old {
+        old.remove_client();
+      }
+      self.context.set(c);
+      if let Some(new) = c {
+        new.add_client();
+      }
     }
+  }
 
-    pub fn reset(&self) {
-        self.set(None);
-    }
+  pub fn reset(&self) {
+    self.set(None);
+  }
 }

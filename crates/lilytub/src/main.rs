@@ -5,7 +5,7 @@ use std::process::ExitCode;
 static GLOBAL: lilytub::Allocator = lilytub::Allocator;
 
 fn main() -> ExitCode {
-    lilytub::main()
+  lilytub::main()
 }
 
 /// The entry point of a run on a copy of the memory of a
@@ -16,10 +16,10 @@ fn main() -> ExitCode {
 #[cfg(target_family = "wasm")]
 #[unsafe(no_mangle)]
 pub extern "C" fn lilytub_resume() -> i32 {
-    let args: Vec<String> = std::env::args().collect();
-    let code = lilytub::cli::resume(&args).unwrap_or_else(|| {
-        eprintln!("lilytub: no start-up snapshot to resume");
-        1
-    });
-    i32::from(code)
+  let args: Vec<String> = std::env::args().collect();
+  let code = lilytub::cli::resume(&args).unwrap_or_else(|| {
+    eprintln!("lilytub: no start-up snapshot to resume");
+    1
+  });
+  i32::from(code)
 }
