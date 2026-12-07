@@ -13,6 +13,13 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_EMBEDDED_DATA").is_some() {
         embed_data();
     }
+    // `cargo package` keeps the original manifest as Cargo.toml.orig, so
+    // this is a crate unpacked from a registry (as `cargo install` builds
+    // it), not a source tree, whose data a binary must not rely on.
+    println!("cargo:rustc-check-cfg=cfg(packaged_crate)");
+    if Path::new("Cargo.toml.orig").exists() {
+        println!("cargo:rustc-cfg=packaged_crate");
+    }
     let grammar_path = "grammar/lilypond.grammar";
     println!("cargo:rerun-if-changed={grammar_path}");
     println!("cargo:rerun-if-changed=build.rs");

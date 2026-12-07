@@ -12,7 +12,7 @@ fn is_data_dir(dir: &Path) -> bool {
 ///
 /// Order: `$LILYTUB_DATADIR`, `../share/lilytub` relative to the
 /// executable (after resolving symlinks), the source tree this binary was
-/// built from, then (with the `embedded-data` feature) the copy of the
+/// built from (unless it was built from a published crate), then (with the `embedded-data` feature) the copy of the
 /// data compiled into the binary, extracted to the user's cache directory.
 pub fn data_dir() -> Option<PathBuf> {
     if let Some(dir) = std::env::var_os("LILYTUB_DATADIR").map(PathBuf::from) {
@@ -28,9 +28,14 @@ pub fn data_dir() -> Option<PathBuf> {
             return Some(dir);
         }
     }
-    let dev = Path::new(env!("CARGO_MANIFEST_DIR")).join("data");
-    if is_data_dir(&dev) {
-        return lilytub_scheme::canonicalize(dev).ok();
+    // Not in a crate unpacked from a registry (as `cargo install` builds
+    // it): that copy is per version and Cargo may remove it at any time.
+    #[cfg(not(packaged_crate))]
+    {
+        let dev = Path::new(env!("CARGO_MANIFEST_DIR")).join("data");
+        if is_data_dir(&dev) {
+            return lilytub_scheme::canonicalize(dev).ok();
+        }
     }
     #[cfg(feature = "embedded-data")]
     if let Some(dir) = embedded::extract() {
