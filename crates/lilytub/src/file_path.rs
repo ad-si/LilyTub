@@ -9,8 +9,8 @@ use crate::file_name::FileName;
 pub const PATHSEP: &str = if cfg!(windows) { ";" } else { ":" };
 
 thread_local! {
-    static GLOBAL_PATH: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
-    static SET_UP: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+  static GLOBAL_PATH: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
+  static SET_UP: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
 }
 
 pub fn is_file(name: &str) -> bool {

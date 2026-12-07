@@ -12,10 +12,10 @@ use crate::value::{Object, Value};
 use crate::{number, prim, sym};
 
 thread_local! {
-    static START: Instant = Instant::now();
-    static RANDOM_STATE: Cell<u64> = const { Cell::new(0x853c_49e6_748f_ea9b) };
-    /// The working directory, as last returned by `getcwd`.
-    static CWD: RefCell<Option<String>> = const { RefCell::new(None) };
+  static START: Instant = Instant::now();
+  static RANDOM_STATE: Cell<u64> = const { Cell::new(0x853c_49e6_748f_ea9b) };
+  /// The working directory, as last returned by `getcwd`.
+  static CWD: RefCell<Option<String>> = const { RefCell::new(None) };
 }
 
 /// A `seed->random-state` object.
@@ -615,10 +615,10 @@ pub(crate) fn init() {
     Ok(Value::string(strftime(&fmt, &tm)))
   });
   macro_rules! tm_field {
-        ($($name:literal => $index:expr),*) => {
-            $(prim!($name, 1, 0, false, |a| stat_field($name, a, $index));)*
-        };
-    }
+    ($($name:literal => $index:expr),*) => {
+      $(prim!($name, 1, 0, false, |a| stat_field($name, a, $index));)*
+    };
+  }
   tm_field!("tm:sec" => 0, "tm:min" => 1, "tm:hour" => 2, "tm:mday" => 3, "tm:mon" => 4, "tm:year" => 5, "tm:wday" => 6,
               "tm:yday" => 7, "tm:isdst" => 8, "tm:gmtoff" => 9, "tm:zone" => 10);
   prim!("usleep", 1, 0, false, |a| {

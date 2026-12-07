@@ -1306,8 +1306,8 @@ impl Fmt {
           self.put_string("3.0")?;
         } else {
           self.put_string(
-                        "SLIB Common LISP format version 3.0\n  (C) copyright 1992-1994 by Dirk Lutzebaeck\n  please send bug reports to `lutzeb@cs.tu-berlin.de'\n",
-                    )?;
+            "SLIB Common LISP format version 3.0\n  (C) copyright 1992-1994 by Dirk Lutzebaeck\n  please send bug reports to `lutzeb@cs.tu-berlin.de'\n",
+          )?;
         }
       }
       _ => {

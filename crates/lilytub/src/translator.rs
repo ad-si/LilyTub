@@ -387,44 +387,44 @@ pub fn add_translator(
 ///
 /// ```ignore
 /// fn listener_list(&self) -> Value {
-///     translator_listeners!(TimingTranslator, "Timing_translator";
-///         "bar" => listen_bar, "fine" => listen_fine)
+///   translator_listeners!(TimingTranslator, "Timing_translator";
+///     "bar" => listen_bar, "fine" => listen_fine)
 /// }
 /// ```
 #[macro_export]
 macro_rules! translator_listeners {
-    ($ty:ty, $class:literal; $($event:literal => $method:ident),* $(,)?) => {{
-        thread_local! {
-            static LISTENERS: ::std::cell::Cell<Option<::lilytub_scheme::Value>> = const { ::std::cell::Cell::new(None) };
-        }
-        LISTENERS.with(|cache| match cache.get() {
-            Some(v) => v,
-            None => {
-                let mut list = ::lilytub_scheme::Value::NIL;
-                $(
-                    let callback = $crate::callback!(concat!($class, "::", stringify!($method)), |target, event| {
-                        let tr = $crate::translator::translator_arg("trampoline", 1, target)?;
-                        let Some(ev) = $crate::prob::as_stream_event(event) else {
-                            return $crate::scm::type_error("trampoline", 2, event, "Stream_event");
-                        };
-                        match tr.downcast::<$ty>() {
-                            Some(me) => {
-                                tr.protect_event(event);
-                                me.$method(tr, ev)
-                            }
-                            None => $crate::scm::type_error("trampoline", 1, target, $class),
-                        }
-                    });
-                    list = ::lilytub_scheme::Value::cons(
-                        ::lilytub_scheme::Value::cons($crate::translator::event_class_symbol($event), callback),
-                        list,
-                    );
-                )*
-                cache.set(Some(list));
-                list
+  ($ty:ty, $class:literal; $($event:literal => $method:ident),* $(,)?) => {{
+    thread_local! {
+      static LISTENERS: ::std::cell::Cell<Option<::lilytub_scheme::Value>> = const { ::std::cell::Cell::new(None) };
+    }
+    LISTENERS.with(|cache| match cache.get() {
+      Some(v) => v,
+      None => {
+        let mut list = ::lilytub_scheme::Value::NIL;
+        $(
+          let callback = $crate::callback!(concat!($class, "::", stringify!($method)), |target, event| {
+            let tr = $crate::translator::translator_arg("trampoline", 1, target)?;
+            let Some(ev) = $crate::prob::as_stream_event(event) else {
+              return $crate::scm::type_error("trampoline", 2, event, "Stream_event");
+            };
+            match tr.downcast::<$ty>() {
+              Some(me) => {
+                tr.protect_event(event);
+                me.$method(tr, ev)
+              }
+              None => $crate::scm::type_error("trampoline", 1, target, $class),
             }
-        })
-    }};
+          });
+          list = ::lilytub_scheme::Value::cons(
+            ::lilytub_scheme::Value::cons($crate::translator::event_class_symbol($event), callback),
+            list,
+          );
+        )*
+        cache.set(Some(list));
+        list
+      }
+    })
+  }};
 }
 
 pub(crate) fn init() {

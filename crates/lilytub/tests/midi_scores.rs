@@ -212,69 +212,69 @@ fn record_fixtures() {
 }
 
 macro_rules! scores {
-    ($($test:ident => $name:literal,)*) => {
-        const SCORES: &[&str] = &[$($name),*];
+  ($($test:ident => $name:literal,)*) => {
+    const SCORES: &[&str] = &[$($name),*];
 
-        $(
-            mod $test {
-                #[test]
-                fn direct() {
-                    super::run($name, false);
-                }
+    $(
+      mod $test {
+        #[test]
+        fn direct() {
+          super::run($name, false);
+        }
 
-                #[test]
-                fn player() {
-                    super::run($name, true);
-                }
-            }
-        )*
-    };
+        #[test]
+        fn player() {
+          super::run($name, true);
+        }
+      }
+    )*
+  };
 }
 
 scores! {
-    addlyrics => "addlyrics",
-    articulations => "articulations",
-    beat => "beat",
-    breathing => "breathing",
-    channel_mapping => "channel-mapping",
-    chords => "chords",
-    controls => "controls",
-    cresc => "cresc",
-    drum_voice => "drum-voice",
-    drums => "drums",
-    drums_cc => "drums-cc",
-    dynamics_odd => "dynamics-odd",
-    grace => "grace",
-    grace_mid => "grace-mid",
-    instrument => "instrument",
-    instrument_voices => "instrument-voices",
-    key_time => "key-time",
-    lyrics => "lyrics",
-    lyrics_only => "lyrics-only",
-    many_staves => "many-staves",
-    mark_conflicts => "mark-conflicts",
-    marks => "marks",
-    microtone => "microtone",
-    multi_score => "multi-score",
-    partial => "partial",
-    pedal => "pedal",
-    pedal_odd => "pedal-odd",
-    pedals_dynamics => "pedals-dynamics",
-    ports => "ports",
-    repeats => "repeats",
-    simple => "simple",
-    skip_typesetting => "skip-typesetting",
-    stress => "stress",
-    tempo => "tempo",
-    tie => "tie",
-    tie_bars => "tie-bars",
-    time_signatures => "time-signatures",
-    transposition => "transposition",
-    two_staves => "two-staves",
-    unisons => "unisons",
-    velocity => "velocity",
-    voices => "voices",
-    volume => "volume",
+  addlyrics => "addlyrics",
+  articulations => "articulations",
+  beat => "beat",
+  breathing => "breathing",
+  channel_mapping => "channel-mapping",
+  chords => "chords",
+  controls => "controls",
+  cresc => "cresc",
+  drum_voice => "drum-voice",
+  drums => "drums",
+  drums_cc => "drums-cc",
+  dynamics_odd => "dynamics-odd",
+  grace => "grace",
+  grace_mid => "grace-mid",
+  instrument => "instrument",
+  instrument_voices => "instrument-voices",
+  key_time => "key-time",
+  lyrics => "lyrics",
+  lyrics_only => "lyrics-only",
+  many_staves => "many-staves",
+  mark_conflicts => "mark-conflicts",
+  marks => "marks",
+  microtone => "microtone",
+  multi_score => "multi-score",
+  partial => "partial",
+  pedal => "pedal",
+  pedal_odd => "pedal-odd",
+  pedals_dynamics => "pedals-dynamics",
+  ports => "ports",
+  repeats => "repeats",
+  simple => "simple",
+  skip_typesetting => "skip-typesetting",
+  stress => "stress",
+  tempo => "tempo",
+  tie => "tie",
+  tie_bars => "tie-bars",
+  time_signatures => "time-signatures",
+  transposition => "transposition",
+  two_staves => "two-staves",
+  unisons => "unisons",
+  velocity => "velocity",
+  voices => "voices",
+  volume => "volume",
 }
 
 #[test]

@@ -25,8 +25,8 @@ enum Pipe {
 }
 
 thread_local! {
-    /// The subprocesses of the open pipes, by port address.
-    static PIPES: RefCell<HashMap<usize, Pipe>> = RefCell::new(HashMap::new());
+  /// The subprocesses of the open pipes, by port address.
+  static PIPES: RefCell<HashMap<usize, Pipe>> = RefCell::new(HashMap::new());
 }
 
 /// A wait status as `waitpid` reports it: the exit code in the second

@@ -1450,8 +1450,8 @@ fn add_stretchability(alist: Value, stretch: f64) -> Value {
 }
 
 thread_local! {
-    /// Whether "staff-affinities should only decrease" was reported.
-    static WARNED_AFFINITIES: Cell<bool> = const { Cell::new(false) };
+  /// Whether "staff-affinities should only decrease" was reported.
+  static WARNED_AFFINITIES: Cell<bool> = const { Cell::new(false) };
 }
 
 /// `Page_layout_problem::get_spacing_spec`: the spacing spec connecting

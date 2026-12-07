@@ -27,22 +27,22 @@ use crate::warn;
 use super::{Grob, is_real_pair};
 
 thread_local! {
-    /// `(grob property callback)` for each callback that is running, with
-    /// the innermost first; kept only under `-ddebug-property-callbacks`.
-    static GROB_PROPERTY_CALLBACK_STACK: Cell<Value> = const { Cell::new(Value::NIL) };
+  /// `(grob property callback)` for each callback that is running, with
+  /// the innermost first; kept only under `-ddebug-property-callbacks`.
+  static GROB_PROPERTY_CALLBACK_STACK: Cell<Value> = const { Cell::new(Value::NIL) };
 }
 
 /// The handle of each key of an alist, as `assq` would find it.
 pub(super) type AlistIndex = FxHashMap<Value, Value>;
 
 thread_local! {
-    /// Indexes of the immutable property alists, by the alist.  A grob's
-    /// immutable properties are the grob description of its context,
-    /// shared by all grobs that the context creates until the next
-    /// `\override`, and no code modifies them in place; the heap is never
-    /// collected, so an alist is never replaced by another at the same
-    /// address.
-    static ALIST_INDEXES: RefCell<FxHashMap<Value, &'static AlistIndex>> = RefCell::new(FxHashMap::default());
+  /// Indexes of the immutable property alists, by the alist.  A grob's
+  /// immutable properties are the grob description of its context,
+  /// shared by all grobs that the context creates until the next
+  /// `\override`, and no code modifies them in place; the heap is never
+  /// collected, so an alist is never replaced by another at the same
+  /// address.
+  static ALIST_INDEXES: RefCell<FxHashMap<Value, &'static AlistIndex>> = RefCell::new(FxHashMap::default());
 }
 
 /// The index of an immutable property alist (a pair).

@@ -424,7 +424,7 @@ struct Standard {
 }
 
 thread_local! {
-    static STANDARD: Cell<Option<&'static Standard>> = const { Cell::new(None) };
+  static STANDARD: Cell<Option<&'static Standard>> = const { Cell::new(None) };
 }
 
 /// Decodes a table of `(gap to the previous range, length - 1)` pairs.

@@ -241,9 +241,9 @@ impl Spanner {
 
         if !ok {
           self.programming_error(&format!(
-                        "Spanner `{}' is not fully contained in parent spanner.  Ignoring orphaned part",
-                        self.name()
-                    ));
+            "Spanner `{}' is not fully contained in parent spanner.  Ignoring orphaned part",
+            self.name()
+          ));
           continue;
         }
 

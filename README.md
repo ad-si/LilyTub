@@ -226,7 +226,7 @@ depends on `lilytub` and calls `lilytub::main`:
 static GLOBAL: lilytub::Allocator = lilytub::Allocator;
 
 fn main() -> std::process::ExitCode {
-    lilytub::main()
+  lilytub::main()
 }
 ```
 

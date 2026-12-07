@@ -645,15 +645,15 @@ pub fn as_port(v: Value) -> Option<&'static Port> {
 }
 
 thread_local! {
-    static STD: [Value; 3] = [
-        Port::make(Some(Input { bytes: Cow::Owned(Vec::new()), pos: 0 }), None, Value::str("standard input")),
-        Port::make(None, Some(Sink::Stdout), Value::str("standard output")),
-        Port::make(None, Some(Sink::Stderr), Value::str("standard error")),
-    ];
-    static CURRENT: Cell<[Option<Value>; 4]> = const { Cell::new([None; 4]) };
-    static STDIN_LOADED: Cell<bool> = const { Cell::new(false) };
-    /// The open file and pipe output ports, for `flush_all`.
-    static OPEN_BUFFERED: RefCell<Vec<Value>> = const { RefCell::new(Vec::new()) };
+  static STD: [Value; 3] = [
+    Port::make(Some(Input { bytes: Cow::Owned(Vec::new()), pos: 0 }), None, Value::str("standard input")),
+    Port::make(None, Some(Sink::Stdout), Value::str("standard output")),
+    Port::make(None, Some(Sink::Stderr), Value::str("standard error")),
+  ];
+  static CURRENT: Cell<[Option<Value>; 4]> = const { Cell::new([None; 4]) };
+  static STDIN_LOADED: Cell<bool> = const { Cell::new(false) };
+  /// The open file and pipe output ports, for `flush_all`.
+  static OPEN_BUFFERED: RefCell<Vec<Value>> = const { RefCell::new(Vec::new()) };
 }
 
 const IN: usize = 0;

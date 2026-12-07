@@ -102,7 +102,7 @@ enum Same {
 }
 
 thread_local! {
-    static EQUIVALENCES: Cell<Option<[Value; 3]>> = const { Cell::new(None) };
+  static EQUIVALENCES: Cell<Option<[Value; 3]>> = const { Cell::new(None) };
 }
 
 impl Same {
@@ -1045,10 +1045,10 @@ fn init_lists() {
     None => error::wrong_type("set-cdr!", 1, a[0]),
   });
   macro_rules! cxrs {
-        ($($path:literal),*) => {
-            $(prim!(concat!("c", $path, "r"), 1, 0, false, |a| cxr($path, concat!("c", $path, "r"), a[0]));)*
-        };
-    }
+    ($($path:literal),*) => {
+      $(prim!(concat!("c", $path, "r"), 1, 0, false, |a| cxr($path, concat!("c", $path, "r"), a[0]));)*
+    };
+  }
   cxrs!(
     "aa", "ad", "da", "dd", "aaa", "aad", "ada", "add", "daa", "dad", "dda",
     "ddd", "aaaa", "aaad", "aada", "aadd", "adaa", "adad", "adda", "addd",

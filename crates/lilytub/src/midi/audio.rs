@@ -383,21 +383,21 @@ impl AudioSpanDynamic {
     if when <= 0.0 {
       if when < 0.0 {
         self.element.programming_error(&format!(
-                    "asked to compute volume at {} for dynamic span of duration {} starting at {}",
-                    fmt_f(when),
-                    fmt_f(duration),
-                    self.start_moment
-                ));
+          "asked to compute volume at {} for dynamic span of duration {} starting at {}",
+          fmt_f(when),
+          fmt_f(duration),
+          self.start_moment
+        ));
       }
       return start_volume;
     }
     if when >= duration {
       self.element.programming_error(&format!(
-                "asked to compute volume at +{} for dynamic span of duration {} starting at {}",
-                fmt_f(when),
-                fmt_f(duration),
-                self.start_moment
-            ));
+        "asked to compute volume at +{} for dynamic span of duration {} starting at {}",
+        fmt_f(when),
+        fmt_f(duration),
+        self.start_moment
+      ));
       return start_volume + gain;
     }
     contract(gain, when / duration, start_volume)

@@ -180,21 +180,21 @@ pub fn lily_variable(name: &str) -> Option<&'static Variable> {
 /// constants.  The variable is looked up once per call site.
 #[macro_export]
 macro_rules! lily {
-    ($name:expr) => {{
-        thread_local! {
-            static VAR: ::std::cell::Cell<Option<&'static ::lilytub_scheme::value::Variable>> =
-                const { ::std::cell::Cell::new(None) };
-        }
-        VAR.with(|cache| {
-            if cache.get().is_none() {
-                cache.set($crate::scm::lily_variable($name));
-            }
-            match cache.get() {
-                Some(var) => var.value.get(),
-                None => ::lilytub_scheme::Value::UNDEFINED,
-            }
-        })
-    }};
+  ($name:expr) => {{
+    thread_local! {
+      static VAR: ::std::cell::Cell<Option<&'static ::lilytub_scheme::value::Variable>> =
+        const { ::std::cell::Cell::new(None) };
+    }
+    VAR.with(|cache| {
+      if cache.get().is_none() {
+        cache.set($crate::scm::lily_variable($name));
+      }
+      match cache.get() {
+        Some(var) => var.value.get(),
+        None => ::lilytub_scheme::Value::UNDEFINED,
+      }
+    })
+  }};
 }
 
 /// Registers a type predicate such as `ly:moment?` for a Rust object type.
@@ -222,21 +222,21 @@ pub fn module_variable(
 /// site; like upstream's `Syntax::name` and similar constants.
 #[macro_export]
 macro_rules! scm_var {
-    ($module:expr, $name:expr) => {{
-        thread_local! {
-            static VAR: ::std::cell::Cell<Option<&'static ::lilytub_scheme::value::Variable>> =
-                const { ::std::cell::Cell::new(None) };
-        }
-        VAR.with(|cache| {
-            if cache.get().is_none() {
-                cache.set($crate::scm::module_variable($module, $name));
-            }
-            match cache.get() {
-                Some(var) => var.value.get(),
-                None => ::lilytub_scheme::Value::UNDEFINED,
-            }
-        })
-    }};
+  ($module:expr, $name:expr) => {{
+    thread_local! {
+      static VAR: ::std::cell::Cell<Option<&'static ::lilytub_scheme::value::Variable>> =
+        const { ::std::cell::Cell::new(None) };
+    }
+    VAR.with(|cache| {
+      if cache.get().is_none() {
+        cache.set($crate::scm::module_variable($module, $name));
+      }
+      match cache.get() {
+        Some(var) => var.value.get(),
+        None => ::lilytub_scheme::Value::UNDEFINED,
+      }
+    })
+  }};
 }
 
 /// A procedure from `(lily ly-syntax-constructors)`.

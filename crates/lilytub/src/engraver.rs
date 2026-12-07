@@ -472,52 +472,52 @@ pub fn is_grob_cause(obj: Value) -> bool {
 ///
 /// ```ignore
 /// fn get_acknowledger(&self, sym: Value, start_end: Direction) -> Value {
-///     let table = if start_end == START {
-///         engraver_acknowledgers!(StemEngraver, "Stem_engraver"; "rhythmic_head" => acknowledge_rhythmic_head)
-///     } else {
-///         engraver_acknowledgers!(StemEngraver, "Stem_engraver"; "tuplet_bracket" => acknowledge_end_tuplet_bracket)
-///     };
-///     crate::engraver::lookup_acknowledger(table, sym)
+///   let table = if start_end == START {
+///     engraver_acknowledgers!(StemEngraver, "Stem_engraver"; "rhythmic_head" => acknowledge_rhythmic_head)
+///   } else {
+///     engraver_acknowledgers!(StemEngraver, "Stem_engraver"; "tuplet_bracket" => acknowledge_end_tuplet_bracket)
+///   };
+///   crate::engraver::lookup_acknowledger(table, sym)
 /// }
 /// ```
 #[macro_export]
 macro_rules! engraver_acknowledgers {
-    ($ty:ty, $class:literal; $($interface:literal => $method:ident),* $(,)?) => {{
-        thread_local! {
-            static TABLE: ::std::cell::Cell<Option<::lilytub_scheme::Value>> = const { ::std::cell::Cell::new(None) };
-        }
-        TABLE.with(|cache| match cache.get() {
-            Some(v) => v,
-            None => {
-                let table = ::lilytub_scheme::hashtable::make_table();
-                $(
-                    let callback = ::lilytub_scheme::prims::native(concat!($class, "::", stringify!($method)), |a| {
-                        let &[target, grob, source_engraver] = a else {
-                            return ::lilytub_scheme::error::misc("trampoline", "expected an engraver, a grob and its engraver", &[]);
-                        };
-                        let tr = $crate::translator::translator_arg("trampoline", 1, target)?;
-                        let Some(g) = $crate::grob::Grob::unsmob(grob) else {
-                            return $crate::scm::type_error("trampoline", 2, grob, "Grob");
-                        };
-                        let origin = $crate::engraver::engraver_arg("trampoline", 3, source_engraver)?;
-                        match tr.downcast::<$ty>() {
-                            Some(me) => me.$method(tr, $crate::engraver::GrobInfo::new(origin, g))?,
-                            None => return $crate::scm::type_error("trampoline", 1, target, $class),
-                        }
-                        Ok(::lilytub_scheme::Value::UNSPECIFIED)
-                    });
-                    ::lilytub_scheme::hashtable::table_set(
-                        table,
-                        $crate::engraver::interface_symbol($interface),
-                        callback,
-                        ::lilytub_scheme::hashtable::Mode::Eq,
-                    );
-                )*
-                cache.set(Some(table));
-                table
+  ($ty:ty, $class:literal; $($interface:literal => $method:ident),* $(,)?) => {{
+    thread_local! {
+      static TABLE: ::std::cell::Cell<Option<::lilytub_scheme::Value>> = const { ::std::cell::Cell::new(None) };
+    }
+    TABLE.with(|cache| match cache.get() {
+      Some(v) => v,
+      None => {
+        let table = ::lilytub_scheme::hashtable::make_table();
+        $(
+          let callback = ::lilytub_scheme::prims::native(concat!($class, "::", stringify!($method)), |a| {
+            let &[target, grob, source_engraver] = a else {
+              return ::lilytub_scheme::error::misc("trampoline", "expected an engraver, a grob and its engraver", &[]);
+            };
+            let tr = $crate::translator::translator_arg("trampoline", 1, target)?;
+            let Some(g) = $crate::grob::Grob::unsmob(grob) else {
+              return $crate::scm::type_error("trampoline", 2, grob, "Grob");
+            };
+            let origin = $crate::engraver::engraver_arg("trampoline", 3, source_engraver)?;
+            match tr.downcast::<$ty>() {
+              Some(me) => me.$method(tr, $crate::engraver::GrobInfo::new(origin, g))?,
+              None => return $crate::scm::type_error("trampoline", 1, target, $class),
             }
-        })
-    }};
+            Ok(::lilytub_scheme::Value::UNSPECIFIED)
+          });
+          ::lilytub_scheme::hashtable::table_set(
+            table,
+            $crate::engraver::interface_symbol($interface),
+            callback,
+            ::lilytub_scheme::hashtable::Mode::Eq,
+          );
+        )*
+        cache.set(Some(table));
+        table
+      }
+    })
+  }};
 }
 
 /// The interface symbol for the name used in `ADD_ACKNOWLEDGER`, e.g.

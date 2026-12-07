@@ -223,7 +223,7 @@ fn op_name(op: Op) -> &'static str {
 pub type ArithFallback = fn(&'static str, &[Value]) -> Option<R>;
 
 thread_local! {
-    static FALLBACK: std::cell::Cell<Option<ArithFallback>> = const { std::cell::Cell::new(None) };
+  static FALLBACK: std::cell::Cell<Option<ArithFallback>> = const { std::cell::Cell::new(None) };
 }
 
 pub fn set_arith_fallback(f: ArithFallback) {

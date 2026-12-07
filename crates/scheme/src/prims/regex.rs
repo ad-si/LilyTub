@@ -634,8 +634,8 @@ impl Object for Regexp {
 }
 
 thread_local! {
-    /// Compiled patterns by source text and compilation flags.
-    static CACHE: RefCell<FxHashMap<String, SmallVec<[Rc<Compiled>; 1]>>> = RefCell::new(FxHashMap::default());
+  /// Compiled patterns by source text and compilation flags.
+  static CACHE: RefCell<FxHashMap<String, SmallVec<[Rc<Compiled>; 1]>>> = RefCell::new(FxHashMap::default());
 }
 
 fn syntax_error<T>(message: &str, pattern: &str) -> R<T> {

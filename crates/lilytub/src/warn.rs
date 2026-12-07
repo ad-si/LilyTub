@@ -27,14 +27,14 @@ pub const LOGLEVEL_INFO: u32 = LOGLEVEL_PROGRESS | LOG_INFO;
 pub const LOGLEVEL_DEBUG: u32 = LOGLEVEL_INFO | LOG_DEBUG;
 
 thread_local! {
-    static LOGLEVEL: Cell<u32> = const { Cell::new(LOGLEVEL_INFO) };
-    static WARNING_AS_ERROR: Cell<bool> = const { Cell::new(false) };
-    static EXPECTED_WARNINGS: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
-    static LOGGED_DEPRECATIONS: RefCell<HashSet<String>> = RefCell::new(HashSet::new());
-    /// Whether the last message ended with a newline.
-    static MESSAGE_NEWLINE: Cell<bool> = const { Cell::new(true) };
-    static EXIT_DEFERRALS: Cell<u32> = const { Cell::new(0) };
-    static EXIT_DEFERRED: Cell<bool> = const { Cell::new(false) };
+  static LOGLEVEL: Cell<u32> = const { Cell::new(LOGLEVEL_INFO) };
+  static WARNING_AS_ERROR: Cell<bool> = const { Cell::new(false) };
+  static EXPECTED_WARNINGS: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
+  static LOGGED_DEPRECATIONS: RefCell<HashSet<String>> = RefCell::new(HashSet::new());
+  /// Whether the last message ended with a newline.
+  static MESSAGE_NEWLINE: Cell<bool> = const { Cell::new(true) };
+  static EXIT_DEFERRALS: Cell<u32> = const { Cell::new(0) };
+  static EXIT_DEFERRED: Cell<bool> = const { Cell::new(false) };
 }
 
 pub fn is_loglevel(level: u32) -> bool {

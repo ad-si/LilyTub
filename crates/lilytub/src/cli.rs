@@ -224,7 +224,7 @@ struct Snapshot {
 }
 
 thread_local! {
-    static SNAPSHOT: std::cell::RefCell<Option<Snapshot>> = const { std::cell::RefCell::new(None) };
+  static SNAPSHOT: std::cell::RefCell<Option<Snapshot>> = const { std::cell::RefCell::new(None) };
 }
 
 /// Finishes a run whose start-up was done by an earlier run with

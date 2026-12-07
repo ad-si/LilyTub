@@ -53,8 +53,8 @@ const HEX_CHAR_COUNT: usize = 6;
 const MAX_FILE_ID: u32 = 2 << (4 * HEX_CHAR_COUNT - 1);
 
 thread_local! {
-    // `std::mt19937`'s default seed.
-    static RANDGEN: RefCell<Mt19937> = RefCell::new(Mt19937::new(5489));
+  // `std::mt19937`'s default seed.
+  static RANDGEN: RefCell<Mt19937> = RefCell::new(Mt19937::new(5489));
 }
 
 pub fn make_rand_seed() -> u32 {

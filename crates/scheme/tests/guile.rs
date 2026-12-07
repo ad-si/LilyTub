@@ -48,13 +48,13 @@ fn matches_guile() {
           expected.lines().count().min(actual.lines().count())
         });
       failures.push(format!(
-                "{}: output differs at line {}\n  expected: {}\n  actual:   {}\n  stderr: {}",
-                program.display(),
-                first_difference + 1,
-                expected.lines().nth(first_difference).unwrap_or("<end of output>"),
-                actual.lines().nth(first_difference).unwrap_or("<end of output>"),
-                String::from_utf8_lossy(&output.stderr).lines().take(6).collect::<Vec<_>>().join("\n          "),
-            ));
+        "{}: output differs at line {}\n  expected: {}\n  actual:   {}\n  stderr: {}",
+        program.display(),
+        first_difference + 1,
+        expected.lines().nth(first_difference).unwrap_or("<end of output>"),
+        actual.lines().nth(first_difference).unwrap_or("<end of output>"),
+        String::from_utf8_lossy(&output.stderr).lines().take(6).collect::<Vec<_>>().join("\n          "),
+      ));
     }
   }
   assert!(

@@ -61,24 +61,24 @@ pub fn same_listener(a: Value, b: Value) -> bool {
 /// `$f` is a `fn(Value, Value) -> R<()>` receiving the target and the event.
 #[macro_export]
 macro_rules! callback {
-    ($name:expr, $f:expr) => {{
-        thread_local! {
-            static CALLBACK: ::std::cell::Cell<Option<::lilytub_scheme::Value>> = const { ::std::cell::Cell::new(None) };
-        }
-        CALLBACK.with(|cache| match cache.get() {
-            Some(v) => v,
-            None => {
-                let f: fn(::lilytub_scheme::Value, ::lilytub_scheme::Value) -> ::lilytub_scheme::R<()> = $f;
-                let v = ::lilytub_scheme::prims::native($name, move |a| {
-                    if a.len() != 2 {
-                        return ::lilytub_scheme::error::misc($name, "expected a target and an event", &[]);
-                    }
-                    f(a[0], a[1])?;
-                    Ok(::lilytub_scheme::Value::UNSPECIFIED)
-                });
-                cache.set(Some(v));
-                v
-            }
-        })
-    }};
+  ($name:expr, $f:expr) => {{
+    thread_local! {
+      static CALLBACK: ::std::cell::Cell<Option<::lilytub_scheme::Value>> = const { ::std::cell::Cell::new(None) };
+    }
+    CALLBACK.with(|cache| match cache.get() {
+      Some(v) => v,
+      None => {
+        let f: fn(::lilytub_scheme::Value, ::lilytub_scheme::Value) -> ::lilytub_scheme::R<()> = $f;
+        let v = ::lilytub_scheme::prims::native($name, move |a| {
+          if a.len() != 2 {
+            return ::lilytub_scheme::error::misc($name, "expected a target and an event", &[]);
+          }
+          f(a[0], a[1])?;
+          Ok(::lilytub_scheme::Value::UNSPECIFIED)
+        });
+        cache.set(Some(v));
+        v
+      }
+    })
+  }};
 }

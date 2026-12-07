@@ -90,7 +90,7 @@ pub fn as_translator_group(v: Value) -> Option<&'static TranslatorGroup> {
 type GroupConstructor = fn() -> Box<dyn TranslatorGroupImpl>;
 
 thread_local! {
-    static GROUP_TYPES: RefCell<Vec<(&'static str, GroupConstructor)>> = const { RefCell::new(Vec::new()) };
+  static GROUP_TYPES: RefCell<Vec<(&'static str, GroupConstructor)>> = const { RefCell::new(Vec::new()) };
 }
 
 /// Makes a subclass available to context definitions as `\type "NAME"`.

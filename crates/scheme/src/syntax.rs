@@ -160,7 +160,7 @@ pub fn strip(v: Value) -> Value {
 /// of local bindings or module-level redefinitions at the use site.
 pub fn core_id(name: &str) -> Value {
   thread_local! {
-      static CACHE: RefCell<FxHashMap<String, Value>> = RefCell::new(FxHashMap::default());
+    static CACHE: RefCell<FxHashMap<String, Value>> = RefCell::new(FxHashMap::default());
   }
   CACHE.with(|c| {
     if let Some(&v) = c.borrow().get(name) {
@@ -186,7 +186,7 @@ struct Expansion {
 }
 
 thread_local! {
-    static EXPANSIONS: RefCell<Vec<Expansion>> = const { RefCell::new(Vec::new()) };
+  static EXPANSIONS: RefCell<Vec<Expansion>> = const { RefCell::new(Vec::new()) };
 }
 
 fn with_expansion<T>(toplevel: bool, f: impl FnOnce() -> T) -> T {

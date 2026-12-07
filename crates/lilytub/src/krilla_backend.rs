@@ -55,7 +55,7 @@ fn warn_once(flag: &'static std::thread::LocalKey<Cell<bool>>, message: &str) {
 }
 
 thread_local! {
-    static WARNED_FORMAT: Cell<bool> = const { Cell::new(false) };
+  static WARNED_FORMAT: Cell<bool> = const { Cell::new(false) };
 }
 
 #[cfg(not(target_family = "wasm"))]

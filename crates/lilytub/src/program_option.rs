@@ -14,24 +14,24 @@ use crate::scm::{assert_type, to_bool};
 use crate::warn;
 
 thread_local! {
-    static OPTIONS: Cell<Option<Value>> = const { Cell::new(None) };
-    /// `-dKEY=VALUE` settings from the command line, in order.
-    static COMMAND_LINE_OPTIONS: RefCell<Vec<(String, String)>> = const { RefCell::new(Vec::new()) };
-    /// Scheme code given with `-e`.
-    static COMMAND_LINE_CODE: RefCell<String> = const { RefCell::new(String::new()) };
-    static DATADIR: RefCell<String> = const { RefCell::new(String::new()) };
+  static OPTIONS: Cell<Option<Value>> = const { Cell::new(None) };
+  /// `-dKEY=VALUE` settings from the command line, in order.
+  static COMMAND_LINE_OPTIONS: RefCell<Vec<(String, String)>> = const { RefCell::new(Vec::new()) };
+  /// Scheme code given with `-e`.
+  static COMMAND_LINE_CODE: RefCell<String> = const { RefCell::new(String::new()) };
+  static DATADIR: RefCell<String> = const { RefCell::new(String::new()) };
 
-    pub static DEBUG_SKYLINES: Cell<bool> = const { Cell::new(false) };
-    pub static DEBUG_PROPERTY_CALLBACKS: Cell<bool> = const { Cell::new(false) };
-    pub static DEBUG_PAGE_BREAKING_SCORING: Cell<bool> = const { Cell::new(false) };
-    pub static MUSIC_STRINGS_TO_PATHS: Cell<bool> = const { Cell::new(false) };
-    pub static RELATIVE_INCLUDES: Cell<bool> = const { Cell::new(false) };
-    pub static PROFILE_PROPERTY_ACCESSES: Cell<bool> = const { Cell::new(false) };
-    /// Crash if a grob property is given a value of the wrong type.
-    pub static DO_INTERNAL_TYPE_CHECKING: Cell<bool> = const { Cell::new(false) };
-    pub static STRICT_INFINITY_CHECKING: Cell<bool> = const { Cell::new(false) };
-    pub static PARSE_PROTECT: Cell<bool> = const { Cell::new(true) };
-    pub static PARSED_OBJECTS_SHOULD_BE_DEAD: Cell<bool> = const { Cell::new(false) };
+  pub static DEBUG_SKYLINES: Cell<bool> = const { Cell::new(false) };
+  pub static DEBUG_PROPERTY_CALLBACKS: Cell<bool> = const { Cell::new(false) };
+  pub static DEBUG_PAGE_BREAKING_SCORING: Cell<bool> = const { Cell::new(false) };
+  pub static MUSIC_STRINGS_TO_PATHS: Cell<bool> = const { Cell::new(false) };
+  pub static RELATIVE_INCLUDES: Cell<bool> = const { Cell::new(false) };
+  pub static PROFILE_PROPERTY_ACCESSES: Cell<bool> = const { Cell::new(false) };
+  /// Crash if a grob property is given a value of the wrong type.
+  pub static DO_INTERNAL_TYPE_CHECKING: Cell<bool> = const { Cell::new(false) };
+  pub static STRICT_INFINITY_CHECKING: Cell<bool> = const { Cell::new(false) };
+  pub static PARSE_PROTECT: Cell<bool> = const { Cell::new(true) };
+  pub static PARSED_OBJECTS_SHOULD_BE_DEAD: Cell<bool> = const { Cell::new(false) };
 }
 
 pub fn set_command_line_options(options: Vec<(String, String)>) {

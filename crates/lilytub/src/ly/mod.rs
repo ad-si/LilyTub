@@ -9,7 +9,7 @@ use lilytub_scheme::{defvar, error, intern, module};
 pub mod defines;
 
 thread_local! {
-    static IMPLEMENTED: RefCell<Vec<&'static str>> = const { RefCell::new(Vec::new()) };
+  static IMPLEMENTED: RefCell<Vec<&'static str>> = const { RefCell::new(Vec::new()) };
 }
 
 /// Registers placeholders for every upstream `ly:` procedure, so that

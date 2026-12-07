@@ -11,8 +11,8 @@ use crate::scm::assert_type;
 use crate::warn;
 
 thread_local! {
-    /// name -> creator, and creator -> (name . description).
-    static DICTS: Cell<Option<(Value, Value)>> = const { Cell::new(None) };
+  /// name -> creator, and creator -> (name . description).
+  static DICTS: Cell<Option<(Value, Value)>> = const { Cell::new(None) };
 }
 
 fn dicts() -> (Value, Value) {

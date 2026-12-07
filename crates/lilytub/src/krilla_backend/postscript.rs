@@ -213,9 +213,9 @@ impl PageOutputter<'_, '_> {
     }
     let name = file_name.as_string().unwrap_or_default();
     let mut program = format!(
-            "%!PS\n<< /PageSize [{bw} {bh}] >> setpagedevice\n{BEGIN_EPSF}{} {} translate\n{x0} {y0} {bw} {bh} rectclip\n%%BeginDocument: {name}\n",
-            -x0, -y0
-        )
+      "%!PS\n<< /PageSize [{bw} {bh}] >> setpagedevice\n{BEGIN_EPSF}{} {} translate\n{x0} {y0} {bw} {bh} rectclip\n%%BeginDocument: {name}\n",
+      -x0, -y0
+    )
         .into_bytes();
     program.extend_from_slice(&contents);
     program.extend_from_slice(
@@ -259,11 +259,11 @@ impl PageOutputter<'_, '_> {
     let [red, green, blue, _] = self.gs.rgba.map(|v| v.clamp(0.0, 1.0));
     let (x, y) = self.current;
     let mut program = format!(
-            "%!PS\n<< /PageSize [{pw} {ph}] >> setpagedevice\n[{a} {} {c} {} {e} {}] concat\n{red} {green} {blue} setrgbcolor\n{x} {y} moveto\n",
-            -b,
-            -d,
-            ph - f
-        )
+      "%!PS\n<< /PageSize [{pw} {ph}] >> setpagedevice\n[{a} {} {c} {} {e} {}] concat\n{red} {green} {blue} setrgbcolor\n{x} {y} moveto\n",
+      -b,
+      -d,
+      ph - f
+    )
         .into_bytes();
     program.extend_from_slice(&code);
     program.extend_from_slice(b"\nshowpage\n");

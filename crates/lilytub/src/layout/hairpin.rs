@@ -213,9 +213,9 @@ pub fn print(smob: Value) -> R {
     let sanitized_alignment = sign(endpoint_alignments[d]);
     if endpoint_alignments[d] != f64::from(sanitized_alignment) {
       me.warning(&format!(
-                "hairpin: '{:.6}' is not a valid direction for property 'endpoint-alignments', setting to '{}'",
-                endpoint_alignments[d], sanitized_alignment
-            ));
+        "hairpin: '{:.6}' is not a valid direction for property 'endpoint-alignments', setting to '{}'",
+        endpoint_alignments[d], sanitized_alignment
+      ));
       endpoint_alignments[d] = f64::from(sanitized_alignment);
     }
   }

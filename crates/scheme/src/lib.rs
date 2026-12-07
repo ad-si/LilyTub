@@ -50,7 +50,7 @@ macro_rules! prim {
 }
 
 thread_local! {
-    static INITIALIZED: Cell<bool> = const { Cell::new(false) };
+  static INITIALIZED: Cell<bool> = const { Cell::new(false) };
 }
 
 /// Sets up the interpreter on the current thread; idempotent.

@@ -160,8 +160,8 @@ impl Object for Continuation {
 }
 
 thread_local! {
-    static CONTINUATION_IDS: Cell<i64> = const { Cell::new(0) };
-    static OBJECT_PROPERTIES: RefCell<FxHashMap<Value, Value>> = RefCell::new(FxHashMap::default());
+  static CONTINUATION_IDS: Cell<i64> = const { Cell::new(0) };
+  static OBJECT_PROPERTIES: RefCell<FxHashMap<Value, Value>> = RefCell::new(FxHashMap::default());
 }
 
 /// Calls `f` with an escape-only continuation.
@@ -258,8 +258,8 @@ pub fn set_object_property(obj: Value, key: Value, value: Value) {
 }
 
 thread_local! {
-    /// The procedure properties of closures, which are rarely set.
-    static CLOSURE_PROPERTIES: RefCell<FxHashMap<Value, Value>> = RefCell::new(FxHashMap::default());
+  /// The procedure properties of closures, which are rarely set.
+  static CLOSURE_PROPERTIES: RefCell<FxHashMap<Value, Value>> = RefCell::new(FxHashMap::default());
 }
 
 /// The property alist of a procedure.

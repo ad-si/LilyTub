@@ -89,19 +89,19 @@ pub const VPOS: usize = usize::MAX;
 /// The procedure registered under a `ly:` name, e.g. a callback made with
 /// `MAKE_SCHEME_CALLBACK`; looked up once per call site.
 macro_rules! core_proc {
-    ($name:expr) => {{
-        thread_local! {
-            static PROC: ::std::cell::Cell<Option<::lilytub_scheme::Value>> = const { ::std::cell::Cell::new(None) };
-        }
-        PROC.with(|cache| match cache.get() {
-            Some(v) => v,
-            None => {
-                let v = ::lilytub_scheme::module::core_ref($name);
-                cache.set(Some(v));
-                v
-            }
-        })
-    }};
+  ($name:expr) => {{
+    thread_local! {
+      static PROC: ::std::cell::Cell<Option<::lilytub_scheme::Value>> = const { ::std::cell::Cell::new(None) };
+    }
+    PROC.with(|cache| match cache.get() {
+      Some(v) => v,
+      None => {
+        let v = ::lilytub_scheme::module::core_ref($name);
+        cache.set(Some(v));
+        v
+      }
+    })
+  }};
 }
 pub(crate) use core_proc;
 

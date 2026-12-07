@@ -24,9 +24,9 @@ pub struct SourceLoc {
 }
 
 thread_local! {
-    static HASH_EXTENSIONS: RefCell<Vec<(char, Value)>> = const { RefCell::new(Vec::new()) };
-    static LOCATIONS: RefCell<FxHashMap<Value, SourceLoc>> = RefCell::new(FxHashMap::default());
-    static OPTIONS: RefCell<[Value; OPTION_COUNT]> = const { RefCell::new(DEFAULT_OPTIONS) };
+  static HASH_EXTENSIONS: RefCell<Vec<(char, Value)>> = const { RefCell::new(Vec::new()) };
+  static LOCATIONS: RefCell<FxHashMap<Value, SourceLoc>> = RefCell::new(FxHashMap::default());
+  static OPTIONS: RefCell<[Value; OPTION_COUNT]> = const { RefCell::new(DEFAULT_OPTIONS) };
 }
 
 /// Registers `proc` to read `#<chr>...` syntax; called as `(proc chr port)`.

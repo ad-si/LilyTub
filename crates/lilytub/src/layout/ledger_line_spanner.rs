@@ -455,35 +455,35 @@ mod tests {
     lilytub_scheme::run(|| {
       let data_dir = crate::boot::data_dir().expect("data directory");
       let result: R<()> = crate::boot::init(&data_dir).and_then(|()| {
-                module::set_current_module(crate::scm::lily_module());
-                let dir = format!("{}/tests/grob-oracle", env!("CARGO_MANIFEST_DIR"));
-                eval::load_file(&format!("{dir}/ledger-lines-common.scm"))?;
+        module::set_current_module(crate::scm::lily_module());
+        let dir = format!("{}/tests/grob-oracle", env!("CARGO_MANIFEST_DIR"));
+        eval::load_file(&format!("{dir}/ledger-lines-common.scm"))?;
 
-                let layout = OutputDef::new();
-                layout.set_variable(intern("line-thickness"), Value::real(0.1));
-                layout.set_variable(intern("staff-space"), Value::real(1.0));
-                layout.set_variable(intern("blot-diameter"), Value::real(0.04));
-                let make_grob =
-                    apply(eval::eval_str("(lambda (layout) (lambda (name) (lilytub:make-grob name layout)))")?, &[layout.value()])?;
-                let make = |name: &str| -> R<&'static Grob> { Ok(Grob::unsmob(apply(make_grob, &[intern(name)])?).expect("a grob")) };
+        let layout = OutputDef::new();
+        layout.set_variable(intern("line-thickness"), Value::real(0.1));
+        layout.set_variable(intern("staff-space"), Value::real(1.0));
+        layout.set_variable(intern("blot-diameter"), Value::real(0.04));
+        let make_grob =
+          apply(eval::eval_str("(lambda (layout) (lambda (name) (lilytub:make-grob name layout)))")?, &[layout.value()])?;
+        let make = |name: &str| -> R<&'static Grob> { Ok(Grob::unsmob(apply(make_grob, &[intern(name)])?).expect("a grob")) };
 
-                // The columns of the first time step of a score.
-                let system = make("System")?;
-                let left = make("NonMusicalPaperColumn")?;
-                let right = make("PaperColumn")?;
-                for (rank, column) in [left, right].into_iter().enumerate() {
-                    column.as_paper_column().expect("a paper column").set_rank(rank);
-                    column.set_x_parent(Some(system));
-                }
+        // The columns of the first time step of a score.
+        let system = make("System")?;
+        let left = make("NonMusicalPaperColumn")?;
+        let right = make("PaperColumn")?;
+        for (rank, column) in [left, right].into_iter().enumerate() {
+          column.as_paper_column().expect("a paper column").set_rank(rank);
+          column.set_x_parent(Some(system));
+        }
 
-                let report = eval::eval_str(
-                    "(lambda (make-grob left right) (with-output-to-string (lambda () (ledger-lines-report make-grob left right))))",
-                )?;
-                let text = apply(report, &[make_grob, left.self_scm(), right.self_scm()])?.as_string().expect("a string");
-                let expected = std::fs::read_to_string(format!("{dir}/ledger-lines.expected")).expect("recorded output");
-                assert_eq!(text, expected);
-                Ok(())
-            });
+        let report = eval::eval_str(
+          "(lambda (make-grob left right) (with-output-to-string (lambda () (ledger-lines-report make-grob left right))))",
+        )?;
+        let text = apply(report, &[make_grob, left.self_scm(), right.self_scm()])?.as_string().expect("a string");
+        let expected = std::fs::read_to_string(format!("{dir}/ledger-lines.expected")).expect("recorded output");
+        assert_eq!(text, expected);
+        Ok(())
+      });
       if result.is_err() {
         panic!("{}", lilytub_scheme::report_error());
       }

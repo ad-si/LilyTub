@@ -309,13 +309,13 @@ pub fn pack(pdf: &[u8]) -> Option<Vec<u8>> {
     let compressed = compress_to_vec_zlib(&content, COMPRESSION_LEVEL);
     xref.push((1, out.len() as u64, 0));
     out.extend_from_slice(
-            format!(
-                "{stream_num} 0 obj\n<</Type/ObjStm/N {}/First {first}/Filter/FlateDecode/Length {}>>\nstream\n",
-                chunk.len(),
-                compressed.len()
-            )
-            .as_bytes(),
-        );
+      format!(
+        "{stream_num} 0 obj\n<</Type/ObjStm/N {}/First {first}/Filter/FlateDecode/Length {}>>\nstream\n",
+        chunk.len(),
+        compressed.len()
+      )
+      .as_bytes(),
+    );
     out.extend_from_slice(&compressed);
     out.extend_from_slice(b"\nendstream\nendobj\n");
   }

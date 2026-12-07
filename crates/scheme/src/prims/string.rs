@@ -441,12 +441,12 @@ fn is_suffix(x: &str, y: &str, ci: bool) -> bool {
 type SharedSearch = (Rc<str>, Range<usize>, Box<str>, Option<usize>);
 
 thread_local! {
-    /// Recent searches in shared buffers, which are never modified (a
-    /// string that shares one copies it before changing), so the result of
-    /// a search stays valid; holding the buffer keeps its address from
-    /// being reused.  `svg-defs` in `output-svg.scm` searches the whole
-    /// SVG font for `</defs>` for each glyph it draws.
-    static SHARED_SEARCHES: RefCell<Vec<SharedSearch>> = const { RefCell::new(Vec::new()) };
+  /// Recent searches in shared buffers, which are never modified (a
+  /// string that shares one copies it before changing), so the result of
+  /// a search stays valid; holding the buffer keeps its address from
+  /// being reused.  `svg-defs` in `output-svg.scm` searches the whole
+  /// SVG font for `</defs>` for each glyph it draws.
+  static SHARED_SEARCHES: RefCell<Vec<SharedSearch>> = const { RefCell::new(Vec::new()) };
 }
 
 const SHARED_SEARCHES_MAX: usize = 8;

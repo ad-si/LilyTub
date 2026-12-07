@@ -26,11 +26,11 @@ pub struct AllFontMetrics {
 }
 
 thread_local! {
-    /// `all_fonts_global`.
-    static ALL_FONTS_GLOBAL: RefCell<Option<Rc<AllFontMetrics>>> = const { RefCell::new(None) };
-    /// The configuration for the Emmentaler fonts never changes, so it
-    /// is shared by all sessions.
-    static EMMENTALER_FONT_CONFIG: RefCell<Option<Rc<FontConfig>>> = const { RefCell::new(None) };
+  /// `all_fonts_global`.
+  static ALL_FONTS_GLOBAL: RefCell<Option<Rc<AllFontMetrics>>> = const { RefCell::new(None) };
+  /// The configuration for the Emmentaler fonts never changes, so it
+  /// is shared by all sessions.
+  static EMMENTALER_FONT_CONFIG: RefCell<Option<Rc<FontConfig>>> = const { RefCell::new(None) };
 }
 
 impl AllFontMetrics {

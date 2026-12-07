@@ -314,7 +314,7 @@ pub fn as_stencil(v: Value) -> Option<&'static Stencil> {
 // ---- stencil heads ----------------------------------------------------------
 
 thread_local! {
-    static HEADS: RefCell<Vec<Value>> = const { RefCell::new(Vec::new()) };
+  static HEADS: RefCell<Vec<Value>> = const { RefCell::new(Vec::new()) };
 }
 
 pub fn register_stencil_head(symbol: Value) {

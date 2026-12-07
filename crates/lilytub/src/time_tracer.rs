@@ -22,8 +22,8 @@ struct TimeTracer {
 }
 
 thread_local! {
-    static TRACER: RefCell<TimeTracer> =
-        const { RefCell::new(TimeTracer { buffered_output: String::new(), enabled: true, pid: 0, file: None, epoch: None }) };
+  static TRACER: RefCell<TimeTracer> =
+    const { RefCell::new(TimeTracer { buffered_output: String::new(), enabled: true, pid: 0, file: None, epoch: None }) };
 }
 
 impl TimeTracer {

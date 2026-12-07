@@ -68,10 +68,10 @@ pub enum OpenError {
 }
 
 thread_local! {
-    static FILES: RefCell<HashMap<String, &'static [u8]>> = RefCell::new(HashMap::new());
-    static FACES: RefCell<HashMap<(String, u32), &'static FontFace>> = RefCell::new(HashMap::new());
-    /// The cache of `get_postscript_name`, keyed by the name FreeType reports.
-    static CFF_NAMES: RefCell<HashMap<String, String>> = RefCell::new(HashMap::new());
+  static FILES: RefCell<HashMap<String, &'static [u8]>> = RefCell::new(HashMap::new());
+  static FACES: RefCell<HashMap<(String, u32), &'static FontFace>> = RefCell::new(HashMap::new());
+  /// The cache of `get_postscript_name`, keyed by the name FreeType reports.
+  static CFF_NAMES: RefCell<HashMap<String, String>> = RefCell::new(HashMap::new());
 }
 
 fn be16(data: &[u8], at: usize) -> Option<u32> {

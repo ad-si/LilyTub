@@ -59,15 +59,15 @@ impl Object for Scale {
 /// variable of the `(lily)` module.
 fn default_scale() -> &'static Scale {
   thread_local! {
-      static FALLBACK: &'static Scale = Box::leak(Box::new(Scale::new(vec![
-          Rational::from(0),
-          Rational::from(1),
-          Rational::from(2),
-          Rational::new(5, 2),
-          Rational::new(7, 2),
-          Rational::new(9, 2),
-          Rational::new(11, 2),
-      ])));
+    static FALLBACK: &'static Scale = Box::leak(Box::new(Scale::new(vec![
+      Rational::from(0),
+      Rational::from(1),
+      Rational::from(2),
+      Rational::new(5, 2),
+      Rational::new(7, 2),
+      Rational::new(9, 2),
+      Rational::new(11, 2),
+    ])));
   }
   match lily!("default-global-scale").downcast::<Scale>() {
     Some(scale) => scale,

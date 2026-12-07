@@ -901,9 +901,9 @@ impl std::fmt::Debug for Value {
 // ---- symbols and keywords -------------------------------------------------
 
 thread_local! {
-    static SYMBOLS: RefCell<FxHashMap<&'static str, Value>> = RefCell::new(FxHashMap::default());
-    static KEYWORDS: RefCell<FxHashMap<Value, Value>> = RefCell::new(FxHashMap::default());
-    static GENSYM_COUNTER: Cell<u64> = const { Cell::new(0) };
+  static SYMBOLS: RefCell<FxHashMap<&'static str, Value>> = RefCell::new(FxHashMap::default());
+  static KEYWORDS: RefCell<FxHashMap<Value, Value>> = RefCell::new(FxHashMap::default());
+  static GENSYM_COUNTER: Cell<u64> = const { Cell::new(0) };
 }
 
 /// Returns the interned symbol named `name`.
@@ -955,19 +955,19 @@ pub fn keyword_str(name: &str) -> Value {
 /// Interned symbol with a per-call-site cache.
 #[macro_export]
 macro_rules! sym {
-    ($name:expr) => {{
-        thread_local! {
-            static CACHE: ::std::cell::Cell<Option<$crate::Value>> = const { ::std::cell::Cell::new(None) };
-        }
-        CACHE.with(|c| match c.get() {
-            Some(v) => v,
-            None => {
-                let v = $crate::intern($name);
-                c.set(Some(v));
-                v
-            }
-        })
-    }};
+  ($name:expr) => {{
+    thread_local! {
+      static CACHE: ::std::cell::Cell<Option<$crate::Value>> = const { ::std::cell::Cell::new(None) };
+    }
+    CACHE.with(|c| match c.get() {
+      Some(v) => v,
+      None => {
+        let v = $crate::intern($name);
+        c.set(Some(v));
+        v
+      }
+    })
+  }};
 }
 
 // ---- equivalence ----------------------------------------------------------

@@ -422,8 +422,8 @@ impl VaticanaLigatureEngraver {
       let pitch = pitch_steps(augmented)?;
       if pitch == new_pitch {
         primitive.warning(
-                    "Ambiguous use of dots in ligature: there are multiple dotted notes with the same pitch.  The ligature should be split.",
-                );
+          "Ambiguous use of dots in ligature: there are multiple dotted notes with the same pitch.  The ligature should be split.",
+        );
         // Suppress multiple identical warnings.
         return Ok(());
       }
@@ -541,8 +541,8 @@ impl GregorianLigatureEngraverImpl for VaticanaLigatureEngraver {
         self.augmented_primitives.borrow_mut().push(primitive);
       } else if !self.augmented_primitives.borrow().is_empty() {
         primitive.warning(
-                    "This ligature has a dotted head followed by a non-dotted head.  The ligature should be split after the last dotted head before this head.",
-                );
+          "This ligature has a dotted head followed by a non-dotted head.  The ligature should be split after the last dotted head before this head.",
+        );
       }
 
       if is_stacked_head(prefix_set, context_info) {

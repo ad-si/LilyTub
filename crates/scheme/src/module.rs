@@ -58,15 +58,15 @@ impl Object for Module {
 }
 
 thread_local! {
-    /// The root of the module tree: the module named `()`.
-    static ROOT: Cell<Option<Value>> = const { Cell::new(None) };
-    static CURRENT: Cell<Option<Value>> = const { Cell::new(None) };
-    static CORE: Cell<Option<Value>> = const { Cell::new(None) };
-    static LOADER: Cell<Option<ModuleLoader>> = const { Cell::new(None) };
-    /// The built-in bindings moved out of the core module into library
-    /// modules (see [`relocate_library_bindings`]).
-    static LIBRARY: RefCell<FxHashMap<Value, Value>> = RefCell::new(FxHashMap::default());
-    static BUILTINS: Cell<Option<Value>> = const { Cell::new(None) };
+  /// The root of the module tree: the module named `()`.
+  static ROOT: Cell<Option<Value>> = const { Cell::new(None) };
+  static CURRENT: Cell<Option<Value>> = const { Cell::new(None) };
+  static CORE: Cell<Option<Value>> = const { Cell::new(None) };
+  static LOADER: Cell<Option<ModuleLoader>> = const { Cell::new(None) };
+  /// The built-in bindings moved out of the core module into library
+  /// modules (see [`relocate_library_bindings`]).
+  static LIBRARY: RefCell<FxHashMap<Value, Value>> = RefCell::new(FxHashMap::default());
+  static BUILTINS: Cell<Option<Value>> = const { Cell::new(None) };
 }
 
 /// The module in which the built-in macros and Rust code resolve names: it

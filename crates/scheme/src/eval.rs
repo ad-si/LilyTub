@@ -22,11 +22,11 @@ const INLINE_ARGS: usize = 8;
 const MAX_DEPTH: usize = 180_000;
 
 thread_local! {
-    /// Active closure calls, innermost last.  Entries of calls that exited
-    /// by a throw are left in place until the throw is caught, so that an
-    /// uncaught error can still report where it came from.
-    static CALLS: RefCell<Vec<&'static Lambda>> = const { RefCell::new(Vec::new()) };
-    static APPLY_PRIM: Cell<Option<Value>> = const { Cell::new(None) };
+  /// Active closure calls, innermost last.  Entries of calls that exited
+  /// by a throw are left in place until the throw is caught, so that an
+  /// uncaught error can still report where it came from.
+  static CALLS: RefCell<Vec<&'static Lambda>> = const { RefCell::new(Vec::new()) };
+  static APPLY_PRIM: Cell<Option<Value>> = const { Cell::new(None) };
 }
 
 pub(crate) fn set_apply_prim(v: Value) {
@@ -726,7 +726,7 @@ pub fn eval_str(text: &str) -> R {
 }
 
 thread_local! {
-    static LOAD_STACK: RefCell<Vec<Value>> = const { RefCell::new(Vec::new()) };
+  static LOAD_STACK: RefCell<Vec<Value>> = const { RefCell::new(Vec::new()) };
 }
 
 /// The file currently being loaded, or `#f`.

@@ -44,9 +44,9 @@ pub fn lowlevel_make_syntax(
 /// from `(lily ly-syntax-constructors)`.
 #[macro_export]
 macro_rules! make_syntax {
-    ($parser:expr, $name:expr, $location:expr $(, $arg:expr)* $(,)?) => {
-        $crate::parser::support::lowlevel_make_syntax($parser, $location, $crate::syntax!($name), &[$($arg),*])
-    };
+  ($parser:expr, $name:expr, $location:expr $(, $arg:expr)* $(,)?) => {
+    $crate::parser::support::lowlevel_make_syntax($parser, $location, $crate::syntax!($name), &[$($arg),*])
+  };
 }
 
 /// `START_MAKE_SYNTAX`: a constructor call to be completed later.

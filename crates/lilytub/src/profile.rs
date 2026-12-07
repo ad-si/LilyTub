@@ -21,7 +21,7 @@ pub enum LookupTable {
 }
 
 thread_local! {
-    static TABLES: [Cell<Option<Value>>; 3] = const { [Cell::new(None), Cell::new(None), Cell::new(None)] };
+  static TABLES: [Cell<Option<Value>>; 3] = const { [Cell::new(None), Cell::new(None), Cell::new(None)] };
 }
 
 fn table(which: LookupTable) -> Option<Value> {

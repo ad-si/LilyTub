@@ -79,11 +79,11 @@ impl Object for Instance {
 }
 
 thread_local! {
-    /// Instance address -> wrapping value, so that printing can dispatch.
-    static INSTANCES: RefCell<FxHashMap<usize, Value>> = RefCell::new(FxHashMap::default());
-    static BUILTIN_CLASSES: RefCell<FxHashMap<&'static str, Value>> = RefCell::new(FxHashMap::default());
-    /// Methods added to primitive procedures, by primitive name.
-    static PRIMITIVE_METHODS: RefCell<FxHashMap<&'static str, Vec<Method>>> = RefCell::new(FxHashMap::default());
+  /// Instance address -> wrapping value, so that printing can dispatch.
+  static INSTANCES: RefCell<FxHashMap<usize, Value>> = RefCell::new(FxHashMap::default());
+  static BUILTIN_CLASSES: RefCell<FxHashMap<&'static str, Value>> = RefCell::new(FxHashMap::default());
+  /// Methods added to primitive procedures, by primitive name.
+  static PRIMITIVE_METHODS: RefCell<FxHashMap<&'static str, Vec<Method>>> = RefCell::new(FxHashMap::default());
 }
 
 fn self_value(instance: &Instance) -> Option<Value> {

@@ -16,7 +16,7 @@ pub struct Thrown;
 pub type R<T = Value> = Result<T, Thrown>;
 
 thread_local! {
-    static PENDING: Cell<(Value, Value)> = const { Cell::new((Value::FALSE, Value::NIL)) };
+  static PENDING: Cell<(Value, Value)> = const { Cell::new((Value::FALSE, Value::NIL)) };
 }
 
 /// Throws `key` with the argument list `args`.

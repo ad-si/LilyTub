@@ -20,12 +20,12 @@ use crate::translator::{Translator, TranslatorImpl, add_translator};
 use crate::{lily, warn};
 
 thread_local! {
-    // Upstream would prefer to have these in Performance, so that they
-    // can be reset for each new MIDI file output.  For now, the last
-    // Staff_performer cleans up during its finalize method.
-    static STATIC_CHANNEL_MAP: RefCell<HashMap<String, i32>> = RefCell::new(HashMap::new());
-    static CHANNEL_COUNT: Cell<i32> = const { Cell::new(0) };
-    static STAFF_PERFORMER_COUNT: Cell<i32> = const { Cell::new(0) };
+  // Upstream would prefer to have these in Performance, so that they
+  // can be reset for each new MIDI file output.  For now, the last
+  // Staff_performer cleans up during its finalize method.
+  static STATIC_CHANNEL_MAP: RefCell<HashMap<String, i32>> = RefCell::new(HashMap::new());
+  static CHANNEL_COUNT: Cell<i32> = const { Cell::new(0) };
+  static STAFF_PERFORMER_COUNT: Cell<i32> = const { Cell::new(0) };
 }
 
 pub struct StaffPerformer {

@@ -12,8 +12,8 @@ const CHUNK_SIZE: usize = 4 << 20;
 const ALIGN: usize = 8;
 
 thread_local! {
-    static BUMP: Cell<(usize, usize)> = const { Cell::new((0, 0)) };
-    static ALLOCATED: Cell<usize> = const { Cell::new(0) };
+  static BUMP: Cell<(usize, usize)> = const { Cell::new((0, 0)) };
+  static ALLOCATED: Cell<usize> = const { Cell::new(0) };
 }
 
 #[cold]

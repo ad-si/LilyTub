@@ -263,7 +263,7 @@ pub type CoreFn =
 pub type RewriteFn = fn(&Compiler, Value) -> R<Value>;
 
 thread_local! {
-    static GLOBAL_REFS: RefCell<FxHashMap<(Value, Value), &'static GlobalRef>> = RefCell::new(FxHashMap::default());
+  static GLOBAL_REFS: RefCell<FxHashMap<(Value, Value), &'static GlobalRef>> = RefCell::new(FxHashMap::default());
 }
 
 pub fn global_ref(module: Value, symbol: Value) -> &'static GlobalRef {

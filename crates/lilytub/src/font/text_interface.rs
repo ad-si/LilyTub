@@ -17,12 +17,12 @@ use crate::stencil::Stencil;
 use crate::{lily, program_option, warn};
 
 thread_local! {
-    // The replacement alist is set up in the layout block, so it is the
-    // same across invocations and worth caching.
-    static REPLACEMENT_CACHE: RefCell<BTreeMap<Vec<u8>, Value>> = const { RefCell::new(BTreeMap::new()) };
-    static REPLACEMENT_MAX: Cell<usize> = const { Cell::new(0) };
-    static REPLACEMENT_CACHE_ALIST_KEY: Cell<Value> = const { Cell::new(Value::UNDEFINED) };
-    static MARKUP_DEPTH: Cell<usize> = const { Cell::new(0) };
+  // The replacement alist is set up in the layout block, so it is the
+  // same across invocations and worth caching.
+  static REPLACEMENT_CACHE: RefCell<BTreeMap<Vec<u8>, Value>> = const { RefCell::new(BTreeMap::new()) };
+  static REPLACEMENT_MAX: Cell<usize> = const { Cell::new(0) };
+  static REPLACEMENT_CACHE_ALIST_KEY: Cell<Value> = const { Cell::new(Value::UNDEFINED) };
+  static MARKUP_DEPTH: Cell<usize> = const { Cell::new(0) };
 }
 
 fn populate_cache(alist: Value) {

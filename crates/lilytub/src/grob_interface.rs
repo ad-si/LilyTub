@@ -11,7 +11,7 @@ use crate::scm::assert_type;
 use crate::warn;
 
 thread_local! {
-    static ALL_IFACES: Cell<Option<Value>> = const { Cell::new(None) };
+  static ALL_IFACES: Cell<Option<Value>> = const { Cell::new(None) };
 }
 
 /// The hash table mapping interface names to `(name description properties)`.

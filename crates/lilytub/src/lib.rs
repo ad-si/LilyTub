@@ -115,7 +115,7 @@ pub use mimalloc::MiMalloc as Allocator;
 /// static GLOBAL: lilytub::Allocator = lilytub::Allocator;
 ///
 /// fn main() -> std::process::ExitCode {
-///     lilytub::main()
+///   lilytub::main()
 /// }
 /// ```
 ///

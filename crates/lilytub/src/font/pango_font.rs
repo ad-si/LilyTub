@@ -129,9 +129,9 @@ fn ft_synthetic_slant(p: Offset) -> Offset {
 }
 
 thread_local! {
-    /// `approximate_char_width` of the fonts' metrics, per font
-    /// configuration, face and size.
-    static APPROXIMATE_CHAR_WIDTHS: RefCell<HashMap<(usize, String, u32, i32), i32>> = RefCell::new(HashMap::new());
+  /// `approximate_char_width` of the fonts' metrics, per font
+  /// configuration, face and size.
+  static APPROXIMATE_CHAR_WIDTHS: RefCell<HashMap<(usize, String, u32, i32), i32>> = RefCell::new(HashMap::new());
 }
 
 impl SizedFont {

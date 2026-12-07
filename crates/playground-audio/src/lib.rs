@@ -28,10 +28,10 @@ const WAV_SAMPLE_RATE: u32 = 44_100;
 const START_TOLERANCE_SECONDS: f64 = 1e-3;
 
 thread_local! {
-    /// Why the last `player_new` or `wav_render` failed.
-    static ERROR: RefCell<String> = const { RefCell::new(String::new()) };
-    /// The WAV file `wav_render` wrote last.
-    static WAV: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
+  /// Why the last `player_new` or `wav_render` failed.
+  static ERROR: RefCell<String> = const { RefCell::new(String::new()) };
+  /// The WAV file `wav_render` wrote last.
+  static WAV: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
 }
 
 /// The MIDI file `midi` as a WAV file, as `lilytub audio` writes it:
