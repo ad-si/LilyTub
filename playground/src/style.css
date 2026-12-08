@@ -210,6 +210,8 @@ button.primary {
   color: var(--muted);
 }
 .group button:last-child { border-radius: 0 6px 6px 0; }
+/* Above its neighbours, which would cover its left and right borders. */
+.group button.active { position: relative; border-color: var(--accent); color: var(--accent); }
 
 .check {
   display: inline-flex;

@@ -375,6 +375,96 @@ for (const [label, text, settings, expected] of [
   }
 }
 
+// The transpose buttons: every score is transposed once, whichever
+// handlers pass it on (bare music, a \score shared by a variable, one in
+// a \book, with and without the \midi blocks the page adds and with
+// \articulate), its chord names with it, and the point-and-click links
+// still point into the source.
+const { transposeCode } = await import(pathToFileURL(path.join(here, "src/transpose.js")))
+const transposeSource = String.raw`\version "2.26.0"
+music = \relative { \key g \major g'4 a b c }
+\score { << \chords { g1 } \new Staff \music >> \layout { } \midi { } }
+\book { \score { \music } }
+\relative { c''1 }
+`
+/** The keys of the MIDI files' note-on events, in order, file by file. */
+function midiNotes(r) {
+  return [...r.files.keys()]
+    .filter((name) => /\.midi?$/.test(name))
+    .sort()
+    .flatMap((name) => {
+      const b = r.files.get(name)
+      const notes = []
+      for (let p = 14; p < b.length; ) {
+        const end = p + 8 + new DataView(b.buffer, b.byteOffset + p + 4, 4).getUint32(0)
+        let i = p + 8
+        let running = 0
+        const vlq = () => {
+          let v = 0
+          let c
+          do {
+            c = b[i++]
+            v = (v << 7) | (c & 127)
+          } while (c & 128)
+          return v
+        }
+        while (i < end) {
+          vlq()
+          let status = b[i]
+          if (status & 128) i++
+          else status = running
+          running = status
+          if (status === 0xff || status === 0xf0 || status === 0xf7) {
+            if (status === 0xff) i++ // The meta event's type.
+            const length = vlq()
+            i += length
+          } else {
+            const kind = status & 0xf0
+            if (kind === 0x90 && b[i + 1]) notes.push(b[i])
+            i += kind === 0xc0 || kind === 0xd0 ? 1 : 2
+          }
+        }
+        p = end
+      }
+      return notes
+    })
+}
+for (const [label, settings] of [
+  ["", ""],
+  [" with add-midi", ADD_MIDI_CODE],
+  [" with articulate and add-midi", MIDI_SCORES_CODE + ARTICULATE_CODE + "TRANSPOSE" + ADD_MIDI_CODE],
+  [" before add-midi", "TRANSPOSE" + ADD_MIDI_CODE],
+  [" after add-midi", ADD_MIDI_CODE + "TRANSPOSE"],
+]) {
+  const run = (semitones) => {
+    const code = transposeCode(semitones)
+    return lilytub.compile(transposeSource, {
+      settings: settings.includes("TRANSPOSE") ? settings.replace("TRANSPOSE", code) : code + settings,
+    })
+  }
+  const plain = await run(0)
+  const r = await run(-3)
+  const problems = r.log.filter(({ line }) => /error|warning/.test(line))
+  for (const { line } of problems) console.error(`  ${line}`)
+  const before = midiNotes(plain)
+  const after = midiNotes(r)
+  const svg = [...r.files.keys()]
+    .filter((name) => name.endsWith(".svg"))
+    .map((name) => new TextDecoder().decode(r.files.get(name)))
+    .join("\n")
+  console.log(`transpose${label}: exit ${r.exitCode}, ${before.join(" ")} → ${after.join(" ")}`)
+  failures.push(
+    ...[
+      (r.exitCode !== 0 || problems.length) && `transpose${label}: exit ${r.exitCode}, ${problems.length} messages`,
+      !(before.length && after.length === before.length && after.every((key, i) => key === before[i] - 3)) &&
+        `transpose${label}: the MIDI notes are ${after.join(" ")}, not ${before.map((key) => key - 3).join(" ")}`,
+      // G down a minor third.
+      !svg.includes(">E</tspan>") && `transpose${label}: no E chord name`,
+      !svg.includes("textedit:///work/score.ly:2:") && `transpose${label}: no point-and-click link into the source`,
+    ].filter(Boolean),
+  )
+}
+
 // The messages the page shows as the editor's diagnostics.
 const errorResult = await lilytub.compile(`\\version "2.26.0"\n{ c'4 \\undefinedThing d' }\n`)
 if (!errorResult.log.some(({ line }) => /^\/work\/score\.ly:2:7: error:/.test(line))) {

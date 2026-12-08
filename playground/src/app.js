@@ -6,6 +6,7 @@ import { DEBUG_OPTIONS, debugSettings } from "./debug.js"
 import { createEditor } from "./editor.js"
 import { midiTiming } from "./midi-timing.js"
 import { MIDI_SCORES_CODE, MIDI_SCORES_FILE, midiScores } from "./midi-scores.js"
+import { MAX_SEMITONES, transposeCode, transposedKey } from "./transpose.js"
 import * as platform from "./platform.js"
 
 const $ = (id) => document.getElementById(id)
@@ -885,15 +886,53 @@ articulate.addEventListener("change", () => {
   engrave()
 })
 
-/** The LilyPond code that the aids chosen, and \articulate, need included
- * before the score, and with `midi`, that which tells the scores of the
- * MIDI files and that which gives each score a \midi block when the
- * source has none, for the MIDI files to play (the PDF download needs
- * neither). */
+// ---------------------------------------------------------------------
+// Transposition (see transpose.js): of what is engraved and played, not
+// of the source, and only for this session, so that a score opened later
+// is not shown in another key unnoticed
+
+/** The semitones the music is transposed by. */
+let semitones = 0
+const transposeDown = $("transpose-down")
+const transposeUp = $("transpose-up")
+const transposeReset = $("transpose-reset")
+
+function updateTranspose() {
+  const sign = semitones > 0 ? "+" : "−"
+  transposeReset.textContent = semitones ? `${sign}${Math.abs(semitones)}` : "Transpose"
+  transposeReset.title = semitones
+    ? `Transposed ${semitones > 0 ? "up" : "down"} ${Math.abs(semitones)} semitone${Math.abs(semitones) === 1 ? "" : "s"}, from C to ${transposedKey(semitones)}; click to undo`
+    : "Transpose the music engraved and played, not the source, with the buttons beside"
+  transposeReset.classList.toggle("active", semitones !== 0)
+  transposeDown.disabled = semitones <= -MAX_SEMITONES
+  transposeUp.disabled = semitones >= MAX_SEMITONES
+}
+
+function transpose(value) {
+  value = Math.max(-MAX_SEMITONES, Math.min(MAX_SEMITONES, value))
+  if (value === semitones) return
+  semitones = value
+  updateTranspose()
+  engrave()
+}
+
+transposeDown.addEventListener("click", () => transpose(semitones - 1))
+transposeUp.addEventListener("click", () => transpose(semitones + 1))
+transposeReset.addEventListener("click", () => transpose(0))
+updateTranspose()
+
+/** The LilyPond code that the aids chosen, \articulate and the
+ * transposition need included before the score, and with `midi`, that
+ * which tells the scores of the MIDI files and that which gives each score
+ * a \midi block when the source has none, for the MIDI files to play (the
+ * PDF download needs neither).  ADD_MIDI_CODE comes after the
+ * transposition's, replacing its music handlers: bare music is then
+ * transposed as a score. */
 const currentSettings = ({ midi = true } = {}) =>
   (midi ? MIDI_SCORES_CODE : "") +
   debugSettings([...debugKeys]) +
   (articulate.checked && !articulatedInSource ? ARTICULATE_CODE : "") +
+  transposeCode(semitones) +
   (midi && !midiInSource ? ADD_MIDI_CODE : "")
 
 // ---------------------------------------------------------------------
