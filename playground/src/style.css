@@ -126,6 +126,8 @@ html.studio [data-only="web"] {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
+  /* Controls that wrap stay on the right, under the ones they follow. */
+  justify-content: flex-end;
   gap: 6px;
   min-height: 44px;
   padding: 6px 10px;
@@ -174,8 +176,39 @@ button.primary {
 }
 
 .group { display: inline-flex; }
+
+/* Controls that belong together, wrapped to the next line as a whole
+   rather than one by one, with a line between neighbours on the same
+   line (app.js marks the ones that start a line). */
+.toolbar.sections { column-gap: 25px; }
+.section {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.section + .section:not(.line-start)::before {
+  content: "";
+  position: absolute;
+  left: -13px;
+  top: 4px;
+  bottom: 4px;
+  width: 1px;
+  background: var(--border);
+}
 .group button { border-radius: 0; margin-left: -1px; }
 .group button:first-child { border-radius: 6px 0 0 6px; margin-left: 0; }
+/* What the buttons after it do, as the group's first segment. */
+.group-label {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px 0 0 6px;
+  background: var(--panel);
+  color: var(--muted);
+}
 .group button:last-child { border-radius: 0 6px 6px 0; }
 
 .check {

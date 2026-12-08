@@ -533,6 +533,23 @@ $("zoom-out").addEventListener("click", () => setZoom(Math.max(0.25, currentZoom
 $("zoom-fit").addEventListener("click", () => setZoom(null))
 new ResizeObserver(() => zoom === null && applyZoom()).observe(pages)
 
+/* Marks the toolbar sections that wrapped to the start of a line, which
+ * show no separator before them. */
+{
+  const toolbar = document.querySelector(".toolbar.sections")
+  const markLineStarts = () => {
+    let previous = null
+    for (const section of toolbar.querySelectorAll(":scope > .section")) {
+      const below = previous !== null && section.offsetTop >= previous.offsetTop + previous.offsetHeight
+      section.classList.toggle("line-start", below)
+      previous = section
+    }
+  }
+  const observer = new ResizeObserver(markLineStarts)
+  observer.observe(toolbar)
+  observer.observe(status)
+}
+
 /** The scale of the pages relative to their natural size (1 mm = 1 mm). */
 function currentZoom() {
   if (zoom !== null) return zoom
