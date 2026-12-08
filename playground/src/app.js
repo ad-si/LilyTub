@@ -881,6 +881,11 @@ const currentSettings = ({ midi = true } = {}) =>
 
 // ---------------------------------------------------------------------
 // Log
+//
+// The log is shown only while it holds more than LilyPond's progress
+// report ("Parsing...", "Success: …"): a clean run has nothing to say.
+
+const PROGRESS = /^(Processing|Parsing|Interpreting|Preprocessing|Finding|Fitting|Drawing|Layout|Converting|MIDI output|Success)/
 
 function appendLog(stream, line) {
   if (/^Changing working directory to/.test(line)) return
@@ -889,9 +894,9 @@ function appendLog(stream, line) {
   div.className = "line"
   if (/\berror:/.test(text)) div.classList.add("error")
   else if (/\bwarning:/.test(text)) div.classList.add("warning")
-  else if (/^(Processing|Parsing|Interpreting|Preprocessing|Finding|Fitting|Drawing|Layout|Converting|MIDI output|Success)/.test(text)) {
-    div.classList.add("progress")
-  }
+  else if (PROGRESS.test(text)) div.classList.add("progress")
+  if (div.classList.contains("progress") || !text.trim()) div.classList.add("routine")
+  else log.hidden = false
   let last = 0
   for (const match of text.matchAll(/score\.ly:(\d+):(\d+)/g)) {
     div.append(text.slice(last, match.index))
@@ -1100,6 +1105,7 @@ function finish(message) {
   }
   const ms = Math.round(message.milliseconds)
   const errors = log.querySelectorAll(".line.error").length
+  log.hidden = !log.querySelector(".line:not(.routine)")
   if (message.exitCode === 0) {
     setStats(output.pages.length, ms)
   } else {
