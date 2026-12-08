@@ -199,6 +199,26 @@ button.primary {
 
 .status.error { color: var(--error); }
 
+/* Short enough to show whole: the toolbar wraps before cutting it. */
+.status.stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: max-content;
+}
+.stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-variant-numeric: tabular-nums;
+}
+/* A long file name is cut short; the tooltip has it whole. */
+.stat.file-name span {
+  max-width: 16em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .editor {
   display: flex;
   flex: 1;
@@ -375,24 +395,24 @@ button.primary {
 }
 
 /* The play button while the synthesizer is downloaded: a spinner in
-   place of the ■ of "■ Stop". */
-#play.loading::before {
+   place of the ■ of "■ Stop".  The status while a score is engraved. */
+#play.loading::before, .spinner {
   content: "";
   display: inline-block;
   width: 9px;
   height: 9px;
-  margin-right: 6px;
   vertical-align: -1px;
   border: 2px solid currentColor;
   border-right-color: transparent;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
+#play.loading::before { margin-right: 6px; }
 
 @keyframes spin { to { transform: rotate(360deg); } }
 
 @media (prefers-reduced-motion: reduce) {
-  #play.loading::before { animation: none; }
+  #play.loading::before, .spinner { animation: none; }
 }
 
 /* A drop-down of checkboxes (the Debug menu). */

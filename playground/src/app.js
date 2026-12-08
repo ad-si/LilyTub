@@ -273,7 +273,7 @@ $("download-pdf").addEventListener("click", () => {
   const cropped = crop.checked
   pdfJob = { id, timer, stem: fileStem(source.value), cropped, errors: [] }
   updatePdfButton()
-  setStatus("Engraving the PDF…")
+  setBusy("Engraving the PDF…")
   worker.postMessage({
     type: "compile",
     id,
@@ -300,7 +300,7 @@ async function finishPdf(message) {
   }
   const name = await save([{ name: `${stem}${suffix}`, bytes: pdf }], "application/pdf")
   if (!name) return
-  if (message.exitCode === 0) setStatus(`Wrote ${name}; engraved in ${Math.round(message.milliseconds)} ms`)
+  if (message.exitCode === 0) setWritten(name, Math.round(message.milliseconds))
   else setStatus(`Wrote ${name} despite errors${firstError}`, true)
 }
 
@@ -927,6 +927,53 @@ function setStatus(text, isError = false) {
   status.textContent = text
   status.title = text
   status.classList.toggle("error", isError)
+  status.classList.remove("stats")
+}
+
+/* Shows `parts` (elements) in place of `text`, which stays as the
+ * tooltip and is what screen readers read. */
+function setStatusParts(text, parts) {
+  const sentence = document.createElement("span")
+  sentence.className = "sr-only"
+  sentence.textContent = text
+  for (const part of parts) part.setAttribute("aria-hidden", "true")
+  status.replaceChildren(sentence, ...parts)
+  status.title = text
+  status.classList.remove("error")
+  status.classList.add("stats")
+}
+
+/* A spinner in place of `text`. */
+function setBusy(text) {
+  const spinner = document.createElement("span")
+  spinner.className = "spinner"
+  setStatusParts(text, [spinner])
+}
+
+const PAGE_ICON = '<path d="M4 1.5h5.5L12.5 4.5v10h-8.5z M9.5 1.5v3h3"/>'
+const CLOCK_ICON = '<circle cx="8" cy="8" r="6.25"/><path d="M8 4.5V8l2.5 1.5"/>'
+
+/** An icon followed by `value`. */
+function stat(paths, value) {
+  const part = document.createElement("span")
+  part.className = "stat"
+  part.innerHTML = `<svg class="icon" viewBox="0 0 16 16">${paths}</svg><span></span>`
+  part.lastChild.textContent = value
+  return part
+}
+
+/* The outcome of an engraving, as icons and numbers that fit where the
+ * sentence would be cut short. */
+function setStats(pages, ms) {
+  const text = `Engraved ${pages} page${pages === 1 ? "" : "s"} in ${ms} ms`
+  setStatusParts(text, [stat(PAGE_ICON, String(pages)), stat(CLOCK_ICON, `${ms} ms`)])
+}
+
+/* A written file and how long it took to engrave. */
+function setWritten(name, ms) {
+  const file = stat(PAGE_ICON, name)
+  file.classList.add("file-name")
+  setStatusParts(`Wrote ${name}; engraved in ${ms} ms`, [file, stat(CLOCK_ICON, `${ms} ms`)])
 }
 
 // ---------------------------------------------------------------------
@@ -1017,7 +1064,7 @@ function engrave() {
   running = { id, timer, stem: fileStem(source.value), version: sourceVersion, mark: source.mark(), messages: [] }
   log.replaceChildren()
   pages.classList.add("stale")
-  setStatus("Engraving…")
+  setBusy("Engraving…")
   worker.postMessage({
     type: "compile",
     id,
@@ -1054,8 +1101,7 @@ function finish(message) {
   const ms = Math.round(message.milliseconds)
   const errors = log.querySelectorAll(".line.error").length
   if (message.exitCode === 0) {
-    const pageCount = `${output.pages.length} page${output.pages.length === 1 ? "" : "s"}`
-    setStatus(`Engraved ${pageCount} in ${ms} ms`)
+    setStats(output.pages.length, ms)
   } else {
     const count = errors ? ` (${errors} error${errors === 1 ? "" : "s"})` : ""
     setStatus(`Failed${count} after ${ms} ms`, true)
