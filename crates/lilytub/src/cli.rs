@@ -399,13 +399,15 @@ fn parse_argv(args: &[String]) -> CommandLine {
 
 /// Whether a `-d` option rules out the krilla backend as the default for
 /// PDF output: a backend chosen explicitly, or output of files that only
-/// the PS backend writes (the PNG images of `-dpreview` and `-dcrop`, the
-/// EPS files of `-dclip-systems` and of the lilypond-book page formats).
+/// the PS backend writes (the PNG images of `-dpreview`, `-dcrop` and
+/// `-dcrop-spaced`, the EPS files of `-dclip-systems` and of the
+/// lilypond-book page formats).
 fn needs_ps_backend(key: &str, val: &str) -> bool {
   match key {
     "backend" => true,
     "preview"
     | "crop"
+    | "crop-spaced"
     | "clip-systems"
     | "separate-page-formats"
     | "tall-page-formats" => val != "#f",

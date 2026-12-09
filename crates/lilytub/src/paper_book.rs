@@ -8,7 +8,9 @@ use lilytub_scheme::{Object, R, Value, apply, error, intern, prim, sym};
 
 use crate::book::PageMarker;
 use crate::geometry::{Axis, DOWN, LEFT, RIGHT, UP, is_number_pair};
-use crate::geometry::{Box as BBox, Interval};
+use crate::geometry::{Box as BBox, Interval, Offset};
+use crate::grob::Grob;
+use crate::layout::page_layout_problem::PageLayoutProblem;
 use crate::ly_module::is_module;
 use crate::music_output::as_music_output;
 use crate::output_def::{OutputDef, as_output_def};
@@ -16,7 +18,9 @@ use crate::paper_score::as_paper_score;
 use crate::parser::support::is_markup_list;
 use crate::prob::{Prob, as_prob};
 use crate::scm::{assert_smob, to_bool, to_real};
+use crate::skyline::Skyline;
 use crate::stencil::{Stencil, as_stencil};
+use crate::stencil_integral::skylines_from_stencil;
 use crate::{global, lily, program_option, scm_var, time_tracer, warn};
 
 /// `scale_output_def`: a copy of the output definition with its
@@ -438,8 +442,14 @@ impl PaperBook {
         Value::list(&formats),
       )?;
     }
-    if get_program_option("crop") {
-      let stencil = apply(lily!("generate-crop-stencil"), &[self.value()])?;
+    // -dcrop-spaced is a LilyTub extension; it takes the place of -dcrop.
+    let crop_spaced = get_program_option("crop-spaced");
+    if crop_spaced || get_program_option("crop") {
+      let stencil = if crop_spaced {
+        self.spaced_crop_stencil()?
+      } else {
+        apply(lily!("generate-crop-stencil"), &[self.value()])?
+      };
       self.output_stencil(
         Value::string(format!("{basename}.cropped")),
         stencil,
@@ -454,6 +464,91 @@ impl PaperBook {
       )?;
     }
     Ok(())
+  }
+
+  /// The stencil of `-dcrop-spaced`, a LilyTub extension: like
+  /// `generate-crop-stencil` (`-dcrop`), all systems and titles without
+  /// the pages, but with the vertical spacing of the page layout between
+  /// them instead of none.  The springs between them are at their natural
+  /// length, as on a ragged-bottom page: pages that are filled to the
+  /// bottom space their systems wider.
+  fn spaced_crop_stencil(&'static self) -> R {
+    let paper_systems = apply(lily!("relevant-book-systems"), &[self.value()])?
+      .iter()
+      .collect::<Vec<_>>();
+    let lines: Vec<Value> = paper_systems
+      .iter()
+      .map(|&ps| {
+        as_prob(ps)
+          .map(|p| p.get_property(sym!("system-grob")))
+          .filter(|&g| Grob::unsmob(g).is_some())
+          .unwrap_or(ps)
+      })
+      .collect();
+    let problem =
+      PageLayoutProblem::new(Some(self), Value::FALSE, Value::list(&lines))?;
+    let mut positions = problem.natural_positions()?.into_iter().peekable();
+
+    let mut result = Stencil::default();
+    // Everything placed so far, from below.
+    let mut placed = Skyline::new(DOWN);
+    let mut placed_any = false;
+    // The height of the last line's bottom spaceable staff, and its
+    // position in the page layout.
+    let mut previous_bottom: Option<(f64, f64)> = None;
+    for (&ps, &line) in paper_systems.iter().zip(&lines) {
+      let Some(prob) = as_prob(ps) else { continue };
+      let stencil_value = prob.get_property(sym!("stencil"));
+      let Some(stencil) = as_stencil(stencil_value) else {
+        continue;
+      };
+      // A system without a VerticalAxisGroup has no place in the layout.
+      let position = positions.next_if(|p| p.line == line);
+
+      // The heights of the first and last spaceable staff in the stencil.
+      let refpoints =
+        Interval::from_value(prob.get_property(sym!("staff-refpoint-extent")));
+      let (top, bottom) =
+        if Grob::unsmob(line).is_some() && !refpoints.is_empty() {
+          (refpoints.at(UP), refpoints.at(DOWN))
+        } else {
+          (0.0, 0.0)
+        };
+
+      // The staves of a system are where its page put them, which is
+      // further apart on a page filled to the bottom, and so are the
+      // loose lines (lyrics, for example) between them and the next
+      // system.  The skylines of the stencils keep those clear of the
+      // next line.
+      let skylines =
+        skylines_from_stencil(stencil_value, Value::FALSE, Axis::X)?;
+      let padding = match &position {
+        _ if to_bool(prob.get_property(sym!("tight-spacing"))) => 0.0,
+        Some(p) => p.padding,
+        None => 0.0,
+      };
+      let by_spacing = match (&position, previous_bottom) {
+        (Some(p), Some((height, layout))) => {
+          Some(height - (p.top - layout) - top)
+        }
+        _ => None,
+      };
+      let by_skylines =
+        placed_any.then(|| -(skylines[UP].distance(&placed, 0.0) + padding));
+      let offset = match (by_spacing, by_skylines) {
+        (Some(a), Some(b)) => a.min(b),
+        (Some(a), None) | (None, Some(a)) => a,
+        (None, None) => 0.0,
+      };
+
+      let mut below = skylines[DOWN].clone();
+      below.raise(offset);
+      placed.merge(&below);
+      placed_any = true;
+      previous_bottom = position.map(|p| (offset + bottom, p.bottom));
+      result.add_stencil(&stencil.translated(Offset::new(0.0, offset))?);
+    }
+    Ok(result.to_value())
   }
 
   fn dump_header_fields(&self, basename: Value, classic: bool) -> R<()> {

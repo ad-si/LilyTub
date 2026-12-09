@@ -133,15 +133,16 @@ export const WORK_PATHS = {
  * added to the search path for `\include`. */
 export function formatArgs(format, crop, paths = WORK_PATHS, includes = []) {
   const args = {
-    // Also writes score.cropped.svg: all systems, without the page.  The
+    // Also writes score.cropped.svg: all systems, without the pages, with
+    // the vertical spacing of the page layout between them.  The
     // point-and-click links (textedit:///work/score.ly:line:char:column)
     // let the page select a grob's source when it is clicked.
-    svg: ["--svg", "-dcrop", "-e", SVG_PATCH],
+    svg: ["--svg", "-dcrop-spaced", "-e", SVG_PATCH],
     // Written by the krilla backend.  Point-and-click links would point
-    // into the engine's working directory.  -dcrop would select the PS
-    // backend (for its cropped PNG), which needs Ghostscript, so the
+    // into the engine's working directory.  -dcrop-spaced would select the
+    // PS backend (for its cropped PNG), which needs Ghostscript, so the
     // backend is given explicitly.
-    pdf: [...(crop ? ["--pdf", "-dbackend=krilla", "-dcrop"] : ["--pdf"]), "-dno-point-and-click"],
+    pdf: [...(crop ? ["--pdf", "-dbackend=krilla", "-dcrop-spaced"] : ["--pdf"]), "-dno-point-and-click"],
   }[format]
   if (!args) throw new Error(`unknown output format: ${format}`)
   return [
@@ -158,8 +159,9 @@ export function formatArgs(format, crop, paths = WORK_PATHS, includes = []) {
 /** Whether a line of a run's log is left out, being about what the
  * playground asks for, not about the score. */
 export function ignoredLogLine(line, crop) {
-  // With -dcrop, upstream adds PNG to the formats of the cropped file
-  // and then warns that the SVG backend cannot write it.
+  // With -dcrop-spaced, as with -dcrop, upstream adds PNG to the formats
+  // of the cropped file and then warns that the SVG backend cannot write
+  // it.
   if (line === "warning: ignoring unsupported formats (png)") return true
   // The same for the krilla backend.
   return crop && line.startsWith("warning: the krilla backend only writes PDF;")

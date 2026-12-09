@@ -36,7 +36,7 @@ point-and-click links) into compressed object streams afterwards
 (`pdf_object_streams.rs`).
 
 It is used when PDF is the only output format and no backend is chosen
-with `-dbackend`. Otherwise, and with `-dpreview`, `-dcrop`,
+with `-dbackend`. Otherwise, and with `-dpreview`, `-dcrop`, `-dcrop-spaced`,
 `-dclip-systems` or the lilypond-book page formats, LilyTub uses LilyPond's
 PS backend and Ghostscript, whose output is byte-identical to LilyPond's
 up to Ghostscript:
@@ -57,6 +57,15 @@ The pages look the same either way, but the files differ:
   a `\table-of-contents` and in other bookparts than the table, and none
   for plain `\label`s.
 - The files are smaller: about half the size with point-and-click.
+
+## Cropped output
+
+`-dcrop` writes `score.cropped.*`: all systems and titles without the
+pages, stacked with no space between them, as in LilyPond.
+`-dcrop-spaced`, a LilyTub extension, writes the same file with the
+vertical spacing of the page layout between them (`system-system-spacing`
+and the like) at its natural length, as on a ragged-bottom page. The
+playground and LilyTub Studio show and download this file when Crop is on.
 
 ## Playing scores
 

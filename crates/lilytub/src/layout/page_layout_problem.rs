@@ -454,6 +454,8 @@ pub fn add_footnotes_to_footer(
 /// `Page_layout_problem::Element`: a system (its live staves) or a title
 /// (a prob); either `staves` is empty or `prob` is `None`.
 struct Element {
+  /// The System grob or the title prob.
+  source: Value,
   prob: Option<&'static Prob>,
   staves: Vec<&'static Grob>,
   min_offsets: Vec<f64>,
@@ -461,6 +463,19 @@ struct Element {
   // considering indentation, from the previous system.
   min_distance: f64,
   padding: f64,
+}
+
+/// Where [`PageLayoutProblem::natural_positions`] puts a system or a
+/// title, down from the top.
+pub struct NaturalPosition {
+  /// The System grob or the title prob.
+  pub line: Value,
+  /// The position of the first spaceable staff (of a title: its refpoint).
+  pub top: f64,
+  /// The position of the last spaceable staff (of a title: its refpoint).
+  pub bottom: f64,
+  /// The padding of the spacing from the line before.
+  pub padding: f64,
 }
 
 /// `Page_layout_problem`: the rods and springs between the staves, systems
@@ -786,6 +801,7 @@ impl PageLayoutProblem {
     }
     self.bottom_skyline = down_skyline;
     self.elements.push(Element {
+      source: sys.self_scm(),
       prob: None,
       staves: elts.clone(),
       min_offsets: minimum_offsets,
@@ -927,6 +943,7 @@ impl PageLayoutProblem {
 
     self.springs.push(spring_copy);
     self.elements.push(Element {
+      source: prob.value(),
       prob: Some(prob),
       staves: Vec::new(),
       min_offsets: Vec::new(),
@@ -1195,6 +1212,42 @@ impl PageLayoutProblem {
       "Page_layout_problem::find_system_offsets: springs and elements disagree"
     );
     Ok(Value::list(&system_offsets))
+  }
+
+  /// Where the springs at their natural length put each system and title:
+  /// the positions the page layout gives them with no page to fill, as on
+  /// a ragged-bottom page that is tall enough.  Unlike `solution`, this
+  /// moves no staves.  A LilyTub extension, for `-dcrop-spaced`.
+  pub fn natural_positions(&self) -> R<Vec<NaturalPosition>> {
+    let mut ends = Vec::with_capacity(self.springs.len() + 1);
+    let mut end = 0.0;
+    ends.push(end);
+    for spring in &self.springs {
+      end += spring.length(0.0);
+      ends.push(end);
+    }
+
+    // Each element takes up one spring per spaceable staff, and at least
+    // one (see `find_system_offsets`).
+    let mut positions = Vec::with_capacity(self.elements.len());
+    let mut spring_idx = 1;
+    for element in &self.elements {
+      let mut springs = 0;
+      for &staff in &element.staves {
+        if is_spaceable(staff)? {
+          springs += 1;
+        }
+      }
+      let springs = springs.max(1);
+      positions.push(NaturalPosition {
+        line: element.source,
+        top: ends[spring_idx],
+        bottom: ends[spring_idx + springs - 1],
+        padding: element.padding,
+      });
+      spring_idx += springs;
+    }
+    Ok(positions)
   }
 
   /// The offsets of the systems on a page that is spaced with the given

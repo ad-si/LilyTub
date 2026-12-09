@@ -279,6 +279,10 @@ thousand Scheme expressions in the file.")
     (crop #f
           "Generate additional, possibly tall single-page
 output file(s) with cropped margins.")
+    (crop-spaced #f
+                 "Like -dcrop, but keep the vertical spacing
+of the page layout between systems (a LilyTub
+extension).")
     (datadir #f
              "LilyPond prefix for data files (read-only)."
              #:type string)
