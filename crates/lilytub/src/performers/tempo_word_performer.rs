@@ -42,9 +42,9 @@ use crate::translator::{
 use crate::translator_listeners;
 
 /// The tempo a ritardando slows to, as a fraction of the tempo before it.
-pub const RIT: (i64, i64) = (7, 10);
+pub const RIT: (i64, i64) = (3, 5);
 /// The same for poco rit.
-pub const POCO_RIT: (i64, i64) = (17, 20);
+pub const POCO_RIT: (i64, i64) = (4, 5);
 /// The tempo an accelerando quickens to.
 pub const ACCEL: (i64, i64) = (13, 10);
 /// The same for poco accel.
@@ -305,11 +305,11 @@ mod tests {
   fn words() {
     let gradual = |n, d| Some(TempoWord::Gradual(Rational::new(n, d)));
     for (text, word) in [
-      ("rit.", gradual(7, 10)),
-      ("Ritard.", gradual(7, 10)),
-      ("rallentando", gradual(7, 10)),
-      ("molto rall.", gradual(7, 10)),
-      ("poco rit.", gradual(17, 20)),
+      ("rit.", gradual(3, 5)),
+      ("Ritard.", gradual(3, 5)),
+      ("rallentando", gradual(3, 5)),
+      ("molto rall.", gradual(3, 5)),
+      ("poco rit.", gradual(4, 5)),
       ("Poco  a", None),
       ("accel.", gradual(13, 10)),
       ("poco stringendo", gradual(23, 20)),

@@ -78,7 +78,7 @@ lilytub audio score.ly    # write score.wav
 Unlike LilyPond's MIDI output, what they play follows tempo words, in text
 scripts (`^"rit."`, `^\markup \italic "Ritard."`) or tempo marks with text
 only (`\tempo "a tempo"`). Rit., ritard., ritardando, rall. and
-rallentando slow down gradually to 70% of the tempo (85% after "poco"),
+rallentando slow down gradually to 60% of the tempo (80% after "poco"),
 accel., accelerando and stringendo speed up to 130% (115%), until the next
 tempo word or `\tempo`, or the end of the score. "a tempo" goes back to the
 last `\tempo`, "tempo I" and "tempo primo" to the first. A `\tempo` at the

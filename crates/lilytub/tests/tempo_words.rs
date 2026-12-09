@@ -89,7 +89,7 @@ fn ritardando_to_the_end_reaches_its_tempo_at_the_last_note() {
   let music = r#"\score { \relative { c''4 d^"rit." e f | g1 } \midi { \tempo 4 = 120 } }"#;
   assert_eq!(
     tempi("rit-end", music, true),
-    "0:120.0 1:120.0 2:108.0 3:96.0 4:84.0 8:84.0"
+    "0:120.0 1:120.0 2:104.0 3:88.0 4:72.0 8:72.0"
   );
 }
 
@@ -107,7 +107,7 @@ fn a_tempo_ends_a_ritardando_in_a_markup() {
 }"#;
   assert_eq!(
     tempi("a-tempo", music, true),
-    "0:100.0 1:100.0 2:94.0 3:88.0 4:82.0 6:100.0"
+    "0:100.0 1:100.0 2:92.0 3:84.0 4:76.0 6:100.0"
   );
 }
 
@@ -128,7 +128,7 @@ fn the_words_of_several_staves_count_once() {
 }"#;
   assert_eq!(
     tempi("staves", music, true),
-    "0:60.0 1:60.0 2:54.0 3:48.0 4:42.0 8:42.0"
+    "0:60.0 1:60.0 2:52.0 3:44.0 4:36.0 8:36.0"
   );
 }
 
@@ -138,7 +138,7 @@ fn a_tempo_mark_with_text_only_is_heard() {
     r#"\score { \relative { c''4 \tempo "rit." d e f | g1 } \midi { } }"#;
   assert_eq!(
     tempi("tempo-text", music, true),
-    "0:60.0 1:60.0 2:54.0 3:48.0 4:42.0 8:42.0"
+    "0:60.0 1:60.0 2:52.0 3:44.0 4:36.0 8:36.0"
   );
 }
 
@@ -147,7 +147,7 @@ fn a_tempo_change_ends_a_ritardando() {
   let music = r#"\score { \relative { \tempo 4 = 90 c''4 d^"rit." e f | \tempo 4 = 120 g1 } \midi { } }"#;
   assert_eq!(
     tempi("tempo-change", music, true),
-    "0:90.0 1:90.0 2:81.0 3:72.0 4:120.0"
+    "0:90.0 1:90.0 2:78.0 3:66.0 4:120.0"
   );
 }
 
