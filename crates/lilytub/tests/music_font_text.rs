@@ -3,7 +3,8 @@
 //! taken from the .otf file directly (`fetaMusic`).  Upstream finds the
 //! text font only in LilyPond's own font directory.  The font's .otf
 //! files suffice for the SVG backend too, which upstream draws from SVG
-//! fonts only.
+//! fonts only.  A music font installed into LilyPond's own data
+//! directory is found without -I, as LilyPond finds it.
 
 use std::path::Path;
 use std::process::Command;
@@ -32,14 +33,11 @@ fn rename(data: &[u8], from: &str, to: &str) -> Vec<u8> {
   data
 }
 
-#[test]
-fn music_font_from_include_path_sets_text() {
-  let work = Path::new(env!("CARGO_TARGET_TMPDIR")).join("music_font_text");
-  let _ = std::fs::remove_dir_all(&work);
-  let fonts = work.join("fonts");
-  std::fs::create_dir_all(&fonts).expect("work directory");
-  // An alternative music font: Emmentaler under another name, inside the
-  // files too, as the text font is found by its family name.
+/// Writes the Emmentaler fonts under another name, inside the files
+/// too, as the text font is found by its family name: an alternative
+/// music font.
+fn write_music_font(fonts: &Path) {
+  std::fs::create_dir_all(fonts).expect("font directory");
   let otf = Path::new(env!("CARGO_MANIFEST_DIR")).join("data/fonts/otf");
   for entry in std::fs::read_dir(&otf).expect("font directory") {
     let name = entry
@@ -56,6 +54,12 @@ fn music_font_from_include_path_sets_text() {
       .expect("font copy");
     }
   }
+}
+
+/// Typesets a score in the music font Gravelotte in `work` with the
+/// command `configure` sets up, and checks that both the text and the
+/// music glyphs come from it.
+fn check_gravelotte(work: &Path, configure: impl FnOnce(&mut Command)) {
   let names = work.join("fonts.txt");
   // Writes the PostScript names of the fonts the markups are set in.
   let score = format!(
@@ -86,14 +90,14 @@ fn music_font_from_include_path_sets_text() {
   );
   std::fs::write(work.join("score.ly"), score).expect("score");
 
-  let output = Command::new(env!("CARGO_BIN_EXE_lilytub"))
-    .args(["-dbackend=svg", "-I"])
-    .arg(&fonts)
-    .arg("score.ly")
-    .current_dir(&work)
+  let mut command = Command::new(env!("CARGO_BIN_EXE_lilytub"));
+  command
+    .arg("-dbackend=svg")
+    .current_dir(work)
     .env_remove("LILYTUB_INCLUDE")
-    .output()
-    .expect("lilytub");
+    .env_remove("LILYPOND_DATADIR");
+  configure(&mut command);
+  let output = command.arg("score.ly").output().expect("lilytub");
   let stderr = String::from_utf8_lossy(&output.stderr);
   assert!(output.status.success(), "lilytub failed:\n{stderr}");
 
@@ -110,4 +114,60 @@ fn music_font_from_include_path_sets_text() {
   let svg = std::fs::read_to_string(work.join("score.svg")).expect("SVG");
   assert_eq!(svg.matches("<path ").count(), 2, "{svg}");
   assert!(svg.contains(r#" d="M-232 278C-207 278"#), "{svg}");
+}
+
+fn work_dir(name: &str) -> std::path::PathBuf {
+  let work = Path::new(env!("CARGO_TARGET_TMPDIR")).join(name);
+  let _ = std::fs::remove_dir_all(&work);
+  std::fs::create_dir_all(&work).expect("work directory");
+  work
+}
+
+#[test]
+fn music_font_from_include_path_sets_text() {
+  let work = work_dir("music_font_text");
+  let fonts = work.join("fonts");
+  write_music_font(&fonts);
+  check_gravelotte(&work, |command| {
+    command.arg("-I").arg(&fonts);
+  });
+}
+
+/// A LilyPond installation: `bin/lilypond` and its data directory.
+fn fake_lilypond(prefix: &Path) -> std::path::PathBuf {
+  let bin = prefix.join("bin");
+  std::fs::create_dir_all(&bin).expect("bin");
+  let exe = if cfg!(windows) {
+    "lilypond.exe"
+  } else {
+    "lilypond"
+  };
+  std::fs::write(bin.join(exe), "").expect("lilypond");
+  let datadir = prefix.join("share/lilypond/2.26.0");
+  write_music_font(&datadir.join("fonts/otf"));
+  datadir
+}
+
+#[test]
+fn music_font_from_lilypond_installation_on_path() {
+  let work = work_dir("music_font_lilypond_path");
+  let prefix = work.join("lilypond");
+  fake_lilypond(&prefix);
+  let mut path = vec![prefix.join("bin")];
+  path.extend(std::env::split_paths(
+    &std::env::var_os("PATH").unwrap_or_default(),
+  ));
+  let path = std::env::join_paths(path).expect("PATH");
+  check_gravelotte(&work, |command| {
+    command.env("PATH", &path);
+  });
+}
+
+#[test]
+fn music_font_from_lilypond_datadir() {
+  let work = work_dir("music_font_lilypond_datadir");
+  let datadir = fake_lilypond(&work.join("lilypond"));
+  check_gravelotte(&work, |command| {
+    command.env("LILYPOND_DATADIR", &datadir);
+  });
 }

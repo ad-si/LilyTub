@@ -205,6 +205,13 @@ which stays the same across versions of either:
   a text font instead. LilyTub uses the music font for these too. The
   `.otf` files are all LilyTub needs, also for SVG output and LilyTub
   Studio's preview, which LilyPond draws from the font's `.svg` files.
+- Music fonts already installed into LilyPond's own font directory
+  (`share/lilypond/VERSION/fonts/otf`) are found without `-I`, as
+  LilyPond finds them. LilyTub looks for the LilyPond installation in
+  `LILYPOND_DATADIR` if it is set, otherwise next to the `lilypond` in
+  `PATH`, otherwise under `/opt/homebrew`, `/usr/local`, `/opt/local` and
+  `/usr`. Its own fonts, the `-I` directories and `LILYTUB_INCLUDE` take
+  precedence.
 - Text fonts, such as `LilyJAZZText.otf`, go where the system's fonts are
   (`~/Library/Fonts` on macOS, `~/.local/share/fonts` on Linux), where both
   find them. To keep them in the shared folder instead, add
