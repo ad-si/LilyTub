@@ -42,6 +42,9 @@ function setFile(place) {
   file = place
 }
 
+/** Puts the file at `path` first in the File menu's Open Recent. */
+const addRecent = (path) => invoke("add_recent_file", { path }).catch(() => {})
+
 /** The name of a file without its extension. */
 const stemOf = (name) => name.replace(/\.[^.]*$/, "")
 
@@ -150,6 +153,7 @@ async function load(path) {
     const document = await invoke("read_document", { path })
     setFile({ path: document.path, name: document.name, directory: document.directory })
     savedText = document.text
+    addRecent(document.path)
     return document.text
   } catch (error) {
     editor.setStatus(`Cannot open ${path}: ${error}`, true)
@@ -174,6 +178,7 @@ async function save({ as = false } = {}) {
   setFile(place)
   savedText = text
   update()
+  addRecent(path)
   editor.setFileStatus("Saved", place.name, [path])
   // The `\include`d files are now looked for elsewhere.
   if (moved) editor.engrave()

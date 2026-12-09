@@ -7,6 +7,7 @@
 mod app;
 mod document;
 mod engine;
+mod recent;
 
 use std::process::ExitCode;
 

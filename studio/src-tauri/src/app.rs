@@ -9,6 +9,7 @@ use tauri::{AppHandle, Emitter, Manager, RunEvent, Runtime, WindowEvent};
 
 use crate::document::{self, DocumentState};
 use crate::engine::{self, Engine};
+use crate::recent;
 
 pub fn run() {
   // The files given on the command line.
@@ -23,6 +24,7 @@ pub fn run() {
     .manage(Arc::new(Engine::new()))
     .manage(DocumentState::new(paths))
     .menu(menu)
+    .setup(|app| Ok(recent::init(app.handle())?))
     .on_menu_event(|app, event| {
       let id = event.id().as_ref();
       match id {
@@ -36,7 +38,9 @@ pub fn run() {
         "new" | "open" | "save" | "save-as" => {
           let _ = app.emit("menu", id);
         }
-        _ => {}
+        _ => {
+          recent::on_menu_event(app, id);
+        }
       }
     })
     .on_window_event(|window, event| {
@@ -69,6 +73,7 @@ pub fn run() {
       document::watch_file,
       document::close_window,
       document::open_url,
+      recent::add_recent_file,
     ])
     .build(tauri::generate_context!())
     .expect("cannot start LilyTub Studio");
@@ -99,13 +104,18 @@ fn menu<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
     ..Default::default()
   };
   let quit = item("quit", "Quit LilyTub Studio", "CmdOrCtrl+Q")?;
-  let file = Submenu::with_items(
+  // Filled by `recent::init`.
+  let open_recent =
+    Submenu::with_id(app, recent::MENU_ID, "Open Recent", true)?;
+  let file = Submenu::with_id_and_items(
     app,
+    recent::FILE_MENU_ID,
     "File",
     true,
     &[
       &item("new", "New", "CmdOrCtrl+N")?,
       &item("open", "Open…", "CmdOrCtrl+O")?,
+      &open_recent,
       &PredefinedMenuItem::separator(app)?,
       &item("save", "Save", "CmdOrCtrl+S")?,
       &item("save-as", "Save As…", "CmdOrCtrl+Shift+S")?,

@@ -37,10 +37,10 @@ impl DocumentState {
     }
   }
 
-  /// Opens the files at `paths` (given by the system while the app
-  /// runs) once the page is ready for them.  Only macOS sends files to a
-  /// running app; elsewhere, opening a file starts another one.
-  #[cfg(target_os = "macos")]
+  /// Opens the files at `paths` (chosen in the Open Recent menu, or
+  /// given by the system while the app runs) once the page is ready for
+  /// them.  Only macOS sends files to a running app; elsewhere, opening a
+  /// file starts another one.
   pub fn open<R: Runtime>(&self, app: &AppHandle<R>, paths: Vec<PathBuf>) {
     use tauri::Manager;
     let mut pending = self.pending.lock().unwrap();

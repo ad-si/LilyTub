@@ -122,7 +122,8 @@ in the score's directory, then in the folders added in the Folders menu (see
 produces several files, the dialog asks for the first and the others go
 beside it. Files given on the command line, opened from the file manager
 (`.ly`, `.ily` and `.lyi` are associated with the app) or dropped on the
-window are opened.
+window are opened. File → Open Recent lists the last ten scores opened or
+saved; on macOS they also appear in the Dock icon's menu.
 
 Installers for macOS (one for Apple Silicon and Intel), Windows and Linux
 (AppImage, `.deb`, `.rpm`) are attached to each

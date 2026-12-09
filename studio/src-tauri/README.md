@@ -10,8 +10,8 @@ LilyPond music engraver, and plays it. Built with [Tauri](https://tauri.app).
   notes.
 - Plays the score, with a cursor following the music.
 - Saves the score as PDF or SVG, and its MIDI output as MIDI or WAV files.
-- Opens and saves `.ly` files. `\include`d files are found next to the
-  score.
+- Opens and saves `.ly` files, and lists the recent ones in File → Open
+  Recent. `\include`d files are found next to the score.
 
 ## Installation
 
