@@ -121,6 +121,24 @@ export function createEditor(parent, { onChange, onSelect, onRun }) {
         scrollIntoView: true,
       })
     },
+    /** Replaces the text with `text` by changing only the part between
+     * the parts they begin and end with alike, as one undoable change, so
+     * that the selection and the scroll position stay where they are
+     * outside that part: for a file changed by another program. */
+    reload(text) {
+      const old = view.state.doc.toString()
+      if (old === text) return
+      let from = 0
+      const shortest = Math.min(old.length, text.length)
+      while (from < shortest && old.charCodeAt(from) === text.charCodeAt(from)) from++
+      let end = 0
+      while (
+        end < shortest - from &&
+        old.charCodeAt(old.length - 1 - end) === text.charCodeAt(text.length - 1 - end)
+      )
+        end++
+      view.dispatch({ changes: { from, to: old.length - end, insert: text.slice(from, text.length - end) } })
+    },
     /** Selects the token at line `line`, column `column` (both 1-based,
      * as in LilyPond's messages). */
     goTo(line, column) {

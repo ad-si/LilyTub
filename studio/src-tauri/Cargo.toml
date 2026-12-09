@@ -50,6 +50,7 @@ tauri-build = { version = "2", features = [] }
 # the `audio` feature: the page plays the scores.
 lilytub = { path = "../../crates/lilytub", version = "0.1.15", default-features = false, features = ["embedded-data"] }
 lilytub-scheme = { path = "../../crates/scheme", version = "0.1.15" }
+notify = "9"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 shared_child = "1"

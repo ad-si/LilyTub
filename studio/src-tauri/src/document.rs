@@ -5,8 +5,9 @@ use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, Ordering};
 
+use notify::{EventKind, RecommendedWatcher, RecursiveMode, Watcher};
 use serde::Serialize;
-use tauri::{AppHandle, Runtime, WebviewWindow};
+use tauri::{AppHandle, Emitter, Runtime, WebviewWindow};
 use tauri_plugin_dialog::{
   DialogExt, MessageDialogButtons, MessageDialogKind, MessageDialogResult,
 };
@@ -22,6 +23,9 @@ pub struct DocumentState {
   /// `take_opened_paths`), or None once it has taken them, after which
   /// they are sent to it as `open-paths` events.
   pending: Mutex<Option<Vec<PathBuf>>>,
+  /// Watches the score's file for changes made by other programs (see
+  /// `watch_file`), while it is in one.
+  watcher: Mutex<Option<RecommendedWatcher>>,
 }
 
 impl DocumentState {
@@ -29,6 +33,7 @@ impl DocumentState {
     DocumentState {
       edited: AtomicBool::new(false),
       pending: Mutex::new(Some(paths)),
+      watcher: Mutex::new(None),
     }
   }
 
@@ -37,7 +42,7 @@ impl DocumentState {
   /// running app; elsewhere, opening a file starts another one.
   #[cfg(target_os = "macos")]
   pub fn open<R: Runtime>(&self, app: &AppHandle<R>, paths: Vec<PathBuf>) {
-    use tauri::{Emitter, Manager};
+    use tauri::Manager;
     let mut pending = self.pending.lock().unwrap();
     match pending.as_mut() {
       Some(waiting) => waiting.extend(paths),
@@ -108,6 +113,47 @@ pub async fn read_document(path: PathBuf) -> Result<Document, String> {
     place: Place::new(path)?,
     text,
   })
+}
+
+/// Sends the page a `file-changed` event whenever the file at `path`
+/// changes, in place of the file watched before, if any; with no `path`,
+/// watches none.  The file's folder is watched rather than the file, as
+/// many editors save by writing another file and renaming it to the
+/// file's name.
+#[tauri::command]
+pub fn watch_file<R: Runtime>(
+  app: AppHandle<R>,
+  state: tauri::State<'_, DocumentState>,
+  path: Option<PathBuf>,
+) -> Result<(), String> {
+  let mut watcher = state.watcher.lock().unwrap();
+  *watcher = None;
+  let Some(path) = path else { return Ok(()) };
+  let place = Place::new(path)?;
+  let name = place.name.clone();
+  let mut new_watcher = notify::recommended_watcher(
+    move |result: notify::Result<notify::Event>| {
+      let Ok(event) = result else { return };
+      let about_file = event
+        .paths
+        .iter()
+        .any(|changed| changed.file_name().is_some_and(|n| *n == *name));
+      if about_file
+        && matches!(
+          event.kind,
+          EventKind::Create(_) | EventKind::Modify(_) | EventKind::Any
+        )
+      {
+        let _ = app.emit("file-changed", ());
+      }
+    },
+  )
+  .map_err(|error| error.to_string())?;
+  new_watcher
+    .watch(&place.directory, RecursiveMode::NonRecursive)
+    .map_err(|error| error.to_string())?;
+  *watcher = Some(new_watcher);
+  Ok(())
 }
 
 #[tauri::command]
@@ -259,6 +305,33 @@ pub async fn confirm_unsaved<R: Runtime>(
     MessageDialogResult::Custom(label) if label == "Save" => "save",
     MessageDialogResult::Custom(label) if label == "Don't Save" => "discard",
     _ => "cancel",
+  }
+}
+
+/// Asks whether to replace the score `name`, which has changes not
+/// saved, with its file, which another program has changed.
+#[tauri::command]
+pub async fn confirm_reload<R: Runtime>(
+  app: AppHandle<R>,
+  name: String,
+) -> bool {
+  let answer = app
+    .dialog()
+    .message(
+      "Another program has changed the file. Reload it and lose your \
+       changes, or keep your version and overwrite the file when you save?",
+    )
+    .title(format!("“{name}” has changed"))
+    .kind(MessageDialogKind::Warning)
+    .buttons(MessageDialogButtons::OkCancelCustom(
+      "Reload".to_owned(),
+      "Keep Mine".to_owned(),
+    ))
+    .blocking_show_with_result();
+  match answer {
+    MessageDialogResult::Ok => true,
+    MessageDialogResult::Custom(label) => label == "Reload",
+    _ => false,
   }
 }
 

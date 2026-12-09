@@ -64,6 +64,8 @@ pub fn run() {
       document::write_file,
       document::set_document,
       document::confirm_unsaved,
+      document::confirm_reload,
+      document::watch_file,
       document::close_window,
       document::open_url,
     ])

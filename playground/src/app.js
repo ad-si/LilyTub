@@ -1238,6 +1238,8 @@ const initial = await platform.init({
   set value(text) {
     setSource(text)
   },
+  /** Replaces the text, keeping the selection where it can. */
+  reload: (text) => source.reload(text),
   engrave: () => engrave(),
   /** The stem of the names of the files written from the score. */
   stem: () => fileStem(source.value),
