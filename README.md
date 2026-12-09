@@ -199,7 +199,10 @@ which stays the same across versions of either:
   score.ly`. To avoid typing it each time, list it in `LILYTUB_INCLUDE`
   (directories separated by `:`, `;` on Windows), which LilyTub searches
   after the `-I` directories. In LilyTub Studio, add it in the Folders
-  menu.
+  menu. LilyPond itself takes only the glyphs drawn from the files there:
+  for the numbers of time signatures and fingerings, which it sets as
+  text, it finds the music font only in its own font directory, and uses
+  a text font instead. LilyTub uses the music font for these too.
 - Text fonts, such as `LilyJAZZText.otf`, go where the system's fonts are
   (`~/Library/Fonts` on macOS, `~/.local/share/fonts` on Linux), where both
   find them. To keep them in the shared folder instead, add

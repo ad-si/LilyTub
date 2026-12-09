@@ -939,6 +939,17 @@ impl FontConfig {
     true
   }
 
+  /// Whether the font file `name` is in the configuration already, in a
+  /// font directory or added on its own.
+  pub fn has_font_file(&self, name: &str) -> bool {
+    let name = fc_file_name(name);
+    self.font_dirs.borrow().iter().any(|dir| {
+      name
+        .strip_prefix(dir.trim_end_matches('/'))
+        .is_some_and(|rest| rest.starts_with('/'))
+    }) || self.font_files.borrow().contains(&name)
+  }
+
   /// `FcConfigAppFontAddFile`.
   pub fn add_font_file(&self, name: &str) -> bool {
     if face::num_faces(name).is_err() {

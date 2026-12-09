@@ -160,6 +160,9 @@ pub fn select_font(layout: &OutputDef, chain: Value) -> R<&'static FontMetric> {
       description.set_family(&name);
       is_emmentaler =
         name_scm.as_string().unwrap_or_default().to_lowercase() == "emmentaler";
+      if encoding == feta_text && !is_emmentaler {
+        all_fonts_global().add_music_text_font(&name);
+      }
       // font-shape, etc. make no sense in fetaText
       if encoding == latin1 {
         tweak_pango_description(&mut description, chain);

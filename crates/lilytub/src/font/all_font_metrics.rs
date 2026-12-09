@@ -3,7 +3,7 @@
 //! lily/font-config-scheme.cc).
 
 use std::cell::{Cell, RefCell};
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
 
 use lilytub_scheme::{R, Value, port, prim};
@@ -23,6 +23,8 @@ pub struct AllFontMetrics {
   /// Created when a text font is first asked for.
   font_config: RefCell<Option<Rc<FontConfig>>>,
   font_config_has_app_fonts: Cell<bool>,
+  /// The music fonts `add_music_text_font` has looked for.
+  music_text_fonts: RefCell<HashSet<String>>,
 }
 
 thread_local! {
@@ -49,6 +51,7 @@ impl AllFontMetrics {
       pango_dict: RefCell::new(HashMap::new()),
       font_config: RefCell::new(font_config),
       font_config_has_app_fonts: Cell::new(false),
+      music_text_fonts: RefCell::new(HashSet::new()),
     }
   }
 
@@ -149,6 +152,22 @@ impl AllFontMetrics {
     }
     warn::debug_output(&format!("Adding font file: {name}"), true, "");
     self.font_config_changed();
+  }
+
+  /// Makes the music font `NAME.otf` from the search path known to the
+  /// font configuration for text.  The `fetaText` glyphs of a music font
+  /// (time signatures, fingerings, `\number`) are set as text in the
+  /// font family `NAME`, which upstream only finds in LilyPond's own
+  /// font directory: an alternative music font in an `-I` directory
+  /// gave its `fetaMusic` glyphs but fell back to a text font for these.
+  pub fn add_music_text_font(&self, name: &str) {
+    if !self.music_text_fonts.borrow_mut().insert(name.to_owned()) {
+      return;
+    }
+    let file_name = file_path::find(&format!("{name}.otf"));
+    if !file_name.is_empty() && !self.font_config().has_font_file(&file_name) {
+      self.add_font_file(&file_name);
+    }
   }
 }
 
