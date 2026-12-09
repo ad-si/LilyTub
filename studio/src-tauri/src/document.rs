@@ -176,6 +176,10 @@ pub async fn pick_open_path<R: Runtime>(
 /// Asks for a folder to search for `\include`d files and music fonts.
 #[tauri::command]
 pub async fn pick_folder<R: Runtime>(app: AppHandle<R>) -> Option<PathBuf> {
+  if cfg!(target_os = "macos") {
+    #[cfg(target_os = "macos")]
+    return pick_folder_keeping_links(&app);
+  }
   app
     .dialog()
     .file()
@@ -183,6 +187,42 @@ pub async fn pick_folder<R: Runtime>(app: AppHandle<R>) -> Option<PathBuf> {
     .blocking_pick_folder()?
     .into_path()
     .ok()
+}
+
+/// The folder dialog of `pick_folder`, but returning a chosen symbolic
+/// link as itself: a link such as `…/lilypond/current` is chosen so as
+/// to follow it to whatever it points to later.  The dialog the dialog
+/// plugin shows resolves links (and aliases), as NSOpenPanel does by
+/// default, and offers no way to say otherwise.
+#[cfg(target_os = "macos")]
+fn pick_folder_keeping_links<R: Runtime>(
+  app: &AppHandle<R>,
+) -> Option<PathBuf> {
+  use objc2::MainThreadMarker;
+  use objc2_app_kit::{NSModalResponseOK, NSOpenPanel};
+  use objc2_foundation::NSString;
+
+  let (send, receive) = std::sync::mpsc::channel();
+  app
+    .run_on_main_thread(move || {
+      let Some(mtm) = MainThreadMarker::new() else {
+        return;
+      };
+      let panel = NSOpenPanel::openPanel(mtm);
+      panel.setCanChooseDirectories(true);
+      panel.setCanChooseFiles(false);
+      panel.setCanCreateDirectories(true);
+      panel.setResolvesAliases(false);
+      panel.setMessage(Some(&NSString::from_str("Add an Include Folder")));
+      panel.setPrompt(Some(&NSString::from_str("Add")));
+      let chosen = (panel.runModal() == NSModalResponseOK)
+        .then(|| panel.URL()?.path())
+        .flatten()
+        .map(|path| PathBuf::from(path.to_string()));
+      let _ = send.send(chosen);
+    })
+    .ok()?;
+  receive.recv().ok().flatten()
 }
 
 /// Asks where to save a file named `name` by default, in `directory` if
