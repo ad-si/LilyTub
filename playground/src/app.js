@@ -6,6 +6,7 @@ import { DEBUG_OPTIONS, debugSettings } from "./debug.js"
 import { createEditor } from "./editor.js"
 import { midiTiming } from "./midi-timing.js"
 import { MIDI_SCORES_CODE, MIDI_SCORES_FILE, midiScores } from "./midi-scores.js"
+import { REPEAT_MAP_CODE, REPEAT_MAP_FILE, repeatMap, writtenTiming } from "./repeat-map.js"
 import { MAX_SEMITONES, transposeCode, transposedKey } from "./transpose.js"
 import * as platform from "./platform.js"
 
@@ -157,7 +158,7 @@ function flash(button, text) {
 // ---------------------------------------------------------------------
 // Downloads
 
-let output = { pages: [], cropped: [], midi: [], midiScores: [] }
+let output = { pages: [], cropped: [], midi: [], midiScores: [], repeatMap: null }
 
 /** Downloads the files, or in LilyTub Studio saves them where asked, and
  * shows where in the status bar.  `files` is `[{ name, bytes }]`. */
@@ -337,7 +338,7 @@ playButton.addEventListener("click", () => {
   const midi = output.midi[0]
   if (!midi) return
   try {
-    playedTiming = midiTiming(midi.bytes)
+    playedTiming = writtenTiming(midiTiming(midi.bytes), output.repeatMap)
     const from = selectedMoment()
     player.play(midi.bytes, from === null || !playedTiming ? 0 : Math.max(0, playedTiming.seconds(from)))
     // Once the synthesizer is loaded, the first sound follows at once.
@@ -351,7 +352,9 @@ playButton.addEventListener("click", () => {
 // ---------------------------------------------------------------------
 // Playback cursor: a bar across the system at the music being played.
 
-/** The tempo map of the MIDI file being played (see midi-timing.js). */
+/** The tempo map of the MIDI file being played (see midi-timing.js), in
+ * the moments of the pages where it plays repeats unfolded (see
+ * repeat-map.js). */
 let playedTiming = null
 /** Where the played score's notes and rests are on the shown pages, made
  * on first use (see `cursorLayout`): undefined until then, null where
@@ -430,11 +433,29 @@ function cursorLayout() {
     const b = box(staff)
     if (!b) continue
     const system = systems.get(staff.dataset.system)
-    if (!system) systems.set(staff.dataset.system, { svg: staff.ownerSVGElement, ...b })
+    if (!system) systems.set(staff.dataset.system, { svg: staff.ownerSVGElement, bars: [], ...b })
     else if (system.svg === staff.ownerSVGElement) {
       system.top = Math.min(system.top, b.top)
       system.bottom = Math.max(system.bottom, b.bottom)
       system.right = Math.max(system.right, b.right)
+    }
+  }
+  // The bar lines of each system, as `{ when, x }`: of all staves, and
+  // at a line break, the one ending the system in it.
+  const bars = new Map()
+  for (const bar of pages.querySelectorAll(".lilytub-bar[data-when][data-score='0']")) {
+    const system = systems.get(bar.dataset.system)
+    const b = box(bar)
+    if (!system || !b || bar.ownerSVGElement !== system.svg) continue
+    const key = `${bar.dataset.system} ${bar.dataset.when}`
+    const known = bars.get(key)
+    if (known) {
+      known.left = Math.min(known.left, b.left)
+      known.right = Math.max(known.right, b.right)
+    } else {
+      const entry = { when: fraction(bar.dataset.when), left: b.left, right: b.right }
+      bars.set(key, entry)
+      system.bars.push(entry)
     }
   }
   const columns = new Map()
@@ -458,8 +479,11 @@ function cursorLayout() {
 
 /** The system and the horizontal position of the cursor at `wholes`:
  * between the note or rest last played and the next one, moving at an
- * even pace, or towards the end of the system before a line break. */
-function cursorPlace(notes, wholes, endWholes) {
+ * even pace, or towards the end of the system before a line break.  Where
+ * the music played jumps elsewhere at `stretchEnd`, before the next note
+ * written (as at the end of a first alternative), towards the bar line
+ * there, or else nowhere. */
+function cursorPlace(notes, wholes, endWholes, stretchEnd = Infinity) {
   let low = 0
   let high = notes.length
   while (low < high) {
@@ -470,8 +494,13 @@ function cursorPlace(notes, wholes, endWholes) {
   const note = notes[Math.max(0, low - 1)]
   const next = notes[low]
   const sameSystem = next && next.system === note.system
-  const toX = sameSystem ? next.x : note.system.right
-  const toWhen = next ? next.when : Math.max(endWholes, note.when)
+  let toX = sameSystem ? next.x : note.system.right
+  let toWhen = next ? next.when : Math.max(endWholes, note.when)
+  if (stretchEnd > note.when && stretchEnd <= toWhen + 1e-9) {
+    const bar = note.system.bars.find(({ when }) => Math.abs(when - stretchEnd) < 1e-9)
+    toX = bar ? (bar.left + bar.right) / 2 : note.x
+    toWhen = stretchEnd
+  }
   const progress = toWhen > note.when ? Math.min(1, Math.max(0, (wholes - note.when) / (toWhen - note.when))) : 0
   return { system: note.system, x: note.x + (toX - note.x) * progress }
 }
@@ -492,7 +521,12 @@ function updateCursor() {
   if (seconds === null || !playedTiming) return
   layout ??= cursorLayout()
   if (!layout) return
-  const { system, x } = cursorPlace(layout, playedTiming.wholes(seconds), playedTiming.endWholes)
+  const { system, x } = cursorPlace(
+    layout,
+    playedTiming.wholes(seconds),
+    playedTiming.endWholes,
+    playedTiming.stretchEnd?.(seconds),
+  )
   if (!cursor?.element.isConnected) {
     const element = document.createElementNS("http://www.w3.org/2000/svg", "rect")
     element.setAttribute("class", "playback-cursor")
@@ -625,17 +659,17 @@ function sanitizedSvg(text) {
 
 /** An SVG file without the point-and-click links, which point into the
  * engine's working directory, and without the groups around the
- * staves that are there for the playback cursor. */
+ * staves and bar lines that are there for the playback cursor. */
 function withoutSourceLinks(bytes) {
   const text = new TextDecoder().decode(bytes)
-  if (!text.includes("textedit://") && !text.includes("lilytub-staff")) return bytes
+  if (!text.includes("textedit://") && !text.includes("lilytub-staff") && !text.includes("lilytub-bar")) return bytes
   const doc = new DOMParser().parseFromString(text, "image/svg+xml")
   if (doc.documentElement.nodeName !== "svg") return bytes
   for (const a of [...doc.getElementsByTagNameNS("http://www.w3.org/2000/svg", "a")]) {
     if (SOURCE_LINK.test(sourceLinkHref(a))) a.replaceWith(...a.childNodes)
   }
   for (const g of [...doc.getElementsByTagNameNS("http://www.w3.org/2000/svg", "g")]) {
-    if (g.getAttribute("class") === "lilytub-staff") g.replaceWith(...g.childNodes)
+    if (["lilytub-staff", "lilytub-bar"].includes(g.getAttribute("class"))) g.replaceWith(...g.childNodes)
   }
   return new XMLSerializer().serializeToString(doc)
 }
@@ -923,13 +957,14 @@ updateTranspose()
 
 /** The LilyPond code that the aids chosen, \articulate and the
  * transposition need included before the score, and with `midi`, that
- * which tells the scores of the MIDI files and that which gives each score
+ * which tells the scores of the MIDI files, that which tells where repeats
+ * played unfolded are in the pages, and that which gives each score
  * a \midi block when the source has none, for the MIDI files to play (the
  * PDF download needs neither).  ADD_MIDI_CODE comes after the
  * transposition's, replacing its music handlers: bare music is then
  * transposed as a score. */
 const currentSettings = ({ midi = true } = {}) =>
-  (midi ? MIDI_SCORES_CODE : "") +
+  (midi ? MIDI_SCORES_CODE + REPEAT_MAP_CODE : "") +
   debugSettings([...debugKeys]) +
   (articulate.checked && !articulatedInSource ? ARTICULATE_CODE : "") +
   transposeCode(semitones) +
@@ -1181,13 +1216,14 @@ function finish(message) {
   running = null
   source.showDiagnostics(mark, messages)
   // LilyTub writes score.svg, score-2.midi, …; downloads use the title.
-  const { [MIDI_SCORES_FILE]: scoresFile, ...written } = message.files
+  const { [MIDI_SCORES_FILE]: scoresFile, [REPEAT_MAP_FILE]: repeatsFile, ...written } = message.files
   const files = Object.entries(written).map(([name, bytes]) => ({ name: name.replace(/^score/, stem), bytes }))
   output = {
     pages: files.filter((f) => f.name.endsWith(".svg") && !f.name.endsWith(".cropped.svg")).sort(byNumber),
     cropped: files.filter((f) => f.name.endsWith(".cropped.svg")).sort(byNumber),
     midi: files.filter((f) => /\.midi?$/.test(f.name)).sort(byNumber),
     midiScores: midiScores(scoresFile),
+    repeatMap: repeatMap(repeatsFile),
     scorePath: message.scorePath,
     done: true,
     version,

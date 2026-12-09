@@ -9,9 +9,10 @@
 // a score of its \midi blocks with the music through \articulate, so that
 // the pages are engraved as without it.  A copy is articulated, since
 // \articulate changes the music it is given.  The order of the scores with
-// pages and that of the MIDI files stay as they were, and since
-// \articulate unfolds no repeats, the MIDI file keeps the timing of the
-// pages (but for the tempo changes of rall., which its tempo map has).
+// pages and that of the MIDI files stay as they were.  \articulate unfolds
+// the repeats, so the MIDI file keeps the timing of the pages (but for the
+// tempo changes of rall., which its tempo map has) only up to the first
+// volta or segno repeat: repeat-map.js tells where it is in them.
 //
 // A score whose music the file put through \articulate itself is left as
 // it is: articulated twice, its notes would be shortened twice.  Each

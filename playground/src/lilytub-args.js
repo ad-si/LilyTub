@@ -20,9 +20,11 @@
  *   stem.
  * - For the playback cursor, the links of note heads and rests (not of
  *   grace notes or multi-measure rests) get `data-when`, the moment of their column in whole
- *   notes ("3/8"), and the staves are put in `<g class="lilytub-staff">`.
- *   Both get `data-system` and `data-score`, which number the systems and
- *   the scores in the order they are written.
+ *   notes ("3/8"), and the staves are put in `<g class="lilytub-staff">`
+ *   and the bar lines in `<g class="lilytub-bar">`, with the moment of
+ *   their column as `data-when`.  All get `data-system` and `data-score`,
+ *   which number the systems and the scores in the order they are
+ *   written.
  *
  * Only `ly:` procedures are at hand here, not those of `(lily)`. */
 const SVG_PATCH = `(let* ((m (resolve-module '(lily output-svg)))
@@ -45,16 +47,17 @@ const SVG_PATCH = `(let* ((m (resolve-module '(lily output-svg)))
     (format #f " data-system=\\"~a\\" data-score=\\"~a\\""
             (number systems system)
             (number scores (or (ly:grob-original system) system))))
-  (define (moment grob)
-    (let ((column (and (ly:item? grob)
-                       (or (has-interface? grob 'note-head-interface)
-                           (has-interface? grob 'rest-interface))
-                       (ly:item-get-column grob))))
+  (define (column-moment grob)
+    (let ((column (and (ly:item? grob) (ly:item-get-column grob))))
       (and (ly:grob? column)
            (let ((when (ly:grob-property column 'when)))
              (and (ly:moment? when)
                   (zero? (ly:moment-grace when))
                   (ly:moment-main when))))))
+  (define (moment grob)
+    (and (or (has-interface? grob 'note-head-interface)
+             (has-interface? grob 'rest-interface))
+         (column-moment grob)))
   (set-cdr! (assq 'grob-cause dispatch)
             (lambda (offset grob)
               (let* ((a (link offset (source-grob grob)))
@@ -71,6 +74,11 @@ const SVG_PATCH = `(let* ((m (resolve-module '(lily output-svg)))
                  ((and system (has-interface? grob 'staff-symbol-interface))
                   (set! closers (cons "</g>\\n" closers))
                   (string-append "<g class=\\"lilytub-staff\\"" (system-attributes system) ">\\n"))
+                 ((and system (has-interface? grob 'bar-line-interface) (column-moment grob))
+                  => (lambda (when)
+                       (set! closers (cons "</g>\\n" closers))
+                       (string-append "<g class=\\"lilytub-bar\\" data-when=\\"" (number->string when) "\\""
+                                      (system-attributes system) ">\\n")))
                  (else
                   (set! closers (cons "" closers))
                   "")))))

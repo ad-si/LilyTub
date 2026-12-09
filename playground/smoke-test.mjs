@@ -80,11 +80,13 @@ const failures = [
   svg.split(firstNoteLink).length - 1 < 2 && "no point-and-click link to the first note's stem in the SVG",
   !svg.includes("Smoke test") && "the title is missing from the SVG",
   // The playback cursor's marks: the moment of the first note (`c'4`) and
-  // of the last (`f2.`, on line 4 too), and the staff.
+  // of the last (`f2.`, on line 4 too), the staff and the bar line before
+  // the last note.
   !svg.includes(`<a data-when="0" data-system="0" data-score="0" style="color:inherit;" ${firstNoteLink}`) &&
     "no moment on the first note in the SVG",
   !/<a data-when="3\/4" [^>]*textedit:\/\/\/work\/score\.ly:4:38:/.test(svg) && "no moment on the last note in the SVG",
   !svg.includes('<g class="lilytub-staff" data-system="0" data-score="0">') && "no staff group in the SVG",
+  !svg.includes('<g class="lilytub-bar" data-when="3/4" data-system="0" data-score="0">') && "no bar line group in the SVG",
   !result.files.has("score.midi") && "no MIDI file",
   result.log.some(({ line }) => line.includes("cannot find a font")) && "a font is missing",
 ].filter(Boolean)
@@ -373,6 +375,73 @@ for (const [label, text, settings, expected] of [
   if (r.exitCode !== 0 || JSON.stringify(scores) !== JSON.stringify(expected) || midis.length !== expected.reduce((a, b) => a + b)) {
     failures.push(`MIDI scores, ${label}: ${JSON.stringify(scores)}, not ${JSON.stringify(expected)}`)
   }
+}
+
+// Where the cursor is in repeats played unfolded: by \articulate, or by
+// \unfoldRepeats in a score of its own, but not in a MIDI file that plays
+// them as written.  The volta repeat's body is played again two whole
+// notes in and the second alternative three: \repeat unfold makes copies
+// of a note, but no jump.  A score with no volta repeat gets no map.
+const { REPEAT_MAP_CODE, REPEAT_MAP_FILE, repeatMap, writtenTiming } = await import(
+  pathToFileURL(path.join(here, "src/repeat-map.js"))
+)
+const repeatMusic = String.raw`music = \relative { \repeat volta 2 { \repeat unfold 2 c''4 d2 } \alternative { { e1 } { f1 } } g1 }`
+for (const [label, text, settings, expected] of [
+  [
+    "with articulate",
+    `\\version "2.26.0"\n${repeatMusic}\n\\score { \\music \\layout { } \\midi { } }\n`,
+    ARTICULATE_CODE,
+    // Played, the first alternative ends at 2, and the body after it at 1.
+    {
+      points: "0:0 2:0 3:2",
+      end: 4,
+      at: [[1.5, 1.5], [2.5, 0.5], [3.5, 2.5]],
+      from: [[2.5, 3.5]],
+      ends: [[1.5, 2], [2.5, 1], [3.5, null]],
+    },
+  ],
+  [
+    "with \\unfoldRepeats",
+    `\\version "2.26.0"\n${repeatMusic}\n\\score { \\music \\layout { } }\n\\score { \\unfoldRepeats \\music \\midi { } }\n`,
+    "",
+    { points: "0:0 2:0 3:2", end: 4, at: [[2.5, 0.5]], from: [[2.5, 3.5]] },
+  ],
+  [
+    "as written",
+    `\\version "2.26.0"\n${repeatMusic}\n\\score { \\music \\layout { } \\midi { } }\n`,
+    "",
+    { points: "0:0 2:0 3:2", end: 4, at: [[2.5, 2.5]], from: [[2.5, 2.5]] },
+  ],
+  ["no volta repeat", String.raw`\version "2.26.0" { \repeat unfold 2 c''1 }`, ARTICULATE_CODE, null],
+]) {
+  const r = await lilytub.compile(text, { settings: MIDI_SCORES_CODE + REPEAT_MAP_CODE + settings })
+  const map = repeatMap(r.files.get(REPEAT_MAP_FILE))
+  const timing = writtenTiming(midiTiming(r.files.get("score.midi") ?? new Uint8Array()), map)
+  const points = map?.points.map(({ played, written }) => `${played}:${written}`).join(" ")
+  const problems = r.log.filter(({ line }) => /error|warning/.test(line)).map(({ line }) => line)
+  // At the default tempo, 4 = 60, a whole note lasts four seconds.
+  const round = (n) => Math.round(n * 1e6) / 1e6
+  const at = (expected?.at ?? []).map(([played]) => [played, timing && round(timing.wholes(played * 4))])
+  const from = (expected?.from ?? []).map(([written]) => [written, timing && round(timing.seconds(written) / 4)])
+  const ends = (expected?.ends ?? []).map(([played]) => [played, timing?.stretchEnd?.(played * 4)])
+  console.log(`repeat map, ${label}: exit ${r.exitCode}, ${points ?? "none"}, ${JSON.stringify(at)}, ${JSON.stringify(from)}`)
+  failures.push(
+    ...[
+      (r.exitCode !== 0 || problems.length) && `repeat map, ${label}: exit ${r.exitCode}, ${problems.join("; ")}`,
+      expected === null && map && `repeat map, ${label}: a map, ${points}`,
+      expected && points !== expected.points && `repeat map, ${label}: the points are ${points}, not ${expected.points}`,
+      expected && timing?.endWholes !== expected.end && `repeat map, ${label}: the music ends at ${timing?.endWholes}`,
+      expected &&
+        JSON.stringify(at) !== JSON.stringify(expected.at) &&
+        `repeat map, ${label}: played, then written, ${JSON.stringify(at)}, not ${JSON.stringify(expected.at)}`,
+      expected?.ends &&
+        JSON.stringify(ends) !== JSON.stringify(expected.ends) &&
+        `repeat map, ${label}: the stretches played end at ${JSON.stringify(ends)}, not ${JSON.stringify(expected.ends)}`,
+      expected &&
+        JSON.stringify(from) !== JSON.stringify(expected.from) &&
+        `repeat map, ${label}: written, then played, ${JSON.stringify(from)}, not ${JSON.stringify(expected.from)}`,
+    ].filter(Boolean),
+  )
 }
 
 // The transpose buttons: every score is transposed once, whichever
