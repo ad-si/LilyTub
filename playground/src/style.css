@@ -254,6 +254,22 @@ button.primary {
   text-overflow: ellipsis;
 }
 
+/* A written file's name, which shows the file in the file manager. */
+.status button.file-link {
+  height: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
+.status button.file-link:hover {
+  color: var(--text);
+  text-decoration-style: solid;
+}
+
 .editor {
   display: flex;
   flex: 1;

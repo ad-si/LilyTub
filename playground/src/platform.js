@@ -16,8 +16,9 @@ export const shareBase = () => location.href
 export const createEngine = () => new Worker(new URL("./worker.js", import.meta.url), { type: "module" })
 
 /** Downloads `files` (`[{ name, bytes }]`, `bytes` a Uint8Array or a
- * string), all of the MIME type `type`.  Returns the name of the first
- * file, or null where nothing was written. */
+ * string), all of the MIME type `type`.  Returns `{ name, paths }`, the
+ * name the first file was written as and the paths of the files where
+ * known (none here), or null where nothing was written. */
 export async function saveFiles(files, type) {
   for (const { name, bytes } of files) {
     const url = URL.createObjectURL(new Blob([bytes], { type }))
@@ -27,8 +28,12 @@ export async function saveFiles(files, type) {
     a.click()
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
-  return files[0]?.name ?? null
+  return files.length ? { name: files[0].name, paths: [] } : null
 }
+
+/** Shows written files in the system's file manager, as `{ label,
+ * show(paths) }`, or null where files cannot be shown. */
+export const revealFiles = null
 
 /** The stem of the names of the files written from the score, given the
  * one taken from its title. */
@@ -43,7 +48,8 @@ export const includeDirectories = () => []
 export const includeFolders = null
 
 /** Sets up what the platform adds to the page, given the editor
- * (`{ value, engrave(), stem(), setStatus(text, isError) }`), and returns
+ * (`{ value, reload(text), engrave(), stem(), setStatus(text, isError),
+ * setFileStatus(verb, name, paths) }`), and returns
  * the source to start with, or null for the one the page kept. */
 export async function init() {
   return null

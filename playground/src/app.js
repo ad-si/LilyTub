@@ -163,10 +163,10 @@ let output = { pages: [], cropped: [], midi: [], midiScores: [] }
  * shows where in the status bar.  `files` is `[{ name, bytes }]`. */
 async function save(files, type) {
   try {
-    const name = await platform.saveFiles(files, type)
-    if (name) setStatus(files.length === 1 ? `Wrote ${name}` : `Wrote ${files.length} files`)
+    const saved = await platform.saveFiles(files, type)
+    if (saved) setFileStatus("Wrote", files.length === 1 ? saved.name : `${files.length} files`, saved.paths)
     else setStatus("Not saved")
-    return name
+    return saved
   } catch (error) {
     setStatus(`Cannot write ${files[0]?.name ?? "the file"}: ${error.message ?? error}`, true)
     return null
@@ -299,10 +299,10 @@ async function finishPdf(message) {
     setStatus(`Cannot write the PDF${firstError}`, true)
     return
   }
-  const name = await save([{ name: `${stem}${suffix}`, bytes: pdf }], "application/pdf")
-  if (!name) return
-  if (message.exitCode === 0) setWritten(name, Math.round(message.milliseconds))
-  else setStatus(`Wrote ${name} despite errors${firstError}`, true)
+  const saved = await save([{ name: `${stem}${suffix}`, bytes: pdf }], "application/pdf")
+  if (!saved) return
+  if (message.exitCode === 0) setWritten(saved, Math.round(message.milliseconds))
+  else setFileStatus("Wrote", saved.name, saved.paths, ` despite errors${firstError}`, true)
 }
 
 // ---------------------------------------------------------------------
@@ -991,6 +991,33 @@ function setStatus(text, isError = false) {
   status.classList.remove("stats")
 }
 
+/** A button showing `label` that shows the files at `paths` in the
+ * system's file manager, or null where they cannot be shown. */
+function revealButton(label, paths) {
+  if (!platform.revealFiles || !paths?.length) return null
+  const button = document.createElement("button")
+  button.type = "button"
+  button.className = "file-link"
+  button.textContent = label
+  button.title = platform.revealFiles.label
+  button.addEventListener("click", () => platform.revealFiles.show(paths))
+  return button
+}
+
+/** Says that the files at `paths` were written: "`verb` `label`" and
+ * `rest`, with `label` showing them in the file manager when clicked. */
+function setFileStatus(verb, label, paths, rest = "", isError = false) {
+  const button = revealButton(label, paths)
+  if (!button) {
+    setStatus(`${verb} ${label}${rest}`, isError)
+    return
+  }
+  status.replaceChildren(`${verb} `, button, rest)
+  status.title = `${verb} ${label}${rest}`
+  status.classList.toggle("error", isError)
+  status.classList.remove("stats")
+}
+
 /* Shows `parts` (elements) in place of `text`, which stays as the
  * tooltip and is what screen readers read. */
 function setStatusParts(text, parts) {
@@ -1030,11 +1057,17 @@ function setStats(pages, ms) {
   setStatusParts(text, [stat(PAGE_ICON, String(pages)), stat(CLOCK_ICON, `${ms} ms`)])
 }
 
-/* A written file and how long it took to engrave. */
-function setWritten(name, ms) {
+/* A written file (as `save` resolves to) and how long it took to
+ * engrave. */
+function setWritten({ name, paths }, ms) {
   const file = stat(PAGE_ICON, name)
   file.classList.add("file-name")
-  setStatusParts(`Wrote ${name}; engraved in ${ms} ms`, [file, stat(CLOCK_ICON, `${ms} ms`)])
+  const button = revealButton("", paths)
+  if (button) {
+    button.replaceChildren(file)
+    button.title = `${name}: ${platform.revealFiles.label}`
+  }
+  setStatusParts(`Wrote ${name}; engraved in ${ms} ms`, [button ?? file, stat(CLOCK_ICON, `${ms} ms`)])
 }
 
 // ---------------------------------------------------------------------
@@ -1244,6 +1277,7 @@ const initial = await platform.init({
   /** The stem of the names of the files written from the score. */
   stem: () => fileStem(source.value),
   setStatus,
+  setFileStatus: (verb, name, paths) => setFileStatus(verb, name, paths),
 })
 setSource(initial ?? (await sourceFromHash()) ?? localStorage.getItem(`${STORAGE_KEY}:source`) ?? examples[0].source)
 startWorker()

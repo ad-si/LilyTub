@@ -62,6 +62,7 @@ pub fn run() {
       document::pick_save_path,
       document::pick_folder,
       document::write_file,
+      document::reveal_files,
       document::set_document,
       document::confirm_unsaved,
       document::confirm_reload,

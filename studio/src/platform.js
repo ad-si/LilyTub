@@ -46,7 +46,7 @@ function setFile(place) {
 const stemOf = (name) => name.replace(/\.[^.]*$/, "")
 
 /** Writes `bytes` (a Uint8Array or a string) to the file `name` in
- * `directory`. */
+ * `directory`; resolves to the file's path. */
 function writeFile(directory, name, bytes) {
   const body = typeof bytes === "string" ? new TextEncoder().encode(bytes) : bytes
   return invoke("write_file", body, {
@@ -70,11 +70,27 @@ export async function saveFiles(files) {
   if (!place) return null
   const from = stemOf(files[0].name)
   const to = stemOf(place.name)
+  const paths = []
   for (const [index, { name, bytes }] of files.entries()) {
     const target = index === 0 ? place.name : name.startsWith(from) ? to + name.slice(from.length) : name
-    await writeFile(place.directory, target, bytes)
+    paths.push(await writeFile(place.directory, target, bytes))
   }
-  return place.name
+  return { name: place.name, paths }
+}
+
+const FILE_MANAGER = /Mac/.test(navigator.platform)
+  ? "Finder"
+  : /Win/.test(navigator.platform)
+    ? "Explorer"
+    : "the file manager"
+
+export const revealFiles = {
+  label: `Show in ${FILE_MANAGER}`,
+  /** Shows the files at `paths`, all in one folder, selected in the
+   * system's file manager. */
+  show(paths) {
+    invoke("reveal_files", { paths }).catch((error) => editor.setStatus(`Cannot show ${paths[0]}: ${error}`, true))
+  },
 }
 
 export const outputStem = (fromTitle) => (file ? stemOf(file.name) : fromTitle)
@@ -147,8 +163,9 @@ async function save({ as = false } = {}) {
   const place = !file || as ? await askWhere(`${editor.stem()}.ly`) : file
   if (!place) return false
   const text = editor.value
+  let path
   try {
-    await writeFile(place.directory, place.name, text)
+    path = await writeFile(place.directory, place.name, text)
   } catch (error) {
     editor.setStatus(`Cannot save ${place.name}: ${error}`, true)
     return false
@@ -157,7 +174,7 @@ async function save({ as = false } = {}) {
   setFile(place)
   savedText = text
   update()
-  editor.setStatus(`Saved ${place.name}`)
+  editor.setFileStatus("Saved", place.name, [path])
   // The `\include`d files are now looked for elsewhere.
   if (moved) editor.engrave()
   return true

@@ -220,11 +220,12 @@ pub async fn pick_save_path<R: Runtime>(
 }
 
 /// Writes the request's body to the file named by its `name` header in
-/// the directory of its `directory` header (both percent-encoded).
+/// the directory of its `directory` header (both percent-encoded), and
+/// returns the file's path.
 #[tauri::command]
 pub async fn write_file(
   request: tauri::ipc::Request<'_>,
-) -> Result<(), String> {
+) -> Result<PathBuf, String> {
   let header = |key: &str| -> Result<String, String> {
     let value = request
       .headers()
@@ -245,7 +246,21 @@ pub async fn write_file(
   let tauri::ipc::InvokeBody::Raw(bytes) = request.body() else {
     return Err("no file contents given".to_owned());
   };
-  std::fs::write(directory.join(&name), bytes)
+  let path = directory.join(&name);
+  std::fs::write(&path, bytes).map_err(|error| error.to_string())?;
+  Ok(path)
+}
+
+/// Shows the files at `paths` (all in one folder) selected in the
+/// system's file manager.
+#[tauri::command]
+pub fn reveal_files<R: Runtime>(
+  app: AppHandle<R>,
+  paths: Vec<PathBuf>,
+) -> Result<(), String> {
+  app
+    .opener()
+    .reveal_items_in_dir(paths)
     .map_err(|error| error.to_string())
 }
 
