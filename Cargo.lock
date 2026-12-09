@@ -693,7 +693,7 @@ dependencies = [
 
 [[package]]
 name = "lilytub"
-version = "0.1.15"
+version = "0.1.16"
 dependencies = [
  "fontdb",
  "krilla",
@@ -716,18 +716,18 @@ dependencies = [
 
 [[package]]
 name = "lilytub-lalr"
-version = "0.1.15"
+version = "0.1.16"
 
 [[package]]
 name = "lilytub-playground-audio"
-version = "0.1.15"
+version = "0.1.16"
 dependencies = [
  "rumpl",
 ]
 
 [[package]]
 name = "lilytub-scheme"
-version = "0.1.15"
+version = "0.1.16"
 dependencies = [
  "memchr",
  "num-bigint",
