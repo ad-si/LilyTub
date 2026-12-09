@@ -21,11 +21,12 @@ const SAMPLE_RATE: u32 = 44_100;
 
 /// LilyPond code, included before the score with `-dinclude-settings`,
 /// that includes `lilytub-playback.ly`, which makes the MIDI output play
-/// tempo words, and adds a `\midi` block to each score of a book with
-/// none, when the book is processed.  A book with one decides itself what is played: it
-/// often has a score with only a `\layout` block for the pages and another
-/// with only a `\midi` block (and `\articulate` or `\unfoldRepeats`) for
-/// the sound, and the first must not be played as well.  The scores of
+/// tempo words and roll arpeggios, and adds a `\midi` block to each score
+/// of a book with none, when the book is processed.  A book with one
+/// decides itself what is played: it often has a score with only a
+/// `\layout` block for the pages and another with only a `\midi` block
+/// (and `\articulate` or `\unfoldRepeats`) for the sound, and the first
+/// must not be played as well.  The scores of
 /// bookparts count with those of their book, and bare music has been made
 /// into scores by then.  A score with no output definitions gets only the
 /// `\midi` block, so it is not laid out, as no pages are printed.

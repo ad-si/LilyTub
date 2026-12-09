@@ -233,6 +233,21 @@ impl AudioItemRef {
     self.item().element.origin()
   }
 
+  /// When the item starts to sound: at its column, but for a note of a
+  /// rolled chord (see [`AudioNote::start_delay`]).  Not upstream.
+  pub fn start(self) -> Moment {
+    let when = self.item().column().when();
+    match self {
+      AudioItemRef::Note(n) => when + n.start_delay.get(),
+      _ => when,
+    }
+  }
+
+  /// [`Self::start`] in MIDI ticks.
+  pub fn start_ticks(self) -> i32 {
+    moment_to_ticks(self.start())
+  }
+
   /// The name of the item's class.
   pub fn name(self) -> &'static str {
     match self {
@@ -460,6 +475,10 @@ pub struct AudioNote {
   /// The note this one continues.
   pub tied: Cell<Option<&'static AudioNote>>,
   pub tie_event: bool,
+  /// How much later than its column the note starts; it still stops at
+  /// the column plus its length.  Not upstream: only LilyTub's own
+  /// `Arpeggio_performer`, which rolls chords for playback, sets it.
+  pub start_delay: Cell<Moment>,
 }
 
 impl AudioNote {
@@ -479,6 +498,7 @@ impl AudioNote {
       extra_velocity: velocity,
       tied: Cell::new(None),
       tie_event,
+      start_delay: Cell::new(Moment::ZERO),
     })
   }
 

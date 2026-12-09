@@ -159,10 +159,9 @@ impl<'a> MidiWalker<'a> {
   ) -> MidiWalker<'a> {
     let mut items = audio_staff.audio_items.borrow().clone();
     // The sort is stable: items of one moment keep the order in which
-    // they were added to the staff.
-    items.sort_by(|a, b| {
-      a.item().column().when().compare(b.item().column().when())
-    });
+    // they were added to the staff.  Notes of a rolled chord sort by
+    // when they start, which is not upstream.
+    items.sort_by(|a, b| a.start().compare(b.start()));
     MidiWalker {
       track,
       percussion: audio_staff.percussion.get(),
@@ -196,11 +195,12 @@ impl<'a> MidiWalker<'a> {
     assert!(
       matches!(ptr, AudioItemRef::Note(n) if std::ptr::eq(n, note.audio))
     );
-    let now_ticks = ptr.item().column().ticks();
+    let now_ticks = ptr.start_ticks();
 
+    // A note of a rolled chord starts late but stops with the chord.
     let mut stop_ticks = (moment_to_real(note.audio.length_mom.get())
       * f64::from(384 * 4)) as i32
-      + now_ticks;
+      + ptr.item().column().ticks();
     let mut start = true;
     for i in 0..self.stop_note_queue.size() {
       let queued = *self.stop_note_queue.at(i);
@@ -208,7 +208,8 @@ impl<'a> MidiWalker<'a> {
       if !queued.ignore
         && queued.val.get_semitone_pitch() == note.get_semitone_pitch()
       {
-        let queued_ticks = queued.val.note.audio.item.column().ticks();
+        let queued_ticks =
+          AudioItemRef::Note(queued.val.note.audio).start_ticks();
         // If the two notes started at the same time, or option is set,
         if now_ticks == queued_ticks || self.merge_unisons {
           // merge them.
@@ -277,8 +278,7 @@ impl<'a> MidiWalker<'a> {
 
   pub fn process(&mut self) {
     let audio = self.items[self.index];
-    let col = audio.item().column();
-    self.do_stop_notes(col.ticks());
+    self.do_stop_notes(audio.start_ticks());
 
     if let Some(midi) = self.get_midi(audio) {
       if let MidiItem::Note(note) = midi {

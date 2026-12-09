@@ -4,11 +4,16 @@
 %%%% of the score start from.
 %%%%
 %%%% Tempo_word_performer plays tempo words (rit., accel., a tempo, ...)
-%%%% as tempo changes.
+%%%% as tempo changes, and Arpeggio_performer rolls chords with
+%%%% \arpeggio.
 
 \midi {
   \context {
     \Score
     \consists Tempo_word_performer
+  }
+  \context {
+    \Voice
+    \consists Arpeggio_performer
   }
 }

@@ -92,9 +92,15 @@ accel., accelerando and stringendo speed up to 130% (115%), until the next
 tempo word or `\tempo`, or the end of the score. "a tempo" goes back to the
 last `\tempo`, "tempo I" and "tempo primo" to the first. A `\tempo` at the
 same moment wins, so music through `\articulate` does not slow down twice.
-This is LilyTub's own `Tempo_word_performer`, which the included
-`ly/lilytub-playback.ly` adds to the `\midi` blocks; `lilytub` itself writes
-the same MIDI files as LilyPond. The playground and LilyTub Studio play
+They also roll chords with `\arpeggio`: the notes start from the lowest up,
+50 ms apart at the tempo of the last `\tempo`, but taking at most half of
+the chord's shortest note, and stop together. With `connectArpeggios` set,
+the chords of all staves it covers roll as one. `\arpeggioArrowDown` and
+`\arpeggioBracket` do not change this, as overrides do not reach the
+`\midi` block. These are LilyTub's own `Tempo_word_performer` and
+`Arpeggio_performer`, which the included `ly/lilytub-playback.ly` adds to
+the `\midi` blocks; `lilytub` itself writes the same MIDI files as
+LilyPond. The playground and LilyTub Studio play
 scores this way too, and their MIDI and WAV downloads are what they play.
 
 On Linux, building them needs the ALSA headers (`libasound2-dev` on Debian

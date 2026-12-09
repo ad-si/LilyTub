@@ -3,6 +3,7 @@
 
 use lilytub_scheme::{Value, number};
 
+pub mod arpeggio_performer;
 pub mod beam_performer;
 pub mod control_track_performer;
 pub mod drum_note_performer;
@@ -31,6 +32,7 @@ fn int_or(v: Value, fallback: i32) -> i32 {
 }
 
 pub(crate) fn init() {
+  arpeggio_performer::init();
   beam_performer::init();
   control_track_performer::init();
   drum_note_performer::init();
