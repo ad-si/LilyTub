@@ -202,7 +202,9 @@ which stays the same across versions of either:
   menu. LilyPond itself takes only the glyphs drawn from the files there:
   for the numbers of time signatures and fingerings, which it sets as
   text, it finds the music font only in its own font directory, and uses
-  a text font instead. LilyTub uses the music font for these too.
+  a text font instead. LilyTub uses the music font for these too. The
+  `.otf` files are all LilyTub needs, also for SVG output and LilyTub
+  Studio's preview, which LilyPond draws from the font's `.svg` files.
 - Text fonts, such as `LilyJAZZText.otf`, go where the system's fonts are
   (`~/Library/Fonts` on macOS, `~/.local/share/fonts` on Linux), where both
   find them. To keep them in the shared folder instead, add

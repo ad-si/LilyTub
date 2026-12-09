@@ -281,24 +281,50 @@
         (extract-glyph all-glyphs glyph size))))
 
 
-(define (music-string-to-path font size glyph)
+;; LilyTub: without an SVG font, a glyph is drawn with its outline from
+;; the font file itself (FILE-NAME, FACE-INDEX), so that a music font
+;; needs only its .otf files.  GLYPH is as for `cache-font`; the result
+;; is the same as `extract-glyph`'s.
+(define (outline-to-path file-name face-index glyph size)
+  (let* ((d (lilytub:glyph-svg-path file-name face-index
+                                    (if (list? glyph)
+                                        (list-ref glyph 4)
+                                        glyph)))
+         (font-scale (ly:format "~4f" (/ size 1000))))
+    (if (list? glyph)
+        (let ((path (if d
+                        (dump-path d font-scale (caddr glyph) (cadddr glyph))
+                        "")))
+          (set! next-horiz-adv (+ next-horiz-adv (car glyph)))
+          path)
+        (if d (dump-path d font-scale) ""))))
+
+(define (music-string-to-path font size glyph file-name face-index)
   (let* ((name-style (font-name-style font))
          (scaled-size (/ size lily-unit-length))
          (font-file (ly:find-file (string-append name-style ".svg"))))
 
-    (if font-file
-        (cache-font font-file scaled-size glyph)
-        (ly:warning (G_ "cannot find SVG font ~S") font-file))))
+    (cond (font-file
+           (cache-font font-file scaled-size glyph))
+          (file-name
+           (outline-to-path file-name face-index glyph scaled-size))
+          (else
+           (ly:warning (G_ "cannot find SVG font ~S") font-file)))))
 
 
 (define (font-smob-to-text font glyph)
   (let* ((name-style (font-name-style font))
          (scaled-size (modified-font-metric-font-scaling font))
-         (font-file (ly:find-file (string-append name-style ".svg"))))
+         (font-file (ly:find-file (string-append name-style ".svg")))
+         (otf-file (and (not font-file)
+                        (ly:find-file (string-append name-style ".otf")))))
 
-    (if font-file
-        (cache-font font-file scaled-size glyph)
-        (ly:warning (G_ "cannot find SVG font ~S") font-file))))
+    (cond (font-file
+           (cache-font font-file scaled-size glyph))
+          (otf-file
+           (outline-to-path otf-file 0 glyph scaled-size))
+          (else
+           (ly:warning (G_ "cannot find SVG font ~S") font-file)))))
 
 (define (fontify font expr)
   (if (string? font)
@@ -419,7 +445,9 @@ arguments."
   (if (= 1 (length w-hd-x-y-g-gn))
       (set! path (music-string-to-path postscript-font-name
                                        size
-                                       (car w-hd-x-y-g-gn)))
+                                       (car w-hd-x-y-g-gn)
+                                       file-name
+                                       face-index))
       (begin
         (set! path
               (string-append (eo 'g #t)
@@ -427,7 +455,9 @@ arguments."
                               (map (lambda (x)
                                      (music-string-to-path postscript-font-name
                                                            size
-                                                           x))
+                                                           x
+                                                           file-name
+                                                           face-index))
                                    w-hd-x-y-g-gn)
                               "\n")
                              (ec 'g)))))

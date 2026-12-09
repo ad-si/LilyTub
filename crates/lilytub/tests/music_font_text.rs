@@ -1,7 +1,9 @@
 //! A music font in an `-I` directory also gives the glyphs set as text
 //! (`fetaText`: time signatures, fingerings, `\number`), not only those
 //! taken from the .otf file directly (`fetaMusic`).  Upstream finds the
-//! text font only in LilyPond's own font directory.
+//! text font only in LilyPond's own font directory.  The font's .otf
+//! files suffice for the SVG backend too, which upstream draws from SVG
+//! fonts only.
 
 use std::path::Path;
 use std::process::Command;
@@ -97,4 +99,15 @@ fn music_font_from_include_path_sets_text() {
 
   let written = std::fs::read_to_string(&names).expect("font names");
   assert_eq!(written, "(Gravelotte-20)\n(Gravelotte-20)\n");
+
+  // There are no SVG fonts for it, so the SVG backend draws the glyphs
+  // with their outlines from the .otf files: the trill starts where it
+  // does in Emmentaler's SVG font ("M-232 278c-41 0", the other way round).
+  assert!(
+    !stderr.contains("cannot find SVG font"),
+    "glyphs left out:\n{stderr}"
+  );
+  let svg = std::fs::read_to_string(work.join("score.svg")).expect("SVG");
+  assert_eq!(svg.matches("<path ").count(), 2, "{svg}");
+  assert!(svg.contains(r#" d="M-232 278C-207 278"#), "{svg}");
 }

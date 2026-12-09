@@ -463,6 +463,18 @@ enum Step {
   Close,
 }
 
+/// A coordinate in font units, scaled, as an SVG number with at most
+/// four decimals and no trailing zeros.
+fn svg_number(v: i64, scale: f64) -> String {
+  let s = format!("{:.4}", v as f64 * scale);
+  let s = s.trim_end_matches('0').trim_end_matches('.');
+  if s == "-0" {
+    "0".to_owned()
+  } else {
+    s.to_owned()
+  }
+}
+
 /// Collects the steps of an outline.
 struct StepCollector {
   steps: Vec<Step>,
@@ -1365,6 +1377,38 @@ impl FontFace {
       }
     }
     Some(segments)
+  }
+
+  /// The outline of a glyph as the path data of an SVG `<path>`, in
+  /// units of a thousandth of an em with the y axis pointing up, as in
+  /// LilyPond's SVG fonts; `None` for a glyph without outline or with
+  /// an empty one.
+  pub fn glyph_svg_path(&self, glyph: usize) -> Option<String> {
+    use std::fmt::Write;
+    let steps = self.outline_steps(glyph)?;
+    if steps.is_empty() {
+      return None;
+    }
+    let scale = 1000.0 / self.units_per_em();
+    let mut d = String::new();
+    for &step in steps.iter() {
+      let (command, points): (char, &[Point]) = match &step {
+        Step::MoveTo(to) => ('M', std::slice::from_ref(to)),
+        Step::LineTo(to) => ('L', std::slice::from_ref(to)),
+        Step::ConicTo(control, to) => ('Q', &[*control, *to]),
+        Step::CubicTo(control1, control2, to) => {
+          ('C', &[*control1, *control2, *to])
+        }
+        Step::Close => ('Z', &[]),
+      };
+      d.push(command);
+      for (i, &(x, y)) in points.iter().enumerate() {
+        let sep = if i == 0 { "" } else { " " };
+        let (x, y) = (svg_number(x, scale), svg_number(y, scale));
+        let _ = write!(d, "{sep}{x} {y}");
+      }
+    }
+    Some(d)
   }
 
   /// Whether outlines follow the TrueType orientation convention.

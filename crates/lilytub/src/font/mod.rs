@@ -353,6 +353,39 @@ pub(crate) fn init() {
   prim!("ly:font-design-size", 1, 0, false, |a| Ok(Value::real(
     font_arg("ly_font_design_size", a[0])?.design_size()
   )));
+  // For the SVG backend, which draws a glyph from the font file itself
+  // when there is no SVG font: the glyph with index or name GLYPH of
+  // face FACE-INDEX of FILE as path data (see `glyph_svg_path`), or #f.
+  prim!("lilytub:glyph-svg-path", 3, 0, false, |a| {
+    let subr = "lilytub:glyph-svg-path";
+    assert_type(a[0].is_string(), subr, 1, a[0], "string")?;
+    assert_type(is_integer(a[1]), subr, 2, a[1], "integer")?;
+    assert_type(
+      a[2].is_string() || is_integer(a[2]),
+      subr,
+      3,
+      a[2],
+      "string or integer",
+    )?;
+    let file_name = a[0].as_string().unwrap_or_default();
+    // Fontconfig puts the named instance into the upper bits.
+    let index = (to_i64(a[1]) & 0xffff) as u32;
+    let Ok(face) = face::try_open_face(&file_name, index) else {
+      return Ok(Value::FALSE);
+    };
+    let glyph = match a[2].as_string() {
+      Some(name) => match face.name_index(&name) {
+        0 => return Ok(Value::FALSE),
+        idx => idx as usize,
+      },
+      None => to_i64(a[2]) as usize,
+    };
+    Ok(
+      face
+        .glyph_svg_path(glyph)
+        .map_or(Value::FALSE, |d| Value::str(&d)),
+    )
+  });
   open_type_font::init();
   otf_scheme::init();
   all_font_metrics::init();
