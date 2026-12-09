@@ -31,7 +31,8 @@ Derived from LilyPond:
 - `crates/lilytub/data/scm`, `crates/lilytub/data/ly`,
   `crates/lilytub/data/ps` and `crates/lilytub/data/fonts`: LilyPond's
   files, unmodified, with their copyright notices, except
-  `scm/lily/framework-krilla.scm`, which is LilyTub's.
+  `scm/lily/framework-krilla.scm` and `ly/lilytub-playback.ly`, which are
+  LilyTub's.
 - `crates/lilytub/grammar`: the grammar and semantic actions of
   `lily/parser.yy`.
 - `crates/lilytub/src`: a port of LilyPond's C++ code (`lily/`, `flower/`),

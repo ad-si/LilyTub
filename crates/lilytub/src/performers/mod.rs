@@ -16,6 +16,7 @@ pub mod piano_pedal_performer;
 pub mod slur_performer;
 pub mod staff_performer;
 pub mod tempo_performer;
+pub mod tempo_word_performer;
 pub mod tie_performer;
 pub mod time_signature_performer;
 
@@ -43,6 +44,7 @@ pub(crate) fn init() {
   slur_performer::init();
   staff_performer::init();
   tempo_performer::init();
+  tempo_word_performer::init();
   tie_performer::init();
   time_signature_performer::init();
 }

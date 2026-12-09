@@ -380,6 +380,23 @@ pub fn add_translator(
   );
 }
 
+/// Registers one of LilyTub's own translator classes, which upstream does
+/// not have, with its description (see `static_translator_description`).
+pub fn add_own_translator(
+  name: &str,
+  description: Value,
+  allocate: fn(&'static Context) -> R<Box<dyn TranslatorImpl>>,
+) {
+  assert!(
+    !crate::translator_data::TRANSLATORS
+      .iter()
+      .any(|t| t.0 == name),
+    "translator {name} is declared upstream"
+  );
+  let creator = Value::foreign(TranslatorCreator { allocate });
+  translator_ctors::add_translator_creator(creator, intern(name), description);
+}
+
 /// Builds the listener list of a translator class from pairs of an event
 /// name (as in `ADD_LISTENER`, e.g. `time_signature`) and a method
 /// `fn(&self, &'static Translator, &'static Prob) -> R<()>`.  The list is

@@ -955,16 +955,22 @@ transposeUp.addEventListener("click", () => transpose(semitones + 1))
 transposeReset.addEventListener("click", () => transpose(0))
 updateTranspose()
 
+/** What LilyTub adds to the MIDI output of a score that is played, as
+ * `lilytub play` does: tempo words are played as tempo changes. */
+const PLAYBACK_CODE = String.raw`\include "lilytub-playback.ly"
+`
+
 /** The LilyPond code that the aids chosen, \articulate and the
  * transposition need included before the score, and with `midi`, that
- * which tells the scores of the MIDI files, that which tells where repeats
+ * which makes the MIDI output play tempo words, that which tells the
+ * scores of the MIDI files, that which tells where repeats
  * played unfolded are in the pages, and that which gives each score
  * a \midi block when the source has none, for the MIDI files to play (the
  * PDF download needs neither).  ADD_MIDI_CODE comes after the
  * transposition's, replacing its music handlers: bare music is then
  * transposed as a score. */
 const currentSettings = ({ midi = true } = {}) =>
-  (midi ? MIDI_SCORES_CODE + REPEAT_MAP_CODE : "") +
+  (midi ? PLAYBACK_CODE + MIDI_SCORES_CODE + REPEAT_MAP_CODE : "") +
   debugSettings([...debugKeys]) +
   (articulate.checked && !articulatedInSource ? ARTICULATE_CODE : "") +
   transposeCode(semitones) +

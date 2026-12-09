@@ -291,6 +291,27 @@ failures.push(
   ].filter(Boolean),
 )
 
+// lilytub-playback.ly, which the page includes for the MIDI output, makes
+// it play tempo words (Tempo_word_performer): the rit. adds tempo changes,
+// so the MIDI file grows, and the pages are as without it.
+const tempoWordSource = String.raw`\version "2.26.0"
+\score { \relative { c''4 d^\markup \italic "rit." e f | g1 } \layout { } \midi { } }
+`
+const PLAYBACK = String.raw`\include "lilytub-playback.ly"
+`
+const played = await lilytub.compile(tempoWordSource, { settings: PLAYBACK })
+const notPlayed = await lilytub.compile(tempoWordSource)
+console.log(`tempo words: exit ${played.exitCode}, MIDI ${sizeOf(notPlayed, "score.midi")} → ${sizeOf(played, "score.midi")} bytes`)
+failures.push(
+  ...[
+    (played.exitCode !== 0 || played.log.some(({ line }) => /error|warning/.test(line))) &&
+      `tempo words: exit ${played.exitCode}`,
+    !(sizeOf(played, "score.midi") > sizeOf(notPlayed, "score.midi")) && "tempo words: the rit. is not played",
+    !Buffer.from(played.files.get("score.svg") ?? []).equals(Buffer.from(notPlayed.files.get("score.svg") ?? [])) &&
+      "tempo words: the SVG page differs from the one without them",
+  ].filter(Boolean),
+)
+
 // Each score without a \midi block gets one, and keeps its pages: bare
 // music, a \score with only \layout, one with no output definitions, and
 // one in a \book, with and without \articulate (which then articulates

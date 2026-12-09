@@ -75,6 +75,19 @@ lilytub play score.ly     # play it
 lilytub audio score.ly    # write score.wav
 ```
 
+Unlike LilyPond's MIDI output, what they play follows tempo words, in text
+scripts (`^"rit."`, `^\markup \italic "Ritard."`) or tempo marks with text
+only (`\tempo "a tempo"`). Rit., ritard., ritardando, rall. and
+rallentando slow down gradually to 70% of the tempo (85% after "poco"),
+accel., accelerando and stringendo speed up to 130% (115%), until the next
+tempo word or `\tempo`, or the end of the score. "a tempo" goes back to the
+last `\tempo`, "tempo I" and "tempo primo" to the first. A `\tempo` at the
+same moment wins, so music through `\articulate` does not slow down twice.
+This is LilyTub's own `Tempo_word_performer`, which the included
+`ly/lilytub-playback.ly` adds to the `\midi` blocks; `lilytub` itself writes
+the same MIDI files as LilyPond. The playground and LilyTub Studio play
+scores this way too, and their MIDI and WAV downloads are what they play.
+
 On Linux, building them needs the ALSA headers (`libasound2-dev` on Debian
 and Ubuntu, `alsa-lib-devel` on Fedora). Build without the default `audio`
 feature to leave them out. The WebAssembly build never includes them.

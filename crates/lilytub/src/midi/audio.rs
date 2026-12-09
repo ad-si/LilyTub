@@ -606,14 +606,16 @@ impl AudioText {
 
 pub struct AudioTempo {
   pub item: AudioItem,
-  pub wholes_per_minute: Rational,
+  /// A cell, unlike upstream, so that `Tempo_word_performer` can set the
+  /// tempi of a gradual change once it knows where the change ends.
+  pub wholes_per_minute: Cell<Rational>,
 }
 
 impl AudioTempo {
   pub fn new(wholes_per_minute: Rational) -> &'static AudioTempo {
     heap::alloc(AudioTempo {
       item: AudioItem::new(),
-      wholes_per_minute,
+      wholes_per_minute: Cell::new(wholes_per_minute),
     })
   }
 }

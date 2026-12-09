@@ -561,7 +561,7 @@ impl MidiTempo {
     const MIN_US_PER_Q: i64 = 1;
     const MAX_US_PER_Q: i64 = 0xff_ffff;
     let us_per_min = Rational::from(60_000_000i64);
-    let wholes_per_minute = self.audio.wholes_per_minute;
+    let wholes_per_minute = self.audio.wholes_per_minute.get();
     let mut us_per_q =
       (us_per_min / (wholes_per_minute * Rational::from(4))).trunc_int();
     if !(MIN_US_PER_Q..=MAX_US_PER_Q).contains(&us_per_q) {
