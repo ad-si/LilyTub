@@ -109,7 +109,7 @@ feature to leave them out. The WebAssembly build never includes them.
 
 ## Playground
 
-**[ad-si.github.io/LilyTub](https://ad-si.github.io/LilyTub/)** runs LilyTub
+**[lilytub.ad-si.com](https://lilytub.ad-si.com)** runs LilyTub
 in the browser: the `lilytub` binary built for `wasm32-wasip1`, executed in a
 Web Worker on an in-memory file system. It shows SVG output, can play and
 download the MIDI files and render them to WAV for download, engraves the score as PDF for download (with the

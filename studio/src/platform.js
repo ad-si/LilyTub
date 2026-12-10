@@ -12,7 +12,7 @@ export const STUDIO = true
 
 export const STORAGE_KEY = "lilytub-studio"
 
-export const shareBase = () => "https://ad-si.github.io/LilyTub/"
+export const shareBase = () => "https://lilytub.ad-si.com/"
 
 export const createEngine = () => new NativeEngine()
 
