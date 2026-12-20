@@ -479,6 +479,10 @@ pub struct AudioNote {
   /// the column plus its length.  Not upstream: only LilyTub's own
   /// `Arpeggio_performer`, which rolls chords for playback, sets it.
   pub start_delay: Cell<Moment>,
+  /// Multiplier on the note's MIDI velocity, 1.0 unless set.  Not
+  /// upstream: only LilyTub's own `Voice_volume_performer`, which applies
+  /// `Voice.midiExpression` per voice for playback, sets it.
+  pub volume_scale: Cell<f64>,
 }
 
 impl AudioNote {
@@ -499,6 +503,7 @@ impl AudioNote {
       tied: Cell::new(None),
       tie_event,
       start_delay: Cell::new(Moment::ZERO),
+      volume_scale: Cell::new(1.0),
     })
   }
 

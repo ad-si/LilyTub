@@ -394,15 +394,23 @@ impl MidiNote {
       Some(dynamic) => dynamic.get_volume(a.item.column().when()) * 127.0,
       None => 90.0,
     };
-    // Upstream converts this sum straight to uint8_t before clamping
-    // it, which is undefined outside 0-255.  This is what the reference
-    // build (clang, arm64) makes of it: every sum outside 0-127 becomes
-    // full velocity, also a negative one.
-    let velocity = (volume + f64::from(a.extra_velocity)) as i32;
-    let velocity = if (0..0x7f).contains(&velocity) {
-      velocity as u8
+    let scale = a.volume_scale.get();
+    let velocity = if scale == 1.0 {
+      // Upstream converts this sum straight to uint8_t before clamping
+      // it, which is undefined outside 0-255.  This is what the reference
+      // build (clang, arm64) makes of it: every sum outside 0-127 becomes
+      // full velocity, also a negative one.
+      let velocity = (volume + f64::from(a.extra_velocity)) as i32;
+      if (0..0x7f).contains(&velocity) {
+        velocity as u8
+      } else {
+        0x7f
+      }
     } else {
-      0x7f
+      // Scaled by `Voice_volume_performer` for playback: clamp to 1..=127
+      // so quiet notes never become velocity-0 Note Off events.
+      (((volume + f64::from(a.extra_velocity)) * scale) as i32).clamp(1, 0x7f)
+        as u8
     };
     MidiNote {
       channel: a.item.channel.get(),

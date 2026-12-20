@@ -282,8 +282,12 @@ impl<'a> MidiWalker<'a> {
 
     if let Some(midi) = self.get_midi(audio) {
       if let MidiItem::Note(note) = midi {
-        // A note that was tied to an earlier one has no length left.
-        if !note.audio.length_mom.get().is_zero() {
+        // A note that was tied to an earlier one has no length left; a
+        // note silenced by `Voice_volume_performer` (`volume_scale == 0`)
+        // is omitted rather than emitted as a velocity-0 Note Off.
+        if !note.audio.length_mom.get().is_zero()
+          && note.audio.volume_scale.get() > 0.0
+        {
           self.do_start_note(note);
         }
       } else {
