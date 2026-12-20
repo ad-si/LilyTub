@@ -956,20 +956,21 @@ transposeReset.addEventListener("click", () => transpose(0))
 updateTranspose()
 
 /** What LilyTub adds to the MIDI output of a score that is played, as
- * `lilytub play` does: tempo words are played as tempo changes, and
- * chords with \arpeggio are rolled. */
+ * `lilytub play` does: tempo words are played as tempo changes, chords
+ * with \arpeggio are rolled, and `Voice.midiExpression` scales note
+ * velocities per voice. */
 const PLAYBACK_CODE = String.raw`\include "lilytub-playback.ly"
 `
 
 /** The LilyPond code that the aids chosen, \articulate and the
  * transposition need included before the score, and with `midi`, that
- * which makes the MIDI output play tempo words and arpeggios, that which
- * tells the scores of the MIDI files, that which tells where repeats
- * played unfolded are in the pages, and that which gives each score
- * a \midi block when the source has none, for the MIDI files to play (the
- * PDF download needs neither).  ADD_MIDI_CODE comes after the
- * transposition's, replacing its music handlers: bare music is then
- * transposed as a score. */
+ * which makes the MIDI output play tempo words, arpeggios and per-voice
+ * expression, that which tells the scores of the MIDI files, that which
+ * tells where repeats played unfolded are in the pages, and that which
+ * gives each score a \midi block when the source has none, for the MIDI
+ * files to play (the PDF download needs neither).  ADD_MIDI_CODE comes
+ * after the transposition's, replacing its music handlers: bare music is
+ * then transposed as a score. */
 const currentSettings = ({ midi = true } = {}) =>
   (midi ? PLAYBACK_CODE + MIDI_SCORES_CODE + REPEAT_MAP_CODE : "") +
   debugSettings([...debugKeys]) +

@@ -95,12 +95,15 @@ same moment wins, so music through `\articulate` does not slow down twice.
 They also roll chords with `\arpeggio`: the notes start from the lowest up,
 50 ms apart at the tempo of the last `\tempo`, but taking at most half of
 the chord's shortest note, and stop together. With `connectArpeggios` set,
-the chords of all staves it covers roll as one. `\arpeggioArrowDown` and
-`\arpeggioBracket` do not change this, as overrides do not reach the
-`\midi` block. These are LilyTub's own `Tempo_word_performer` and
-`Arpeggio_performer`, which the included `ly/lilytub-playback.ly` adds to
-the `\midi` blocks; `lilytub` itself writes the same MIDI files as
-LilyPond. The playground and LilyTub Studio play
+the chords of all staves it covers roll as one. `\arpeggioArrowDown` and `\arpeggioBracket` do not change this, as overrides do
+not reach the `\midi` block. They also apply `Voice.midiExpression` per voice
+by scaling note velocities instead of changing the whole staff's channel
+expression (so it affects new notes rather than sustained ones, `0` silences
+the voice, and moving `Staff_performer` into `Voice` keeps native CC 11). These
+are LilyTub's own `Tempo_word_performer`, `Arpeggio_performer` and
+`Voice_volume_performer`, which the included `ly/lilytub-playback.ly` adds to
+the `\midi` blocks; `lilytub` itself writes the same MIDI files as LilyPond.
+The playground and LilyTub Studio play
 scores this way too, and their MIDI and WAV downloads are what they play.
 
 On Linux, building them needs the ALSA headers (`libasound2-dev` on Debian

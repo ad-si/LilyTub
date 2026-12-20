@@ -17,6 +17,8 @@ use crate::translator::{
   Translator, TranslatorImpl, add_translator, as_translator,
 };
 
+use super::voice_volume_performer;
+
 pub struct MidiControlChangePerformer;
 
 struct ControlChangeAnnouncer {
@@ -55,6 +57,16 @@ impl MidiControlChangePerformer {
     let Some(symbol) = ev.get_property(sym!("symbol")).symbol_name() else {
       return Ok(());
     };
+    // When `Voice_volume_performer` handles `Voice.midiExpression` per
+    // voice, skip emitting a staff-wide CC 11 for voice-scoped changes.
+    if symbol == "midiExpression"
+      && voice_volume_performer::handled_by_voice_below(
+        tr.context(),
+        ev.get_property(sym!("value")),
+      )
+    {
+      return Ok(());
+    }
     ControlChangeAnnouncer {
       performer: tr,
       event: ev,
