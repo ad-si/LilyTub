@@ -348,12 +348,12 @@ fn draws_boxes_without_curves() {
   // At least the 128 stems, each filled and stroked.
   assert!(operators(&content, "B") >= 128, "{content}");
 
-  // Coordinates of paths have no more digits than can be seen.
+  // Coordinates of paths and glyphs have no more digits than can be seen.
   let mut coordinates = 0;
   for line in content.lines() {
     let words: Vec<&str> = line.split_ascii_whitespace().collect();
     for (i, w) in words.iter().enumerate() {
-      if (*w == "m" || *w == "l") && i >= 2 {
+      if matches!(*w, "m" | "l" | "Tm") && i >= 2 {
         for v in &words[i - 2..i] {
           let decimals = v.split_once('.').map_or(0, |(_, d)| d.len());
           assert!(decimals <= 3, "{v} in {line}");
@@ -363,6 +363,14 @@ fn draws_boxes_without_curves() {
     }
   }
   assert!(coordinates > 0);
+
+  // Only two transforms, for paths and for glyphs: positions are not in
+  // the transform, where they have more digits.
+  let transforms: std::collections::BTreeSet<&str> = content
+    .lines()
+    .filter_map(|line| Some(line.split_once(" cm")?.0))
+    .collect();
+  assert_eq!(transforms.len(), 2, "{transforms:?}");
 }
 
 /// A box no wider or higher than its border is a line, and a dot if it is

@@ -142,10 +142,25 @@ impl Matrix {
     (a * x + c * y + e, b * x + d * y + f)
   }
 
+  /// Coordinates in this user space are rounded to multiples of
+  /// `1 / steps`: as many decimals as keep them within 0.005 points on the
+  /// page.  More digits are invisible, but don't compress and make the
+  /// file larger.
+  fn steps(&self) -> f64 {
+    let [a, b, c, d, ..] = self.0;
+    let scale = a.hypot(b).max(c.hypot(d));
+    let decimals = (scale / 0.01).log10().ceil().clamp(0.0, 9.0);
+    10f64.powf(decimals)
+  }
+
   fn to_krilla(self) -> Transform {
     let [a, b, c, d, e, f] = self.0.map(|v| v as f32);
     Transform::from_row(a, b, c, d, e, f)
   }
+}
+
+fn round_to(v: f64, steps: f64) -> f32 {
+  ((v * steps).round() / steps) as f32
 }
 
 /// The part of Cairo's graphics state that the drawing routines use;
@@ -172,24 +187,19 @@ struct PathAcc {
 }
 
 impl PathAcc {
-  /// A path in the user space of `ctm`.  Coordinates are rounded to as
-  /// many decimals as keep them within 0.005 points on the page: more
-  /// digits are invisible, but don't compress and make the file larger.
+  /// A path in the user space of `ctm`, with rounded coordinates.
   fn new(ctm: &Matrix) -> PathAcc {
-    let [a, b, c, d, ..] = ctm.0;
-    let scale = a.hypot(b).max(c.hypot(d));
-    let decimals = (scale / 0.01).log10().ceil().clamp(0.0, 9.0);
     PathAcc {
       builder: PathBuilder::new(),
       current: None,
       subpath_start: (0.0, 0.0),
       empty: true,
-      steps: 10f64.powf(decimals),
+      steps: ctm.steps(),
     }
   }
 
   fn round(&self, v: f64) -> f32 {
-    ((v * self.steps).round() / self.steps) as f32
+    round_to(v, self.steps)
   }
 
   fn move_to(&mut self, x: f64, y: f64) {
@@ -434,11 +444,14 @@ impl PageOutputter<'_, '_> {
     let fill = self.fill();
     self.surface.set_fill(Some(fill));
     self.surface.set_stroke(None);
-    // User space is y-up; glyphs are drawn in a y-down space.
-    let flip = Matrix::new(1.0, 0.0, 0.0, -1.0, origin.0, origin.1);
+    // User space is y-up; glyphs are drawn in a y-down space.  The origin
+    // is not part of the transform, as krilla writes that out multiplied
+    // with the page's, with many digits that differ for each glyph.
+    let flip = Matrix::scale(1.0, -1.0);
+    let steps = self.gs.ctm.steps();
     self.surface.push_transform(&flip.to_krilla());
     self.surface.draw_glyphs(
-      Point::from_xy(0.0, 0.0),
+      Point::from_xy(round_to(origin.0, steps), round_to(-origin.1, steps)),
       glyphs,
       font,
       text,
@@ -739,7 +752,6 @@ impl PageOutputter<'_, '_> {
       p.line_to(cx, cy + h);
       p.line_to(cx + w, cy + h);
       p.line_to(cx + w, cy);
-      p.line_to(cx, cy);
       p.close();
     } else if r > 0.0
       && w >= 0.0
