@@ -301,3 +301,93 @@ fn outline_from_toc_items() {
   // Mass has two children; the outline counts the three items.
   assert_eq!(count(&pdf, "/Count 2") + count(&pdf, "/Count -2"), 1);
 }
+
+/// The operators that draw the pages, one per line.
+fn page_contents(pdf: &[u8]) -> Vec<String> {
+  let mut out = Vec::new();
+  let mut at = 0;
+  while let Some(rel) = pdf[at..].windows(7).position(|w| w == b"stream\n") {
+    at += rel + 7;
+    // Other streams (fonts, metadata) set no transform.
+    if let Ok(data) = miniz_oxide::inflate::decompress_to_vec_zlib(&pdf[at..])
+      && count(&data, " cm") > 0
+    {
+      out.push(String::from_utf8_lossy(&data).into_owned());
+    }
+  }
+  out
+}
+
+fn operators(content: &str, operator: &str) -> usize {
+  content
+    .split_ascii_whitespace()
+    .filter(|w| *w == operator)
+    .count()
+}
+
+fn draw(name: &str, music: &str) -> String {
+  let score =
+    format!("\\version \"2.26.0\"\n\\paper {{ tagline = ##f }}\n{music}\n");
+  let (work, output) =
+    run_with(name, &["-dbackend=krilla"], &[("score.ly", &score)]);
+  let log = String::from_utf8_lossy(&output.stderr);
+  assert!(output.status.success(), "lilytub failed\n{log}");
+  let pdf = std::fs::read(work.join("score.pdf")).expect("score.pdf");
+  let pages = page_contents(&pdf);
+  assert_eq!(pages.len(), 1, "pages with drawings");
+  pages.into_iter().next().unwrap()
+}
+
+/// Stems, bar lines and the like are most of a score's paths.  Outlines
+/// with curves for their round corners made long scores more than twice as
+/// large as LilyPond's (svenax/bagpipemusic#9).
+#[test]
+fn draws_boxes_without_curves() {
+  let content = draw("boxes", "{ \\repeat unfold 32 { c'4 d' e' f' } }");
+  assert_eq!(operators(&content, "c"), 0, "curves\n{content}");
+  // At least the 128 stems, each filled and stroked.
+  assert!(operators(&content, "B") >= 128, "{content}");
+
+  // Coordinates of paths have no more digits than can be seen.
+  let mut coordinates = 0;
+  for line in content.lines() {
+    let words: Vec<&str> = line.split_ascii_whitespace().collect();
+    for (i, w) in words.iter().enumerate() {
+      if (*w == "m" || *w == "l") && i >= 2 {
+        for v in &words[i - 2..i] {
+          let decimals = v.split_once('.').map_or(0, |(_, d)| d.len());
+          assert!(decimals <= 3, "{v} in {line}");
+          coordinates += 1;
+        }
+      }
+    }
+  }
+  assert!(coordinates > 0);
+}
+
+/// A box no wider or higher than its border is a line, and a dot if it is
+/// neither.  In a translucent box, the border must not show through.
+#[test]
+fn draws_special_boxes() {
+  let content = draw(
+    "flat-box",
+    r"\markup \filled-box #'(0 . 2) #'(0 . 0.5) #0.5",
+  );
+  assert_eq!(operators(&content, "S"), 1, "{content}");
+  assert_eq!(operators(&content, "c"), 0, "{content}");
+
+  let content = draw(
+    "dot-box",
+    r"\markup \filled-box #'(0 . 0.5) #'(0 . 0.5) #0.5",
+  );
+  assert_eq!(operators(&content, "f"), 1, "{content}");
+  assert_eq!(operators(&content, "c"), 4, "{content}");
+
+  let content = draw(
+    "translucent-box",
+    r##"\markup \with-color "#ff000080" \filled-box #'(0 . 2) #'(0 . 1) #0.5"##,
+  );
+  assert_eq!(operators(&content, "f"), 1, "{content}");
+  assert_eq!(operators(&content, "B"), 0, "{content}");
+  assert_eq!(operators(&content, "c"), 4, "{content}");
+}

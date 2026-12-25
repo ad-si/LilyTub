@@ -167,20 +167,33 @@ struct PathAcc {
   current: Option<(f64, f64)>,
   subpath_start: (f64, f64),
   empty: bool,
+  /// Coordinates are written as multiples of `1 / steps`.
+  steps: f64,
 }
 
 impl PathAcc {
-  fn new() -> PathAcc {
+  /// A path in the user space of `ctm`.  Coordinates are rounded to as
+  /// many decimals as keep them within 0.005 points on the page: more
+  /// digits are invisible, but don't compress and make the file larger.
+  fn new(ctm: &Matrix) -> PathAcc {
+    let [a, b, c, d, ..] = ctm.0;
+    let scale = a.hypot(b).max(c.hypot(d));
+    let decimals = (scale / 0.01).log10().ceil().clamp(0.0, 9.0);
     PathAcc {
       builder: PathBuilder::new(),
       current: None,
       subpath_start: (0.0, 0.0),
       empty: true,
+      steps: 10f64.powf(decimals),
     }
   }
 
+  fn round(&self, v: f64) -> f32 {
+    ((v * self.steps).round() / self.steps) as f32
+  }
+
   fn move_to(&mut self, x: f64, y: f64) {
-    self.builder.move_to(x as f32, y as f32);
+    self.builder.move_to(self.round(x), self.round(y));
     self.current = Some((x, y));
     self.subpath_start = (x, y);
   }
@@ -190,7 +203,7 @@ impl PathAcc {
       self.move_to(x, y);
       return;
     }
-    self.builder.line_to(x as f32, y as f32);
+    self.builder.line_to(self.round(x), self.round(y));
     self.current = Some((x, y));
     self.empty = false;
   }
@@ -200,7 +213,12 @@ impl PathAcc {
       self.move_to(x1, y1);
     }
     self.builder.cubic_to(
-      x1 as f32, y1 as f32, x2 as f32, y2 as f32, x3 as f32, y3 as f32,
+      self.round(x1),
+      self.round(y1),
+      self.round(x2),
+      self.round(y2),
+      self.round(x3),
+      self.round(y3),
     );
     self.current = Some((x3, y3));
     self.empty = false;
@@ -591,7 +609,7 @@ impl PageOutputter<'_, '_> {
 
     // The current point is the origin of the path's coordinates.
     let (ox, oy) = self.current;
-    let mut p = PathAcc::new();
+    let mut p = PathAcc::new(&self.gs.ctm);
     p.move_to(ox, oy);
     let items = exps.list_to_vec().unwrap_or_default();
     let num = |i: usize| items.get(i).map_or(0.0, |v| to_real(*v, 0.0));
@@ -667,7 +685,7 @@ impl PageOutputter<'_, '_> {
     self.gs.line_width = to_real(blot, 0.0);
     self.gs.cap = LineCap::Round;
     let (cx, cy) = self.current;
-    let mut p = PathAcc::new();
+    let mut p = PathAcc::new(&self.gs.ctm);
     p.move_to(cx + x, cy + y);
     p.line_to(cx + x + dx, cy + y + dy);
     self.paint(p, false, true);
@@ -692,7 +710,7 @@ impl PageOutputter<'_, '_> {
     self.gs.line_width = to_real(blot, 0.0);
     self.gs.cap = LineCap::Round;
     let (cx, cy) = self.current;
-    let mut p = PathAcc::new();
+    let mut p = PathAcc::new(&self.gs.ctm);
     p.move_to(cx, cy);
     p.line_to(cx + to_real(dx, 0.0), cy + to_real(dy, 0.0));
     if self.gs.dash.is_some() {
@@ -715,7 +733,7 @@ impl PageOutputter<'_, '_> {
     let w = to_real(right, 0.0) - r - x;
     let h = to_real(top, 0.0) - r - y;
     let (cx, cy) = (self.current.0 + x, self.current.1 + y);
-    let mut p = PathAcc::new();
+    let mut p = PathAcc::new(&self.gs.ctm);
     if r == 0.0 {
       p.move_to(cx, cy);
       p.line_to(cx, cy + h);
@@ -723,6 +741,35 @@ impl PageOutputter<'_, '_> {
       p.line_to(cx + w, cy);
       p.line_to(cx, cy);
       p.close();
+    } else if r > 0.0
+      && w >= 0.0
+      && h >= 0.0
+      && w + h > 0.0
+      && self.gs.rgba[3] >= 1.0
+    {
+      // As in the PS backend, the box without its rounded border, drawn
+      // with a round pen of the border's width.  Most of a score's paths
+      // are such boxes, and outlines with four arcs would make the file
+      // several times larger.  Translucent boxes need the outline, as
+      // the pen overlaps the filled area.
+      let gs = self.gs.clone();
+      self.gs.line_width = 2.0 * r;
+      self.gs.cap = LineCap::Round;
+      self.gs.join = LineJoin::Round;
+      self.gs.dash = None;
+      p.move_to(cx, cy);
+      if w == 0.0 || h == 0.0 {
+        p.line_to(cx + w, cy + h);
+        self.paint(p, false, true);
+      } else {
+        p.line_to(cx + w, cy);
+        p.line_to(cx + w, cy + h);
+        p.line_to(cx, cy + h);
+        p.close();
+        self.paint(p, true, true);
+      }
+      self.gs = gs;
+      return;
     } else {
       p.ellipse_arc(cx + w, cy, r, r, -PI / 2.0, 0.0);
       p.ellipse_arc(cx + w, cy + h, r, r, 0.0, PI / 2.0);
@@ -738,7 +785,7 @@ impl PageOutputter<'_, '_> {
     self.gs.cap = LineCap::Butt;
     self.gs.join = LineJoin::Round;
     let coords: Vec<f64> = points.iter().map(|v| to_real(v, 0.0)).collect();
-    let mut p = PathAcc::new();
+    let mut p = PathAcc::new(&self.gs.ctm);
     for (i, xy) in coords.as_chunks::<2>().0.iter().enumerate() {
       if i == 0 {
         p.move_to(xy[0] + cx, xy[1] + cy);
@@ -760,7 +807,7 @@ impl PageOutputter<'_, '_> {
     filled: Value,
   ) {
     let (cx, cy) = self.current;
-    let mut p = PathAcc::new();
+    let mut p = PathAcc::new(&self.gs.ctm);
     p.ellipse_arc(cx, cy, xrad, yrad, start, end);
     if connected {
       p.close();
@@ -811,7 +858,7 @@ impl PageOutputter<'_, '_> {
       if c.len() == 4 {
         self.save();
         self.gs.rgba = [c[0], c[1], c[2], c[3]];
-        let mut p = PathAcc::new();
+        let mut p = PathAcc::new(&self.gs.ctm);
         p.move_to(x, y);
         p.line_to(x + w, y);
         p.line_to(x + w, y + h);
