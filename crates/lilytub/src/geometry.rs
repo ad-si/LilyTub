@@ -611,40 +611,6 @@ impl IndexMut<Axis> for Box {
   }
 }
 
-#[cfg(test)]
-mod tests {
-  use super::*;
-
-  #[test]
-  fn intervals() {
-    let mut i = Interval::new(1.0, 3.0);
-    assert_eq!(i.length(), 2.0);
-    assert_eq!(i.linear_combination(-1.0), 1.0);
-    assert_eq!(i.linear_combination(0.0), 2.0);
-    assert_eq!(i.linear_combination(1.0), 3.0);
-    i *= -2.0;
-    assert_eq!(i, Interval::new(-6.0, -2.0));
-    assert!(Interval::EMPTY.is_empty());
-    assert_eq!(Interval::EMPTY.length(), 0.0);
-    let mut e = Interval::EMPTY;
-    e.add_point(2.0);
-    assert_eq!(e, Interval::new(2.0, 2.0));
-  }
-
-  #[test]
-  fn offsets() {
-    assert_eq!(Offset::new(1.0, 1.0).angle_degrees(), 45.0);
-    assert_eq!(Offset::new(0.0, -2.0).angle_degrees(), -90.0);
-    assert_eq!(Offset::new(-1.0, 0.0).angle_degrees(), 180.0);
-    assert_eq!(offset_directed(90.0), Offset::new(0.0, 1.0));
-    assert_eq!(offset_directed(180.0), Offset::new(-1.0, 0.0));
-    assert_eq!(offset_directed(-90.0), Offset::new(0.0, -1.0));
-    assert_eq!(offset_directed(450.0), Offset::new(0.0, 1.0));
-    assert_eq!(Offset::new(3.0, 4.0).length(), 5.0);
-    assert_eq!(Offset::new(0.0, 5.0).direction(), Offset::new(0.0, 1.0));
-  }
-}
-
 /// A pair of values indexed by direction (`Drul_array<T>`): one for LEFT
 /// or DOWN and one for RIGHT or UP.
 #[derive(Clone, Copy, PartialEq, Debug, Default)]
@@ -726,5 +692,39 @@ pub fn minmax(d: Direction, a: f64, b: f64) -> f64 {
     b
   } else {
     a
+  }
+}
+
+#[cfg(test)]
+mod tests {
+  use super::*;
+
+  #[test]
+  fn intervals() {
+    let mut i = Interval::new(1.0, 3.0);
+    assert_eq!(i.length(), 2.0);
+    assert_eq!(i.linear_combination(-1.0), 1.0);
+    assert_eq!(i.linear_combination(0.0), 2.0);
+    assert_eq!(i.linear_combination(1.0), 3.0);
+    i *= -2.0;
+    assert_eq!(i, Interval::new(-6.0, -2.0));
+    assert!(Interval::EMPTY.is_empty());
+    assert_eq!(Interval::EMPTY.length(), 0.0);
+    let mut e = Interval::EMPTY;
+    e.add_point(2.0);
+    assert_eq!(e, Interval::new(2.0, 2.0));
+  }
+
+  #[test]
+  fn offsets() {
+    assert_eq!(Offset::new(1.0, 1.0).angle_degrees(), 45.0);
+    assert_eq!(Offset::new(0.0, -2.0).angle_degrees(), -90.0);
+    assert_eq!(Offset::new(-1.0, 0.0).angle_degrees(), 180.0);
+    assert_eq!(offset_directed(90.0), Offset::new(0.0, 1.0));
+    assert_eq!(offset_directed(180.0), Offset::new(-1.0, 0.0));
+    assert_eq!(offset_directed(-90.0), Offset::new(0.0, -1.0));
+    assert_eq!(offset_directed(450.0), Offset::new(0.0, 1.0));
+    assert_eq!(Offset::new(3.0, 4.0).length(), 5.0);
+    assert_eq!(Offset::new(0.0, 5.0).direction(), Offset::new(0.0, 1.0));
   }
 }
