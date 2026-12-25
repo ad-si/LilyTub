@@ -34,7 +34,13 @@ fn tempi(name: &str, music: &str, playback: bool) -> String {
     !stderr.contains("warning") && !stderr.contains("error"),
     "{stderr}"
   );
-  let bytes = std::fs::read(dir.join("score.midi")).unwrap();
+  // The extension that LilyPond uses on the platform.
+  let file = if cfg!(windows) {
+    "score.mid"
+  } else {
+    "score.midi"
+  };
+  let bytes = std::fs::read(dir.join(file)).unwrap();
   let _ = std::fs::remove_dir_all(&dir);
   control_track_tempi(&bytes)
 }
