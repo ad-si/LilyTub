@@ -20,6 +20,7 @@ pub mod tempo_performer;
 pub mod tempo_word_performer;
 pub mod tie_performer;
 pub mod time_signature_performer;
+pub mod voice_volume_performer;
 
 /// `from_scm<int> (v, fallback)`: only an exact integer that fits counts.
 fn int_or(v: Value, fallback: i32) -> i32 {
@@ -49,4 +50,5 @@ pub(crate) fn init() {
   tempo_word_performer::init();
   tie_performer::init();
   time_signature_performer::init();
+  voice_volume_performer::init();
 }
